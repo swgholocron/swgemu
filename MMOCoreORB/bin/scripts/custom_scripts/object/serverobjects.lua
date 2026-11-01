@@ -364,3 +364,6 @@ includeFile("../custom_scripts/object/flurry_robes/serverobjects.lua")
 
 -- Server object templates for the Project Phoenix bosses
 includeFile("../custom_scripts/object/phoenix_bosses/serverobjects.lua")
+
+-- Echoes items (reuse the vanilla no-drop holocron appearance)
+includeFile("../custom_scripts/object/echoes/serverobjects.lua")

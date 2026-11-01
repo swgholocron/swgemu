@@ -11,7 +11,29 @@ if _TEST then
 	ITEMTHEATERDATAPAD = 2
 end
 
-jediProgressionType = VILLAGEJEDIPROGRESSION
+-- ==========================================================
+--  JEDI UNLOCK SYSTEM: pick ONE, then restart the server
+--
+--  JEDI_SYSTEM_HOLOGRIND : classic holocron grind (no village)
+--  JEDI_SYSTEM_VILLAGE   : badges -> glowing -> village
+--  JEDI_SYSTEM_CUSTOM    : Project Holocron unlock -> glowing -> village
+--
+--  Players who are already glowing or in the village keep their progress.
+--  If CUSTOM is picked but its scripts are missing, the badge unlock runs instead.
+-- ==========================================================
+JEDI_SYSTEM_HOLOGRIND = 1
+JEDI_SYSTEM_VILLAGE = 2
+JEDI_SYSTEM_CUSTOM = 3
+
+jediUnlockSystem = JEDI_SYSTEM_CUSTOM
+
+-- CUSTOM runs on top of the village, so the engine still sees village progression
+-- (the village shuttle, /gmFsVillage and the character builder check for it).
+if (jediUnlockSystem == JEDI_SYSTEM_HOLOGRIND) then
+	jediProgressionType = HOLOGRINDJEDIPROGRESSION
+else
+	jediProgressionType = VILLAGEJEDIPROGRESSION
+end
 
 jediManagerName = "JediManager"
 

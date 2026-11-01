@@ -54,6 +54,10 @@ function VillageGmSui:showMainPage(pPlayer)
 	sui.add("Show Light Council Ranks", "showLightRanks")
 	sui.add("Show Dark Council Ranks", "showDarkRanks")
 
+	if (VillageGmSui.echoesTools ~= nil) then
+		sui.add("Echoes unlock tools", "echoesTools")
+	end
+
 	sui.sendTo(pPlayer)
 end
 

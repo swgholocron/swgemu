@@ -228,8 +228,62 @@ yavin4 = {
 	weatherStability = 70, -- Range 0 - 100, Higher = Less weather changes, Overall better weather
 }
 
+-----------------
+--  Coruscant
+-----------------
+coruscant = {
 
+	defaultWeather = 0, -- Sunny
 
+	averageWeatherDuration = 3600, -- In seconds
 
+	weatherStability = 80, -- Range 0 - 100, Higher = Less weather changes, Overall better weather
+}
 
+-----------------
+--  Hoth
+-----------------
+hoth = {
 
+	defaultWeather = 0, -- Sunny
+
+	averageWeatherDuration = 3600, -- In seconds
+
+	weatherStability = 80, -- Range 0 - 100, Higher = Less weather changes, Overall better weather
+}
+
+-----------------
+--  Kashyyyk
+-----------------
+kashyyyk = {
+
+	defaultWeather = 0, -- Sunny
+
+	averageWeatherDuration = 3600, -- In seconds
+
+	weatherStability = 80, -- Range 0 - 100, Higher = Less weather changes, Overall better weather
+}
+
+-----------------
+--  Nal Hutta
+-----------------
+nalhutta = {
+
+	defaultWeather = 0, -- Sunny
+
+	averageWeatherDuration = 3600, -- In seconds
+
+	weatherStability = 80, -- Range 0 - 100, Higher = Less weather changes, Overall better weather
+}
+
+-----------------
+--  Taanab
+-----------------
+taanab = {
+
+	defaultWeather = 0, -- Sunny
+
+	averageWeatherDuration = 3600, -- In seconds
+
+	weatherStability = 80, -- Range 0 - 100, Higher = Less weather changes, Overall better weather
+}

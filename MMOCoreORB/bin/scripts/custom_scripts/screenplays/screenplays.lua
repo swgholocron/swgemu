@@ -9,3 +9,6 @@ includeFile("../custom_scripts/screenplays/boss_loot_crates.lua")
 
 -- Project Phoenix custom bosses
 includeFile("../custom_scripts/screenplays/phoenix_bosses.lua")
+
+-- Echoes (custom Force Sensitive unlock, selected in managers/jedi/jedi_manager.lua)
+includeFile("../custom_scripts/screenplays/echoes/echoes.lua")
