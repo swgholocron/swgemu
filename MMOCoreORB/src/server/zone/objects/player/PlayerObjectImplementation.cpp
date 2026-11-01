@@ -1819,6 +1819,121 @@ void PlayerObjectImplementation::notifyOnline() {
 		playerCreature->setAlternateAppearance(savedAppearance, false);
 	}
 
+	// Species features of the custom species. A character made before its species had a species skill gets the skill
+	// on login, and a character whose species bonuses have since changed gets the bonuses brought up to date. The
+	// bonuses it was given are kept on the character, so the old ones can be taken back before the new ones are added.
+	// Aqualish, Bith, Gotal and Talz share the human species id, so the species comes from the character's template.
+	{
+		const SharedObjectTemplate* speciesTemplate = playerCreature->getObjectTemplate();
+
+		if (speciesTemplate != nullptr) {
+			String templatePath = speciesTemplate->getFullTemplateString();
+			int start = templatePath.lastIndexOf('/');
+			int end = templatePath.lastIndexOf("_male");
+
+			if (end < 0)
+				end = templatePath.lastIndexOf("_female");
+
+			if (start >= 0 && end > start) {
+				String speciesName = templatePath.subString(start + 1, end);
+				String speciesSkill = "species_" + speciesName;
+				Skill* skill = SkillManager::instance()->getSkill(speciesSkill);
+
+				// What the very first version of each custom species skill gave (characters made then have no record).
+				static const char* firstVersion[][2] = {
+					{"aqualish", "melee_defense=10,unarmed_accuracy=10,intimidate=10"},
+					{"bith", "instrument_assembly=15,healing_music_wound=10,medicine_experimentation=10"},
+					{"chiss", "leadership=10,ranged_defense=10,steadyaim=10"},
+					{"devaronian", "pistol_accuracy=10,dodge=10,take_cover=10"},
+					{"gotal", "alert=15,blind_defense=10,intimidate_defense=10"},
+					{"gran", "tame_bonus=10,alert=10,creature_knowledge=10"},
+					{"hutt", "knockdown_defense=15,stun_defense=10,leadership=10"},
+					{"ishi_tib", "structure_assembly=15,chassis_assembly=10,shields_assembly=10"},
+					{"nautolan", "dodge=10,blind_defense=10,mask_scent=10"},
+					{"nightsister", "stun_defense=10,intimidate_defense=10,camouflage=10"},
+					{"nikto", "rifle_accuracy=10,twohandmelee_accuracy=10,melee_defense=10"},
+					{"quarren", "general_assembly=10,take_cover=10,intimidate_defense=10"},
+					{"smc", "healing_wound_treatment=10,foraging=10,tame_bonus=10"},
+					{"talz", "unarmed_toughness=10,twohandmelee_accuracy=10,trapping=10"},
+					{"togruta", "group_melee_defense=10,dodge=10,blind_defense=10"},
+					{"weequay", "onehandmelee_accuracy=10,melee_defense=10,camp=10"}
+				};
+
+				const char* firstMods = nullptr;
+
+				for (int i = 0; i < 16; ++i) {
+					if (speciesName == firstVersion[i][0])
+						firstMods = firstVersion[i][1];
+				}
+
+				if (skill != nullptr && firstMods != nullptr) {
+					// name=value pairs <-> a sorted map, so two lists compare equal whatever order they were written in
+					auto parseMods = [](const String& text) {
+						VectorMap<String, int> mods;
+						StringTokenizer tokenizer(text);
+						tokenizer.setDelimeter(",");
+
+						while (tokenizer.hasMoreTokens()) {
+							String pair;
+							tokenizer.getStringToken(pair);
+							int eq = pair.indexOf('=');
+
+							if (eq > 0)
+								mods.put(pair.subString(0, eq), Integer::valueOf(pair.subString(eq + 1, pair.length())));
+						}
+
+						return mods;
+					};
+
+					auto modsToString = [](const VectorMap<String, int>& mods) {
+						String text;
+
+						for (int i = 0; i < mods.size(); ++i) {
+							if (i > 0)
+								text += ",";
+
+							text += mods.elementAt(i).getKey() + "=" + String::valueOf(mods.elementAt(i).getValue());
+						}
+
+						return text;
+					};
+
+					VectorMap<String, int> current;
+					const VectorMap<String, int>* skillMods = skill->getSkillModifiers();
+
+					for (int i = 0; i < skillMods->size(); ++i)
+						current.put(skillMods->elementAt(i).getKey(), skillMods->elementAt(i).getValue());
+
+					String currentText = modsToString(current);
+
+					if (!playerCreature->hasSkill(speciesSkill)) {
+						if (SkillManager::instance()->awardSkill(speciesSkill, playerCreature, false, true, true))
+							setScreenPlayData("SpeciesFeatures", "mods", currentText);
+					} else {
+						String grantedText = getScreenPlayData("SpeciesFeatures", "mods");
+
+						if (grantedText.isEmpty())
+							grantedText = modsToString(parseMods(String(firstMods)));
+						else
+							grantedText = modsToString(parseMods(grantedText));
+
+						if (grantedText != currentText) {
+							VectorMap<String, int> granted = parseMods(grantedText);
+
+							for (int i = 0; i < granted.size(); ++i)
+								playerCreature->removeSkillMod(SkillModManager::SKILLBOX, granted.elementAt(i).getKey(), granted.elementAt(i).getValue(), false);
+
+							for (int i = 0; i < current.size(); ++i)
+								playerCreature->addSkillMod(SkillModManager::SKILLBOX, current.elementAt(i).getKey(), current.elementAt(i).getValue(), false);
+
+							setScreenPlayData("SpeciesFeatures", "mods", currentText);
+						}
+					}
+				}
+			}
+		}
+	}
+
 	// Grey Jedi who learned their first skill before the starter kit existed get it on login.
 	if (GreyJedi::hasGreyJediSkill(playerCreature)) {
 		GreyJedi::giveStarterKit(playerCreature, asPlayerObject());

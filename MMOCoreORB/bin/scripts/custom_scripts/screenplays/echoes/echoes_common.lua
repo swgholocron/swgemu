@@ -1,0 +1,437 @@
+-- Shared state, helpers and the hook into the stock village Glowing screenplay.
+
+local atan2 = math.atan2 or math.atan
+
+Echoes = ScreenPlay:new {
+	stateName = "EchoesProgress",
+
+	-- Progress bits (shard bits 2..32 come from EchoesConfig.shards)
+	STARTED = 1,
+	HERMIT_MET = 64,
+	TRIAL_RESTRAINT = 128,
+	TRIAL_COMPASSION = 256,
+	TRIAL_PERCEPTION = 512,
+	COMPLETE = 1024,
+
+	ALL_SHARDS = 2 + 4 + 8 + 16 + 32,
+	ALL_TRIALS = 128 + 256 + 512,
+	TOTAL_ECHOES = 7,
+
+	coreTemplate = "object/tangible/jedi/echo_core.iff",
+	restoredTemplate = "object/tangible/jedi/echo_restored.iff",
+	foundEffect = "clienteffect/pl_force_absorb_self.cef",
+}
+
+registerScreenPlay("Echoes", true)
+
+function Echoes:isEnabled()
+	return JEDI_SYSTEM_CUSTOM ~= nil and jediUnlockSystem == JEDI_SYSTEM_CUSTOM
+end
+
+function Echoes:start()
+	if (not self:isEnabled()) then
+		return
+	end
+
+	self:spawnStaticNpc(EchoesConfig.archivist, "echoes_archivist")
+	self:spawnStaticNpc(EchoesConfig.hermit, "echoes_hermit")
+end
+
+-- spawnMobile does not snap to the ground, so spawn, read the terrain under the npc and move it there.
+function Echoes:spawnStaticNpc(loc, template)
+	if (not isZoneEnabled(loc.planet)) then
+		return nil
+	end
+
+	local pNpc = spawnMobile(loc.planet, template, 0, loc.x, 0, loc.y, loc.heading, 0)
+
+	if (pNpc == nil) then
+		printLuaError("Echoes: failed to spawn " .. template)
+		return nil
+	end
+
+	SceneObject(pNpc):teleport(loc.x, getTerrainHeight(pNpc, loc.x, loc.y), loc.y, 0)
+
+	return pNpc
+end
+
+---------------------------------------------------------------------------
+-- Progress state
+---------------------------------------------------------------------------
+function Echoes:hasState(pPlayer, bit)
+	return CreatureObject(pPlayer):hasScreenPlayState(bit, self.stateName)
+end
+
+function Echoes:setState(pPlayer, bit)
+	CreatureObject(pPlayer):setScreenPlayState(bit, self.stateName)
+	self:refreshCoreName(pPlayer)
+end
+
+-- The holocron's name shows progress in the inventory, on hover and when examined.
+function Echoes:getCoreName(pPlayer)
+	if (self:hasAllShards(pPlayer) and self:hasState(pPlayer, self.HERMIT_MET)) then
+		return "Shattered Holocron (Trials " .. self:getTrialsPassed(pPlayer) .. " of 3)"
+	end
+
+	return "Shattered Holocron (" .. self:getEchoCount(pPlayer) .. " of " .. self.TOTAL_ECHOES .. " echoes)"
+end
+
+function Echoes:refreshCoreName(pPlayer)
+	local pInventory = self:getInventory(pPlayer)
+
+	if (pInventory == nil or not self:hasState(pPlayer, self.STARTED)) then
+		return
+	end
+
+	local pCore = getContainerObjectByTemplate(pInventory, self.coreTemplate, true)
+
+	if (pCore ~= nil) then
+		SceneObject(pCore):setCustomObjectName(self:getCoreName(pPlayer))
+	end
+end
+
+function Echoes:hasAllShards(pPlayer)
+	for i = 1, #EchoesConfig.shards, 1 do
+		if (not self:hasState(pPlayer, EchoesConfig.shards[i].bit)) then
+			return false
+		end
+	end
+
+	return true
+end
+
+function Echoes:getShardCount(pPlayer)
+	local count = 0
+
+	for i = 1, #EchoesConfig.shards, 1 do
+		if (self:hasState(pPlayer, EchoesConfig.shards[i].bit)) then
+			count = count + 1
+		end
+	end
+
+	return count
+end
+
+-- Echoes felt: the core itself + shards found + Oren's shard once complete.
+function Echoes:getEchoCount(pPlayer)
+	if (not self:hasState(pPlayer, self.STARTED)) then
+		return 0
+	end
+
+	local count = 1 + self:getShardCount(pPlayer)
+
+	if (self:hasState(pPlayer, self.COMPLETE)) then
+		count = count + 1
+	end
+
+	return count
+end
+
+function Echoes:getTrialsPassed(pPlayer)
+	local count = 0
+
+	for _, bit in ipairs({ self.TRIAL_RESTRAINT, self.TRIAL_COMPASSION, self.TRIAL_PERCEPTION }) do
+		if (self:hasState(pPlayer, bit)) then
+			count = count + 1
+		end
+	end
+
+	return count
+end
+
+---------------------------------------------------------------------------
+-- Eligibility
+---------------------------------------------------------------------------
+function Echoes:getMasterCount(pPlayer)
+	local pGhost = CreatureObject(pPlayer):getPlayerObject()
+
+	if (pGhost == nil) then
+		return 0
+	end
+
+	local badges = getBadgeListByType("master")
+	local count = 0
+
+	for i = 1, #badges, 1 do
+		if (PlayerObject(pGhost):hasBadge(badges[i])) then
+			count = count + 1
+		end
+	end
+
+	return count
+end
+
+function Echoes:isGlowing(pPlayer)
+	return VillageJediManagerCommon.hasJediProgressionScreenPlayState(pPlayer, VILLAGE_JEDI_PROGRESSION_GLOWING)
+end
+
+function Echoes:isEligible(pPlayer)
+	if (not self:isEnabled()) then
+		return false
+	end
+
+	-- Set from the GM tools (/gmFsVillage) for testing.
+	if (readScreenPlayData(pPlayer, "Echoes", "gmBypass") == "1") then
+		return true
+	end
+
+	if (self:isGlowing(pPlayer) and not EchoesConfig.cosmeticForGlowing) then
+		return false
+	end
+
+	return self:getMasterCount(pPlayer) >= EchoesConfig.minMasterProfessions
+end
+
+---------------------------------------------------------------------------
+-- Account-wide completion (alts skip straight to the Hermit)
+---------------------------------------------------------------------------
+function Echoes:getAccountKey(pPlayer)
+	local pGhost = CreatureObject(pPlayer):getPlayerObject()
+
+	if (pGhost == nil) then
+		return nil
+	end
+
+	return "EchoesAccount:" .. PlayerObject(pGhost):getAccountID()
+end
+
+function Echoes:hasAccountCompletion(pPlayer)
+	local key = self:getAccountKey(pPlayer)
+
+	if (key == nil) then
+		return false
+	end
+
+	local status = getQuestStatus(key)
+
+	return status ~= nil and status ~= ""
+end
+
+function Echoes:setAccountCompletion(pPlayer)
+	local key = self:getAccountKey(pPlayer)
+
+	if (key ~= nil) then
+		setQuestStatus(key, "1")
+	end
+end
+
+---------------------------------------------------------------------------
+-- Items
+---------------------------------------------------------------------------
+function Echoes:getInventory(pPlayer)
+	return SceneObject(pPlayer):getSlottedObject("inventory")
+end
+
+function Echoes:hasCore(pPlayer)
+	local pInventory = self:getInventory(pPlayer)
+
+	return pInventory ~= nil and getContainerObjectByTemplate(pInventory, self.coreTemplate, true) ~= nil
+end
+
+function Echoes:isInventoryFull(pPlayer)
+	local pInventory = self:getInventory(pPlayer)
+
+	return pInventory == nil or SceneObject(pInventory):isContainerFullRecursive()
+end
+
+function Echoes:giveCore(pPlayer)
+	local pInventory = self:getInventory(pPlayer)
+
+	if (pInventory == nil) then
+		return false
+	end
+
+	local pCore = giveItem(pInventory, self.coreTemplate, -1)
+
+	if (pCore == nil) then
+		return false
+	end
+
+	SceneObject(pCore):setCustomObjectName("Shattered Holocron")
+	self:refreshCoreName(pPlayer)
+	CreatureObject(pPlayer):sendSystemMessage("You receive a Shattered Holocron. Use it to attune to the echoes it is searching for.")
+
+	return true
+end
+
+---------------------------------------------------------------------------
+-- Direction and distance
+---------------------------------------------------------------------------
+local COMPASS = { "north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest" }
+
+function Echoes:getDistance(pPlayer, x, y)
+	local dx = x - SceneObject(pPlayer):getWorldPositionX()
+	local dy = y - SceneObject(pPlayer):getWorldPositionY()
+
+	return math.sqrt(dx * dx + dy * dy)
+end
+
+function Echoes:getDirection(pPlayer, x, y)
+	local dx = x - SceneObject(pPlayer):getWorldPositionX()
+	local dy = y - SceneObject(pPlayer):getWorldPositionY()
+	local degrees = math.deg(atan2(dx, dy))
+
+	if (degrees < 0) then
+		degrees = degrees + 360
+	end
+
+	return COMPASS[math.floor((degrees + 22.5) / 45) % 8 + 1]
+end
+
+-- Spawns a mobile on the ground a random distance away from the player.
+function Echoes:spawnNear(pPlayer, template, minDist, maxDist)
+	local angle = math.rad(getRandomNumber(0, 359))
+	local dist = getRandomNumber(minDist, maxDist)
+	local x = SceneObject(pPlayer):getWorldPositionX() + dist * math.sin(angle)
+	local y = SceneObject(pPlayer):getWorldPositionY() + dist * math.cos(angle)
+	local z = getTerrainHeight(pPlayer, x, y)
+
+	return spawnMobile(SceneObject(pPlayer):getZoneName(), template, 0, x, z, y, getRandomNumber(0, 359), 0)
+end
+
+function Echoes:despawn(objectID)
+	local pObj = getSceneObject(objectID)
+
+	if (pObj == nil) then
+		return
+	end
+
+	if (SceneObject(pObj):isCreatureObject() and CreatureObject(pObj):isDead()) then
+		return
+	end
+
+	SceneObject(pObj):destroyObjectFromWorld()
+end
+
+function Echoes:echoMessage(pPlayer, text)
+	CreatureObject(pPlayer):sendSystemMessage("[Holocron] " .. text)
+end
+
+---------------------------------------------------------------------------
+-- Village hook: in CUSTOM mode badges no longer make players glow
+---------------------------------------------------------------------------
+local stockGlowingLogin = Glowing.onPlayerLoggedIn
+local stockGlowingBadge = Glowing.badgeAwardedEventHandler
+local stockGlowingStatus = Glowing.checkForceStatusCommand
+
+function Glowing:onPlayerLoggedIn(pPlayer)
+	if (not Echoes:isEnabled()) then
+		return stockGlowingLogin(self, pPlayer)
+	end
+
+	dropObserver(BADGEAWARDED, "Glowing", "badgeAwardedEventHandler", pPlayer)
+end
+
+function Glowing:badgeAwardedEventHandler(pPlayer, pPlayer2, badgeNumber)
+	if (pPlayer == nil) then
+		return 0
+	end
+
+	-- Stops the intro from being started twice if the player already glows.
+	if (Echoes:isEnabled() or self:isGlowing(pPlayer)) then
+		return 1
+	end
+
+	return stockGlowingBadge(self, pPlayer, pPlayer2, badgeNumber)
+end
+
+function Glowing:checkForceStatusCommand(pPlayer)
+	if (not Echoes:isEnabled()) then
+		return stockGlowingStatus(self, pPlayer)
+	end
+
+	Echoes:sendForceStatus(pPlayer)
+end
+
+function Echoes:sendForceStatus(pPlayer)
+	local player = CreatureObject(pPlayer)
+	local msg
+
+	if (self:hasState(pPlayer, self.COMPLETE) or (self:isGlowing(pPlayer) and not self:hasState(pPlayer, self.STARTED))) then
+		msg = "The Force flows through you. You are no longer only listening; it is listening back."
+	elseif (self:hasState(pPlayer, self.STARTED) and self:hasAllShards(pPlayer)) then
+		local passed = self:getTrialsPassed(pPlayer)
+
+		if (self:hasState(pPlayer, self.HERMIT_MET)) then
+			msg = "The hermit watches you. " .. passed .. " of 3 trials passed."
+		else
+			msg = "Six echoes sing together. One voice is missing."
+		end
+	elseif (self:hasState(pPlayer, self.STARTED)) then
+		msg = "The holocron hums. You sense " .. self:getEchoCount(pPlayer) .. " of " .. self.TOTAL_ECHOES .. " echoes."
+	elseif (self:getMasterCount(pPlayer) >= EchoesConfig.minMasterProfessions) then
+		msg = "Something stirs at the edge of your senses. On a quiet world of tall grass, an old temple remembers those who listen."
+	else
+		msg = "The Force is quiet around you."
+	end
+
+	player:sendSystemMessage(msg)
+end
+
+---------------------------------------------------------------------------
+-- Oren Kaal waypoint (added once the player has found him)
+---------------------------------------------------------------------------
+function Echoes:addOrenWaypoint(pPlayer)
+	if (not EchoesConfig.orenWaypoint or readScreenPlayData(pPlayer, "Echoes", "orenWaypoint") ~= "") then
+		return
+	end
+
+	local pGhost = CreatureObject(pPlayer):getPlayerObject()
+
+	if (pGhost == nil) then
+		return
+	end
+
+	local loc = EchoesConfig.hermit
+	local waypointID = PlayerObject(pGhost):addWaypoint(loc.planet, "Oren Kaal", "The hermit who holds the last shard.", loc.x, 0, loc.y, WAYPOINT_PURPLE, true, true, 0)
+
+	writeScreenPlayData(pPlayer, "Echoes", "orenWaypoint", tostring(waypointID or 0))
+	CreatureObject(pPlayer):sendSystemMessage("A waypoint to Oren Kaal has been added to your datapad.")
+end
+
+function Echoes:removeOrenWaypoint(pPlayer)
+	local waypointID = tonumber(readScreenPlayData(pPlayer, "Echoes", "orenWaypoint"))
+	local pGhost = CreatureObject(pPlayer):getPlayerObject()
+
+	if (pGhost ~= nil and waypointID ~= nil and waypointID ~= 0) then
+		PlayerObject(pGhost):removeWaypoint(waypointID, true)
+	end
+
+	deleteScreenPlayData(pPlayer, "Echoes", "orenWaypoint")
+end
+
+-- Final step: hand the player to the stock village intro.
+function Echoes:completeUnlock(pPlayer)
+	self:setState(pPlayer, self.COMPLETE)
+	self:setAccountCompletion(pPlayer)
+	self:removeOrenWaypoint(pPlayer)
+
+	local pInventory = self:getInventory(pPlayer)
+
+	if (pInventory ~= nil) then
+		local pCore = getContainerObjectByTemplate(pInventory, self.coreTemplate, true)
+
+		if (pCore ~= nil) then
+			SceneObject(pCore):destroyObjectFromWorld()
+			SceneObject(pCore):destroyObjectFromDatabase()
+		end
+
+		local pRestored = giveItem(pInventory, self.restoredTemplate, -1, true)
+
+		if (pRestored ~= nil) then
+			SceneObject(pRestored):setCustomObjectName("Ilyra's Restored Holocron")
+		end
+	end
+
+	if (self:isGlowing(pPlayer)) then
+		self:echoMessage(pPlayer, "The holocron is whole. Ilyra's voice falls quiet, at peace.")
+		return
+	end
+
+	dropObserver(BADGEAWARDED, "Glowing", "badgeAwardedEventHandler", pPlayer)
+	VillageJediManagerCommon.setJediProgressionScreenPlayState(pPlayer, VILLAGE_JEDI_PROGRESSION_GLOWING)
+	FsIntro:startPlayerOnIntro(pPlayer)
+
+	CreatureObject(pPlayer):playEffect(self.foundEffect, "")
+	self:echoMessage(pPlayer, "You feel the Force awaken within you. Something, somewhere, has noticed.")
+end

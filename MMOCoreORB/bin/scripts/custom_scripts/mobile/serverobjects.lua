@@ -11,3 +11,6 @@ includeFile("../custom_scripts/mobile/flurry_planets/serverobjects.lua")
 
 -- Custom bosses ported from Project Phoenix
 includeFile("../custom_scripts/mobile/phoenix_bosses/serverobjects.lua")
+
+-- Echoes NPCs and conversations
+includeFile("../custom_scripts/mobile/echoes/serverobjects.lua")
