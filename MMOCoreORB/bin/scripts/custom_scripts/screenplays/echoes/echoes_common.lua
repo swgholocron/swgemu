@@ -33,8 +33,40 @@ function Echoes:start()
 		return
 	end
 
-	self:spawnStaticNpc(EchoesConfig.archivist, "echoes_archivist")
+	local pArchivist = self:spawnStaticNpc(EchoesConfig.archivist, "echoes_archivist")
 	self:spawnStaticNpc(EchoesConfig.hermit, "echoes_hermit")
+
+	if (pArchivist ~= nil) then
+		self:spawnArchivistCampfire(pArchivist)
+	end
+end
+
+-- Same fire and spit layout as the village Sith camp, offsets relative to the fire.
+Echoes.campfirePieces = {
+	{ "object/static/structure/general/campfire_fresh.iff", 0, 0, 0 },
+	{ "object/static/structure/general/camp_spit_s01.iff", -0.58, -0.09, 83.59 },
+	{ "object/static/structure/general/camp_spit_s01.iff", 0.46, 0.20, 63.79 },
+	{ "object/static/structure/general/camp_spit_s01.iff", 0.03, -0.71, -24.13 },
+}
+
+function Echoes:spawnArchivistCampfire(pArchivist)
+	local loc = EchoesConfig.archivist
+	local dist = EchoesConfig.archivistCampfireDistance or 0
+
+	if (dist <= 0) then
+		return
+	end
+
+	local facing = math.rad(loc.heading)
+	local fireX = loc.x + dist * math.sin(facing)
+	local fireY = loc.y + dist * math.cos(facing)
+
+	for _, piece in ipairs(self.campfirePieces) do
+		local x = fireX + piece[2]
+		local y = fireY + piece[3]
+
+		spawnSceneObject(loc.planet, piece[1], x, getTerrainHeight(pArchivist, x, y), y, 0, math.rad(piece[4]))
+	end
 end
 
 -- spawnMobile does not snap to the ground, so spawn, read the terrain under the npc and move it there.
@@ -222,10 +254,41 @@ function Echoes:getInventory(pPlayer)
 	return SceneObject(pPlayer):getSlottedObject("inventory")
 end
 
+-- Inventory (and anything inside it) or the bank.
 function Echoes:hasCore(pPlayer)
-	local pInventory = self:getInventory(pPlayer)
+	for _, slot in ipairs({ "inventory", "bank" }) do
+		local pContainer = SceneObject(pPlayer):getSlottedObject(slot)
 
-	return pInventory ~= nil and getContainerObjectByTemplate(pInventory, self.coreTemplate, true) ~= nil
+		if (pContainer ~= nil and getContainerObjectByTemplate(pContainer, self.coreTemplate, true) ~= nil) then
+			return true
+		end
+	end
+
+	return false
+end
+
+-- Fail safe: a player still on the quest who has lost the holocron gets it back.
+-- Never creates a second one, and does nothing before the Archivist hands it over or after completion.
+function Echoes:restoreLostCore(pPlayer)
+	if (pPlayer == nil or not self:isEnabled()) then
+		return
+	end
+
+	if (not self:hasState(pPlayer, self.STARTED) or self:hasState(pPlayer, self.COMPLETE)) then
+		return
+	end
+
+	if (self:hasCore(pPlayer)) then
+		return
+	end
+
+	if (self:giveCore(pPlayer, true)) then
+		self:echoMessage(pPlayer, "Something tugs at your pack. The holocron has found its way back to you.")
+	end
+end
+
+function Echoes:checkCoreOnLogin(pPlayer)
+	self:restoreLostCore(pPlayer)
 end
 
 function Echoes:isInventoryFull(pPlayer)
@@ -234,14 +297,15 @@ function Echoes:isInventoryFull(pPlayer)
 	return pInventory == nil or SceneObject(pInventory):isContainerFullRecursive()
 end
 
-function Echoes:giveCore(pPlayer)
+-- overload: place it even if the inventory is full (used by the fail safe).
+function Echoes:giveCore(pPlayer, overload)
 	local pInventory = self:getInventory(pPlayer)
 
 	if (pInventory == nil) then
 		return false
 	end
 
-	local pCore = giveItem(pInventory, self.coreTemplate, -1)
+	local pCore = giveItem(pInventory, self.coreTemplate, -1, overload == true)
 
 	if (pCore == nil) then
 		return false
@@ -320,6 +384,9 @@ function Glowing:onPlayerLoggedIn(pPlayer)
 	end
 
 	dropObserver(BADGEAWARDED, "Glowing", "badgeAwardedEventHandler", pPlayer)
+
+	-- Give the inventory a moment to load before checking for a lost holocron.
+	createEvent(10 * 1000, "Echoes", "checkCoreOnLogin", pPlayer, "")
 end
 
 function Glowing:badgeAwardedEventHandler(pPlayer, pPlayer2, badgeNumber)

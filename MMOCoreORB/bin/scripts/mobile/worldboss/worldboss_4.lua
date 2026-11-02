@@ -20,6 +20,8 @@ worldboss_4 = Creature:new {
 	milk = 0,
 	tamingChance = 0,
 	ferocity = 30,
+	-- The AI scales this by up to 1.5x against lower-level players, so 23 gives a real aggro range of about 35m.
+	aggroRadius = 23,
 	pvpBitmask = AGGRESSIVE + ATTACKABLE + ENEMY,
 	creatureBitmask = PACK + KILLER + STALKER,
 	optionsBitmask = AIENABLED + INTERESTING,

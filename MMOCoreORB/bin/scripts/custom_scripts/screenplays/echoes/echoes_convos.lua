@@ -82,6 +82,7 @@ function echoesHermitConvoHandler:getInitialScreen(pPlayer, pNpc, pConvTemplate)
 
 	-- Found him: make sure he is easy to find again for the trials.
 	Echoes:addOrenWaypoint(pPlayer)
+	Echoes:restoreLostCore(pPlayer)
 
 	if (EchoesTrials:getActiveTrial(pPlayer) ~= 0) then
 		return convoTemplate:getScreen("trial_active")
