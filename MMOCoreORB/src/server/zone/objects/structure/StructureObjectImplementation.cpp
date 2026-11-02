@@ -187,7 +187,8 @@ void StructureObjectImplementation::notifyInsertToZone(Zone* zone) {
 			structurePermissionList.dropList("VENDOR");
 	}
 
-	if (!staticObject && getBaseMaintenanceRate() != 0 && !isTurret() && !isMinefield() && !isScanner()) {
+	// Structures with no owner (world snapshot harvesters, etc.) have no credit object and never pay maintenance.
+	if (!staticObject && getOwnerObjectID() != 0 && getBaseMaintenanceRate() != 0 && !isTurret() && !isMinefield() && !isScanner()) {
 		//Decay is 4 weeks.
 		maxCondition = getBaseMaintenanceRate() * 24 * 7 * 4;
 

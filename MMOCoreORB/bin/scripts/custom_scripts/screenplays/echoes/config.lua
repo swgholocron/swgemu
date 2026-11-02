@@ -16,7 +16,10 @@ EchoesConfig = {
 	perceptionTime = 5 * 60,
 	compassionCredits = 2500,
 
-	archivist = { planet = "dantooine", x = 4205, y = 5155, heading = 180 },
+	archivist = { planet = "dantooine", x = 4195, y = 5286, heading = 0 },
+
+	-- Campfire with roasting spits this many meters in front of the Archivist (0 to turn it off).
+	archivistCampfireDistance = 1.5,
 	hermit = { planet = "dantooine", x = -5380, y = 1395, heading = 90 },
 
 	-- radius: how close Attune has to be to wake the site.

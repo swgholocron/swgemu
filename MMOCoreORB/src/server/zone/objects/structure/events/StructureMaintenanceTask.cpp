@@ -38,6 +38,11 @@ void StructureMaintenanceTask::run() {
 
 	ManagedReference<PlayerManager*> playerManager = zoneServer->getPlayerManager();
 	uint64 oid = strongRef->getOwnerObjectID();
+
+	// World structures (snapshot harvesters, etc.) have no owner and no maintenance to charge.
+	if (oid == 0)
+		return;
+
 	String name = playerManager->getPlayerName(oid);
 
 	ManagedReference<CreditObject*> creditObj = CreditManager::getCreditObject(oid);
