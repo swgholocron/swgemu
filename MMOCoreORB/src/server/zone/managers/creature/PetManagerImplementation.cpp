@@ -2,6 +2,7 @@
 #include "server/zone/managers/creature/PetManager.h"
 #include "server/zone/ZoneServer.h"
 #include "server/zone/managers/creature/ValidMountScaleRange.h"
+#include "server/zone/objects/creature/MovementSpeedScale.h"
 #include "server/zone/managers/name/NameManager.h"
 #include "server/zone/managers/player/PlayerManager.h"
 #include "templates/manager/TemplateManager.h"
@@ -152,11 +153,11 @@ float PetManagerImplementation::getMountedRunSpeed(CreatureObject* mount) {
 			MountSpeedData* mountSpeedData = getMountSpeedData(objectTemplate->getAppearanceFilename());
 
 			if (mountSpeedData != nullptr)
-				return mountSpeedData->getRunSpeed();
+				return mountSpeedData->getRunSpeed() * MovementSpeedScale::MOUNT;
 		}
 	}
 
-	return mount->getRunSpeed();
+	return mount->getRunSpeed() * MovementSpeedScale::MOUNT;
 }
 
 void PetManagerImplementation::handleChat(CreatureObject* speaker, AiAgent* pet, const String& message) {

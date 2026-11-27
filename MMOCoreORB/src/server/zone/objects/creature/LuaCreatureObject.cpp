@@ -23,6 +23,7 @@
 #include "server/zone/objects/player/events/StoreSpawnedChildrenTask.h"
 #include "server/zone/objects/mission/MissionObject.h"
 #include "server/zone/managers/mission/MissionManager.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 
 const char LuaCreatureObject::className[] = "LuaCreatureObject";
 
@@ -493,7 +494,8 @@ int LuaCreatureObject::sendNewbieTutorialEnableHudElement(lua_State* L) {
 int LuaCreatureObject::hasSkill(lua_State* L) {
 	String value = lua_tostring(L, -1);
 
-	bool check = realObject->hasSkill(value);
+	// Crafting Guild members count as holding the stock crafting skills their guild boxes stand in for.
+	bool check = CraftersGuild::hasSkill(realObject, value);
 
 	lua_pushboolean(L, check);
 

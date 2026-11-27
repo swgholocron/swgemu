@@ -11,6 +11,8 @@ function echoesArchivistConvoHandler:getInitialScreen(pPlayer, pNpc, pConvTempla
 	if (not Echoes:isEnabled()) then
 		return convoTemplate:getScreen("quiet")
 	elseif (Echoes:hasState(pPlayer, Echoes.COMPLETE)) then
+		-- Lost or deleted Ilyra's holocron? The Archivist hands it back without waiting for a relog.
+		Echoes:restoreLostRestored(pPlayer)
 		return convoTemplate:getScreen("complete")
 	elseif (Echoes:hasState(pPlayer, Echoes.STARTED)) then
 		return convoTemplate:getScreen("in_progress")
@@ -46,13 +48,13 @@ function echoesArchivistConvoHandler:runScreenHandlers(pConvTemplate, pPlayer, p
 		if (screenID == "give_core") then
 			Echoes:setState(pPlayer, Echoes.STARTED)
 
-			for i = 1, #Echoes.memories.core, 1 do
-				Echoes:echoMessage(pPlayer, "Ilyra Venn: " .. Echoes.memories.core[i])
-			end
+			Echoes:playChapter(pPlayer, 1)
 		elseif (screenID == "give_assembled") then
 			Echoes:setState(pPlayer, Echoes.STARTED + Echoes.ALL_SHARDS)
 			Echoes:echoMessage(pPlayer, "Six echoes, already joined, hum in your hands. The holocron turns toward Dantooine.")
 		end
+
+		Echoes:refreshMysteryWaypoints(pPlayer, true)
 	end
 
 	return pConvScreen

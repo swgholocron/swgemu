@@ -148,6 +148,9 @@ function EchoesGmSui:mainCallback(pPlayer, pSui, eventIndex, args)
 	if (action ~= nil and action ~= "") then
 		local result = self:runAction(pPlayer, pTarget, action)
 
+		-- Keep the target's mystery waypoints in step with whatever just changed.
+		Echoes:refreshMysteryWaypoints(pTarget, false)
+
 		if (result ~= nil) then
 			CreatureObject(pPlayer):sendSystemMessage("Echoes GM: " .. result)
 		end
@@ -190,6 +193,10 @@ function EchoesGmSui:runAction(pPlayer, pTarget, action)
 		end
 
 		deleteScreenPlayData(pTarget, "Echoes", "compassionAttempts")
+
+		for key, _ in pairs(EchoesConfig.clues) do
+			deleteScreenPlayData(pTarget, "Echoes", "listen_" .. key)
+		end
 		Echoes:removeOrenWaypoint(pTarget)
 
 		local pInventory = Echoes:getInventory(pTarget)

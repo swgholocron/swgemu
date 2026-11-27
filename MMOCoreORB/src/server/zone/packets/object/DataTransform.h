@@ -6,6 +6,7 @@
 #define DATATRANSFORM_H_
 
 #include "server/zone/Zone.h"
+#include <atomic>
 #include "server/zone/objects/creature/CreatureObject.h"
 #include "server/zone/objects/player/PlayerObject.h"
 
@@ -328,6 +329,12 @@ public:
 		// Determine if we should attempt to predict position due to velocity
 		Vector3 position = transform.predictPosition(creO->getPosition(), creO->getDirection(), deltaTime);
 		float transformSpeed = transform.getSpeed();
+
+		// Temporary diagnostics: speed the client itself reports while riding, about once every 30 updates.
+		if (parent != nullptr && (parent->isVehicleObject() || parent->isMount())) {
+			if (transformSpeed > 1.f)
+				creO->info(true) << "[RideSpeed] client transform speed " << transformSpeed;
+		}
 
 		/*
 		// Last validated world position

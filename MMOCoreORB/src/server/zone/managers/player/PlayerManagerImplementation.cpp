@@ -8,7 +8,9 @@
 #include "server/zone/managers/player/PlayerManager.h"
 #include "server/zone/objects/tangible/DurabilityRules.h"
 #include "server/zone/objects/player/GreyJedi.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 #include <utility>
+#include <atomic>
 #include <mutex>
 
 #ifdef WITH_SWGREALMS_API
@@ -2670,8 +2672,19 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 
 	xp = playerObject->addExperience(trx, xpType, requestedXp);
 
+	// Crafting Guild members convert crafting experience that overflowed its cap into guild experience.
+	if (requestedXp > 0 && CraftersGuild::isCraftingXpType(xpType) && CraftersGuild::isGuildMember(player)) {
+		int overflowXp = requestedXp - Math::max(xp, 0);
+
+		if (overflowXp > 0) {
+			awardExperience(player, CraftersGuild::xpType(), overflowXp, false, 1.f, false);
+
+			StringBuffer overflowMsg;
+			overflowMsg << overflowXp << " experience over your " << xpType << " limit was converted to Crafting Guild experience.";
+			player->sendSystemMessage(overflowMsg.toString());
+		}
 	// Force Sensitive characters convert experience that overflowed the cap of another type into Jedi experience.
-	if (requestedXp > 0 && xpType != "jedi_general" && xpType != "force_rank_xp" && !xpType.beginsWith("prestige_")
+	} else if (requestedXp > 0 && xpType != "jedi_general" && xpType != "force_rank_xp" && xpType != CraftersGuild::xpType() && !xpType.beginsWith("prestige_")
 			&& (playerObject->isJedi() || player->hasSkill("force_title_jedi_novice"))) {
 		int overflowXp = requestedXp - Math::max(xp, 0);
 
@@ -4088,88 +4101,6 @@ bool PlayerManagerImplementation::checkPlayerSpeedTest(CreatureObject* player, S
 	float maxAllowedSpeed = allowedSpeedMod * allowedSpeedBase;
 	float maxSpeedVariable = (maxAllowedSpeed * errorMultiplier);
 
-#ifdef DEBUG_SPEED_HACK
-	auto speedMsg = player->info(true);
-	speedMsg << "checkPlayerSpeedTest -- parsedSpeed: " << parsedSpeed << " Max Allowed Speed: " << maxSpeedVariable << " Error Multiplier: " << errorMultiplier << endl;
-	speedMsg << "checkPlayerSpeedTest -- Player Run Speed: " << allowedSpeedBase << " Player Run Modifier: " << allowedSpeedMod;
-	speedMsg.flush();
-#endif // DEBUG_SPEED_HACK
-
-	if (parsedSpeed > maxSpeedVariable) {
-		// Outdoors get proper Z to try to prevent getting players stuck in terrain
-		if (lastValidParentParentID == 0) {
-			auto zone = player->getZone();
-
-			if (zone == nullptr) {
-				return false;
-			}
-
-			// Proper Z for players being bounced back and stuck in terrain
-			lastValidVec.setZ(zone->getHeight(lastValidVec.getX(), lastValidVec.getY()));
-		}
-
-		if (parsedSpeed > 50.f) {
-			if (parsedSpeed < 150.f) {
-				player->error() << "Player Speed Abnormality - Player: " << player->getDisplayedName() << " ID: " << player->getObjectID() << " Speed Variable: " << parsedSpeed << " Max Allowed Speed: " << maxAllowedSpeed << " Error Multiplier: " << errorMultiplier << " Last Validated World Position: " << lastValidatedWorldPosition.toString()  << " Last Valid Position:" << lastValidVec.toString() << " Last Valid Parent: " << lastValidParentParentID << " New World Position: " << newWorldPosition.toString();
-			} else {
-				player->error() << "Possible Speed Hack Attempt - Player: " << player->getDisplayedName() << " ID: " << player->getObjectID() << " Speed Variable: " << parsedSpeed << " Max Allowed Speed: " << maxAllowedSpeed << " Error Multiplier: " << errorMultiplier << " Last Validated World Position: " << lastValidatedWorldPosition.toString() << " Last Valid Position:" << lastValidVec.toString() << " Last Valid Parent: " << lastValidParentParentID << " New World Position: " << newWorldPosition.toString();
-
-				return false;
-			}
-		}
-
-		if (changeBuffer->size() == 0) { // no speed changes
-#ifdef DEBUG_SPEED_HACK
-			auto msg = player->info(true);
-			msg << "checkPlayerSpeedTest -- FAILED -- Due to speed disparity and changeBuffer size of 0 - Parsed Speed: " << parsedSpeed << " Max Allowed Speed: " << maxSpeedVariable;
-			msg.flush();
-#endif // DEBUG_SPEED_HACK
-
-			return false;
-		}
-
-		SpeedModChange* latestChange = &changeBuffer->get(changeBuffer->size() - 1);
-		const Time* timeStamp = &latestChange->getTimeStamp();
-		int64 timestampDiff = timeStamp->miliDifference();
-
-		// we already should have lowered the speed, 2 seconds lag
-		if (timestampDiff > 2000) {
-#ifdef DEBUG_SPEED_HACK
-			auto msg = player->info(true);
-			msg << "checkPlayerSpeedTest -- FAILED -- Due to speed disparity and no timeStamp differential: " << timestampDiff << " Parsed Speed: " << parsedSpeed << " Max Allowed Speed: " << maxSpeedVariable;
-			msg.flush();
-#endif // DEBUG_SPEED_HACK
-
-			return false;
-		}
-
-		for (int i = 0; i < changeBuffer->size() - 1; ++i) {
-			SpeedModChange* change = &changeBuffer->get(i);
-
-			float oldSpeedMod = change->getNewSpeed();
-			float allowed = allowedSpeedBase * oldSpeedMod * errorMultiplier;
-
-			if (allowed >= parsedSpeed) {
-#ifdef DEBUG_SPEED_HACK
-				player->info() << "checkPlayerSpeedTest -- PASSED";
-#endif
-
-				return true; // no hack detected
-			}
-
-			if (allowed > maxAllowedSpeed) {
-				maxAllowedSpeed = allowed;
-			}
-		}
-
-#ifdef DEBUG_SPEED_HACK
-		auto msg = player->info(true);
-		msg << "checkPlayerSpeedTest -- FAILED -- Max Allowed Speed: " << maxAllowedSpeed << " Parsed Speed: " << parsedSpeed << " changeBufferSize: " << changeBuffer->size();
-		msg.flush();
-#endif // DEBUG_SPEED_HACK
-
-		return false;
-	}
 
 #ifdef DEBUG_SPEED_HACK
 	player->info() << "checkPlayerSpeedTest -- PASSED";
@@ -4239,6 +4170,17 @@ int PlayerManagerImplementation::checkSpeedHackTests(CreatureObject* player, Pla
 	}
 
 	float movementDistance = newWorldPosition.distanceTo2d(lastValidatedWorldPosition);
+
+	// Temporary diagnostics (all accounts): measured speed while riding, every update.
+	if (movementDistance > 1.f && player->isRidingMount()) {
+		{
+			ManagedReference<SceneObject*> rideParent = player->getParent().get();
+
+			player->info(true) << "[RideSpeed] measured " << (movementDistance / ((float)deltaTime / 1000.f)) << " m/s over " << deltaTime
+				<< " ms | allowed run=" << player->getRunSpeed() << " mod=" << player->getSpeedMultiplierMod()
+				<< " | riding " << (rideParent != nullptr ? rideParent->getObjectNameStringIdName() : String("?"));
+		}
+	}
 
 	if (movementDistance > 1.f && !ghost->isPrivileged()) {
 		float speed = movementDistance / ((float)deltaTime / 1000.f);
@@ -6672,7 +6614,8 @@ bool PlayerManagerImplementation::doBurstRun(CreatureObject* player, float hamMo
 
 	Locker locker(buff);
 
-	buff->setSpeedMultiplierMod(1.822f);
+	// Stock burst run is a 1.822x speed boost; the boost is halved (1 + 0.822 / 2). Acceleration keeps the stock value.
+	buff->setSpeedMultiplierMod(1.411f);
 	buff->setAccelerationMultiplierMod(1.822f);
 
 	if (cooldownModifier == 0.f)

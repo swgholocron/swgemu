@@ -152,6 +152,7 @@ function VillageJediManager:canSurrenderSkill(pPlayer, skillName)
 	end
 
 	if string.find(skillName, "force_discipline_") and CreatureObject(pPlayer):hasSkill("force_title_jedi_rank_03") and not CreatureObject(pPlayer):villageKnightPrereqsMet(skillName) then
+		CreatureObject(pPlayer):sendSystemMessage("A Jedi Knight must keep two full Force discipline trees and 206 discipline points. Surrender the Knight rank (Light Force Rankings) first.")
 		return false
 	end
 

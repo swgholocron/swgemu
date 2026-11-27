@@ -8,6 +8,7 @@
 #include "server/zone/objects/scene/SceneObject.h"
 #include "server/zone/objects/creature/ai/DroidObject.h"
 #include "server/zone/objects/tangible/pharmaceutical/WoundPack.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 
 class HealDroidWoundCommand : public QueueCommand {
 	int mindCost;
@@ -156,7 +157,7 @@ public:
 
 	int doQueueCommand(CreatureObject* creature, const uint64& target, const UnicodeString& arguments) const {
 
-		if (!creature->hasSkill("crafting_droidengineer_novice")) {
+		if (!CraftersGuild::hasSkill(creature, "crafting_droidengineer_novice")) {
 			creature->sendSystemMessage("@error_message:droid_repair_not_droid_engineer"); //You must be a droid engineer to use this tool kit.
 			return GENERALERROR;
 		}

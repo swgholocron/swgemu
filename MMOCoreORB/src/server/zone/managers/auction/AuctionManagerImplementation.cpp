@@ -35,6 +35,7 @@
 #include "AuctionSearchTask.h"
 #include "server/zone/objects/factorycrate/FactoryCrate.h"
 #include "server/zone/objects/transaction/TransactionLog.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 
 void AuctionManagerImplementation::initialize() {
 	Locker locker(_this.getReferenceUnsafeStaticCast());
@@ -741,11 +742,11 @@ void AuctionManagerImplementation::addSaleItem(CreatureObject* player, uint64 ob
 
 		float costReduction = 1;
 
-		if (player->hasSkill("crafting_merchant_sales_01")) {
+		if (CraftersGuild::hasSkill(player, "crafting_merchant_sales_01")) {
 			costReduction = .80f;
 		}
 
-		if (player->hasSkill("crafting_merchant_sales_03")) {
+		if (CraftersGuild::hasSkill(player, "crafting_merchant_sales_03")) {
 			costReduction = .60f;
 		}
 
