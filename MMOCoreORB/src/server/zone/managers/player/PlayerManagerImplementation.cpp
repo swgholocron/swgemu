@@ -10,7 +10,6 @@
 #include "server/zone/objects/player/GreyJedi.h"
 #include "server/zone/objects/player/CraftersGuild.h"
 #include <utility>
-#include <atomic>
 #include <mutex>
 
 #ifdef WITH_SWGREALMS_API
@@ -4170,17 +4169,6 @@ int PlayerManagerImplementation::checkSpeedHackTests(CreatureObject* player, Pla
 	}
 
 	float movementDistance = newWorldPosition.distanceTo2d(lastValidatedWorldPosition);
-
-	// Temporary diagnostics (all accounts): measured speed while riding, every update.
-	if (movementDistance > 1.f && player->isRidingMount()) {
-		{
-			ManagedReference<SceneObject*> rideParent = player->getParent().get();
-
-			player->info(true) << "[RideSpeed] measured " << (movementDistance / ((float)deltaTime / 1000.f)) << " m/s over " << deltaTime
-				<< " ms | allowed run=" << player->getRunSpeed() << " mod=" << player->getSpeedMultiplierMod()
-				<< " | riding " << (rideParent != nullptr ? rideParent->getObjectNameStringIdName() : String("?"));
-		}
-	}
 
 	if (movementDistance > 1.f && !ghost->isPrivileged()) {
 		float speed = movementDistance / ((float)deltaTime / 1000.f);
