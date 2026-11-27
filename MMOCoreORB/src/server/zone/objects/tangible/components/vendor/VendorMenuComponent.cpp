@@ -14,6 +14,7 @@
 #include "server/zone/objects/player/sessions/vendor/VendorAdBarkingSession.h"
 #include "server/zone/managers/vendor/VendorManager.h"
 #include "server/zone/ZoneProcessServer.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 
 void VendorMenuComponent::fillObjectMenuResponse(SceneObject* sceneObject, ObjectMenuResponse* menuResponse, CreatureObject* player) const {
 	if (sceneObject == nullptr || !sceneObject->isVendor() || player == nullptr) {
@@ -84,7 +85,7 @@ void VendorMenuComponent::fillObjectMenuResponse(SceneObject* sceneObject, Objec
 			menuResponse->addRadialMenuItemToRadialID(70, 75, 3, "@player_structure:enable_vendor_search");
 		}
 
-		if (player->hasSkill("crafting_merchant_advertising_03")) {
+		if (CraftersGuild::hasSkill(player, "crafting_merchant_advertising_03")) {
 			if (vendorData->isRegistered()) {
 				menuResponse->addRadialMenuItemToRadialID(70, 76, 3, "@player_structure:unregister_vendor");
 			} else if (!vendorData->isOnStrike()) {
@@ -92,7 +93,7 @@ void VendorMenuComponent::fillObjectMenuResponse(SceneObject* sceneObject, Objec
 			}
 		}
 
-		if (player->hasSkill("crafting_merchant_advertising_01") && sceneObject->isCreatureObject()) {
+		if (CraftersGuild::hasSkill(player, "crafting_merchant_advertising_01") && sceneObject->isCreatureObject()) {
 			if (!vendorData->isAdBarkingEnabled()) {
 				menuResponse->addRadialMenuItemToRadialID(70, 77, 3, "@player_structure:vendor_areabarks_on");
 			} else {
@@ -169,7 +170,7 @@ int VendorMenuComponent::handleObjectMenuSelect(SceneObject* sceneObject,
 	}
 
 	case 76: {
-		if(player->hasSkill("crafting_merchant_advertising_03")) {
+		if(CraftersGuild::hasSkill(player, "crafting_merchant_advertising_03")) {
 			if (vendorData->isRegistered())
 				VendorManager::instance()->handleUnregisterVendor(player, vendor);
 			else if (!vendorData->isOnStrike())
@@ -179,7 +180,7 @@ int VendorMenuComponent::handleObjectMenuSelect(SceneObject* sceneObject,
 	}
 
 	case 77: {
-		if(player->hasSkill("crafting_merchant_advertising_01") && vendor->isCreatureObject()) {
+		if(CraftersGuild::hasSkill(player, "crafting_merchant_advertising_01") && vendor->isCreatureObject()) {
 			if (!vendorData->isAdBarkingEnabled()) {
 
 				if (player->containsActiveSession(SessionFacadeType::VENDORADBARKING)) {

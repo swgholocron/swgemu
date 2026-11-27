@@ -21,6 +21,7 @@
 #include "server/zone/managers/mission/MissionManager.h"
 #include "server/zone/managers/frs/FrsManager.h"
 #include "server/zone/objects/player/GreyJedi.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 #include "server/zone/objects/player/sui/messagebox/SuiMessageBox.h"
 #include "server/zone/objects/player/sui/callbacks/SurrenderPilotSuiCallback.h"
 #include "templates/faction/Factions.h"
@@ -523,6 +524,14 @@ bool SkillManager::surrenderSkill(const String& skillName, CreatureObject* creat
 		Skill* checkSkill = skillList->get(i);
 
 		if (checkSkill->isRequiredSkillOf(skill)) {
+			// Say why nothing happened: a higher box still depends on this one.
+			if (notifyClient) {
+				creature->sendSystemMessage("You must surrender the skill that depends on this one first:");
+
+				StringIdChatParameter blocker("skl_n", checkSkill->getSkillName());
+				creature->sendSystemMessage(blocker);
+			}
+
 			return false;
 		}
 	}
@@ -944,6 +953,14 @@ bool SkillManager::fulfillsSkillPrerequisites(const String& skillName, CreatureO
 		}
 	}
 
+	// Skills that rule this one out, such as the Grey Jedi and Jack of All Trades novice boxes. Applies to staff too.
+	auto preclusionSkills = skill->getPreclusionSkills();
+	for (int i = 0; i < preclusionSkills->size(); ++i) {
+		if (creature->hasSkill(preclusionSkills->get(i))) {
+			return false;
+		}
+	}
+
 	PlayerObject* ghost = creature->getPlayerObject();
 	if (ghost == nullptr || ghost->getJediState() < skill->getJediStateRequired()) {
 		return false;
@@ -951,6 +968,11 @@ bool SkillManager::fulfillsSkillPrerequisites(const String& skillName, CreatureO
 
 	if (ghost->isPrivileged())
 		return true;
+
+	// Novice Jack of All Trades is taught only once the Crafting Guild Tradesmaster has seen Master Merchant.
+	if (skillName == CraftersGuild::firstSkill() && !CraftersGuild::isTrainerVerified(ghost)) {
+		return false;
+	}
 
 	if (skillName.beginsWith("force_")) {
 		return JediManager::instance()->canLearnSkill(creature, skillName);

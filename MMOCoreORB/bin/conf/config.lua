@@ -42,6 +42,14 @@
 -- Core3 Config File
 -- 0 = false, 1 = true
 
+-- Live and Test share this file but sit behind one public IP, so each needs its own ports.
+-- The machine with hostname Project-Holocron is Live on the standard ports; any other machine runs as Test on +100.
+-- The zone port is not set here: it comes from the galaxy table in that machine's own database.
+local hostFile = io.open("/etc/hostname", "r")
+local HOSTNAME = hostFile and hostFile:read("*l") or ""
+if hostFile then hostFile:close() end
+local IS_LIVE = HOSTNAME == "Project-Holocron"
+
 Core3 = {
 	------Server Make Options------
 	MakeLogin = 1,
@@ -64,7 +72,7 @@ Core3 = {
 	DBSecret = "swgemus3cr37!", -- Change this! This value should be unique and of reasonable length.
 
 	------Login Server Config------
-	LoginPort = 44453,
+	LoginPort = IS_LIVE and 44453 or 44553,
 	LoginProcessingThreads = 1,
 	LoginAllowedConnections = 3000,
 	LoginRequiredVersion = "20050408-18:00",
@@ -83,7 +91,7 @@ Core3 = {
 	MetricsPrefix = "",
 
 	------Ping Server Config------
-	PingPort = 44462,
+	PingPort = IS_LIVE and 44462 or 44562,
 	PingAllowedConnections = 3000,
 
 	------Zone Server config------
@@ -94,6 +102,13 @@ Core3 = {
 	------Player Creation Manager Config------
 	PlayerCreationManager = {
 		MaxCharactersPerGalaxy = 15, -- Max characters allowed per account on this galaxy.
+	},
+
+	------TRE Manager Config------
+	TreManager = {
+		-- Rebuild the server's string database (skill names, descriptions, ...) from the TRE files on every start.
+		-- Needed while holocron3.tre (Crafting Guild) is changing; without it new names show as %TO in trainer text.
+		ReloadStrings = true,
 	},
 
 	------Player Manager Config------
@@ -163,8 +178,11 @@ Core3 = {
 	},
 
 	------TRE config------
-	TrePath = "/home/sygnum/Projects/swgemu/TRE/",
+	TrePath = (os.getenv("HOME") or "/home/sygnum") .. "/Projects/swgemu/TRE/", -- follows the user running core3
 	TreFiles = {
+		-- Crafting Guild test archive (tools/crafters_guild.py). Must stay first: the first archive holding a file wins.
+		-- Remove this line to switch the Crafting Guild off.
+		"holocron3.tre",
 		"holocron.tre",
 		"species.tre",
 		"mtg_patch_001_appearance_01.tre",
@@ -194,7 +212,7 @@ Core3 = {
 	},
 
 	------Status Server Config------
-	StatusPort = 44455,
+	StatusPort = IS_LIVE and 44455 or 44555,
 	StatusAllowedConnections = 500,
 	StatusInterval = 30, -- interval to check if zone is locked up (in seconds)
 

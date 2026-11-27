@@ -4,6 +4,7 @@
 
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/objects/player/GreyJedi.h"
+#include "server/zone/objects/creature/MovementSpeedScale.h"
 
 #include "server/zone/managers/object/ObjectManager.h"
 #include "server/zone/managers/player/PlayerManager.h"
@@ -1789,7 +1790,11 @@ void PlayerObjectImplementation::notifyOnline() {
 		if (playerTemplate != nullptr) {
 			auto speedTempl = playerTemplate->getSpeed();
 
-			playerCreature->setRunSpeed(speedTempl.get(0));
+			playerCreature->setRunSpeed(speedTempl.get(0) * MovementSpeedScale::PLAYER);
+
+			// Walk speed is stored on the character, so bring existing characters up to the current scale.
+			if (speedTempl.size() > 1)
+				playerCreature->setWalkSpeed(speedTempl.get(1) * MovementSpeedScale::PLAYER);
 		}
 	}
 

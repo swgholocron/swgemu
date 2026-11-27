@@ -49,6 +49,16 @@ FORCE_INCLUDE = {
     "datatables/skill/skills.iff",
     # Species attribute bonuses: our table holds every stock row plus real values for Aqualish, Bith and Talz
     "datatables/creation/racial_mods.iff",
+    # Original vehicles: the client moves a rider at the template's speed, so ours carry the server's speed and acceleration
+    # (tools/vehicle_template_speeds.py)
+    "object/mobile/vehicle/shared_speederbike.iff",
+    "object/mobile/vehicle/shared_speederbike_flash.iff",
+    "object/mobile/vehicle/shared_speederbike_swoop.iff",
+    "object/mobile/vehicle/shared_landspeeder_av21.iff",
+    "object/mobile/vehicle/shared_landspeeder_x31.iff",
+    "object/mobile/vehicle/shared_landspeeder_x34.iff",
+    "object/mobile/vehicle/shared_landspeeder_xp38.iff",
+    "object/mobile/vehicle/shared_jetpack.iff",
     # Gen 4 one- and two-handed damage equalized to the polearm
     "object/draft_schematic/weapon/lightsaber/shared_lightsaber_one_hand_gen4.iff",
     "object/draft_schematic/weapon/lightsaber/shared_lightsaber_two_hand_gen4.iff",

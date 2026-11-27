@@ -11,6 +11,7 @@
 #include "server/zone/objects/tangible/components/vendor/VendorDataComponent.h"
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/objects/player/sui/callbacks/AdBarkingPhraseSuiCallback.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 
 int VendorAdBarkingSessionImplementation::initializeSession() {
 	ManagedReference<CreatureObject*> player = this->owner.get();
@@ -57,7 +58,7 @@ void VendorAdBarkingSessionImplementation::sendPhraseOptions() {
 	phrases->setCancelButton(true, "@cancel");
 	phrases->setCallback(new AdBarkingPhraseSuiCallback(player->getZoneServer()));
 
-	if (player->hasSkill("crafting_merchant_advertising_02"))
+	if (CraftersGuild::hasSkill(player, "crafting_merchant_advertising_02"))
 		phrases->addMenuItem("Customize", 0);
 
 	phrases->addMenuItem("@map_loc_cat_n:vendor_armor", 1);

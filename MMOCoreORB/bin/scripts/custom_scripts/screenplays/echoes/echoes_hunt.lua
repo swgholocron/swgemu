@@ -1,29 +1,31 @@
 -- The hunt: Attune pull, shard sites and their encounters.
 
--- Ilyra's holo-memories, played when each piece is found.
-Echoes.memories = {
-	core = {
+-- Ilyra's memories, told in story order: chapter 1 when the holocron is handed over, then one chapter
+-- per shard found, whichever shard it is. Each chapter names its own places, so the order of the hunt
+-- never scrambles the story. The Journal (Progress window / Restored Holocron) replays everything heard.
+Echoes.chapters = {
+	{
 		"If you can hear me, the Force has chosen you to find what I hid.",
 		"My name is Ilyra Venn. I was a Jedi. Follow the pull. It will not lie to you.",
 	},
-	memory = {
-		"I trained here as a Padawan, under trees older than the Republic.",
-		"Years later I came back to these ruins to find children with the Force in them. I wrote every name into this holocron.",
+	{
+		"I trained as a Padawan in the old Jedi ruins on Yavin 4, under trees older than the Republic.",
+		"Years later I went out across the galaxy to find children with the Force in them. I wrote every name into this holocron.",
 	},
-	shadow = {
-		"The night the clones turned, I felt the Temple die.",
-		"I ran to the darkest place I knew. No one looks for a Jedi in a Sith temple. Something here looked anyway.",
+	{
+		"I was at the enclave on Dantooine the night the clones turned. I felt the Temple die.",
+		"I took the holocron and ran to the darkest place I knew, the Temple of Exar Kun. No one looks for a Jedi in a Sith temple. Something there looked anyway.",
 	},
-	sands = {
-		"My pod came down in these dunes, burning.",
-		"I buried the first shards here. The sand keeps secrets better than any vault.",
+	{
+		"My pod came down burning in the dunes of Tatooine. That is where I broke the holocron apart.",
+		"I buried the first shards in the sand, and sent the core home to Dantooine, to an old archivist I trusted to wait.",
 	},
-	witch = {
+	{
 		"An Inquisitor followed me to Dathomir. The Nightsisters killed him for me.",
 		"Then they wanted what I carried. I left them a shard, and kept my life.",
 	},
-	pod = {
-		"This was my last ship. I gave the final shard to my Padawan, Oren Kaal.",
+	{
+		"My last ship came to rest among the rocks of Lok. There I gave the final shard to my Padawan, Oren Kaal.",
 		"He was afraid. I don't blame him. Find him. Forgive him, if he cannot forgive himself.",
 	},
 }
@@ -61,18 +63,23 @@ end
 EchoRestoredMenuComponent = { }
 
 function EchoRestoredMenuComponent:fillObjectMenuResponse(pSceneObject, pMenuResponse, pPlayer)
-	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(20, 3, "Listen")
+	local response = LuaObjectMenuResponse(pMenuResponse)
+	response:addRadialMenuItem(20, 3, "Listen")
+	response:addRadialMenuItem(21, 3, "Journal")
 end
 
 function EchoRestoredMenuComponent:handleObjectMenuSelect(pSceneObject, pPlayer, selectedID)
-	if (selectedID ~= 20 or pPlayer == nil) then
+	if (pPlayer == nil) then
 		return 0
 	end
 
-	local keys = { "core", "memory", "shadow", "sands", "witch", "pod" }
-	local lines = Echoes.memories[keys[getRandomNumber(1, #keys)]]
+	if (selectedID == 21) then
+		Echoes:showJournal(pPlayer, false)
+	elseif (selectedID == 20) then
+		local lines = Echoes.chapters[getRandomNumber(1, #Echoes.chapters)]
+		Echoes:echoMessage(pPlayer, "Ilyra Venn: " .. lines[getRandomNumber(1, #lines)])
+	end
 
-	Echoes:echoMessage(pPlayer, "Ilyra Venn: " .. lines[getRandomNumber(1, #lines)])
 	return 0
 end
 
@@ -197,6 +204,15 @@ Echoes.shardNames = {
 	pod = "Shard of the Frozen Pod",
 }
 
+-- Shown in the Progress window once a shard is found.
+Echoes.shardPlaces = {
+	memory = "Jedi Ruins",
+	shadow = "Temple of Exar Kun",
+	sands = "Ilyra's crashed lifepod",
+	witch = "crashed transport",
+	pod = "Ilyra's last ship",
+}
+
 Echoes.planetNames = {
 	dantooine = "Dantooine",
 	dathomir = "Dathomir",
@@ -225,7 +241,7 @@ function Echoes:showProgress(pPlayer)
 
 	for _, shard in ipairs(EchoesConfig.shards) do
 		if (self:hasState(pPlayer, shard.bit)) then
-			table.insert(lines, done .. self.shardNames[shard.key] .. " (" .. (self.planetNames[shard.planet] or shard.planet) .. ")")
+			table.insert(lines, done .. self.shardNames[shard.key] .. " (" .. self.shardPlaces[shard.key] .. ", " .. (self.planetNames[shard.planet] or shard.planet) .. ")")
 		else
 			table.insert(lines, open .. "? ? ?")
 		end
@@ -253,11 +269,90 @@ function Echoes:showProgress(pPlayer)
 	local sui = SuiMessageBox.new("Echoes", "progressClosed")
 	sui.setTitle("Shattered Holocron")
 	sui.setPrompt(table.concat(lines, "\n"))
-	sui.hideCancelButton()
+	sui.setOkButtonText("Close")
+	sui.setCancelButtonText("Journal")
 	sui.sendTo(pPlayer)
 end
 
+-- Cancel is relabelled "Journal".
 function Echoes:progressClosed(pPlayer, pSui, eventIndex, args)
+	if (pPlayer ~= nil and eventIndex == 1) then
+		self:showJournal(pPlayer, true)
+	end
+end
+
+function Echoes:playChapter(pPlayer, chapter)
+	local lines = self.chapters[chapter]
+
+	if (lines == nil) then
+		return
+	end
+
+	for i = 1, #lines, 1 do
+		self:echoMessage(pPlayer, "Ilyra Venn: " .. lines[i])
+	end
+end
+
+-- Chapters heard so far follow from progress alone: the holocron plus one per shard found.
+function Echoes:getChaptersHeard(pPlayer)
+	if (not self:hasState(pPlayer, self.STARTED)) then
+		return 0
+	end
+
+	return math.min(1 + self:getShardCount(pPlayer), #self.chapters)
+end
+
+-- Everything Ilyra has said so far, in story order. fromProgress adds a "Back" button.
+function Echoes:showJournal(pPlayer, fromProgress)
+	local heard = self:getChaptersHeard(pPlayer)
+
+	if (heard == 0) then
+		CreatureObject(pPlayer):sendSystemMessage("The holocron is silent.")
+		return
+	end
+
+	local text = {}
+
+	for i = 1, heard, 1 do
+		table.insert(text, " \\#pcontrast1 " .. i .. ". \\#.")
+
+		for _, line in ipairs(self.chapters[i]) do
+			table.insert(text, " " .. line)
+		end
+
+		table.insert(text, "")
+	end
+
+	if (self:hasState(pPlayer, self.COMPLETE)) then
+		table.insert(text, " \\#pcontrast1 The seventh shard \\#.")
+
+		for _, line in ipairs(EchoesTrials.revealLines) do
+			table.insert(text, " " .. (line == "" and (CreatureObject(pPlayer):getFirstName() .. ".") or line))
+		end
+	elseif (heard < #self.chapters) then
+		table.insert(text, " \\#999999(More echoes are still out there.)\\#.")
+	else
+		table.insert(text, " \\#999999(One voice is still missing.)\\#.")
+	end
+
+	local sui = SuiMessageBox.new("Echoes", "journalClosed")
+	sui.setTitle("Ilyra's Journal")
+	sui.setPrompt(table.concat(text, "\n"))
+	sui.setOkButtonText("Close")
+
+	if (fromProgress) then
+		sui.setCancelButtonText("Back")
+	else
+		sui.hideCancelButton()
+	end
+
+	sui.sendTo(pPlayer)
+end
+
+function Echoes:journalClosed(pPlayer, pSui, eventIndex, args)
+	if (pPlayer ~= nil and eventIndex == 1) then
+		self:showProgress(pPlayer)
+	end
 end
 
 -- "Listen": Ilyra gives a vague clue about wherever the holocron wants to go next.
@@ -272,17 +367,45 @@ function Echoes:listen(pPlayer)
 		return
 	end
 
-	local clue
+	local key, planet
 
 	if (self:hasAllShards(pPlayer)) then
-		clue = EchoesConfig.clues.hermit
+		key = "hermit"
+		planet = EchoesConfig.hermit.planet
 	else
 		local shard = self:getNextShard(pPlayer)
-		clue = shard and EchoesConfig.clues[shard.key]
+
+		if (shard ~= nil) then
+			key = shard.key
+			planet = shard.planet
+		end
 	end
 
-	if (clue ~= nil) then
-		self:echoMessage(pPlayer, "Ilyra Venn: " .. clue)
+	local lines = EchoesConfig.clues[key]
+
+	if (lines == nil) then
+		return
+	end
+
+	-- Every Listen about the same target reveals one more line.
+	local heard = (tonumber(readScreenPlayData(pPlayer, "Echoes", "listen_" .. key)) or 0) + 1
+
+	if (heard > #lines) then
+		heard = #lines
+	end
+
+	writeScreenPlayData(pPlayer, "Echoes", "listen_" .. key, tostring(heard))
+
+	self:echoMessage(pPlayer, "Ilyra Venn: " .. lines[1])
+
+	for i = 2, heard, 1 do
+		self:echoMessage(pPlayer, lines[i])
+	end
+
+	self:echoMessage(pPlayer, "You feel drawn to visit " .. (self.planetNames[planet] or planet) .. "!")
+
+	if (heard < #lines) then
+		CreatureObject(pPlayer):sendSystemMessage("(Her voice is faint. Listen again and it may grow clearer.)")
 	end
 end
 
@@ -306,10 +429,12 @@ function Echoes:pullToward(pPlayer, planet, x, y, prefix, arriveRadius)
 	local dir = self:getDirection(pPlayer, x, y)
 	local msg
 
+	local km = math.floor(dist / 1000 + 0.5)
+
 	if (dist > 3000) then
-		msg = "A faint whisper reaches you, far to the " .. dir .. "."
+		msg = "A faint whisper reaches you, far to the " .. dir .. " (roughly " .. km .. " km)."
 	elseif (dist > 1000) then
-		msg = "The pull is steady, to the " .. dir .. "."
+		msg = "The pull is steady, to the " .. dir .. " (roughly " .. km .. " km)."
 	elseif (dist > 300) then
 		msg = "The holocron grows warm in your hands. The pull comes from the " .. dir .. "."
 	elseif (dist > arriveRadius) then
@@ -358,15 +483,15 @@ function Echoes:grantShard(pPlayer, shard, shareWithGroup)
 		CreatureObject(pPlayer):playEffect(self.foundEffect, "")
 		self:echoMessage(pPlayer, "A shard leaps into the holocron and locks into place. (" .. self:getEchoCount(pPlayer) .. " of " .. self.TOTAL_ECHOES .. " echoes)")
 
-		local lines = self.memories[shard.key]
-
-		for i = 1, #lines, 1 do
-			self:echoMessage(pPlayer, "Ilyra Venn: " .. lines[i])
-		end
+		-- Chapter 1 came with the holocron, so the Nth shard found plays chapter N + 1.
+		self:playChapter(pPlayer, self:getShardCount(pPlayer) + 1)
 
 		if (self:hasAllShards(pPlayer)) then
 			self:echoMessage(pPlayer, "Six echoes sing together. One voice is missing, and the holocron turns toward Dantooine.")
 		end
+
+		self:awardStepBadge(pPlayer, shard.key)
+		self:refreshMysteryWaypoints(pPlayer, true)
 	end
 
 	if (not shareWithGroup or not CreatureObject(pPlayer):isGrouped()) then

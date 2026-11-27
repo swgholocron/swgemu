@@ -186,6 +186,17 @@ public:
 		creature->updateSpeedAndAccelerationMods();
 		creature->updateRunSpeed();
 
+		// Temporary diagnostics: what speed the server actually gives this vehicle and rider.
+		if (vehicle->isVehicleObject()) {
+			auto vehicleTemplate = vehicle->getObjectTemplate();
+
+			creature->info(true) << "[MountSpeed] " << (vehicleTemplate != nullptr ? vehicleTemplate->getFullTemplateString() : String("?"))
+				<< " vehicle runSpeed=" << vehicle->getRunSpeed() << " speedMod=" << vehicle->getSpeedMultiplierMod()
+				<< " runAccel=" << vehicle->getRunAcceleration() << " accelMod=" << vehicle->getAccelerationMultiplierMod()
+				<< " | rider runSpeed sent=" << creature->getRunSpeed() << " rider speedMod=" << creature->getSpeedMultiplierMod()
+				<< " rider accelMod=" << creature->getAccelerationMultiplierMod();
+		}
+
 		creature->updateToDatabase();
 
 		return SUCCESS;

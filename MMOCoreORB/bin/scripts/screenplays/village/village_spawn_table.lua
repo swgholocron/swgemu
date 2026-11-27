@@ -12,6 +12,11 @@ villageMobileSpawns = {
 		{ "trainer_combatjedigrayelderrank", 5304.53, 78.5, -4125.42, 244, "", "" },
 		{ "trainer_combatjedigrayelder", 5296.71, 78.5, -4121.27, 173, "", "" },
 		{ "trainer_combatjedigray", 5293.58, 78.5, -4122.84, 151, "", "" },
+		-- Crafting Guild: south side of the plaza, mirroring the Grey Jedi trainers across the crystal
+		{ "crafting_guild_recruiter", 5303.26, 78.5, -4160.53, 246, "", "" },
+		{ "trainer_craftingguild_tradesmaster", 5293.58, 78.5, -4172.76, 29, "", "" },
+		{ "trainer_craftingguild_quartermaster", 5296.71, 78.5, -4174.33, 7, "", "" },
+		{ "trainer_craftingguild_elder", 5304.53, 78.5, -4170.18, 296, "", "" },
 	},
 
 	[1] = {

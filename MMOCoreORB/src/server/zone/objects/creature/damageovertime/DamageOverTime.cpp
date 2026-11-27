@@ -4,6 +4,7 @@
 
 
 #include "templates/params/creature/CreatureAttribute.h"
+#include "server/zone/objects/creature/CombatFatigueScale.h"
 #include "templates/params/creature/CreatureState.h"
 #include "server/zone/objects/creature/CreatureObject.h"
 #include "server/zone/objects/creature/commands/effect/CommandEffect.h"
@@ -305,7 +306,7 @@ uint32 DamageOverTime::doFireTick(CreatureObject* victim, CreatureObject* attack
 			victimRef->addWounds(attribute, woundsToApply, true, false);
 		}
 
-		victimRef->addShockWounds((int)(secondaryStrength * 0.075f));
+		victimRef->addShockWounds(CombatFatigueScale::scale((int)(secondaryStrength * 0.075f)));
 
 		victimRef->inflictDamage(attackerRef, attribute - attribute % 3, damage, true, "dotDMG", true, false);
 		if (victimRef->hasAttackDelay())
@@ -415,7 +416,7 @@ uint32 DamageOverTime::doDiseaseTick(CreatureObject* victim, CreatureObject* att
 			victimRef->addWounds(attribute, damage, true, false);
 		}
 
-		victimRef->addShockWounds(shockWounds);
+		victimRef->addShockWounds(CombatFatigueScale::scale(shockWounds));
 
 		if (victimRef->hasAttackDelay()) {
 			victimRef->removeAttackDelay();

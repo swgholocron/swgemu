@@ -3,6 +3,8 @@
 		See file COPYING for copying conditions. */
 
 #include "server/zone/objects/creature/CreatureObject.h"
+#include "server/zone/objects/creature/MovementSpeedScale.h"
+#include "server/zone/objects/creature/CombatFatigueScale.h"
 #include "server/zone/objects/creature/ai/AiAgent.h"
 #include "server/zone/objects/creature/ai/HelperDroidObject.h"
 #include "templates/params/creature/CreatureState.h"
@@ -96,9 +98,8 @@
 
 float CreatureObjectImplementation::DEFAULTRUNSPEED = 5.376f;
 
-// The stock (non-custom) vehicles run 50% faster than their template speed. Custom vehicles live under
-// object/mobile/vehicle_elite and keep their own speeds.
-static constexpr float ORIGINAL_VEHICLE_SPEED_SCALE = 1.5f;
+// The stock (non-custom) vehicles run at MovementSpeedScale::ORIGINAL_VEHICLE_RUN_SPEED (halfway between half a pod racer and a full one).
+// Custom vehicles live under object/mobile/vehicle_elite and keep their own speeds.
 
 static bool isOriginalVehicleTemplate(uint32 crc) {
 	static const uint32 originals[] = {
@@ -140,7 +141,9 @@ void CreatureObjectImplementation::initializeTransientMembers() {
 		const auto creoTemplate = dynamic_cast<SharedCreatureObjectTemplate*>(getObjectTemplate());
 
 		if (creoTemplate != nullptr && creoTemplate->getSpeed().size() > 0)
-			runSpeed = creoTemplate->getSpeed().get(0) * ORIGINAL_VEHICLE_SPEED_SCALE;
+			runSpeed = MovementSpeedScale::ORIGINAL_VEHICLE_RUN_SPEED;
+
+		runAcceleration = MovementSpeedScale::ORIGINAL_VEHICLE_RUN_ACCELERATION;
 	}
 
 	lastActionCounter = 0x40000000;
@@ -284,14 +287,22 @@ void CreatureObjectImplementation::loadTemplateData(SharedObjectTemplate* templa
 		walkAcceleration = 0;
 	}
 
+	if (isVehicleObject() && isOriginalVehicleTemplate(getServerObjectCRC()))
+		runAcceleration = MovementSpeedScale::ORIGINAL_VEHICLE_RUN_ACCELERATION;
+
 	const auto& speedTempl = creoData->getSpeed();
 
 	if (speedTempl.size() > 0) {
 		runSpeed = speedTempl.get(0);
 		walkSpeed = speedTempl.get(1);
 
+		if (isPlayerCreature()) {
+			runSpeed *= MovementSpeedScale::PLAYER;
+			walkSpeed *= MovementSpeedScale::PLAYER;
+		}
+
 		if (isVehicleObject() && isOriginalVehicleTemplate(getServerObjectCRC()))
-			runSpeed *= ORIGINAL_VEHICLE_SPEED_SCALE;
+			runSpeed = MovementSpeedScale::ORIGINAL_VEHICLE_RUN_SPEED;
 	} else {
 		runSpeed = 0;
 		walkSpeed = 0;
@@ -814,7 +825,7 @@ void CreatureObjectImplementation::addMountedCombatSlow() {
 
 		if (playerTemplate != nullptr) {
 			const Vector<FloatParam>& speedTempl = playerTemplate->getSpeed();
-			newSpeed = speedTempl.get(0);
+			newSpeed = speedTempl.get(0) * MovementSpeedScale::PLAYER;
 		}
 
 		float oldSpeed = 1;
@@ -1470,7 +1481,10 @@ int CreatureObjectImplementation::addWounds(int type, int value, bool notifyClie
 	setWounds(type, newValue, notifyClient);
 
 	if (doShockWounds) {
-		addShockWounds(1, true);
+		int fatigue = CombatFatigueScale::scale(1);
+
+		if (fatigue > 0)
+			addShockWounds(fatigue, true);
 	}
 
 	return returnValue;

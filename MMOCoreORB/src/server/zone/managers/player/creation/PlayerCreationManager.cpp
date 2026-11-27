@@ -764,10 +764,12 @@ void PlayerCreationManager::addProfessionStartingItems(CreatureObject* creature,
 	auto itemTemplates = professionData->getProfessionItems(
 			clientTemplate);
 
+	// A species with no row in the profession defaults (no starting clothing) still gets its profession's weapons and
+	// tools below, so this must not return early.
 	if (itemTemplates == nullptr)
-		return;
+		error("no profession equipment row for " + clientTemplate + " (" + profession + "), skipping clothing only");
 
-	for (int i = 0; i < itemTemplates->size(); ++i) {
+	for (int i = 0; itemTemplates != nullptr && i < itemTemplates->size(); ++i) {
 		String itemTemplate = itemTemplates->get(i);
 
 		//instance()->info("Add Profession Starting Items: " + itemTemplate, true);

@@ -12,3 +12,6 @@ includeFile("../custom_scripts/screenplays/phoenix_bosses.lua")
 
 -- Echoes (custom Force Sensitive unlock, selected in managers/jedi/jedi_manager.lua)
 includeFile("../custom_scripts/screenplays/echoes/echoes.lua")
+
+-- Crafting Guild (Jack of All Trades professions; needs holocron3.tre, see tools/crafters_guild.py)
+includeFile("../custom_scripts/screenplays/crafters_guild/crafters_guild.lua")

@@ -29,6 +29,7 @@
 #include "templates/customization/AssetCustomizationManagerTemplate.h"
 #include "templates/params/RangedIntCustomizationVariable.h"
 #include "server/zone/objects/transaction/TransactionLog.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 
 // Server-wide fixed crafting time (seconds), replaces complexity * 2.
 static const int CRAFTING_TIME_SECONDS = 2;
@@ -1400,6 +1401,10 @@ void CraftingSessionImplementation::createPrototype(int clientCounter, bool crea
 
 		Reference<PlayerManager*> playerManager = crafter->getZoneServer()->getPlayerManager();
 		playerManager->awardExperience(crafter, xpType, xp, true);
+
+		// Crafting Guild members earn guild experience on top of the normal crafting experience.
+		if (CraftersGuild::isGuildMember(crafter) && xp > 0)
+			playerManager->awardExperience(crafter, CraftersGuild::xpType(), round(xp * CraftersGuild::craftingShare()), true);
 
 		manufactureSchematic->setCompleted();
 

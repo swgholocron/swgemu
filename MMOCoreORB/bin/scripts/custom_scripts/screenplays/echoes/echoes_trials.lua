@@ -315,7 +315,7 @@ end
 ---------------------------------------------------------------------------
 EchoesTrials.revealLines = {
 	"Seven pieces. Seven worlds. Every child I hid lived because no one could read this list.",
-	"Every child but one, whose name I could not yet see when I made it... because they had not yet been born.",
+	"Every child but one, whose name I could not yet read when I made it. The Force kept it hidden, even from me.",
 	"", -- the player's name
 	"The Force has been waiting for you.",
 }

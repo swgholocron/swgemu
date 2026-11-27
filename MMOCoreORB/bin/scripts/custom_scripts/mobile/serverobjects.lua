@@ -14,3 +14,7 @@ includeFile("../custom_scripts/mobile/phoenix_bosses/serverobjects.lua")
 
 -- Echoes NPCs and conversations
 includeFile("../custom_scripts/mobile/echoes/serverobjects.lua")
+
+-- Crafting Guild trainers and recruiter
+includeFile("../custom_scripts/mobile/crafters_guild/conversations.lua")
+includeFile("../custom_scripts/mobile/crafters_guild/npcs.lua")

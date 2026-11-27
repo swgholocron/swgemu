@@ -1,10 +1,23 @@
-function createTrainerConversationTemplate(templateName, typeOfTrainer)
+-- handlerName is optional: a trainerConvHandler subclass. It also gets "guild_gate", "guild_talk" and "guild_bye"
+-- screens, which the handler fills with its own text and options.
+function createTrainerConversationTemplate(templateName, typeOfTrainer, handlerName)
 	trainerConvoTemplate = ConvoTemplate:new {
 		initialScreen = "",
 		templateType = "Lua",
-		luaClassHandler = "trainerConvHandler",
+		luaClassHandler = handlerName or "trainerConvHandler",
 		screens = {}
 	}
+
+	if (handlerName ~= nil) then
+		for _, screen in ipairs({ { "guild_gate", "false" }, { "guild_talk", "false" }, { "guild_bye", "true" } }) do
+			trainerConvoTemplate:addScreen(ConvoScreen:new {
+				id = screen[1],
+				leftDialog = "",
+				stopConversation = screen[2],
+				options = {}
+			});
+		end
+	end
 
 	trainerType = ConvoScreen:new {
 		id = "trainerType",

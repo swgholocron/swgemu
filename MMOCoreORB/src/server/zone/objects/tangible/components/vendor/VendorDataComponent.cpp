@@ -20,6 +20,7 @@
 #include "server/zone/objects/transaction/TransactionLog.h"
 #include "server/zone/CloseObjectsVector.h"
 #include "server/zone/Zone.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 
 VendorDataComponent::VendorDataComponent() : AuctionTerminalDataComponent(), adBarkingMutex() {
 	ownerId = 0;
@@ -437,9 +438,9 @@ float VendorDataComponent::getMaintenanceRate() {
 	// Apply reduction for merchant skills
 	ManagedReference<CreatureObject*> owner = strongParent->getZoneServer()->getObject(getOwnerId()).castTo<CreatureObject*>();
 	if (owner != nullptr && owner->isPlayerCreature() ) {
-		if(owner->hasSkill("crafting_merchant_master"))
+		if(CraftersGuild::hasSkill(owner, "crafting_merchant_master"))
 			maintRate *= .60f;
-		else if(owner->hasSkill("crafting_merchant_sales_02"))
+		else if(CraftersGuild::hasSkill(owner, "crafting_merchant_sales_02"))
 			maintRate *= .80f;
 	}
 

@@ -54,6 +54,24 @@ function SkillTrainer:sendPrereqSui(pPlayer, pNpc, trainerType)
 	sui.sendTo(pPlayer)
 end
 
+-- Trainer prices: every box costs 75% of its table price. The six starter professions (novice box, all four tiers of
+-- every branch, and the master box) are halved on top of that, 37.5% of the table price, rounded to whole credits.
+SkillTrainer.starterProfessions = {
+	"combat_brawler_", "combat_marksman_", "crafting_artisan_", "outdoors_scout_", "science_medic_", "social_entertainer_"
+}
+
+function SkillTrainer:getTrainingCost(skillObject, skillName)
+	local cost = skillObject:getMoneyRequired() * 0.75
+
+	for i = 1, #self.starterProfessions, 1 do
+		if (string.sub(skillName, 1, string.len(self.starterProfessions[i])) == self.starterProfessions[i]) then
+			return math.floor(cost * 0.5 + 0.5)
+		end
+	end
+
+	return cost
+end
+
 function SkillTrainer:sendSkillInfoSui(pPlayer, pNpc, skillName)
 	local skillStringId = getStringId("@skl_n:" .. skillName)
 
@@ -73,7 +91,7 @@ function SkillTrainer:sendSkillInfoSui(pPlayer, pNpc, skillName)
 	local skillObject = LuaSkill(pSkill)
 
 	local pointsReq = skillObject:getSkillPointsRequired()
-	local moneyRequired = skillObject:getMoneyRequired() * 0.75
+	local moneyRequired = SkillTrainer:getTrainingCost(skillObject, skillName)
 	local persuasion = CreatureObject(pPlayer):getSkillMod("force_persuade")
 
 	if (persuasion > 0) then

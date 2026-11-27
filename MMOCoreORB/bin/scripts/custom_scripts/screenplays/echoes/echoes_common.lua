@@ -33,11 +33,30 @@ function Echoes:start()
 		return
 	end
 
+	self:spawnPois()
+
 	local pArchivist = self:spawnStaticNpc(EchoesConfig.archivist, "echoes_archivist")
 	self:spawnStaticNpc(EchoesConfig.hermit, "echoes_hermit")
 
 	if (pArchivist ~= nil) then
 		self:spawnArchivistCampfire(pArchivist)
+	end
+end
+
+-- The planet map captures an object's name when it enters the world, so rename the marker and then
+-- re-enter it with switchZone (height 0 also drops it onto the terrain).
+function Echoes:spawnPois()
+	for _, poi in ipairs(EchoesConfig.pois or {}) do
+		if (isZoneEnabled(poi.planet)) then
+			local pMarker = spawnSceneObject(poi.planet, "object/static/structure/dantooine/echo_ruins_marker.iff", poi.x, 0, poi.y, 0, 0)
+
+			if (pMarker ~= nil) then
+				SceneObject(pMarker):setCustomObjectName(poi.name)
+				SceneObject(pMarker):switchZone(poi.planet, poi.x, 0, poi.y, 0)
+			else
+				printLuaError("Echoes: failed to spawn POI " .. poi.name)
+			end
+		end
 	end
 end
 
@@ -287,8 +306,77 @@ function Echoes:restoreLostCore(pPlayer)
 	end
 end
 
+-- The restored holocron the character owns, or nil. Finds it by its recorded object ID wherever it is (a house, a
+-- bag, the bank), then falls back to searching the inventory and bank for older characters with no record.
+function Echoes:findRestored(pPlayer)
+	local recorded = tonumber(readScreenPlayData(pPlayer, "Echoes", "restoredID"))
+
+	if (recorded ~= nil and recorded ~= 0) then
+		local pRecorded = getSceneObject(recorded)
+
+		-- A deleted item can linger in memory for a moment, but it no longer sits in any container.
+		if (pRecorded ~= nil and SceneObject(pRecorded):getParent() ~= nil and SceneObject(pRecorded):getTemplateObjectPath() == self.restoredTemplate) then
+			return pRecorded
+		end
+	end
+
+	for _, slot in ipairs({ "inventory", "bank" }) do
+		local pContainer = SceneObject(pPlayer):getSlottedObject(slot)
+		local pFound = pContainer ~= nil and getContainerObjectByTemplate(pContainer, self.restoredTemplate, true) or nil
+
+		if (pFound ~= nil) then
+			writeScreenPlayData(pPlayer, "Echoes", "restoredID", tostring(SceneObject(pFound):getObjectID()))
+			return pFound
+		end
+	end
+
+	return nil
+end
+
+-- Gives Ilyra's Restored Holocron unless the character already owns one. Returns true when a new one was created.
+function Echoes:giveRestored(pPlayer)
+	if (self:findRestored(pPlayer) ~= nil) then
+		return false
+	end
+
+	local pInventory = self:getInventory(pPlayer)
+
+	if (pInventory == nil) then
+		return false
+	end
+
+	local pRestored = giveItem(pInventory, self.restoredTemplate, -1, true)
+
+	if (pRestored == nil) then
+		return false
+	end
+
+	SceneObject(pRestored):setCustomObjectName("Ilyra's Restored Holocron")
+	writeScreenPlayData(pPlayer, "Echoes", "restoredID", tostring(SceneObject(pRestored):getObjectID()))
+
+	return true
+end
+
+-- Fail safe: a character that finished the unlock and has lost or deleted the restored holocron gets it back.
+function Echoes:restoreLostRestored(pPlayer)
+	if (pPlayer == nil or not self:hasState(pPlayer, self.COMPLETE)) then
+		return
+	end
+
+	if (self:giveRestored(pPlayer)) then
+		self:echoMessage(pPlayer, "A familiar weight settles into your pack. Ilyra's holocron has returned to you.")
+	end
+end
+
 function Echoes:checkCoreOnLogin(pPlayer)
+	if (pPlayer == nil) then
+		return
+	end
+
 	self:restoreLostCore(pPlayer)
+	self:restoreLostRestored(pPlayer)
+	self:awardMissedBadges(pPlayer)
+	self:refreshMysteryWaypoints(pPlayer, true)
 end
 
 function Echoes:isInventoryFull(pPlayer)
@@ -439,6 +527,9 @@ end
 -- Oren Kaal waypoint (added once the player has found him)
 ---------------------------------------------------------------------------
 function Echoes:addOrenWaypoint(pPlayer)
+	-- He's found: the vague waypoint gives way to the real one.
+	self:removeMysteryWaypoint(pPlayer, "hermit")
+
 	if (not EchoesConfig.orenWaypoint or readScreenPlayData(pPlayer, "Echoes", "orenWaypoint") ~= "") then
 		return
 	end
@@ -472,6 +563,8 @@ function Echoes:completeUnlock(pPlayer)
 	self:setState(pPlayer, self.COMPLETE)
 	self:setAccountCompletion(pPlayer)
 	self:removeOrenWaypoint(pPlayer)
+	self:removeAllMysteryWaypoints(pPlayer)
+	self:awardStepBadge(pPlayer, "restored")
 
 	local pInventory = self:getInventory(pPlayer)
 
@@ -482,13 +575,9 @@ function Echoes:completeUnlock(pPlayer)
 			SceneObject(pCore):destroyObjectFromWorld()
 			SceneObject(pCore):destroyObjectFromDatabase()
 		end
-
-		local pRestored = giveItem(pInventory, self.restoredTemplate, -1, true)
-
-		if (pRestored ~= nil) then
-			SceneObject(pRestored):setCustomObjectName("Ilyra's Restored Holocron")
-		end
 	end
+
+	self:giveRestored(pPlayer)
 
 	if (self:isGlowing(pPlayer)) then
 		self:echoMessage(pPlayer, "The holocron is whole. Ilyra's voice falls quiet, at peace.")

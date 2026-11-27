@@ -51,7 +51,7 @@ echoesArchivistConvoTemplate:addScreen(echoes_arch_lore);
 
 echoes_arch_offer = ConvoScreen:new {
 	id = "offer",
-	customDialogText = "Because this has been silent in my hands for decades, and it started humming the moment you walked up the steps. It is the core of Ilyra's holocron. Six more pieces are out there. Take it. Follow where it pulls.",
+	customDialogText = "Because this has been silent in my hands for twenty years, and it started humming the moment you walked up the steps. It is the core of Ilyra's holocron. Six more pieces are out there. Take it. Follow where it pulls.",
 	stopConversation = "false",
 	options = {
 		{"I'll take it.", "give_core"},
@@ -160,7 +160,7 @@ echoesHermitConvoTemplate:addScreen(echoes_herm_go_away);
 
 echoes_herm_first_meet = ConvoScreen:new {
 	id = "first_meet",
-	customDialogText = "Six shards. Humming in your pack like a hive. She sent you, didn't she? Of course she did. I've held the last piece for forty years because I couldn't bear to finish what she started. If you want it, you'll prove you're more than a fragment-hunter.",
+	customDialogText = "Six shards. Humming in your pack like a hive. She sent you, didn't she? Of course she did. I've held the last piece for twenty years because I couldn't bear to finish what she started. If you want it, you'll prove you're more than a fragment-hunter.",
 	stopConversation = "false",
 	options = {
 		{"What do I have to do?", "trials"}
