@@ -251,7 +251,11 @@ Core3 = {
 	UnloadContainers = 1, -- Whether to unload container contents from RAM after the container hasn't been accessed for a time
 
 	------Server Config------
-	CharacterBuilderEnabled = "true",
+	CharacterBuilderEnabled = "false",
+	-- Medical Services terminals (the Dathomir shuttleport terminal's menu) at every Character Builder spot, for low population
+	-- periods. Players get half the buff strength of the Character Builder (GMs keep full strength). Ignored at a spot that
+	-- already has a Character Builder.
+	LowPopBuffEnabled = "true",
 	AutoReg = 1,
 
 	------TOS Config------

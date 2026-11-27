@@ -205,7 +205,10 @@ void SuiManager::handleFishingAction(CreatureObject* player, SuiBox* suiBox, uin
 }
 
 void SuiManager::handleCharacterBuilderSelectItem(CreatureObject* player, SuiBox* suiBox, uint32 cancel, Vector<UnicodeString>* args) {
-	if (!ConfigManager::instance()->getCharacterBuilderEnabled())
+	const bool characterBuilderEnabled = ConfigManager::instance()->getCharacterBuilderEnabled();
+
+	// LowPopBuffEnabled keeps the Medical Services terminals working when the Character Builder is off.
+	if (!characterBuilderEnabled && !ConfigManager::instance()->getBool("Core3.LowPopBuffEnabled", false))
 		return;
 
 	ZoneServer* zserv = player->getZoneServer();
@@ -273,6 +276,12 @@ void SuiManager::handleCharacterBuilderSelectItem(CreatureObject* player, SuiBox
 		CharacterBuilderTerminal* bluefrog = scob.castTo<CharacterBuilderTerminal*>();
 
 		if (bluefrog == nullptr)
+			return;
+
+		const bool medicalServices = bluefrog->getServerObjectCRC() == STRING_HASHCODE("object/tangible/beta/beta_terminal_wound.iff");
+
+		// With the Character Builder off only the Medical Services terminal (LowPopBuff) may act.
+		if (!characterBuilderEnabled && !medicalServices)
 			return;
 
 		String templatePath = node->getTemplatePath();
@@ -421,7 +430,11 @@ void SuiManager::handleCharacterBuilderSelectItem(CreatureObject* player, SuiBox
 				player->sendSystemMessage(stringId);
 
 			} else if (templatePath == "enhance_character") {
-				bluefrog->enhanceCharacter(player);
+				// The Medical Services terminal caps every buff at 1500 for everyone, GMs included.
+				if (medicalServices)
+					bluefrog->enhanceCharacterReduced(player);
+				else
+					bluefrog->enhanceCharacter(player);
 
 			} else if (templatePath == "credits") {
 				{

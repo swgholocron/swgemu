@@ -54,6 +54,13 @@ class CharacterBuilderTerminal extends Terminal {
 	public native void enhanceCharacter(CreatureObject player);
 
 	/**
+	 * Same buffs as enhanceCharacter with every amount hard-capped at 1500, for the Medical Services terminal
+	 * @pre { player is locked }
+	 * @post { player is locked }
+	 */
+	public native void enhanceCharacterReduced(CreatureObject player);
+
+	/**
 	 * Grants badges to the player to make them glowy in the village jedi progression system
 	 * @pre { player is locked }
 	 * @post { player is locked }

@@ -46,6 +46,8 @@ object_tangible_beta_beta_terminal_wound = object_tangible_beta_shared_beta_term
 
 	maxCondition = 0,
 
+	customName = "Medical Services",
+
 	templateType = CHARACTERBUILDERTERMINAL,
 
 	-- "Medical Services" terminal, ported from Project Phoenix. Action keys match the ones

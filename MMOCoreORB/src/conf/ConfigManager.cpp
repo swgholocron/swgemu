@@ -717,10 +717,10 @@ ConfigDataItem::ConfigDataItem(float value) {
 }
 
 ConfigDataItem::ConfigDataItem(const String& value) {
-	if (value == "true") {
+	if (value.toLowerCase() == "true") {
 		asNumber = 1.0f;
 		asBool = true;
-	} else if (value == "false") {
+	} else if (value.toLowerCase() == "false") {
 		asNumber = 0.0f;
 		asBool = false;
 	} else {
