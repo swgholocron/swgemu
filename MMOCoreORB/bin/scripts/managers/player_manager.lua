@@ -50,8 +50,8 @@ allowSameAccountPvpRatingCredit = 0
 --Blue frog / GM buff values
 performanceBuff = 3000
 medicalBuff = 3000
-performanceDuration = 7200 -- in seconds
-medicalDuration = 7200 -- in seconds
+performanceDuration = 14400 -- in seconds (4 hours)
+medicalDuration = 14400 -- in seconds (4 hours)
 
 --Sets the experience multiplier while grouped
 groupExpMultiplier = 1.5
