@@ -49,6 +49,8 @@ FORCE_INCLUDE = {
     "datatables/skill/skills.iff",
     # Species attribute bonuses: our table holds every stock row plus real values for Aqualish, Bith and Talz
     "datatables/creation/racial_mods.iff",
+    # Stat migration limits: starting stats are profession + species bonus, so each species needs its own ranges
+    "datatables/creation/attribute_limits.iff",
     # Original vehicles: the client moves a rider at the template's speed, so ours carry the server's speed and acceleration
     # (tools/vehicle_template_speeds.py)
     "object/mobile/vehicle/shared_speederbike.iff",
