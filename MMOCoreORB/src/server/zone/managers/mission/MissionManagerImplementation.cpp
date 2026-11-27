@@ -37,6 +37,27 @@
 #include "server/zone/objects/building/BuildingObject.h"
 #include "server/zone/managers/director/DirectorManager.h"
 
+namespace {
+	// Destroy missions show "Destroy the <lair name>" as their title. The title has to be a string table entry (a plain
+	// text title is shown to players as "[]:<text>"), so each lair has one in lair_mission_title.stf, generated from
+	// lair_n.stf by tools/lair_titles.py. Returns false when there is no such entry, so the caller keeps the stock title.
+	bool setLairMissionTitle(MissionObject* mission) {
+		const String target = mission->getTargetName();
+
+		if (!target.beginsWith("@lair_n:"))
+			return false;
+
+		const String key = target.subString(8);
+
+		if (StringIdManager::instance()->getStringId(String::hashCode("@lair_mission_title:" + key)).length() == 0)
+			return false;
+
+		mission->setMissionTitle("lair_mission_title", key);
+
+		return true;
+	}
+}
+
 void MissionManagerImplementation::loadLuaSettings() {
 	try {
 		Lua* lua = new Lua();
@@ -994,7 +1015,9 @@ void MissionManagerImplementation::randomizeGenericDestroyMission(CreatureObject
 	else
 		missionType = "_creature";
 
-	mission->setMissionTitle("", "Destroy the " + mission->getTargetName());
+	if (!setLairMissionTitle(mission))
+		mission->setMissionTitle("mission/mission_destroy_neutral" + messageDifficulty + missionType, "m" + String::valueOf(randTexts) + "t");
+
 	mission->setMissionDescription("mission/mission_destroy_neutral" +  messageDifficulty + missionType, "m" + String::valueOf(randTexts) + "d");
 
 	switch (faction) {
@@ -1790,7 +1813,9 @@ void MissionManagerImplementation::generateRandomFactionalDestroyMissionDescript
 
 	int randomNumber = System::random(randomMax) + 1;
 
-	mission->setMissionTitle("", "Destroy the " + mission->getTargetName());
+	if (!setLairMissionTitle(mission))
+		mission->setMissionTitle("mission/mission_destroy_" + difficultyString, "m" + String::valueOf(randomNumber) + "t");
+
 	mission->setMissionDescription("mission/mission_destroy_" +  difficultyString, "m" + String::valueOf(randomNumber) + "d");
 }
 

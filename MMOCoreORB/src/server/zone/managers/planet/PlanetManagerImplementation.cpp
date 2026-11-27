@@ -300,8 +300,20 @@ void PlanetManagerImplementation::loadPlanetObjects(LuaObject* luaObject) {
 
 		String templateFile = planetObject.getStringField("templateFile");
 
-		// Don't spawn character builder terminals if they're not enabled
-		if (templateFile == "object/tangible/terminal/terminal_character_builder.iff" && !ConfigManager::instance()->getCharacterBuilderEnabled()) {
+		const bool characterBuilderEnabled = ConfigManager::instance()->getCharacterBuilderEnabled();
+		const bool lowPopBuffEnabled = ConfigManager::instance()->getBool("Core3.LowPopBuffEnabled", false);
+
+		if (templateFile == "object/tangible/terminal/terminal_character_builder.iff" && !characterBuilderEnabled) {
+			if (lowPopBuffEnabled) {
+				// LowPopBuff: a Medical Services terminal takes the Character Builder's place at the same coordinates.
+				templateFile = "object/tangible/beta/beta_terminal_wound.iff";
+			} else {
+				// Don't spawn character builder terminals if they're not enabled
+				planetObject.pop();
+				continue;
+			}
+		} else if (templateFile == "object/tangible/beta/beta_terminal_wound.iff" && !characterBuilderEnabled && !lowPopBuffEnabled) {
+			// The Medical Services terminal does nothing unless one of the two is on, so don't leave a dead terminal around.
 			planetObject.pop();
 			continue;
 		}

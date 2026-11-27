@@ -3,6 +3,7 @@
 #include "server/zone/objects/creature/ai/AiAgent.h"
 #include "server/zone/objects/player/sui/characterbuilderbox/SuiCharacterBuilderBox.h"
 #include "server/zone/managers/skill/SkillManager.h"
+#include "server/zone/managers/skill/SkillSpeciesOverride.h"
 #include "templates/tangible/CharacterBuilderTerminalTemplate.h"
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/managers/player/PlayerManager.h"
@@ -10,6 +11,92 @@
 #include "server/zone/managers/director/DirectorManager.h"
 #include "server/zone/objects/tangible/component/dna/DnaComponent.h"
 #include "server/zone/managers/crafting/CraftingManager.h"
+#include "server/zone/objects/creature/buffs/Buff.h"
+
+namespace {
+	// The Medical Services terminal (the Dathomir shuttleport one, and the LowPopBuff ones) is a character builder terminal
+	// with its own menu.
+	const uint32 MEDICAL_SERVICES_CRC = STRING_HASHCODE("object/tangible/beta/beta_terminal_wound.iff");
+
+	// Hard cap on each stat buff from the Medical Services terminal, for everyone including GMs. (The Character Builder and
+	// the GM commands still use the full amount from player_manager.lua.)
+	constexpr int MEDICAL_SERVICES_BUFF_CAP = 1500;
+
+	struct EnhanceBuffAmounts {
+		int medical = 0;
+		int medicalDuration = 0;
+		int performance = 0;
+		int performanceDuration = 0;
+	};
+
+	// Reads the stock buff strengths and durations from the same script the player manager uses, so they stay in step.
+	const EnhanceBuffAmounts& getEnhanceBuffAmounts() {
+		static const EnhanceBuffAmounts amounts = [] {
+			EnhanceBuffAmounts a;
+			Lua lua;
+			lua.init();
+			lua.runFile("scripts/managers/player_manager.lua");
+
+			a.medical = lua.getGlobalInt("medicalBuff");
+			a.medicalDuration = lua.getGlobalInt("medicalDuration");
+			a.performance = lua.getGlobalInt("performanceBuff");
+			a.performanceDuration = lua.getGlobalInt("performanceDuration");
+
+			return a;
+		}();
+
+		return amounts;
+	}
+
+	// Same buffs as PlayerManager::enhanceCharacter, with each amount capped at MEDICAL_SERVICES_BUFF_CAP.
+	void applyReducedEnhance(CreatureObject* target) {
+		const EnhanceBuffAmounts& amounts = getEnhanceBuffAmounts();
+
+		struct Entry { uint32 crc; int amount; int duration; int type; uint8 attribute; };
+
+		const int medical = Math::min(amounts.medical, MEDICAL_SERVICES_BUFF_CAP);
+		const int performance = Math::min(amounts.performance, MEDICAL_SERVICES_BUFF_CAP);
+
+		const Entry entries[] = {
+			{0x98321369, medical, amounts.medicalDuration, BuffType::MEDICAL, 0}, // medical_enhance_health
+			{0x815D85C5, medical, amounts.medicalDuration, BuffType::MEDICAL, 1}, // medical_enhance_strength
+			{0x7F86D2C6, medical, amounts.medicalDuration, BuffType::MEDICAL, 2}, // medical_enhance_constitution
+			{0x4BF616E2, medical, amounts.medicalDuration, BuffType::MEDICAL, 3}, // medical_enhance_action
+			{0x71B5C842, medical, amounts.medicalDuration, BuffType::MEDICAL, 4}, // medical_enhance_quickness
+			{0xED0040D9, medical, amounts.medicalDuration, BuffType::MEDICAL, 5}, // medical_enhance_stamina
+			{0x11C1772E, performance, amounts.performanceDuration, BuffType::PERFORMANCE, 6}, // performance_enhance_dance_mind
+			{0x2E77F586, performance, amounts.performanceDuration, BuffType::PERFORMANCE, 7}, // performance_enhance_music_focus
+			{0x3EC6FCB6, performance, amounts.performanceDuration, BuffType::PERFORMANCE, 8} // performance_enhance_music_willpower
+		};
+
+		bool applied = true;
+
+		// Like the stock version, an existing buff of the same kind stops the rest from being applied.
+		for (const Entry& entry : entries) {
+			if (target->hasBuff(entry.crc)) {
+				applied = false;
+				break;
+			}
+
+			ManagedReference<Buff*> buff = new Buff(target, entry.crc, entry.duration, entry.type);
+
+			Locker locker(buff);
+
+			buff->setAttributeModifier(entry.attribute, entry.amount);
+			target->addBuff(buff);
+		}
+
+		if (applied && target->isPlayerCreature())
+			target->sendSystemMessage("An unknown force strengthens you for battles yet to come.");
+	}
+
+	bool isTerminalUsable(SceneObject* terminal) {
+		if (ConfigManager::instance()->getCharacterBuilderEnabled())
+			return true;
+
+		return terminal != nullptr && terminal->getServerObjectCRC() == MEDICAL_SERVICES_CRC && ConfigManager::instance()->getBool("Core3.LowPopBuffEnabled", false);
+	}
+}
 
 void CharacterBuilderTerminalImplementation::loadTemplateData(SharedObjectTemplate* templateData) {
 	TangibleObjectImplementation::loadTemplateData(templateData);
@@ -29,7 +116,7 @@ void CharacterBuilderTerminalImplementation::initializeTransientMembers() {
 }
 
 int CharacterBuilderTerminalImplementation::handleObjectMenuSelect(CreatureObject* player, byte selectedID) {
-	if (!ConfigManager::instance()->getCharacterBuilderEnabled())
+	if (!isTerminalUsable(_this.getReferenceUnsafeStaticCast()))
 		return 1;
 
 	debug() << "entering start terminal radial call";
@@ -43,7 +130,7 @@ int CharacterBuilderTerminalImplementation::handleObjectMenuSelect(CreatureObjec
 }
 
 void CharacterBuilderTerminalImplementation::sendInitialChoices(CreatureObject* player) {
-	if (!ConfigManager::instance()->getCharacterBuilderEnabled())
+	if (!isTerminalUsable(_this.getReferenceUnsafeStaticCast()))
 		return;
 
 	debug() << "entering sendInitialChoices";
@@ -89,8 +176,30 @@ void CharacterBuilderTerminalImplementation::enhanceCharacter(CreatureObject* pl
 	}
 }
 
+void CharacterBuilderTerminalImplementation::enhanceCharacterReduced(CreatureObject* player) {
+	applyReducedEnhance(player);
+
+	ManagedReference<PlayerObject*> ghost = player->getPlayerObject();
+
+	if (ghost == nullptr)
+		return;
+
+	for (int i = 0; i < ghost->getActivePetsSize(); i++) {
+		ManagedReference<AiAgent*> pet = ghost->getActivePet(i);
+
+		if (pet != nullptr) {
+			Locker crossLocker(pet, player);
+
+			applyReducedEnhance(pet);
+		}
+	}
+}
+
 void CharacterBuilderTerminalImplementation::giveLanguages(CreatureObject* player) {
 	SkillManager* skillManager = server->getSkillManager();
+
+	// Every language, speak and comprehend, whatever the character's species.
+	SkillSpeciesOverride::Scope ignoreSpeciesRestriction;
 
 	skillManager->awardSkill("social_language_basic_speak", player, true, true, true);
 	skillManager->awardSkill("social_language_basic_comprehend", player, true, true, true);

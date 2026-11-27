@@ -21,6 +21,7 @@
 #include "server/zone/managers/mission/MissionManager.h"
 #include "server/zone/managers/frs/FrsManager.h"
 #include "server/zone/objects/player/GreyJedi.h"
+#include "server/zone/managers/skill/SkillSpeciesOverride.h"
 #include "server/zone/objects/player/CraftersGuild.h"
 #include "server/zone/objects/player/sui/messagebox/SuiMessageBox.h"
 #include "server/zone/objects/player/sui/callbacks/SurrenderPilotSuiCallback.h"
@@ -925,7 +926,7 @@ bool SkillManager::fulfillsSkillPrerequisites(const String& skillName, CreatureO
 	}
 
 	auto requiredSpecies = skill->getSpeciesRequired();
-	if (requiredSpecies->size() > 0) {
+	if (requiredSpecies->size() > 0 && !SkillSpeciesOverride::active()) {
 		bool foundSpecies = false;
 		for (int i = 0; i < requiredSpecies->size(); i++) {
 			if (creature->getSpeciesName() == requiredSpecies->get(i)) {
