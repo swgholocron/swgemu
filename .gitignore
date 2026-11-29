@@ -13,3 +13,8 @@ Documentation/
 Website/
 bosses_secrets.html
 loot_secrets.html
+
+# Private deploy scripts (local network details, not part of the repo)
+tools/deploy_to_live.sh
+tools/deploy_live_pull.sh
+tools/live_push/
