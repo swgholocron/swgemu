@@ -47,5 +47,5 @@ rm -f TRE/pending/holocron_server.tre TRE/pending/holocron_client.tre TRE/pendin
 # so this reaches players on their very next status check, not just on a
 # fresh install.
 echo "regenerating client manifests..."
-node "$ROOT/launcher/scripts/generate-manifest.js" "$HOME/Games/SWGemu/SWGEmu"
-node "$ROOT/launcher/scripts/generate-manifest.js" "$HOME/Games/SWGemu/SWGEmu/TestServer"
+node "$HOME/Projects/project-holocron-launcher/scripts/generate-manifest.js" "$HOME/Games/SWGemu/SWGEmu"
+node "$HOME/Projects/project-holocron-launcher/scripts/generate-manifest.js" "$HOME/Games/SWGemu/SWGEmu/TestServer"
