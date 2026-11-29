@@ -408,7 +408,7 @@ dtStatus dtNavMeshQuery::findRandomPointAroundCircle(dtPolyRef startRef, const f
 			const dtLink* link = &bestTile->links[i];
 			dtPolyRef neighbourRef = link->ref;
 			// Skip invalid neighbours and do not follow back to parent.
-			if (!neighbourRef || neighbourRef == parentRef)
+			if (!neighbourRef || neighbourRef == parentRef || !m_nav->isValidPolyRef(neighbourRef)) // corrupt links: never follow a ref outside its tile
 				continue;
 
 			// Expand to neighbour
@@ -1041,7 +1041,7 @@ dtStatus dtNavMeshQuery::findPath(dtPolyRef startRef, dtPolyRef endRef,
 			dtPolyRef neighbourRef = bestTile->links[i].ref;
 
 			// Skip invalid ids and do not expand back to where we came from.
-			if (!neighbourRef || neighbourRef == parentRef)
+			if (!neighbourRef || neighbourRef == parentRef || !m_nav->isValidPolyRef(neighbourRef)) // corrupt links: never follow a ref outside its tile
 				continue;
 
 			// Get neighbour poly and tile.
@@ -1354,7 +1354,7 @@ dtStatus dtNavMeshQuery::updateSlicedFindPath(const int maxIter, int* doneIters)
 			dtPolyRef neighbourRef = bestTile->links[i].ref;
 
 			// Skip invalid ids and do not expand back to where we came from.
-			if (!neighbourRef || neighbourRef == parentRef)
+			if (!neighbourRef || neighbourRef == parentRef || !m_nav->isValidPolyRef(neighbourRef)) // corrupt links: never follow a ref outside its tile
 				continue;
 
 			// Get neighbour poly and tile.
@@ -2123,7 +2123,7 @@ dtStatus dtNavMeshQuery::moveAlongSurface(dtPolyRef startRef, const float* start
 					const dtLink* link = &curTile->links[k];
 					if (link->edge == j)
 					{
-						if (link->ref != 0)
+						if (link->ref != 0 && m_nav->isValidPolyRef(link->ref)) // corrupt links: never follow a ref outside its tile
 						{
 							const dtMeshTile* neiTile = 0;
 							const dtPoly* neiPoly = 0;
@@ -2555,7 +2555,10 @@ dtStatus dtNavMeshQuery::raycast(dtPolyRef startRef, const float* startPos, cons
 			if ((int)link->edge != segMax)
 				continue;
 
-			// Get pointer to the next polygon.
+			// Get pointer to the next polygon. Corrupt links: never follow a ref outside its tile.
+			if (!m_nav->isValidPolyRef(link->ref))
+				continue;
+
 			nextTile = 0;
 			nextPoly = 0;
 			m_nav->getTileAndPolyByRefUnsafe(link->ref, &nextTile, &nextPoly);
@@ -2788,7 +2791,7 @@ dtStatus dtNavMeshQuery::findPolysAroundCircle(dtPolyRef startRef, const float* 
 			const dtLink* link = &bestTile->links[i];
 			dtPolyRef neighbourRef = link->ref;
 			// Skip invalid neighbours and do not follow back to parent.
-			if (!neighbourRef || neighbourRef == parentRef)
+			if (!neighbourRef || neighbourRef == parentRef || !m_nav->isValidPolyRef(neighbourRef)) // corrupt links: never follow a ref outside its tile
 				continue;
 
 			// Expand to neighbour
@@ -2969,7 +2972,7 @@ dtStatus dtNavMeshQuery::findPolysAroundShape(dtPolyRef startRef, const float* v
 			const dtLink* link = &bestTile->links[i];
 			dtPolyRef neighbourRef = link->ref;
 			// Skip invalid neighbours and do not follow back to parent.
-			if (!neighbourRef || neighbourRef == parentRef)
+			if (!neighbourRef || neighbourRef == parentRef || !m_nav->isValidPolyRef(neighbourRef)) // corrupt links: never follow a ref outside its tile
 				continue;
 
 			// Expand to neighbour
@@ -3151,7 +3154,7 @@ dtStatus dtNavMeshQuery::findLocalNeighbourhood(dtPolyRef startRef, const float*
 			const dtLink* link = &curTile->links[i];
 			dtPolyRef neighbourRef = link->ref;
 			// Skip invalid neighbours.
-			if (!neighbourRef)
+			if (!neighbourRef || !m_nav->isValidPolyRef(neighbourRef)) // corrupt links: never follow a ref outside its tile
 				continue;
 
 			// Skip if cannot alloca more nodes.
@@ -3340,7 +3343,7 @@ dtStatus dtNavMeshQuery::getPolyWallSegments(dtPolyRef ref, const dtQueryFilter*
 				const dtLink* link = &tile->links[k];
 				if (link->edge == j)
 				{
-					if (link->ref != 0)
+					if (link->ref != 0 && m_nav->isValidPolyRef(link->ref)) // corrupt links: never follow a ref outside its tile
 					{
 						const dtMeshTile* neiTile = 0;
 						const dtPoly* neiPoly = 0;
@@ -3524,7 +3527,7 @@ dtStatus dtNavMeshQuery::findDistanceToWall(dtPolyRef startRef, const float* cen
 					const dtLink* link = &bestTile->links[k];
 					if (link->edge == j)
 					{
-						if (link->ref != 0)
+						if (link->ref != 0 && m_nav->isValidPolyRef(link->ref)) // corrupt links: never follow a ref outside its tile
 						{
 							const dtMeshTile* neiTile = 0;
 							const dtPoly* neiPoly = 0;
@@ -3569,7 +3572,7 @@ dtStatus dtNavMeshQuery::findDistanceToWall(dtPolyRef startRef, const float* cen
 			const dtLink* link = &bestTile->links[i];
 			dtPolyRef neighbourRef = link->ref;
 			// Skip invalid neighbours and do not follow back to parent.
-			if (!neighbourRef || neighbourRef == parentRef)
+			if (!neighbourRef || neighbourRef == parentRef || !m_nav->isValidPolyRef(neighbourRef)) // corrupt links: never follow a ref outside its tile
 				continue;
 
 			// Expand to neighbour.

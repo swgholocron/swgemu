@@ -101,8 +101,51 @@ void RecastNavMesh::loadAll(ObjectInputStream* stream) {
 
 	navMesh = mesh;
 
+	// Tiles that load fine can still hold corrupt polygon data: a neighbour index pointing past the tile's polygons
+	// gives links to polygons that don't exist, and pathfinding across them read garbage and crashed the server
+	// (dantooine_city_imperial_outpost, 2026-11-29). Such a mesh must be rebuilt, not used.
+	if (!tilesFailedToLoad) {
+		int badLinks = countInvalidLinks(mesh);
+
+		if (badLinks > 0) {
+			error() << "RecastNavMesh " << name << " has " << badLinks << " link(s) to polygons that don't exist.";
+			tilesFailedToLoad = true;
+		}
+	}
+
 	if (tilesFailedToLoad)
 		error("RecastNavMesh " + name + " had corrupt tile(s) and will be flagged for a full rebuild.");
+}
+
+int RecastNavMesh::countInvalidLinks(const dtNavMesh* mesh) {
+	int bad = 0;
+
+	for (int i = 0; i < mesh->getMaxTiles(); ++i) {
+		const dtMeshTile* tile = mesh->getTile(i);
+
+		if (tile == nullptr || tile->header == nullptr)
+			continue;
+
+		const unsigned int maxLinks = (unsigned int) tile->header->maxLinkCount;
+
+		for (int p = 0; p < tile->header->polyCount; ++p) {
+			const dtPoly* poly = &tile->polys[p];
+			unsigned int steps = 0;
+
+			for (unsigned int k = poly->firstLink; k != DT_NULL_LINK; k = tile->links[k].next) {
+				// A link index outside the tile's link array, or a chain that never ends, is corrupt too.
+				if (k >= maxLinks || ++steps > maxLinks) {
+					++bad;
+					break;
+				}
+
+				if (tile->links[k].ref != 0 && !mesh->isValidPolyRef(tile->links[k].ref))
+					++bad;
+			}
+		}
+	}
+
+	return bad;
 }
 
 void RecastNavMesh::saveAll(ObjectOutputStream* stream) {

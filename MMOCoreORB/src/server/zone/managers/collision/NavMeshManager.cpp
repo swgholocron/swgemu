@@ -236,6 +236,12 @@ void NavMeshManager::startJob(Reference<NavMeshJob*> job) {
 	}
 
     	if (initialBuild) {
+    		// A mesh that loaded corrupt is rebuilt from scratch; free the bad one it replaces
+    		dtNavMesh* oldMesh = navmesh->getNavMesh();
+
+    		if (oldMesh && oldMesh != builder->getNavMesh())
+    			dtFreeNavMesh(oldMesh);
+
     		navmesh->setName(name);
     		navmesh->setDetourNavMeshHeader(builder->getNavMeshHeader());
     	} else {

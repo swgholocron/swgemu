@@ -1317,6 +1317,10 @@ bool PathFinderManager::getSpawnPointInArea(const Sphere& area, Zone *zone, Vect
 
 		ReadLocker rLocker(navArea);
 
+		// A mesh flagged as corrupt (waiting for its rebuild) is not used, same as in getRecastPath
+		if (!mesh->isLoaded())
+			continue;
+
 		dtNavMesh *dtNavMesh = mesh->getNavMesh();
 		if (dtNavMesh == nullptr)
 			continue;
