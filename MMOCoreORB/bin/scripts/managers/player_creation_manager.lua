@@ -47,9 +47,25 @@ marojMelon = "object/tangible/food/foraged/foraged_fruit_s1.iff"
 
 swoopSpeeder = "object/tangible/deed/vehicle_deed/speederbike_swoop_deed.iff"
 
+ubeseArmorBoots = "object/tangible/wearables/armor/ubese/armor_ubese_boots.iff"
+
+ubeseArmorBracerL = "object/tangible/wearables/armor/ubese/armor_ubese_bracer_l.iff"
+
+ubeseArmorBracerR = "object/tangible/wearables/armor/ubese/armor_ubese_bracer_r.iff"
+
+ubeseArmorGloves = "object/tangible/wearables/armor/ubese/armor_ubese_gloves.iff"
+
+ubeseArmorHelmet = "object/tangible/wearables/armor/ubese/armor_ubese_helmet.iff"
+
+ubeseArmorJacket = "object/tangible/wearables/armor/ubese/armor_ubese_jacket.iff"
+
+ubeseArmorPants = "object/tangible/wearables/armor/ubese/armor_ubese_pants.iff"
+
+ubeseArmorShirt = "object/tangible/wearables/armor/ubese/armor_ubese_shirt.iff"
+
 professionSpecificItems = {
-	combat_brawler = { brawlerOneHander, brawlerTwoHander, brawlerPolearm },
-	combat_marksman = { marksmanPistol, marksmanCarbine, marksmanRifle },
+	combat_brawler = { brawlerOneHander, brawlerTwoHander, brawlerPolearm, ubeseArmorBoots, ubeseArmorBracerL, ubeseArmorBracerR, ubeseArmorGloves, ubeseArmorHelmet, ubeseArmorJacket, ubeseArmorPants, ubeseArmorShirt },
+	combat_marksman = { marksmanPistol, marksmanCarbine, marksmanRifle, ubeseArmorBoots, ubeseArmorBracerL, ubeseArmorBracerR, ubeseArmorGloves, ubeseArmorHelmet, ubeseArmorJacket, ubeseArmorPants, ubeseArmorShirt },
 	crafting_artisan = { genericTool, mineralTool, chemicalTool },
 	jedi = { },
 	outdoors_scout = { genericTool },

@@ -18,6 +18,9 @@ cd "$ROOT"
 for f in TRE/pending/holocron_server.tre TRE/pending/holocron_client.tre TRE/pending/holocron3.tre; do
   [ -f "$f" ] && { python3 tools/lock_fs_skill_points.py verify "$f" || { echo "Not deploying: $f gives Force Sensitive skills a point cost."; exit 1; }; }
 done
+# Every species/profession starting layout must sit inside its stat migration limits, or players get stuck in the
+# stat migration window. Checks the tables as they will be after this deploy.
+python3 tools/attribute_limits.py verify || { echo "Not deploying: stat migration limits don't fit the starting stats (run tools/attribute_limits.py fix)."; exit 1; }
 [ -f TRE/pending/holocron_server.tre ] && cp TRE/pending/holocron_server.tre TRE/holocron.tre.new && mv TRE/holocron.tre.new TRE/holocron.tre && echo "server archive deployed"
 [ -f TRE/pending/holocron2_server.tre ] && cp TRE/pending/holocron2_server.tre TRE/holocron2.tre.new && mv TRE/holocron2.tre.new TRE/holocron2.tre && echo "server holocron2 archive deployed"
 if [ -f TRE/pending/holocron_client.tre ]; then

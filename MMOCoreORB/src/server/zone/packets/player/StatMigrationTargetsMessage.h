@@ -35,7 +35,10 @@ public:
 		for (int i = 0; i < 9; ++i)
 			currentTotal += creo->getBaseHAM(i);
 
-		if (currentTotal > totalLimit)
+		// Only staff may keep a larger total; the server rejects it for anyone else, so offering it would lock the window.
+		auto ghost = creo->getPlayerObject();
+
+		if (currentTotal > totalLimit && ghost != nullptr && ghost->isPrivileged())
 			totalLimit = currentTotal;
 
 		for (int i = 0; i < 9; ++i) {
