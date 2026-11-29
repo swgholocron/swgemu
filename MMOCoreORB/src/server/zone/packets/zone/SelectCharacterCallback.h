@@ -407,6 +407,9 @@ public:
 
 		SkillModManager::instance()->verifyWearableSkillMods(player);
 
+		// Bring skill box mods in line with the current skills table, so changed skill/species bonuses reach existing characters
+		SkillModManager::instance()->verifySkillBoxSkillMods(player);
+
 		// Store all of the players spawned children: Pets & vehicles, except ships (bool)
 		ghost->unloadSpawnedChildren(true);
 	}

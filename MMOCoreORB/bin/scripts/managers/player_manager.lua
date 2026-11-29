@@ -60,7 +60,7 @@ groupExpMultiplier = 1.5
 globalExpMultiplier = 10.0
 
 --Sets an additional experience multiplier applied only to crafting xp types (on top of globalExpMultiplier)
-craftingExpMultiplier = 1.25
+craftingExpMultiplier = 1.75
 
 --Sets the base number of control devices of each type that a player can have in their datapad at once
 --For creature pets, A Creature Handler will have the base number + their stored pets skill mod as limit

@@ -530,12 +530,15 @@ bool SkillModManager::compareMods(VectorMap<String, int>& mods, CreatureObject* 
 	if (!mods.isEmpty()) {
 		match = false;
 
-		// Player has improper mods on them, remove the remaining
+		// These are mods the player should have but doesn't; skill box mods are added (e.g. a bonus added to a species skill after the character learned it)
 		for (int i = 0; i < mods.size(); i++) {
 			String key = mods.elementAt(i).getKey();
 			int value = mods.elementAt(i).getValue();
 
-			compare << "Excess Modifier: " << key << " Value: " << value << "\n";
+			compare << "Missing Modifier: " << key << " Value: " << value << "\n";
+
+			if (type == SkillModManager::SKILLBOX && value != 0)
+				creature->addSkillMod(type, key, value, true);
 		}
 	}
 
