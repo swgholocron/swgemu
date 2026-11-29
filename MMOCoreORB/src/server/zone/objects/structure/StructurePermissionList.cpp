@@ -214,6 +214,17 @@ void StructurePermissionList::sendTo(CreatureObject* creature, const String& lis
 	}
 }
 
+// A list that was loaded from the database no longer has its no-duplicate setting, so a character could be added twice
+// (and removing them would then only remove one copy). The list is sorted, so duplicates sit next to each other.
+static void keepEntriesUnique(SortedVector<uint64>* list) {
+	list->setNoDuplicateInsertPlan();
+
+	for (int i = list->size() - 1; i > 0; --i) {
+		if (list->get(i) == list->get(i - 1))
+			list->remove(i);
+	}
+}
+
 int StructurePermissionList::togglePermission(const String& listName, const uint64 objectID) {
 	Locker locker(&lock);
 
@@ -224,6 +235,8 @@ int StructurePermissionList::togglePermission(const String& listName, const uint
 		return LISTNOTFOUND;
 
 	SortedVector<uint64>* list = &idPermissionLists.get(listName);
+
+	keepEntriesUnique(list);
 
 	//If they exist, remove them.
 	if (list->contains(objectID)) {
@@ -246,7 +259,11 @@ int StructurePermissionList::grantPermission(const String& listName, const uint6
 
 	SortedVector<uint64>* list = &idPermissionLists.get(listName);
 
-	list->put(objectID);
+	keepEntriesUnique(list);
+
+	// Already on the list: never add them a second time.
+	if (!list->contains(objectID))
+		list->put(objectID);
 
 	return GRANTED;
 }
@@ -261,6 +278,8 @@ int StructurePermissionList::revokePermission(const String& listName, const uint
 		return LISTNOTFOUND;
 
 	SortedVector<uint64>* list = &idPermissionLists.get(listName);
+
+	keepEntriesUnique(list);
 
 	list->drop(objectID);
 

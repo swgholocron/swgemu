@@ -11,6 +11,7 @@
 #include "server/zone/objects/manufactureschematic/craftingvalues/CraftingValues.h"
 #include "templates/tangible/SharedStructureObjectTemplate.h"
 #include "templates/manager/TemplateManager.h"
+#include "server/zone/ZoneServer.h"
 #include "server/zone/managers/components/ComponentManager.h"
 
 void StructureDeedImplementation::initializeTransientMembers() {
@@ -21,7 +22,28 @@ void StructureDeedImplementation::initializeTransientMembers() {
 	if (templ != nullptr)
 		placeStructureComponent = ComponentManager::instance()->getComponent<PlaceStructureComponent*>(templ->getStructurePlacementComponent());
 
+	// A deed holding a packed house can never be traded or sold, whatever its saved flag says.
+	if (packedStructureID != 0)
+		setForceNoTrade(true);
+
 	setLoggingName("StructureDeed");
+}
+
+void StructureDeedImplementation::destroyObjectFromDatabase(bool destroyContainedObjects) {
+	DeedImplementation::destroyObjectFromDatabase(destroyContainedObjects);
+
+	// A packed house only exists inside this deed, so it goes when the deed does.
+	if (packedStructureID != 0) {
+		ManagedReference<SceneObject*> packed = getZoneServer()->getObject(packedStructureID);
+
+		packedStructureID = 0;
+
+		if (packed != nullptr) {
+			Locker locker(packed);
+
+			packed->destroyObjectFromDatabase(true);
+		}
+	}
 }
 
 int StructureDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte selectedID) {

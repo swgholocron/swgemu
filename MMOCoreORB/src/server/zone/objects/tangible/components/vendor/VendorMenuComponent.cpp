@@ -22,6 +22,16 @@ void VendorMenuComponent::fillObjectMenuResponse(SceneObject* sceneObject, Objec
 	}
 
 	if (sceneObject->isASubChildOf(player)) {
+		// A packed vendor holds its owner's items, so it can only be dropped and set up again, never destroyed here.
+		DataObjectComponentReference* packedData = sceneObject->getDataObjectComponent();
+
+		if (packedData != nullptr && packedData->get() != nullptr && packedData->get()->isVendorData()) {
+			VendorDataComponent* packedVendorData = cast<VendorDataComponent*>(packedData->get());
+
+			if (packedVendorData != nullptr && packedVendorData->isPacked())
+				return;
+		}
+
 		menuResponse->addRadialMenuItem(14, 3, "@ui:destroy");
 
 		return;
@@ -45,23 +55,13 @@ void VendorMenuComponent::fillObjectMenuResponse(SceneObject* sceneObject, Objec
 		return;
 	}
 
-	bool playerIsOwner = (vendorData->getOwnerId() == player->getObjectID());
-
-	if (!playerIsOwner && !ghost->isPrivileged()) {
+	// Vendor Control is only for the owner character: not for other characters on the owner's account, not for
+	// characters on other accounts and not for staff.
+	if (vendorData->getOwnerId() != player->getObjectID()) {
 		return;
 	}
 
 	menuResponse->addRadialMenuItem(70, 3, "@player_structure:vendor_control");
-
-	// Privileged access
-	if (!playerIsOwner) {
-		if (vendorData->isInitialized()) {
-			menuResponse->addRadialMenuItemToRadialID(70, 71, 3, "@player_structure:vendor_status");
-			menuResponse->addRadialMenuItemToRadialID(70, 72, 3, "@player_structure:change_name");
-		}
-
-		return;
-	}
 
 	// Vendor owner control
 	if (!vendorData->isInitialized()) {
@@ -102,7 +102,12 @@ void VendorMenuComponent::fillObjectMenuResponse(SceneObject* sceneObject, Objec
 		}
 	}
 
-	menuResponse->addRadialMenuItemToRadialID(70, 78, 3, "@player_structure:remove_vendor");
+	if (vendorData->isInitialized())
+		menuResponse->addRadialMenuItemToRadialID(70, 80, 3, "@ui_radial:item_pickup"); // Pack the vendor up with its items
+
+	// A packed vendor holds its owner's items; it has to be set up again before it can be removed.
+	if (!vendorData->isPacked())
+		menuResponse->addRadialMenuItemToRadialID(70, 78, 3, "@player_structure:remove_vendor");
 }
 
 int VendorMenuComponent::handleObjectMenuSelect(SceneObject* sceneObject,
@@ -128,16 +133,6 @@ int VendorMenuComponent::handleObjectMenuSelect(SceneObject* sceneObject,
 	bool owner = vendorData->getOwnerId() == player->getObjectID();
 
 	if(!owner) {
-		if (player->getPlayerObject()->isPrivileged()) {
-			if (selectedID == 71) {
-				VendorManager::instance()->handleDisplayStatus(player, vendor);
-				return 0;
-			} else if (selectedID == 72) {
-				VendorManager::instance()->promptRenameVendorTo(player, vendor);
-				return 0;
-			}
-		}
-
 		return TangibleObjectMenuComponent::handleObjectMenuSelect(sceneObject, player, selectedID);
 	}
 
@@ -199,7 +194,17 @@ int VendorMenuComponent::handleObjectMenuSelect(SceneObject* sceneObject,
 	}
 
 	case 78: {
+		if (vendorData->isPacked()) {
+			player->sendSystemMessage("Set this vendor up again before removing it, so its items are not lost.");
+			return 0;
+		}
+
 		VendorManager::instance()->promptDestroyVendor(player, vendor);
+		return 0;
+	}
+
+	case 80: {
+		VendorManager::instance()->packVendor(player, vendor);
 		return 0;
 	}
 
@@ -212,6 +217,12 @@ int VendorMenuComponent::handleObjectMenuSelect(SceneObject* sceneObject,
 
 		if (vendorData->isInitialized()) {
 			player->sendSystemMessage("@player_structure:vendor_already_initialized");
+			return 0;
+		}
+
+		// A packed vendor gets its items listed again instead of starting out empty.
+		if (vendorData->isPacked()) {
+			VendorManager::instance()->unpackVendor(player, vendor);
 			return 0;
 		}
 

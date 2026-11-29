@@ -737,7 +737,11 @@ float InstallationObjectImplementation::getActualRate() {
 	if (resourceHopper.size() == 0)
 		return 0;
 
-	return extractionRate * spawnDensity;
+	// 350% harvester BER (1 is stock); scales live extraction only, not the crafted
+	// "Extraction Rate" attribute shown to players on the harvester itself.
+	const float harvesterBERMultiplier = 3.5f;
+
+	return extractionRate * spawnDensity * harvesterBERMultiplier;
 }
 
 void InstallationObjectImplementation::setExtractionRate(float rate){

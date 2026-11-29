@@ -20,8 +20,15 @@ public:
 	void run(CreatureObject* player, SuiBox* suiBox, uint32 eventIndex, Vector<UnicodeString>* args) {
 		bool cancelPressed = (eventIndex == 1);
 
-		if (cancelPressed)
+		// Cancel means ignore the concentration; keep sampling instead of silently stopping
+		if (cancelPressed) {
+			ManagedReference<SurveySession*> session = player->getActiveSession(SessionFacadeType::SURVEY).castTo<SurveySession*>();
+
+			if (session != nullptr)
+				session->rescheduleSample();
+
 			return;
+		}
 
 		if(player->getPosture() > CreaturePosture::CROUCHED){
 				player->sendSystemMessage("@error_message:survey_standing");  // "You must be standing to take a survey or samples.");

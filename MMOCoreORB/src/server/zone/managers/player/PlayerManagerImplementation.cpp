@@ -255,6 +255,7 @@ void PlayerManagerImplementation::loadLuaConfig() {
 	groupExpMultiplier = lua->getGlobalFloat("groupExpMultiplier");
 
 	globalExpMultiplier = lua->getGlobalFloat("globalExpMultiplier");
+	craftingExpMultiplier = lua->getGlobalFloat("craftingExpMultiplier");
 
 	baseStoredCreaturePets = lua->getGlobalInt("baseStoredCreaturePets");
 	baseStoredFactionPets = lua->getGlobalInt("baseStoredFactionPets");
@@ -2653,6 +2654,10 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 	if (player->hasBuff(BuffCRC::FOOD_XP_INCREASE) && !player->containsActiveSession(SessionFacadeType::CRAFTING))
 		buffMultiplier += player->getSkillModFromBuffs("xp_increase") / 100.f;
 
+	// +25% crafting xp across the board (crafting_artisan, crafting_architect, crafting_chef, etc.
+	// and Crafters Guild xp), on top of the usual globalExpMultiplier.
+	float craftingTypeMultiplier = CraftersGuild::isCraftingXpType(xpType) ? craftingExpMultiplier : 1.f;
+
 	int xp = 0;
 	int requestedXp = 0;
 
@@ -2663,8 +2668,9 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 		trx.addState("buffMultiplier", buffMultiplier);
 		trx.addState("localMultiplier", localMultiplier);
 		trx.addState("globalExpMultiplier", globalExpMultiplier);
+		trx.addState("craftingTypeMultiplier", craftingTypeMultiplier);
 
-		requestedXp = (int) (amount * speciesModifier * buffMultiplier * localMultiplier * globalExpMultiplier);
+		requestedXp = (int) (amount * speciesModifier * buffMultiplier * localMultiplier * globalExpMultiplier * craftingTypeMultiplier);
 	} else {
 		requestedXp = (int) amount;
 	}
@@ -5071,9 +5077,15 @@ void PlayerManagerImplementation::fixHAM(CreatureObject* player) {
 				calculated -= player->getEncumbrance(encumbranceType);
 			}
 
+			// SnoopCommand reconstructs the pure buff total as (max - base) + encumbrance,
+			// which only holds if max legitimately equals base + buffs - encumbrance; clamp
+			// the floor instead of dropping the term, so that identity isn't broken when
+			// encumbrance happens to exceed base + buffs.
+			calculated = Math::max(calculated, 0);
+
 			//info("attribute: " + CreatureAttribute::getName(i, true) + " max = " + String::valueOf(max) + " calculatedMax = " + String::valueOf(calculated), true);
 
-			if (calculated != max && calculated > 1) {
+			if (calculated != max) {
 				if (player->getHAM(i) > calculated)
 					player->setHAM(i, calculated, false);
 

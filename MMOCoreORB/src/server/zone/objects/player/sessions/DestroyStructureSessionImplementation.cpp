@@ -104,9 +104,15 @@ int DestroyStructureSessionImplementation::sendDestroyCode() {
 }
 
 int DestroyStructureSessionImplementation::destroyStructure() {
+	if (structureObject == nullptr || structureObject->getOwnerObjectID() != creatureObject->getObjectID()) {
+		// Last line of defence: only the owner character can destroy or pack a structure.
+		creatureObject->sendSystemMessage("This action can not be performed. Only the owner can destroy this structure.");
+		return cancelSession();
+	}
+
 	creatureObject->sendSystemMessage("@player_structure:processing_destruction"); //Processing confirmed structure destruction...
 
-	if (structureObject == nullptr || structureObject->getZone() == nullptr)
+	if (structureObject->getZone() == nullptr)
 		return cancelSession();
 
 	if (structureObject->isGCWBase()) {

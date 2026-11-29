@@ -11,6 +11,7 @@
 #include "server/zone/objects/player/sui/SuiCallback.h"
 #include "server/zone/objects/player/sessions/DestroyStructureSession.h"
 #include "server/zone/objects/structure/StructureObject.h"
+#include "server/zone/objects/player/sui/callbacks/DestroyStructureFinalConfirmSuiCallback.h"
 
 class DestroyStructureRequestSuiCallback : public SuiCallback {
 public:
@@ -31,7 +32,8 @@ public:
 		}
 
 		// The yes/no prompt is the only confirmation: no destroy code is required for any structure.
-		session->destroyStructure();
+		// One last Yes / No before anything is destroyed, redeeded or packed.
+		DestroyStructureFinalConfirmSuiCallback::send(player, player->getZoneServer());
 	}
 };
 

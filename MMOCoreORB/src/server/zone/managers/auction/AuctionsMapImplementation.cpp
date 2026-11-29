@@ -236,6 +236,15 @@ void AuctionsMapImplementation::deleteTerminalItems(SceneObject* vendor) {
 	vendorItemsForSale.dropTerminalListing(vendor);
 }
 
+void AuctionsMapImplementation::dropVendorListing(SceneObject* vendor) {
+	if (vendor == nullptr || vendor->isBazaarTerminal())
+		return;
+
+	Locker locker(_this.getReferenceUnsafeStaticCast());
+
+	vendorItemsForSale.dropTerminalListing(vendor);
+}
+
 void AuctionsMapImplementation::updateUID(SceneObject* vendor, const String& oldUID, const String& newUID) {
 	Locker locker(_this.getReferenceUnsafeStaticCast());
 

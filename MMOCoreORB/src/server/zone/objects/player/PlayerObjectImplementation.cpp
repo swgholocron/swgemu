@@ -66,6 +66,9 @@
 #include "server/zone/objects/player/events/RemoveSpouseTask.h"
 #include "server/zone/objects/player/events/PvpTefRemovalTask.h"
 #include "server/zone/objects/player/events/SpawnHelperDroidTask.h"
+#include "server/login/account/Account.h"
+#include "server/login/objects/CharacterList.h"
+#include "server/login/objects/CharacterListEntry.h"
 #include "server/zone/managers/visibility/VisibilityManager.h"
 #include "server/zone/managers/jedi/JediManager.h"
 #include "server/zone/objects/player/events/ForceRegenerationEvent.h"
@@ -525,6 +528,47 @@ void PlayerObjectImplementation::notifySceneReady() {
 	creature->sendBuffsTo(creature);
 
 	sendFriendLists();
+
+	// A player who logs in inside a building can finish loading before the contents of the cells (vendors, structure
+	// management terminal) have reached the client, so they stay invisible until the next login. Once the client says
+	// the scene is ready, send the cell contents again.
+	ManagedReference<SceneObject*> loginRoot = creature->getRootParent();
+
+	if (loginRoot != nullptr && loginRoot->isBuildingObject()) {
+		Reference<CreatureObject*> playerRef = creature;
+		Reference<BuildingObject*> buildingRef = loginRoot->asBuildingObject();
+
+		Core::getTaskManager()->scheduleTask([playerRef, buildingRef] () {
+			if (playerRef == nullptr || buildingRef == nullptr || playerRef->getRootParent() != buildingRef)
+				return;
+
+			for (int i = 0; i < buildingRef->getTotalCellNumber(); ++i) {
+				ManagedReference<CellObject*> cell = buildingRef->getCell(i + 1);
+
+				if (cell == nullptr)
+					continue;
+
+				for (int j = 0; j < cell->getContainerObjectsSize(); ++j) {
+					ManagedReference<SceneObject*> child = cell->getContainerObject(j);
+
+					if (child == nullptr || child->getObjectID() == playerRef->getObjectID() || child->isPlayerCreature())
+						continue;
+
+					if (child->getCloseObjects() != nullptr)
+						child->addInRangeObject(playerRef, false);
+					else
+						child->notifyInsert(playerRef);
+
+					child->sendTo(playerRef, true, false);
+
+					if (playerRef->getCloseObjects() != nullptr)
+						playerRef->addInRangeObject(child, false);
+					else
+						playerRef->notifyInsert(child);
+				}
+			}
+		}, "ResendBuildingContentsOnLoginLambda", 4000);
+	}
 
 	if (creature->isDead() && !isCloning()) {
 		//If the player is dead, see if they already have a clone box. If so, resend it.
@@ -3280,15 +3324,77 @@ void PlayerObjectImplementation::deleteAllWaypoints() {
 int PlayerObjectImplementation::getLotsRemaining() {
 	Locker locker(asPlayerObject());
 
+	// Lots are shared by every character a player has on this galaxy: each character adds its lots to one pool,
+	// and the structures of all of them are taken out of it. maximumLots above the default 10 is a bonus this
+	// character was given (/adjustlotcount) and stays with it.
+	static const int LOTS_PER_CHARACTER = 10;
+
 	int lotsRemaining = maximumLots;
+	int siblingCharacters = 0;
+
+	ZoneServer* zoneServer = getZoneServer();
+
+	Vector<uint64> characterIDs;
+
+	Reference<Account*> playerAccount = account;
+
+	if (playerAccount != nullptr && zoneServer != nullptr) {
+		Reference<CharacterList*> characters = playerAccount->getCharacterList();
+
+		if (characters != nullptr) {
+			uint32 galaxyID = zoneServer->getGalaxyID();
+			uint64 ownCharacterID = 0;
+
+			ManagedReference<SceneObject*> ownCreature = getParent().get();
+
+			if (ownCreature != nullptr)
+				ownCharacterID = ownCreature->getObjectID();
+
+			for (int i = 0; i < characters->size(); ++i) {
+				const CharacterListEntry& entry = characters->get(i);
+
+				if (entry.getGalaxyID() != galaxyID || entry.getObjectID() == ownCharacterID)
+					continue;
+
+				if (!characterIDs.contains(entry.getObjectID()))
+					characterIDs.add(entry.getObjectID());
+			}
+		}
+	}
+
+	siblingCharacters = characterIDs.size();
+
+	// This character's own 10 lots are already in maximumLots; each other character adds 10 more.
+	lotsRemaining += siblingCharacters * LOTS_PER_CHARACTER;
 
 	for (int i = 0; i < ownedStructures.size(); ++i) {
 		auto oid = ownedStructures.get(i);
 
-		Reference<StructureObject*> structure = getZoneServer()->getObject(oid).castTo<StructureObject*>();
+		Reference<StructureObject*> structure = zoneServer->getObject(oid).castTo<StructureObject*>();
 
 		if (structure != nullptr) {
 			lotsRemaining = lotsRemaining - structure->getLotSize();
+		}
+	}
+
+	for (int i = 0; i < characterIDs.size(); ++i) {
+		ManagedReference<CreatureObject*> sibling = zoneServer->getObject(characterIDs.get(i)).castTo<CreatureObject*>();
+
+		if (sibling == nullptr)
+			continue;
+
+		ManagedReference<PlayerObject*> siblingGhost = sibling->getPlayerObject();
+
+		if (siblingGhost == nullptr || siblingGhost == asPlayerObject())
+			continue;
+
+		Locker siblingLocker(siblingGhost, asPlayerObject());
+
+		for (int j = 0; j < siblingGhost->getTotalOwnedStructureCount(); ++j) {
+			Reference<StructureObject*> structure = zoneServer->getObject(siblingGhost->getOwnedStructure(j)).castTo<StructureObject*>();
+
+			if (structure != nullptr)
+				lotsRemaining = lotsRemaining - structure->getLotSize();
 		}
 	}
 
@@ -3984,20 +4090,52 @@ String PlayerObjectImplementation::getPlayedTimeString(bool verbose) const {
 }
 
 void PlayerObjectImplementation::createHelperDroid() {
-	// Only spawn droid if character is less than 1 days old
-	if (getCharacterAgeInDays() >= 1 || isPrivileged())
-		return;
-
+	// The R2 helper droid is no longer given to anyone. Characters that already have one lose it at login.
 	CreatureObject* player = dynamic_cast<CreatureObject*>(parent.get().get());
 
 	if (player == nullptr)
 		return;
 
-	Zone* zone = player->getZone();
+	Reference<CreatureObject*> playerRef = player;
 
-	if (zone == nullptr || zone->getZoneName() == "tutorial")
-		return;
+	Core::getTaskManager()->scheduleTask([playerRef] () {
+		if (playerRef == nullptr)
+			return;
 
-	Reference<Task*> createDroid = new SpawnHelperDroidTask(player);
-	createDroid->schedule(5000);
+		Locker playerLocker(playerRef);
+
+		ManagedReference<SceneObject*> datapad = playerRef->getSlottedObject("datapad");
+
+		if (datapad == nullptr)
+			return;
+
+		Vector<ManagedReference<PetControlDevice*> > helperDevices;
+
+		for (int i = 0; i < datapad->getContainerObjectsSize(); ++i) {
+			ManagedReference<SceneObject*> obj = datapad->getContainerObject(i);
+
+			if (obj == nullptr || !obj->isPetControlDevice())
+				continue;
+
+			PetControlDevice* device = cast<PetControlDevice*>(obj.get());
+
+			if (device != nullptr && device->getPetType() == PetManager::HELPERDROIDPET)
+				helperDevices.add(device);
+		}
+
+		for (int i = 0; i < helperDevices.size(); ++i) {
+			ManagedReference<PetControlDevice*> device = helperDevices.get(i);
+
+			Locker deviceLocker(device, playerRef);
+
+			// Put the droid away first so it leaves the world and the player's active pets.
+			Reference<PetControlDeviceStoreTask*> storeTask = new PetControlDeviceStoreTask(device, playerRef, true);
+			storeTask->execute();
+
+			device->destroyObjectFromWorld(true);
+			device->destroyObjectFromDatabase(true);
+
+			playerRef->info(true) << "removed the helper droid";
+		}
+	}, "RemoveHelperDroidLambda", 3000);
 }

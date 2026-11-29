@@ -270,7 +270,7 @@ void MissionObjectiveImplementation::awardReward() {
 					memberPosition.setZ(0);
 				}
 
-				if (memberPosition.distanceTo(missionEndPoint) < 128) {
+				if (memberPosition.distanceTo(missionEndPoint) < 100) {
 					players.add(groupMember);
 				}
 			} else if(groupMember->isPet()) {
@@ -282,7 +282,7 @@ void MissionObjectiveImplementation::awardReward() {
 					petCount++;
 				}
 
-				if (petPosition.distanceTo(missionEndPoint) >= 128) {
+				if (petPosition.distanceTo(missionEndPoint) >= 100) {
 					if (groupMember->getFaction() != 0) {
 						petFactionOutOfRangeCount++;
 					} else {
@@ -305,13 +305,9 @@ void MissionObjectiveImplementation::awardReward() {
 		players.add(owner);
 	}
 
-	int divisor = mission->getRewardCreditsDivisor();
-	bool expanded = false;
-
-	if (playerCount > divisor) {
-		divisor = playerCount;
-		expanded = true;
-	}
+	// Split the reward only among the players in range of the mission end point.
+	int divisor = players.size();
+	bool expanded = divisor > mission->getRewardCreditsDivisor();
 
 	if (playerCount > players.size()) {
 		owner->sendSystemMessage("@mission/mission_generic:group_too_far"); // Mission Alert! Some group members are too far away from the group to receive their reward and and are not eligible for reward.

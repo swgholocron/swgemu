@@ -7,6 +7,9 @@
 
 #include "server/zone/objects/scene/SceneObject.h"
 #include "server/zone/objects/structure/StructureObject.h"
+#include "server/zone/objects/player/sui/messagebox/SuiMessageBox.h"
+#include "server/zone/objects/player/sui/SuiWindowType.h"
+#include "server/zone/managers/structure/StructureManager.h"
 #include "server/zone/objects/player/sessions/DestroyStructureSession.h"
 #include "server/zone/objects/tangible/terminal/Terminal.h"
 #include "server/zone/managers/gcw/GCWManager.h"
@@ -47,8 +50,17 @@ public:
 		if (ghost == nullptr)
 			return GENERALERROR;
 
-		if (!ghost->isOwnedStructure(structure) && !ghost->isStaff()) {
-			creature->sendSystemMessage("@player_structure:destroy_must_be_owner"); //You must be the owner to destroy a structure.
+		if (structure->getOwnerObjectID() != creature->getObjectID()) {
+			// Only the owner character can destroy (or pack) a structure. Everyone else, other characters on the same
+			// account and staff included, gets a popup with an OK button.
+			ManagedReference<SuiMessageBox*> notOwnerBox = new SuiMessageBox(creature, SuiWindowType::STRUCTURE_DESTROY_CONFIRM);
+			notOwnerBox->setPromptTitle("Destroy Structure");
+			notOwnerBox->setPromptText("This action can not be performed. Only the owner can destroy this structure.");
+			notOwnerBox->setOkButton(true, "@ok");
+
+			ghost->addSuiBox(notOwnerBox);
+			creature->sendMessage(notOwnerBox->generateMessage());
+
 			return INVALIDTARGET;
 		}
 
@@ -81,8 +93,17 @@ public:
 
 		String message = structure->getRedeedMessage();
 		if(!message.isEmpty()) {
-			creature->sendSystemMessage("@player_structure:" + message);
-			return INVALIDTARGET;
+			// A house that can be packed with its contents does not have to be emptied first.
+			Locker structureLocker(structure, creature);
+
+			if (!StructureManager::instance()->canPackWithContents(structure)) {
+				if (StructureManager::instance()->hasForeignVendors(structure))
+					creature->sendSystemMessage("Vendors that belong to other players are in this house. They must pick up their vendors before the house can be packed.");
+				else
+					creature->sendSystemMessage("@player_structure:" + message);
+
+				return INVALIDTARGET;
+			}
 		}
 
 		ManagedReference<DestroyStructureSession*> session = new DestroyStructureSession(creature, structure);

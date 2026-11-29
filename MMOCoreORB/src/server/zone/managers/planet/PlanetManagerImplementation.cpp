@@ -38,6 +38,7 @@
 
 #include "conf/ConfigManager.h"
 #include "PlanetTravelPoint.h"
+#include "FsVillageTravel.h"
 #include "server/zone/managers/structure/StructureManager.h"
 #include "server/zone/managers/collision/NavMeshManager.h"
 
@@ -816,7 +817,13 @@ void PlanetManagerImplementation::sendPlanetTravelPointListResponse(CreatureObje
 		}
 	}
 
-	planetTravelPointList->insertToMessage(ptplr, getNearestPlanetTravelPoint(player), reportAllAsInterplanetary);
+	// The village shuttleport is only listed for players who may enter the village.
+	String hiddenPoint = "";
+
+	if (zone->getZoneName() == FsVillageTravel::planetName() && !FsVillageTravel::canEnterVillage(player))
+		hiddenPoint = FsVillageTravel::pointName();
+
+	planetTravelPointList->insertToMessage(ptplr, getNearestPlanetTravelPoint(player), reportAllAsInterplanetary, hiddenPoint);
 
 	player->sendMessage(ptplr);
 }

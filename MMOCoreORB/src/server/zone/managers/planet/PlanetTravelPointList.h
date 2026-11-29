@@ -35,7 +35,8 @@ public:
 		return point;
 	}
 
-	void insertToMessage(BaseMessage* message, PlanetTravelPoint* origin, bool reportAllAsInterplanetary = false) {
+	// hiddenPointName: a point left out of this player's list (the Dathomir village shuttleport, see FsVillageTravel.h).
+	void insertToMessage(BaseMessage* message, PlanetTravelPoint* origin, bool reportAllAsInterplanetary = false, const String& hiddenPointName = "") {
 		rlock();
 
 		int totalPoints = size();
@@ -50,7 +51,7 @@ public:
 		for (int i = 0; i < totalPoints; ++i) {
 			Reference<PlanetTravelPoint*> ptp = VectorMap<String, Reference<PlanetTravelPoint*> >::get(i);
 
-			bool incoming = ptp->isIncomingAllowed();
+			bool incoming = ptp->isIncomingAllowed() && (hiddenPointName.isEmpty() || ptp->getPointName() != hiddenPointName);
 			incomingAllowed.add(incoming);
 
 			if (!incoming) {

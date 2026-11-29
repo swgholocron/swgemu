@@ -15,6 +15,7 @@
 #include "server/zone/managers/vendor/sui/RegisterVendorSuiCallback.h"
 #include "server/zone/managers/auction/AuctionManager.h"
 #include "server/zone/managers/auction/AuctionsMap.h"
+#include "server/zone/packets/auction/ItemSoldMessage.h"
 #include "server/zone/objects/tangible/components/vendor/VendorDataComponent.h"
 #include "server/zone/objects/transaction/TransactionLog.h"
 #include "server/zone/ZoneProcessServer.h"
@@ -245,6 +246,214 @@ void VendorManager::promptRenameVendorTo(CreatureObject* player, TangibleObject*
 
 	player->sendMessage(input->generateMessage());
 	player->getPlayerObject()->addSuiBox(input);
+}
+
+bool VendorManager::suspendVendor(TangibleObject* vendor) {
+	if (vendor == nullptr)
+		return false;
+
+	DataObjectComponentReference* data = vendor->getDataObjectComponent();
+
+	if (data == nullptr || data->get() == nullptr || !data->get()->isVendorData())
+		return false;
+
+	VendorDataComponent* vendorData = cast<VendorDataComponent*>(data->get());
+
+	if (vendorData == nullptr || !vendorData->isInitialized() || vendorData->isPacked())
+		return false;
+
+	Zone* zone = vendor->getZone();
+
+	if (zone == nullptr)
+		return false;
+
+	ManagedReference<AuctionManager*> auctionManager = server->getZoneServer()->getAuctionManager();
+
+	if (auctionManager == nullptr) {
+		error("null auctionManager when suspending vendor");
+		return false;
+	}
+
+	ManagedReference<AuctionsMap*> auctionsMap = auctionManager->getAuctionMap();
+
+	if (auctionsMap == nullptr) {
+		error("null auctionsMap when suspending vendor");
+		return false;
+	}
+
+	// Find the vendor's items. They are separate objects in the auction database, so they are left alone; only the
+	// in-memory listing is dropped, and their ids are kept on the vendor.
+	String planet = zone->getZoneName();
+	String region = "@planet_n:" + planet;
+
+	ManagedReference<CityRegion*> cityRegion = vendor->getCityRegion().get();
+
+	if (cityRegion != nullptr)
+		region = cityRegion->getCityRegionName();
+
+	Vector<ManagedReference<AuctionItem*> > items;
+	Vector<uint64> itemIDs;
+
+	TerminalListVector vendorList = auctionsMap->getVendorTerminalData(planet, region, vendor);
+
+	if (vendorList.size() > 0) {
+		Reference<TerminalItemList*> list = vendorList.get(0);
+
+		if (list != nullptr) {
+			ReadLocker rlocker(list);
+
+			for (int i = 0; i < list->size(); ++i) {
+				ManagedReference<AuctionItem*> item = list->get(i);
+
+				if (item == nullptr)
+					continue;
+
+				items.add(item);
+				itemIDs.add(item->getObjectID());
+			}
+		}
+	}
+
+	TransactionLog trx(TrxCode::VENDORLIFECYCLE, vendor);
+	trx.addState("subjectAction", "suspend");
+	trx.addState("vendorName", vendor->getDisplayedName());
+	trx.addState("vendorItemsPacked", itemIDs.size());
+
+	if (vendorData->isRegistered())
+		zone->unregisterObjectWithPlanetaryMap(vendor);
+
+	for (int i = 0; i < items.size(); ++i)
+		auctionsMap->removeItem(vendor, items.get(i));
+
+	auctionsMap->dropVendorListing(vendor);
+
+	vendorData->setPacked(itemIDs);
+
+	return true;
+}
+
+bool VendorManager::resumeVendor(TangibleObject* vendor) {
+	if (vendor == nullptr || vendor->getZone() == nullptr)
+		return false;
+
+	DataObjectComponentReference* data = vendor->getDataObjectComponent();
+
+	if (data == nullptr || data->get() == nullptr || !data->get()->isVendorData())
+		return false;
+
+	VendorDataComponent* vendorData = cast<VendorDataComponent*>(data->get());
+
+	if (vendorData == nullptr || !vendorData->isPacked())
+		return false;
+
+	ManagedReference<AuctionManager*> auctionManager = server->getZoneServer()->getAuctionManager();
+
+	if (auctionManager == nullptr) {
+		error("null auctionManager when resuming vendor");
+		return false;
+	}
+
+	ManagedReference<AuctionsMap*> auctionsMap = auctionManager->getAuctionMap();
+
+	if (auctionsMap == nullptr) {
+		error("null auctionsMap when resuming vendor");
+		return false;
+	}
+
+	Vector<uint64> itemIDs = vendorData->getPackedItems();
+	bool wasRegistered = vendorData->wasRegisteredWhenPacked();
+	int packedSeconds = vendorData->clearPacked();
+
+	// The vendor works again: search on, new location in its UID.
+	vendorData->setInitialized(true);
+	vendorData->setEmpty();
+	vendorData->restartMaintenanceClock();
+
+	if (wasRegistered) {
+		vendorData->setRegistered(true);
+		vendor->getZone()->registerObjectWithPlanetaryMap(vendor);
+	}
+
+	String uid = auctionManager->getVendorUID(vendor);
+	int relisted = 0;
+
+	for (int i = 0; i < itemIDs.size(); ++i) {
+		Reference<AuctionItem*> item = Core::getObjectBroker()->lookUp(itemIDs.get(i)).castTo<AuctionItem*>();
+
+		if (item == nullptr)
+			continue;
+
+		Locker itemLocker(item);
+
+		if (item->getVendorID() != vendor->getObjectID())
+			continue;
+
+		// Listings do not run out while the vendor is packed.
+		if (item->getStatus() == AuctionItem::FORSALE || item->getStatus() == AuctionItem::OFFERED)
+			item->setExpireTime(item->getExpireTime() + packedSeconds);
+
+		item->setVendorUID(uid);
+
+		int result = auctionsMap->addItem(nullptr, vendor, item);
+
+		if (result == ItemSoldMessage::SUCCESS)
+			relisted++;
+		else
+			error() << "Could not list item " << item->getObjectID() << " again for resumed vendor " << vendor->getObjectID() << ", result " << result;
+	}
+
+	TransactionLog trx(TrxCode::VENDORLIFECYCLE, vendor);
+	trx.addState("subjectAction", "resume");
+	trx.addState("vendorItemsRelisted", relisted);
+	trx.addState("vendorSecondsPacked", packedSeconds);
+
+	vendor->updateToDatabase();
+
+	return true;
+}
+
+void VendorManager::packVendor(CreatureObject* player, TangibleObject* vendor) {
+	if (player == nullptr || vendor == nullptr)
+		return;
+
+	DataObjectComponentReference* data = vendor->getDataObjectComponent();
+
+	if (data == nullptr || data->get() == nullptr || !data->get()->isVendorData())
+		return;
+
+	VendorDataComponent* vendorData = cast<VendorDataComponent*>(data->get());
+
+	if (vendorData == nullptr || vendorData->getOwnerId() != player->getObjectID() || !vendorData->isInitialized() || vendorData->isPacked())
+		return;
+
+	ManagedReference<SceneObject*> inventory = player->getInventory();
+
+	if (inventory == nullptr || inventory->isContainerFullRecursive()) {
+		player->sendSystemMessage("@player_structure:inventory_full"); // Your inventory is full.
+		return;
+	}
+
+	if (!suspendVendor(vendor))
+		return;
+
+	vendor->destroyObjectFromWorld(true);
+
+	if (!inventory->transferObject(vendor, -1, false))
+		error() << "Packed vendor " << vendor->getObjectID() << " could not be moved into the owner's inventory.";
+
+	inventory->broadcastObject(vendor, true);
+
+	vendor->updateToDatabase();
+
+	player->sendSystemMessage("Your vendor is packed up with all of its items. Drop it in a building and initialize it to open for business again.");
+}
+
+void VendorManager::unpackVendor(CreatureObject* player, TangibleObject* vendor) {
+	if (player == nullptr || vendor == nullptr)
+		return;
+
+	if (resumeVendor(vendor))
+		player->sendSystemMessage("@player_structure:vendor_initialized");
 }
 
 void VendorManager::destroyVendor(TangibleObject* vendor, const String& reason) {

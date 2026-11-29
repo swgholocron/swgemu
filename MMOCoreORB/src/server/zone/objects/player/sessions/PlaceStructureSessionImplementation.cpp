@@ -147,7 +147,13 @@ int PlaceStructureSessionImplementation::completeSession() {
 	String serverTemplatePath = deed->getGeneratedObjectTemplate();
 
 	StructureManager* structureManager = StructureManager::instance();
-	ManagedReference<StructureObject*> structureObject = structureManager->placeStructure(creature, serverTemplatePath, positionX, positionY, directionAngle);
+	// A deed that holds a packed house puts that same house back, with everything that was in it.
+	ManagedReference<StructureObject*> structureObject;
+
+	if (deed->getPackedStructureID() != 0)
+		structureObject = structureManager->placePackedStructure(creature, deed, positionX, positionY, directionAngle);
+	else
+		structureObject = structureManager->placeStructure(creature, serverTemplatePath, positionX, positionY, directionAngle);
 
 	removeTemporaryNoBuildZone();
 

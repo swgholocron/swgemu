@@ -15,3 +15,6 @@ includeFile("../custom_scripts/screenplays/echoes/echoes.lua")
 
 -- Crafting Guild (Jack of All Trades professions; needs holocron3.tre, see tools/crafters_guild.py)
 includeFile("../custom_scripts/screenplays/crafters_guild/crafters_guild.lua")
+
+-- Account-wide village entry (one character completing the Village Elder quest opens the village to the account)
+includeFile("../custom_scripts/screenplays/village_account_access.lua")

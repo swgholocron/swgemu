@@ -72,6 +72,11 @@ function VillageJediManager:onPlayerLoggedIn(pPlayer)
 
 	Glowing:onPlayerLoggedIn(pPlayer)
 
+	-- Characters who finished the village before account-wide entry existed flag their account on login.
+	if (VillageAccountAccess ~= nil) then
+		VillageAccountAccess:record(pPlayer)
+	end
+
 	if (VillageJediManagerCommon.isVillageEligible(pPlayer) and not CreatureObject(pPlayer):hasSkill("force_title_jedi_novice")) then
 		awardSkill(pPlayer, "force_title_jedi_novice")
 	end
