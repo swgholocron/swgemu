@@ -77,6 +77,11 @@ class AuctionsMap extends ManagedObject {
 
 	public native void deleteTerminalItems(SceneObject vendor);
 
+	/**
+	 * Forgets the vendor's listing without deleting any of its items (used when a vendor is packed up).
+	 */
+	public native void dropVendorListing(SceneObject vendor);
+
 	public native int getCommodityCount(CreatureObject player);
 
 	public native void updateUID(SceneObject vendor, final string oldUID, final string newUID);

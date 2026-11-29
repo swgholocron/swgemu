@@ -42,6 +42,9 @@
 #include "server/zone/managers/stringid/StringIdManager.h"
 #include "terrain/layer/boundaries/BoundaryRectangle.h"
 #include "tasks/DestroyStructureTask.h"
+#include "tasks/RepackStructureTask.h"
+#include "server/zone/managers/vendor/VendorManager.h"
+#include "server/zone/objects/tangible/components/vendor/VendorDataComponent.h"
 #include "server/zone/objects/intangible/PetControlDevice.h"
 #include "server/zone/managers/creature/PetManager.h"
 #include "server/zone/objects/installation/harvester/HarvesterObject.h"
@@ -792,6 +795,219 @@ Reference<SceneObject*> StructureManager::getInRangeParkingGarage(SceneObject* o
 	return nullptr;
 }
 
+bool StructureManager::hasForeignVendors(StructureObject* structure) {
+	if (structure == nullptr || !structure->isBuildingObject())
+		return false;
+
+	BuildingObject* building = cast<BuildingObject*>(structure);
+
+	if (building == nullptr)
+		return false;
+
+	const uint64 houseOwnerID = structure->getOwnerObjectID();
+
+	ManagedReference<CreatureObject*> houseOwner = server->getObject(houseOwnerID).castTo<CreatureObject*>();
+	PlayerObject* houseOwnerGhost = houseOwner != nullptr ? houseOwner->getPlayerObject() : nullptr;
+
+	for (uint32 i = 1; i <= building->getTotalCellNumber(); ++i) {
+		ManagedReference<CellObject*> cell = building->getCell(i);
+
+		if (cell == nullptr)
+			continue;
+
+		for (int j = 0; j < cell->getContainerObjectsSize(); ++j) {
+			ManagedReference<SceneObject*> obj = cell->getContainerObject(j);
+
+			if (obj == nullptr || !obj->isVendor())
+				continue;
+
+			DataObjectComponentReference* data = obj->getDataObjectComponent();
+
+			if (data == nullptr || data->get() == nullptr || !data->get()->isVendorData())
+				continue;
+
+			VendorDataComponent* vendorData = cast<VendorDataComponent*>(data->get());
+
+			if (vendorData == nullptr)
+				continue;
+
+			const uint64 vendorOwnerID = vendorData->getOwnerId();
+
+			// The house owner's own vendors, and those of the owner's other characters, may stay.
+			if (vendorOwnerID == houseOwnerID)
+				continue;
+
+			ManagedReference<CreatureObject*> vendorOwner = server->getObject(vendorOwnerID).castTo<CreatureObject*>();
+			PlayerObject* vendorOwnerGhost = vendorOwner != nullptr ? vendorOwner->getPlayerObject() : nullptr;
+
+			if (houseOwnerGhost != nullptr && vendorOwnerGhost != nullptr && houseOwnerGhost->getAccountID() == vendorOwnerGhost->getAccountID())
+				continue;
+
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool StructureManager::canPackWithContents(StructureObject* structure) {
+	if (structure == nullptr || !structure->isBuildingObject() || !structure->isRedeedable() || structure->getDeedObjectID() == 0)
+		return false;
+
+	BuildingObject* building = cast<BuildingObject*>(structure);
+
+	if (building == nullptr || building->isCivicStructure() || building->isCommercialStructure() || building->isGCWBase())
+		return false;
+
+	// An empty house is redeeded the normal way (its deed can be traded as usual). Only a house with items in it is packed.
+	if (building->getCurrentNumberOfPlayerItems() <= 0)
+		return false;
+
+	ManagedReference<SceneObject*> deedObject = server->getObject(structure->getDeedObjectID());
+
+	if (deedObject == nullptr || deedObject.castTo<StructureDeed*>() == nullptr)
+		return false;
+
+	// Other players' vendors must be picked up first, so a house cannot be packed with them held inside.
+	if (hasForeignVendors(structure))
+		return false;
+
+	// Pets, droids and other creatures are registered elsewhere (the owner's pet list), so they have to be taken out
+	// first. Vendors may stay: they are suspended with the house and start selling again when it is placed.
+	// Everything else just stays where it is.
+	for (uint32 i = 1; i <= building->getTotalCellNumber(); ++i) {
+		ManagedReference<CellObject*> cell = building->getCell(i);
+
+		if (cell == nullptr)
+			continue;
+
+		for (int j = 0; j < cell->getContainerObjectsSize(); ++j) {
+			ManagedReference<SceneObject*> obj = cell->getContainerObject(j);
+
+			if (obj == nullptr)
+				continue;
+
+			if (obj->isCreatureObject() && !obj->isPlayerCreature() && !obj->isVendor())
+				return false;
+		}
+	}
+
+	return true;
+}
+
+StructureObject* StructureManager::placePackedStructure(CreatureObject* creature, StructureDeed* deed, float x, float y, int angle) {
+	ManagedReference<Zone*> zone = creature->getZone();
+
+	if (zone == nullptr)
+		return nullptr;
+
+	ManagedReference<SceneObject*> obj = server->getObject(deed->getPackedStructureID());
+
+	if (obj == nullptr || !obj->isBuildingObject()) {
+		error() << "The house packed in deed " << deed->getObjectID() << " (" << deed->getPackedStructureID() << ") no longer exists, placing a new empty house.";
+
+		Locker deedLocker(deed, creature);
+		deed->setPackedStructureID(0);
+		deedLocker.release();
+
+		creature->sendSystemMessage("The house packed in this deed could not be found, so an empty house was placed instead.");
+
+		return placeStructure(creature, deed->getGeneratedObjectTemplate(), x, y, angle);
+	}
+
+	BuildingObject* building = cast<BuildingObject*>(obj.get());
+
+	Locker sLocker(building, creature);
+
+	if (building->getZone() != nullptr) {
+		error() << "The packed house " << building->getObjectID() << " is already in the world.";
+		return nullptr;
+	}
+
+	String structureTemplatePath = deed->getGeneratedObjectTemplate();
+	SharedStructureObjectTemplate* serverTemplate = dynamic_cast<SharedStructureObjectTemplate*>(templateManager->getTemplate(structureTemplatePath.hashCode()));
+
+	if (serverTemplate == nullptr)
+		return nullptr;
+
+	// Same ground height handling as a newly placed structure.
+	TerrainManager* terrainManager = zone->getPlanetManager()->getTerrainManager();
+	float z = zone->getHeight(x, y);
+
+	float floraRadius = serverTemplate->getClearFloraRadius();
+	bool snapToTerrain = serverTemplate->getSnapToTerrain();
+
+	Reference<const StructureFootprint*> structureFootprint = serverTemplate->getStructureFootprint();
+
+	float w0 = -5;
+	float l0 = -5;
+	float l1 = 5;
+	float w1 = 5;
+	float zIncreaseWhenNoAvailableFootprint = 0.f;
+
+	if (structureFootprint != nullptr)
+		getStructureFootprint(serverTemplate, angle, l0, w0, l1, w1);
+	else
+		zIncreaseWhenNoAvailableFootprint = 5.f;
+
+	if (floraRadius > 0 && !snapToTerrain)
+		z = terrainManager->getHighestHeight(x + w0, y + l0, x + w1, y + l1, 1) + zIncreaseWhenNoAvailableFootprint;
+
+	// The access lists are kept as they were when the house was packed. Whoever places it is its owner and an admin.
+	building->grantPermission("ADMIN", creature->getObjectID());
+	building->setOwner(creature->getObjectID());
+
+	ManagedReference<PlayerObject*> ghost = creature->getPlayerObject();
+
+	if (ghost != nullptr)
+		ghost->addOwnedStructure(building);
+
+	// Public or private stays as it was when the house was packed; the new owner can still change it.
+	building->initializePosition(x, z, y);
+	building->rotate(angle);
+
+	TransactionLog trx(TrxCode::STRUCTUREDEED, creature, building);
+
+	zone->transferObject(building, -1, true);
+
+	building->createChildObjects();
+
+	building->notifyStructurePlaced(creature);
+
+	// Vendors that stayed inside start selling again at the new location.
+	for (uint32 i = 1; i <= building->getTotalCellNumber(); ++i) {
+		ManagedReference<CellObject*> cell = building->getCell(i);
+
+		if (cell == nullptr)
+			continue;
+
+		for (int j = 0; j < cell->getContainerObjectsSize(); ++j) {
+			ManagedReference<SceneObject*> obj = cell->getContainerObject(j);
+
+			if (obj == nullptr || !obj->isVendor())
+				continue;
+
+			TangibleObject* vendor = obj->asTangibleObject();
+
+			if (vendor == nullptr)
+				continue;
+
+			Locker vendorLocker(vendor, building);
+
+			VendorManager::instance()->resumeVendor(vendor);
+		}
+	}
+
+	// It is no longer packed.
+	Locker deedLocker(deed, building);
+	deed->setPackedStructureID(0);
+	deed->setForceNoTrade(false);
+
+	building->info(true) << "unpacked with its contents from deed " << deed->getObjectID();
+
+	return building;
+}
+
 int StructureManager::redeedStructure(CreatureObject* creature) {
 	ManagedReference<DestroyStructureSession*> session = creature->getActiveSession(SessionFacadeType::DESTROYSTRUCTURE).castTo<DestroyStructureSession*>();
 
@@ -817,6 +1033,26 @@ int StructureManager::redeedStructure(CreatureObject* creature) {
 
 	if (deed != nullptr && structureObject->isRedeedable()) {
 		Locker _lock(deed, structureObject);
+
+		// A house is packed into its deed with everything inside it instead of being destroyed.
+		const bool packHouse = canPackWithContents(structureObject);
+
+		// A house that has items in it is never destroyed here. If it cannot be packed (for example another player's
+		// vendor has been put in it since the check was made), the player is told why and nothing happens.
+		if (!packHouse && structureObject->isBuildingObject()) {
+			BuildingObject* occupiedBuilding = cast<BuildingObject*>(structureObject.get());
+
+			if (occupiedBuilding != nullptr && occupiedBuilding->getCurrentNumberOfPlayerItems() > 0) {
+				if (hasForeignVendors(structureObject))
+					creature->sendSystemMessage("Vendors that belong to other players are in this house. They must pick up their vendors before the house can be packed.");
+				else
+					creature->sendSystemMessage("@player_structure:clear_building_for_delete");
+
+				trx.abort() << "house has items and cannot be packed";
+
+				return session->cancelSession();
+			}
+		}
 
 		ManagedReference<SceneObject*> inventory = creature->getSlottedObject("inventory");
 
@@ -875,14 +1111,29 @@ int StructureManager::redeedStructure(CreatureObject* creature) {
 
 			structureObject->setDeedObjectID(0); // Set this to 0 so the deed doesn't get destroyed with the structure.
 
-			destroyStructure(structureObject);
+			if (packHouse) {
+				// The house and everything in it stay in the database; the deed remembers which house it holds.
+				deed->setPackedStructureID(structureObject->getObjectID());
+
+				// A deed holding a packed house cannot be sold or traded, so the house is not given away by accident.
+				deed->setForceNoTrade(true);
+
+				Reference<RepackStructureTask*> repackTask = new RepackStructureTask(structureObject);
+				repackTask->execute();
+			} else {
+				destroyStructure(structureObject);
+			}
 
 			if (!inventory->transferObject(deed, -1, true)) {
 				trx.abort() << "failed to transfer deed to player inventory";
 			}
 
 			inventory->broadcastObject(deed, true);
-			creature->sendSystemMessage("@player_structure:deed_reclaimed"); // Structure destroyed and deed reclaimed.
+
+			if (packHouse)
+				creature->sendSystemMessage("Your house was packed up with everything in it. Place the deed to set it up again. The deed cannot be traded or sold while it holds the packed house."); // Custom
+			else
+				creature->sendSystemMessage("@player_structure:deed_reclaimed"); // Structure destroyed and deed reclaimed.
 		}
 	} else {
 		destroyStructure(structureObject);
@@ -1197,7 +1448,8 @@ void StructureManager::promptPayUncondemnMaintenance(CreatureObject* creature, S
 }
 
 void StructureManager::promptPayMaintenance(StructureObject* structure, CreatureObject* creature, SceneObject* terminal) {
-	int availableCredits = creature->getCashCredits();
+	// Maintenance is paid from the bank first, then from cash.
+	int availableCredits = creature->getBankCredits() + creature->getCashCredits();
 
 	if (availableCredits <= 0) {
 		creature->sendSystemMessage("@player_structure:no_money"); // You do not have any money to pay maintenance.
@@ -1354,12 +1606,17 @@ void StructureManager::payMaintenance(StructureObject* structure, CreatureObject
 		return;
 	}
 
+	// The bank is used first and cash only covers what the bank cannot.
+	int bank = creature->getBankCredits();
 	int cash = creature->getCashCredits();
 
-	if (cash < amount) {
+	if (bank + cash < amount) {
 		creature->sendSystemMessage("@player_structure:insufficient_funds"); // You have insufficient funds to make this deposit.
 		return;
 	}
+
+	int fromBank = Math::min(bank, amount);
+	int fromCash = amount - fromBank;
 
 	StringIdChatParameter params("base_player", "prose_pay_success"); // You successfully make a payment of %DI credits to %TT.
 	params.setTT(structure->getDisplayedName());
@@ -1368,9 +1625,22 @@ void StructureManager::payMaintenance(StructureObject* structure, CreatureObject
 	creature->sendSystemMessage(params);
 
 	{
-		TransactionLog trx(creature, structure, TrxCode::STRUCTUREMAINTANENCE, amount, true);
-		creature->subtractCashCredits(amount);
-		structure->addMaintenance(amount);
+		if (fromBank > 0) {
+			TransactionLog trxBank(creature, structure, TrxCode::STRUCTUREMAINTANENCE, fromBank, false);
+			creature->subtractBankCredits(fromBank);
+			structure->addMaintenance(fromBank);
+
+			if (fromCash > 0) {
+				TransactionLog trxCash(creature, structure, TrxCode::STRUCTUREMAINTANENCE, fromCash, true);
+				trxCash.groupWith(trxBank);
+				creature->subtractCashCredits(fromCash);
+				structure->addMaintenance(fromCash);
+			}
+		} else {
+			TransactionLog trx(creature, structure, TrxCode::STRUCTUREMAINTANENCE, fromCash, true);
+			creature->subtractCashCredits(fromCash);
+			structure->addMaintenance(fromCash);
+		}
 	}
 
 	if (!ConfigManager::instance()->getBool("Core3.StructureMaintenanceTask.AllowBankPayments", true)) {

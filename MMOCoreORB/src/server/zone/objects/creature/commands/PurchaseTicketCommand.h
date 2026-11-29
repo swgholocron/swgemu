@@ -8,6 +8,7 @@
 #include "server/zone/objects/scene/SceneObject.h"
 #include "server/zone/objects/player/sui/messagebox/SuiMessageBox.h"
 #include "server/zone/managers/planet/PlanetManager.h"
+#include "server/zone/managers/planet/FsVillageTravel.h"
 #include "server/zone/objects/region/CityRegion.h"
 #include "server/zone/objects/transaction/TransactionLog.h"
 #include "server/zone/objects/player/sui/callbacks/TravelCouponUseSuiCallback.h"
@@ -112,6 +113,12 @@ public:
 		ManagedReference<PlanetManager*> pmArrival = arrivalZone->getPlanetManager();
 
 		if (!pmArrival->isExistingPlanetTravelPoint(arrivalPoint)) {
+			creature->sendSystemMessage("@travel:no_location_found"); //No location was found for your destination.
+			return INVALIDPARAMETERS;
+		}
+
+		// The village shuttleport is hidden from players who can't enter the village; refuse it here too.
+		if (FsVillageTravel::isVillagePoint(arrivalZone->getZoneName(), arrivalPoint) && !FsVillageTravel::canEnterVillage(creature)) {
 			creature->sendSystemMessage("@travel:no_location_found"); //No location was found for your destination.
 			return INVALIDPARAMETERS;
 		}

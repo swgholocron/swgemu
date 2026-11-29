@@ -71,7 +71,7 @@ private:
 
 	int shiftDuration, lowerGateOverride, maxSpawnAmount, spawnThrottling;
 
-	int samplingMultiplier;
+	float samplingMultiplier;
 
 public:
 	ResourceSpawner(ManagedReference<ZoneServer* > serv,
@@ -93,6 +93,7 @@ public:
 
 	void spawnScriptResources();
 	bool writeAllSpawnsToScript();
+	bool writeGalaxyResourcesJson();
 
 	void start();
 	void shiftResources();

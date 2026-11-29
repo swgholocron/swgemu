@@ -346,13 +346,13 @@ void SurveySessionImplementation::surveyGnodeMinigame(int value) {
 
 	if (value == 1) {
 
+		// Not enough action to gamble: carry on sampling normally instead of silently stopping
 		if (surveyer->getHAM(CreatureAttribute::ACTION) < 300) {
 			surveyer->sendSystemMessage("@survey:gamble_no_action");
-			return;
+		} else {
+			surveyer->inflictDamage(surveyer, CreatureAttribute::ACTION, 300, false, true);
+			doGamble = true;
 		}
-
-		surveyer->inflictDamage(surveyer, CreatureAttribute::ACTION, 300, false, true);
-		doGamble = true;
 	}
 
 	rescheduleSample();

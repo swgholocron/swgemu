@@ -32,10 +32,16 @@ EchoesConfig = {
 	shards = {
 		{ key = "memory", bit = 2,  planet = "yavin4",   x = -6464, y = 7355, radius = 40, type = "find" },
 		{ key = "shadow", bit = 4,  planet = "yavin4",   x = 5000,  y = 5537, radius = 40, type = "darkecho" },
-		{ key = "sands",  bit = 8,  planet = "tatooine", x = -6173, y = 5887, radius = 50, type = "dig" },
+		{ key = "sands",  bit = 8,  planet = "tatooine", x = -6173, y = 5887, radius = 100, type = "dig" },
 		{ key = "witch",  bit = 16, planet = "dathomir", x = 5684,  y = 1918, radius = 60, type = "witch" },
 		{ key = "pod",    bit = 32, planet = "lok",      x = 6057,  y = 5149, radius = 50, type = "ambush" },
 	},
+
+	-- Shard of the Sands dig: the shard is buried this far from the lifepod, and Attune finds it once the
+	-- player is within digFoundRadius of the spot.
+	digMinDistance = 30,
+	digMaxDistance = 60,
+	digFoundRadius = 25,
 
 	-- What "Listen" on the holocron says about the next target. Each Listen reveals one more line,
 	-- so a lost player gets steadily clearer help without ever getting a waypoint:

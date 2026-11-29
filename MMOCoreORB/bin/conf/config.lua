@@ -251,11 +251,12 @@ Core3 = {
 	UnloadContainers = 1, -- Whether to unload container contents from RAM after the container hasn't been accessed for a time
 
 	------Server Config------
-	CharacterBuilderEnabled = "false",
+	-- Test (any machine but Project-Holocron): Character Builder on, Medical Services off. Live: the other way round.
+	CharacterBuilderEnabled = IS_LIVE and "false" or "true",
 	-- Medical Services terminals (the Dathomir shuttleport terminal's menu) at every Character Builder spot, for low population
-	-- periods. Players get half the buff strength of the Character Builder (GMs keep full strength). Ignored at a spot that
-	-- already has a Character Builder.
-	LowPopBuffEnabled = "true",
+	-- periods. Players get the Character Builder buffs capped at 1500 (GMs included). Ignored at a spot that already has a
+	-- Character Builder.
+	LowPopBuffEnabled = IS_LIVE and "true" or "false",
 	AutoReg = 1,
 
 	------TOS Config------

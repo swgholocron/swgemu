@@ -695,7 +695,7 @@ end
 -- Tatooine lifepod: the shard is buried; switch Attune to a fine hot/cold search.
 function Echoes:startDig(pPlayer, shard)
 	local angle = math.rad(getRandomNumber(0, 359))
-	local dist = getRandomNumber(8, 30)
+	local dist = getRandomNumber(EchoesConfig.digMinDistance or 8, EchoesConfig.digMaxDistance or 30)
 	local x = shard.x + dist * math.sin(angle)
 	local y = shard.y + dist * math.cos(angle)
 
@@ -707,7 +707,7 @@ function Echoes:attuneDig(pPlayer, shard)
 	local playerID = SceneObject(pPlayer):getObjectID()
 	local x, y = string.match(readStringData(playerID .. ":Echoes:dig"), "(-?%d+),(-?%d+)")
 
-	if (self:fineSearch(pPlayer, tonumber(x), tonumber(y))) then
+	if (self:fineSearch(pPlayer, tonumber(x), tonumber(y), EchoesConfig.digFoundRadius)) then
 		deleteStringData(playerID .. ":Echoes:dig")
 		self:echoMessage(pPlayer, "You dig into the sand and your fingers close around something cold.")
 		self:grantShard(pPlayer, self:getShardByKey("sands"), false)
@@ -715,22 +715,24 @@ function Echoes:attuneDig(pPlayer, shard)
 end
 
 -- Hot/cold guidance for small searches. Returns true when the player is standing on the spot.
-function Echoes:fineSearch(pPlayer, x, y)
+-- foundRadius: how close counts as standing on it (default 4 m). The hot/cold bands scale out from it.
+function Echoes:fineSearch(pPlayer, x, y, foundRadius)
 	if (SceneObject(pPlayer):getParentID() ~= 0) then
 		self:echoMessage(pPlayer, "Walls muffle the pull. Step outside.")
 		return false
 	end
 
+	local found = foundRadius or 4
 	local dist = self:getDistance(pPlayer, x, y)
 	local dir = self:getDirection(pPlayer, x, y)
 
-	if (dist <= 4) then
+	if (dist <= found) then
 		return true
-	elseif (dist <= 10) then
+	elseif (dist <= found + 6) then
 		self:echoMessage(pPlayer, "Burning hot! Just a few steps to the " .. dir .. ".")
-	elseif (dist <= 25) then
+	elseif (dist <= found + 21) then
 		self:echoMessage(pPlayer, "Warmer. To the " .. dir .. ".")
-	elseif (dist <= 60) then
+	elseif (dist <= found + 56) then
 		self:echoMessage(pPlayer, "Lukewarm. Somewhere to the " .. dir .. ".")
 	else
 		self:echoMessage(pPlayer, "Cold. You've wandered too far; it's back to the " .. dir .. ".")

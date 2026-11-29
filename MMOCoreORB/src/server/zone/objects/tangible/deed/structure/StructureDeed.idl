@@ -18,6 +18,9 @@ class StructureDeed extends Deed {
 	protected float extractionRate;
 	protected float hopperSizeMax;
 
+	// Object id of a house that was packed into this deed together with everything inside it (0 = none).
+	protected unsigned long packedStructureID;
+
 	protected transient PlaceStructureComponent placeStructureComponent;
 
 	public StructureDeed() {
@@ -27,6 +30,7 @@ class StructureDeed extends Deed {
 		surplusPower = 0;
 		extractionRate = 0;
 		hopperSizeMax = 0;
+		packedStructureID = 0;
 	}
 
 	@local
@@ -55,6 +59,19 @@ class StructureDeed extends Deed {
 
 		return 1;
 	}
+
+	public unsigned long getPackedStructureID() {
+		return packedStructureID;
+	}
+
+	public void setPackedStructureID(unsigned long id) {
+		packedStructureID = id;
+	}
+
+	/**
+	 * Destroys the deed from the database. A house packed into it is destroyed with it.
+	 */
+	public native void destroyObjectFromDatabase(boolean destroyContainedObjects = false);
 
 	public void setSurplusMaintenance(unsigned int maint) {
 		surplusMaintenance = maint;

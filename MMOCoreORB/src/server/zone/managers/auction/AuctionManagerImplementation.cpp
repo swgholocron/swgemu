@@ -98,6 +98,18 @@ void AuctionManagerImplementation::initialize() {
 
 		ManagedReference<SceneObject*> vendor = zoneServer->getObject(auctionItem->getVendorID());
 
+		// A vendor packed up in its owner's inventory has no zone, but it and its items are kept until it is set up again.
+		if (vendor != nullptr && vendor->getZone() == nullptr) {
+			DataObjectComponentReference* packedData = vendor->getDataObjectComponent();
+
+			if (packedData != nullptr && packedData->get() != nullptr && packedData->get()->isVendorData()) {
+				VendorDataComponent* packedVendorData = cast<VendorDataComponent*>(packedData->get());
+
+				if (packedVendorData != nullptr && packedVendorData->isPacked())
+					continue;
+			}
+		}
+
 		if(vendor == nullptr || vendor->getZone() == nullptr) {
 			if(auctionItem->isOnBazaar()) {
 				orphanedBazaarItems.add(auctionItem);

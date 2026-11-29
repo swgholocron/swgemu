@@ -5,6 +5,7 @@
  *      Author: TheAnswer
  */
 
+#include "server/zone/objects/structure/PackingStructures.h"
 #include "server/zone/objects/building/BuildingObject.h"
 #include "server/zone/Zone.h"
 #include "server/zone/ZoneProcessServer.h"
@@ -294,7 +295,10 @@ Vector3 BuildingObjectImplementation::getEjectionPoint() {
 }
 
 void BuildingObjectImplementation::notifyRemoveFromZone() {
-	for (int i = 0; i < cells.size(); ++i) {
+	// A house packed into a deed keeps everything that is in it.
+	const bool packing = PackingStructures::isPacking(getObjectID());
+
+	for (int i = 0; !packing && i < cells.size(); ++i) {
 		auto& cell = cells.get(i);
 
 		//cell->resetCurrentNumerOfPlayerItems();
@@ -994,45 +998,59 @@ void BuildingObjectImplementation::onEnter(CreatureObject* player) {
 		return;
 	}
 
-	// Player has entered the structure. Load objects in the structure for the player
+	// Player has entered the structure. Load objects in the structure for the player.
+	// The first access to a cell that has not been loaded yet (after a server restart, or after its contents were
+	// unloaded) queues onContainerLoaded(), which destroys and re-broadcasts the cell contents a moment later. That can
+	// land after the contents were sent below and leave vendors and terminals invisible, so they are sent a second time
+	// once that has had time to run.
 	Reference<CreatureObject*> playerRef = player;
+	Reference<BuildingObject*> buildingRef = asBuildingObject();
 
-	for (int i = 0; i < cells.size(); ++i) {
-		auto& cell = cells.get(i);
+	static const int sendRounds[] = {0, 3000};
 
-		if (cell == nullptr)
-			continue;
+	for (int round = 0; round < 2; ++round) {
+		for (int i = 0; i < cells.size(); ++i) {
+			auto& cell = cells.get(i);
 
-		Core::getTaskManager()->scheduleTask([playerRef, cell] () {
-			if (playerRef == nullptr || cell == nullptr)
-				return;
+			if (cell == nullptr)
+				continue;
 
-			uint64 playerID = playerRef->getObjectID();
+			const bool secondRound = round > 0;
 
-			// cell->info(true) << "Loading Cell ID: " << cell->getObjectID() << " for player " << playerRef->getDisplayedName();
+			Core::getTaskManager()->scheduleTask([playerRef, buildingRef, cell, secondRound] () {
+				if (playerRef == nullptr || cell == nullptr)
+					return;
 
-			for (int j = 0; j < cell->getContainerObjectsSize(); ++j) {
-				auto child = cell->getContainerObject(j);
+				if (secondRound && (buildingRef == nullptr || playerRef->getRootParent() != buildingRef))
+					return;
 
-				if (child == nullptr || child->getObjectID() == playerID)
-					continue;
+				uint64 playerID = playerRef->getObjectID();
 
-				if (child->getCloseObjects() != nullptr)
-					child->addInRangeObject(playerRef, false);
-				else
-					child->notifyInsert(playerRef);
+				// cell->info(true) << "Loading Cell ID: " << cell->getObjectID() << " for player " << playerRef->getDisplayedName();
 
-				child->sendTo(playerRef, true, false);
+				for (int j = 0; j < cell->getContainerObjectsSize(); ++j) {
+					auto child = cell->getContainerObject(j);
 
-				if (playerRef->getCloseObjects() != nullptr)
-					playerRef->addInRangeObject(child, false);
-				else
-					playerRef->notifyInsert(child);
+					if (child == nullptr || child->getObjectID() == playerID)
+						continue;
 
-				if (playerRef->getParent() != nullptr)
-					playerRef->sendTo(child, true, false);
-			}
-		}, "LoadBuildingLambda", i * 200);
+					if (child->getCloseObjects() != nullptr)
+						child->addInRangeObject(playerRef, false);
+					else
+						child->notifyInsert(playerRef);
+
+					child->sendTo(playerRef, true, false);
+
+					if (playerRef->getCloseObjects() != nullptr)
+						playerRef->addInRangeObject(child, false);
+					else
+						playerRef->notifyInsert(child);
+
+					if (playerRef->getParent() != nullptr)
+						playerRef->sendTo(child, true, false);
+				}
+			}, "LoadBuildingLambda", sendRounds[round] + i * 200);
+		}
 	}
 }
 

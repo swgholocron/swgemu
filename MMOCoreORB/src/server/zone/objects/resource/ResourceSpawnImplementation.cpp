@@ -234,6 +234,23 @@ void ResourceSpawnImplementation::createSpawnMaps(bool jtl, int minpool, int max
 
 		spawnMaps.put(zonenames.get(i), newMap);
 	}
+
+	rememberSpawnZones();
+}
+
+bool ResourceSpawnImplementation::rememberSpawnZones() {
+	bool added = false;
+
+	for (int i = 0; i < spawnMaps.size(); ++i) {
+		const String& zoneName = spawnMaps.getKey(i);
+
+		if (!spawnedZones.contains(zoneName)) {
+			spawnedZones.add(zoneName);
+			added = true;
+		}
+	}
+
+	return added;
 }
 
 int ResourceSpawnImplementation::getConcentration(bool jtl) const {

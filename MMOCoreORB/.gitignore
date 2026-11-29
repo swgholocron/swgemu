@@ -22,6 +22,7 @@ bin/*.log
 bin/*.xml
 bin/*sh
 bin/*out
+bin/webdata/
 *test*
 *.sh
 build_temp

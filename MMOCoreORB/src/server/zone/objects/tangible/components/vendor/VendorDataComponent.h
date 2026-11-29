@@ -45,6 +45,12 @@ protected:
 
 	float originalDirection;
 
+	// A vendor packed up into its owner's inventory keeps its items. They are listed again when it is set up.
+	bool packed;
+	bool packedRegistered;
+	SerializableTime packedAt;
+	Vector<uint64> packedItems;
+
 	// Transient, stamped only by VendorManager::destroyVendor() so the destroy hooks can tell
 	// a sanctioned removal from one driven straight at the object (exploit, stray command).
 	// Epoch zero means no sanctioned destroy was ever started for this vendor.
@@ -153,6 +159,28 @@ public:
 	inline bool isInitialized() {
 		return initialized;
 	}
+
+	inline bool isPacked() {
+		return packed;
+	}
+
+	inline const Vector<uint64>& getPackedItems() const {
+		return packedItems;
+	}
+
+	// Whether the vendor was on the planetary map when it was packed.
+	inline bool wasRegisteredWhenPacked() const {
+		return packedRegistered;
+	}
+
+	// Marks the vendor as packed: not running, not searchable, maintenance paused, items remembered by object id.
+	void setPacked(const Vector<uint64>& items);
+
+	// Ends the packed state and returns how many seconds the vendor was packed.
+	int clearPacked();
+
+	// Maintenance and the hourly check start again from now.
+	void restartMaintenanceClock();
 
 	inline bool isVendorSearchEnabled() {
 		return vendorSearchEnabled;

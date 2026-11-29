@@ -46,6 +46,10 @@ class ResourceSpawn extends SceneObject {
 	@dereferenced
 	protected SpawnMap spawnMaps;
 
+	// Every planet this spawn was on. Unlike spawnMaps it is kept after despawn, for the website's resource archive.
+	@dereferenced
+	protected Vector<string> spawnedZones;
+
 	protected unsigned long maxUnitsSpawned;
 	protected unsigned long unitsInCirculation;
 
@@ -225,6 +229,28 @@ class ResourceSpawn extends SceneObject {
 	public unsigned long getDespawned() {
 		return despawned;
 	}
+
+	@read
+	public unsigned long getSpawned() {
+		return spawned;
+	}
+
+	@read
+	public int getSpawnedZoneCount() {
+		return spawnedZones.size();
+	}
+
+	@read
+	public string getSpawnedZone(int i) {
+		return spawnedZones.get(i);
+	}
+
+	/**
+	 * Copies the planets in spawnMaps into spawnedZones so they survive the despawn
+	 * @return true if a planet was added
+	 */
+	@preLocked
+	public native boolean rememberSpawnZones();
 
 	@preLocked
 	public void setContainerCRC(unsigned int crc) {

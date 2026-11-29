@@ -1591,7 +1591,8 @@ void CreatureObjectImplementation::addSkill(Skill* skill, bool notifyClient) {
 			}
 		}
 
-		if (shouldSpawnHelper) {
+		// The R2 helper droid is no longer given out.
+		if (false && shouldSpawnHelper) {
 			PlayerObject* ghost = getPlayerObject();
 
 			if (ghost != nullptr && ghost->getCharacterAgeInDays() < 1) {

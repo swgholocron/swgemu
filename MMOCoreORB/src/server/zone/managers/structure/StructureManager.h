@@ -84,6 +84,28 @@ public:
 	 */
 	int redeedStructure(CreatureObject* creature);
 
+	/**
+	 * Whether this house can be packed into its deed together with everything inside it, instead of having to be
+	 * emptied and destroyed. True for a redeedable player house that has its deed and no vendors or creatures inside.
+	 * pre: structure locked
+	 */
+	bool canPackWithContents(StructureObject* structure);
+
+	/**
+	 * Whether a vendor in this house belongs to someone other than the house owner or a character on the owner's account.
+	 * Those vendors have to be picked up by their owners before the house can be packed, so an owner who lets other
+	 * players put vendors in their house cannot pack it up with the vendors held inside.
+	 * pre: structure locked
+	 */
+	bool hasForeignVendors(StructureObject* structure);
+
+	/**
+	 * Places the house that was packed into this deed back into the world at the given spot, with all its contents.
+	 * Falls back to a new empty house if the packed one no longer exists.
+	 * pre: creature locked
+	 */
+	StructureObject* placePackedStructure(CreatureObject* creature, StructureDeed* deed, float x, float y, int angle);
+
 	int declareResidence(CreatureObject* player, StructureObject* structureObject, bool isCityHall = false);
 
 	/**

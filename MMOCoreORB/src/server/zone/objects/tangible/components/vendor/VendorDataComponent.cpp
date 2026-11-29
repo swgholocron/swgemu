@@ -36,6 +36,8 @@ VendorDataComponent::VendorDataComponent() : AuctionTerminalDataComponent(), adB
 	barkMessage = "";
 	lastBark = 0;
 	originalDirection = 1000;
+	packed = false;
+	packedRegistered = false;
 	destroyStartedTime = Time((uint32)0);
 	addSerializableVariables();
 }
@@ -58,6 +60,10 @@ void VendorDataComponent::addSerializableVariables() {
 	addSerializableVariable("barkMood", &barkMood);
 	addSerializableVariable("barkAnimation", &barkAnimation);
 	addSerializableVariable("originalDirection", &originalDirection);
+	addSerializableVariable("packed", &packed);
+	addSerializableVariable("packedRegistered", &packedRegistered);
+	addSerializableVariable("packedAt", &packedAt);
+	addSerializableVariable("packedItems", &packedItems);
 }
 
 void VendorDataComponent::writeJSON(nlohmann::json& j) const {
@@ -80,6 +86,10 @@ void VendorDataComponent::writeJSON(nlohmann::json& j) const {
 	SERIALIZE_JSON_MEMBER(barkMood);
 	SERIALIZE_JSON_MEMBER(barkAnimation);
 	SERIALIZE_JSON_MEMBER(originalDirection);
+	SERIALIZE_JSON_MEMBER(packed);
+	SERIALIZE_JSON_MEMBER(packedRegistered);
+	SERIALIZE_JSON_MEMBER(packedAt);
+	SERIALIZE_JSON_MEMBER(packedItems);
 }
 
 void VendorDataComponent::initializeTransientMembers() {
@@ -122,7 +132,41 @@ void VendorDataComponent::notifyObjectDestroyingFromDatabase() {
 }
 
 void VendorDataComponent::notifyObjectDestroyingFromWorld() {
+	if (packed)
+		return; // taken out of the world on purpose (packed into the owner's inventory)
+
 	logUnmanagedRemoval("destroyObjectFromWorld");
+}
+
+void VendorDataComponent::setPacked(const Vector<uint64>& items) {
+	packed = true;
+	packedRegistered = registered;
+	packedAt.updateToCurrentTime();
+	packedItems = items;
+
+	initialized = false;
+	vendorSearchEnabled = false;
+	registered = false;
+
+	cancelVendorCheckTask();
+}
+
+int VendorDataComponent::clearPacked() {
+	int seconds = (int)(time(0) - packedAt.getTime());
+
+	if (seconds < 0)
+		seconds = 0;
+
+	packed = false;
+	packedItems.removeAll();
+
+	return seconds;
+}
+
+void VendorDataComponent::restartMaintenanceClock() {
+	lastSuccessfulUpdate.updateToCurrentTime();
+
+	scheduleVendorCheckTask(VENDORCHECKINTERVAL);
 }
 
 // Mirrors PlayerManagerCommand::dumpCOV, minus the object Locker, the caller of the destroy
@@ -323,6 +367,10 @@ void VendorDataComponent::runVendorUpdate() {
 	if (strongParent == nullptr || strongParent->getZoneServer() == nullptr)
 		return;
 
+	// A packed vendor pays no maintenance and has nothing to check.
+	if (packed)
+		return;
+
 	ManagedReference<CreatureObject*> owner = strongParent->getZoneServer()->getObject(getOwnerId()).castTo<CreatureObject*>();
 	ManagedReference<PlayerManager*> playerManager = strongParent->getZoneServer()->getPlayerManager();
 	ManagedReference<TangibleObject*> vendor = cast<TangibleObject*>(strongParent.get());
@@ -491,21 +539,29 @@ void VendorDataComponent::handlePayMaintanence(int value) {
 		return;
 	}
 
-	if(owner->getBankCredits() + owner->getCashCredits() >= value) {
-		if(owner->getBankCredits() > value) {
+	// The bank is used first and cash only covers what the bank cannot.
+	const int bank = owner->getBankCredits();
+	const int cash = owner->getCashCredits();
+
+	if (bank + cash >= value) {
+		const int fromBank = Math::min(bank, value);
+		const int fromCash = value - fromBank;
+
+		if (fromCash == 0) {
 			TransactionLog trx(owner, strongParent, TrxCode::VENDORMAINTANENCE, value, false);
-			maintAmount += value;
 			owner->subtractBankCredits(value);
 		} else {
-			TransactionLog trxCash(owner, strongParent, TrxCode::VENDORMAINTANENCE, value - owner->getBankCredits(), true);
-			owner->subtractCashCredits(value - owner->getBankCredits());
-			maintAmount += value - owner->getBankCredits();
+			TransactionLog trxCash(owner, strongParent, TrxCode::VENDORMAINTANENCE, fromCash, true);
+			owner->subtractCashCredits(fromCash);
 
-			TransactionLog trxBank(owner, strongParent, TrxCode::VENDORMAINTANENCE, owner->getBankCredits(), false);
-			trxBank.groupWith(trxCash);
-			owner->subtractBankCredits(owner->getBankCredits());
-			maintAmount += owner->getBankCredits();
+			if (fromBank > 0) {
+				TransactionLog trxBank(owner, strongParent, TrxCode::VENDORMAINTANENCE, fromBank, false);
+				trxBank.groupWith(trxCash);
+				owner->subtractBankCredits(fromBank);
+			}
 		}
+
+		maintAmount += value;
 
 		StringIdChatParameter message("@player_structure:vendor_maint_accepted");
 		message.setDI(maintAmount);

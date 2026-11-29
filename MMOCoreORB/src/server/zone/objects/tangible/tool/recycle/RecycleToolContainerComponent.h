@@ -8,18 +8,9 @@
 class RecycleToolContainerComponent : public ContainerComponent {
 public:
 	int notifyObjectInserted(SceneObject* sceneObject, SceneObject* object) const {
-		RecycleTool* recycler = cast <RecycleTool* >(sceneObject);
-
-		TangibleObject* tano = cast <TangibleObject* >(object);
-
-		if (recycler != nullptr && tano != nullptr) {
-			RecycleResourceTask* task = new RecycleResourceTask(recycler, tano);
-
-			if (task != nullptr) {
-				task->run();
-			}
-		}
-
+		// Recyclers are disabled (decoration only) - canAddObject already refuses
+		// insertion below, this is just defense in depth against anything that
+		// bypasses that check and inserts an item directly.
 		return ContainerComponent::notifyObjectInserted(sceneObject, object);
 	}
 
@@ -29,23 +20,13 @@ public:
 	}
 
 	int canAddObject(SceneObject* sceneObject, SceneObject* object, int containmentType, String& errorDescription) const {
-		ManagedReference<SceneObject*> parent = sceneObject->getParentRecursively(SceneObjectType::PLAYERCREATURE);
+		// Recyclers are disabled server-wide (decoration only): a null-pointer dereference in
+		// RecycleResourceTask::run() (dereferences the parent player before checking it for
+		// nullptr) could crash the server whenever a recycler's parent chain doesn't resolve to
+		// a live player. Refuse insertion entirely rather than risk hitting that path.
+		errorDescription = "This recycler has been disabled and is decoration only.";
 
-		if (parent == nullptr)
-			return TransferErrorCode::MUSTBEINPLAYERINVENTORY;
-
-		if (parent != object->getParentRecursively(SceneObjectType::PLAYERCREATURE))
-			return TransferErrorCode::MUSTBEINPLAYERINVENTORY;
-
-		int containerObjects = parent->getSlottedObject("inventory")->getContainerObjectsSize();
-
-		if (containerObjects >= parent->getSlottedObject("inventory")->getContainerVolumeLimit()) {
-			errorDescription = "@error_message:inv_full"; // Your inventory is full.
-
-			return TransferErrorCode::CONTAINERFULL;
-		}
-
-		return ContainerComponent::canAddObject(sceneObject, object, containmentType, errorDescription);
+		return TransferErrorCode::CANTADD;
 	}
 };
 

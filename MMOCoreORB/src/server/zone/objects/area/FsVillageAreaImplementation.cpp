@@ -10,6 +10,7 @@
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/Zone.h"
 #include "server/zone/objects/player/variables/PlayerQuestData.h"
+#include "server/zone/managers/planet/FsVillageTravel.h"
 
 void FsVillageAreaImplementation::notifyEnter(SceneObject* player) {
 	ActiveAreaImplementation::notifyEnter(player);
@@ -33,12 +34,13 @@ void FsVillageAreaImplementation::notifyEnter(SceneObject* player) {
 	float newPosX = getPositionX() + (cos(angle) * rad);
 	float newPosY = getPositionY() + (sin(angle) * rad);
 
-	// Those who aren't a valid player, do not currently have or have had the Village elder quest cannot enter.
+	// Only those who may enter the village pass: the Village Elder quest on this character or anyone on the account
+	// (see FsVillageTravel.h).
 	if (ghost != nullptr) {
 		if (ghost->hasGodMode())
 			return;
 
-		if (!ghost->hasActiveQuestBitSet(PlayerQuestData::FS_VILLAGE_ELDER) && !ghost->hasCompletedQuestsBitSet(PlayerQuestData::FS_VILLAGE_ELDER)) {
+		if (!FsVillageTravel::canEnterVillage(playerCreature)) {
 			playerCreature->teleport(newPosX, getZone()->getHeight(newPosX, newPosY), newPosY, 0);
 			playerCreature->sendSystemMessage("@base_player:fs_village_unavailable");
 		} else if (playerCreature->isInCombat()) {

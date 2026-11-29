@@ -19,6 +19,8 @@
 #include "server/zone/objects/player/sessions/survey/SurveySession.h"
 #include "server/zone/managers/stringid/StringIdManager.h"
 
+#include <sys/stat.h>
+
 ResourceSpawner::ResourceSpawner(ManagedReference<ZoneServer*> serv,
 		ZoneProcessServer* impl) {
 
@@ -38,7 +40,7 @@ ResourceSpawner::ResourceSpawner(ManagedReference<ZoneServer*> serv,
 
 	nameManager = processor->getNameManager();
 	objectManager = server->getObjectManager();
-	samplingMultiplier = 1; //should be 1 for normal use
+	samplingMultiplier = 5.f; // 500% sample yield (1 is stock)
 
 	minimumPool = new MinimumPool(this);
 	fixedPool = new FixedPool(this);
@@ -181,6 +183,14 @@ void ResourceSpawner::loadResourceSpawns() {
 							resourceEntry->getMaxpool() - spawnMapSize, resourceEntry->getZoneRestriction(), activeZones);
 				}
 			}
+		}
+
+		// Spawns from before spawnedZones existed: save their planets now, while spawnMaps still has them
+		if (resourceSpawn->inShift()) {
+			Locker locker(resourceSpawn);
+
+			if (resourceSpawn->rememberSpawnZones())
+				resourceSpawn->updateToDatabase();
 		}
 
 		resourceMap->add(resourceSpawn->getName(), resourceSpawn);
@@ -383,6 +393,117 @@ void ResourceSpawner::shiftResources() {
 	manualPool->update();
 
 	dumpResources();
+	writeGalaxyResourcesJson();
+}
+
+namespace {
+	void appendJsonString(StringBuffer& out, const String& value) {
+		out << "\"";
+
+		for (int i = 0; i < value.length(); ++i) {
+			char c = value.charAt(i);
+
+			if (c == '"' || c == '\\')
+				out << '\\' << c;
+			else if ((unsigned char)c >= 0x20)
+				out << c;
+		}
+
+		out << "\"";
+	}
+}
+
+bool ResourceSpawner::writeGalaxyResourcesJson() {
+	/**
+	 * Every spawn in the resource map, active and despawned, for the website's Galaxy Resources page
+	 * (served by launcher/scripts/patch-server.js). Rewritten after every shift; written to a temp file
+	 * first and renamed so the web server never reads half a file.
+	 */
+	StringBuffer out;
+	out << "{\"generatedAt\":" << (uint64)time(0) << ",\"resources\":[";
+
+	for (int i = 0, count = 0; i < resourceMap->size(); ++i) {
+		ManagedReference<ResourceSpawn*> spawn = resourceMap->get(i);
+
+		if (spawn == nullptr)
+			continue;
+
+		if (count++ > 0)
+			out << ",";
+
+		out << "{\"name\":";
+		appendJsonString(out, spawn->getName());
+		out << ",\"type\":";
+		appendJsonString(out, spawn->getType());
+
+		out << ",\"classes\":[";
+		for (int j = 0, n = 0; j < 8; ++j) {
+			String spawnClass = spawn->getClass(j);
+
+			if (spawnClass == "")
+				continue;
+
+			if (n++ > 0)
+				out << ",";
+
+			appendJsonString(out, spawnClass);
+		}
+
+		out << "],\"stats\":{";
+		for (int j = 0, n = 0; j < 12; ++j) {
+			String attribute = "";
+			int value = spawn->getAttributeAndValue(attribute, j);
+
+			if (attribute == "")
+				continue;
+
+			if (n++ > 0)
+				out << ",";
+
+			appendJsonString(out, attribute);
+			out << ":" << value;
+		}
+
+		out << "},\"planets\":[";
+		for (int j = 0; j < spawn->getSpawnedZoneCount(); ++j) {
+			if (j > 0)
+				out << ",";
+
+			appendJsonString(out, spawn->getSpawnedZone(j));
+		}
+
+		out << "],\"zoneRestriction\":";
+		appendJsonString(out, spawn->getZoneRestriction());
+		out << ",\"spawned\":" << (uint64)spawn->getSpawned();
+		out << ",\"despawned\":" << (uint64)spawn->getDespawned();
+		out << ",\"active\":" << (spawn->inShift() ? "true" : "false") << "}";
+	}
+
+	out << "]}";
+
+	const char* dir = "webdata";
+	const char* path = "webdata/galaxy_resources.json";
+	const char* temp = "webdata/galaxy_resources.json.tmp";
+
+	mkdir(dir, 0755);
+
+	FILE* file = fopen(temp, "w");
+
+	if (file == nullptr) {
+		error() << "Could not write " << temp;
+		return false;
+	}
+
+	String json = out.toString();
+	bool written = fwrite(json.toCharArray(), 1, json.length(), file) == (size_t)json.length();
+
+	if (fclose(file) != 0 || !written || ::rename(temp, path) != 0) {
+		error() << "Could not write " << path;
+		::remove(temp);
+		return false;
+	}
+
+	return true;
 }
 
 ResourceSpawn* ResourceSpawner::createRecycledResourceSpawn(const ResourceTreeEntry* entry) const {
@@ -545,6 +666,7 @@ ResourceSpawn* ResourceSpawner::createResourceSpawn(const String& type,
 	}
 
 	long expires = getRandomExpirationTime(resourceEntry);
+	newSpawn->setSpawned(time(0));
 	newSpawn->setDespawned(expires);
 
 	newSpawn->setZoneRestriction(resourceEntry->getZoneRestriction());
@@ -1062,7 +1184,8 @@ void ResourceSpawner::sendSampleResults(TransactionLog& trx, CreatureObject* pla
 
 	resourceSpawn->extractResource(zoneName, unitsExtracted);
 
-	int xp = (int) (((float) unitsExtracted / (float) maxUnitsExtracted)
+	// Divide out the yield bonus so it doesn't also raise sampling XP
+	int xp = (int) (((float) unitsExtracted / samplingMultiplier / (float) maxUnitsExtracted)
 			* xpcap);
 	ManagedReference<PlayerManager*> playerManager = server->getPlayerManager();
 

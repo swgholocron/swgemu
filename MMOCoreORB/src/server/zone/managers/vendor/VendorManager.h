@@ -54,6 +54,35 @@ public:
 
 	void destroyVendor(TangibleObject* vendor, const String& reason);
 
+	/**
+	 * Packs an initialized vendor into its owner's inventory together with its items, so it can be moved to another
+	 * building without taking the items off first. The items are hidden from search and maintenance is paused.
+	 * pre: player and vendor locked
+	 */
+	void packVendor(CreatureObject* player, TangibleObject* vendor);
+
+	/**
+	 * Takes an initialized vendor out of operation where it stands: its items leave the auction map (they stay in the
+	 * database and are remembered on the vendor), search and the planet map are switched off and maintenance is paused.
+	 * Used for a vendor that is packed into the owner's inventory and for vendors left inside a packed house.
+	 * pre: vendor locked, vendor in the world
+	 * @return false if the vendor was not running (nothing to do)
+	 */
+	bool suspendVendor(TangibleObject* vendor);
+
+	/**
+	 * Brings a suspended vendor back where it now stands: items listed again under its current location.
+	 * pre: vendor locked, vendor in the world
+	 * @return false if the vendor was not suspended
+	 */
+	bool resumeVendor(TangibleObject* vendor);
+
+	/**
+	 * Sets a packed vendor (dropped in a building) up again: its items are listed again at the new location.
+	 * pre: player and vendor locked, the vendor is in the world
+	 */
+	void unpackVendor(CreatureObject* player, TangibleObject* vendor);
+
 	void sendRegisterVendorTo(CreatureObject* player, TangibleObject* vendor);
 
 	void handleRegisterVendorCallback(CreatureObject* player, TangibleObject* vendor, const String& planetMapCategoryName);
