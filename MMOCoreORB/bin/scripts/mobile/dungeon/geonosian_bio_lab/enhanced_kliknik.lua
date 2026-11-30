@@ -31,10 +31,22 @@ enhanced_kliknik = Creature:new {
 	lootGroups = {
 		{
 			groups = {
-				{group = "geo_kliknik", chance = 10000000}
+				{group = "geo_kliknik", chance = 10000000},
 			},
-			lootChance = 3180000
-		}
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "nge_all", chance = 10000000},
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "fire_breathing_spider", chance = 10000000},
+			},
+			lootChance = 5000000
+		},
 	},
 
 	-- Primary and secondary weapon should be different types (rifle/carbine, carbine/pistol, rifle/unarmed, etc)

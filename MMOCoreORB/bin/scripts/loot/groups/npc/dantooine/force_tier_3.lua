@@ -7,7 +7,6 @@ force_tier_3 = {
 	lootItems = {
 		{groupTemplate = "armor_attachments", weight = 1000000},
 		{groupTemplate = "clothing_attachments", weight = 1000000},
-		{groupTemplate = "weapon_attachments", weight = 1000000},
 		{groupTemplate = "color_crystals", weight = 600000},
 		{groupTemplate = "force_hunter_rare", weight = 100000},
 		{groupTemplate = "holocron_dark", weight = 450000},
@@ -17,12 +16,6 @@ force_tier_3 = {
 		{groupTemplate = "power_crystals", weight = 500000},
 		{groupTemplate = "wearables_common", weight = 600000},
 		{groupTemplate = "wearables_uncommon", weight = 600000},
-		{groupTemplate = "resource_chemical", weight = 150000},
-		{groupTemplate = "resource_gemstone", weight = 150000},
-		{groupTemplate = "resource_metal", weight = 150000},
-		{groupTemplate = "resource_water", weight = 150000},
-		{groupTemplate = "crafting_component", weight = 175000},
-		{groupTemplate = "crafting_component_advanced", weight = 175000},
 	}
 }
 

@@ -32,8 +32,7 @@ theme_park_marauder_ewok_spleen = Creature:new {
 		"object/mobile/dressed_ewok_m_09.iff",
 		"object/mobile/dressed_ewok_m_10.iff",
 		"object/mobile/dressed_ewok_m_12.iff"},
-	lootGroups =
-	{
+	lootGroups = {
 		{
 			groups = {
 				{group = "theme_park_loot_marauder_ewok_spleen", chance = 10000000}

@@ -409,6 +409,10 @@ includeFile("items/weapon/lightsaber/elite_ls_adeen.lua")
 includeFile("items/weapon/lightsaber/elite_ls_umakk.lua")
 includeFile("groups/eliteLightsabers.lua")
 
+-- Rare refined lightsaber crystal pack drop, added to Krayt Dragon loot (see mobile/tatooine/*krayt*.lua).
+includeFile("items/weapon/lightsaber/lightsaber_refined_crystal_pack.lua")
+includeFile("groups/creature/krayt_crystal_pack.lua")
+
 
 -- Elite weapon/armor loot ported from Bloodfin.Net (holocron2.tre, not yet
 -- deployed to the client -- see custom_scripts/object/serverobjects.lua).

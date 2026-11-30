@@ -27,6 +27,18 @@ lok_destroy_missions = {
 			size = 25,
 		},
 		{
+			lairTemplateName = "lok_perlek_scavenger_lair_neutral_medium",
+			minDifficulty = 13,
+			maxDifficulty = 17,
+			size = 25,
+		},
+		{
+			lairTemplateName = "lok_perlek_ravager_lair_neutral_medium",
+			minDifficulty = 15,
+			maxDifficulty = 19,
+			size = 25,
+		},
+		{
 			lairTemplateName = "lok_gurnaset_lair_neutral_medium",
 			minDifficulty = 13,
 			maxDifficulty = 17,

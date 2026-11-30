@@ -13,6 +13,7 @@
 #include "server/zone/objects/creature/variables/Skill.h"
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/managers/crafting/schematicmap/SchematicMap.h"
+#include "server/zone/managers/skill/SkillManager.h"
 #include "server/zone/ZoneServer.h"
 
 namespace GreyJedi {
@@ -167,6 +168,86 @@ namespace GreyJedi {
 		inventory->broadcastObject(robe, true);
 
 		ghost->setScreenPlayData("GreyJedi", recordKey, String::valueOf(robe->getObjectID()));
+	}
+
+	// Adds the (lower-cased) abilities of the skill and of every box below it in the skill tree.
+	inline void collectTreeAbilities(const Skill* skill, SortedVector<String>& abilities, int depth = 0) {
+		if (skill == nullptr || depth > 8)
+			return;
+
+		const Vector<String>* granted = skill->getAbilities();
+
+		for (int i = 0; i < granted->size(); ++i)
+			abilities.put(granted->get(i).toLowerCase());
+
+		for (int i = 0; i < skill->getTotalChildren(); ++i)
+			collectTreeAbilities(skill->getChildNode(i), abilities, depth + 1);
+	}
+
+	// Abilities are saved on the character, so when the skills table moves an ability between Grey Jedi boxes the
+	// character keeps whatever their boxes gave at the time. This brings them in line with the current table: abilities
+	// their Grey Jedi boxes grant are added, and Grey Jedi abilities that none of their skills grant any more are removed.
+	// Abilities that no Grey Jedi box has ever granted are never touched. Safe to call on every login.
+	inline void syncAbilities(CreatureObject* creature, PlayerObject* ghost) {
+		if (creature == nullptr || ghost == nullptr || !creature->isPlayerCreature() || !hasGreyJediSkill(creature))
+			return;
+
+		SkillManager* skillManager = SkillManager::instance();
+
+		SortedVector<String> greyAbilities;
+		greyAbilities.setNoDuplicateInsertPlan();
+
+		collectTreeAbilities(skillManager->getSkill("combat_jedi"), greyAbilities);
+		collectTreeAbilities(skillManager->getSkill("force_rank_gray"), greyAbilities);
+
+		if (greyAbilities.size() == 0)
+			return;
+
+		SortedVector<String> granted;
+		granted.setNoDuplicateInsertPlan();
+
+		Vector<String> toAdd;
+		const SkillList* skillList = creature->getSkillList();
+
+		for (int i = 0; i < skillList->size(); ++i) {
+			Skill* skill = skillList->get(i);
+
+			if (skill == nullptr)
+				continue;
+
+			const Vector<String>* abilities = skill->getAbilities();
+			bool greySkill = isGreyJediSkillName(skill->getSkillName());
+
+			for (int j = 0; j < abilities->size(); ++j) {
+				const String& name = abilities->get(j);
+
+				granted.put(name.toLowerCase());
+
+				if (greySkill && !ghost->hasAbility(name))
+					toAdd.add(name);
+			}
+		}
+
+		Vector<String> toRemove;
+		const AbilityList* abilityList = ghost->getAbilityList();
+
+		for (int i = 0; i < abilityList->size(); ++i) {
+			Ability* ability = abilityList->get(i);
+
+			if (ability == nullptr)
+				continue;
+
+			String name = ability->getAbilityName().toLowerCase();
+
+			if (greyAbilities.contains(name) && !granted.contains(name))
+				toRemove.add(ability->getAbilityName());
+		}
+
+		if (toAdd.size() > 0)
+			skillManager->addAbilities(ghost, toAdd, true);
+
+		if (toRemove.size() > 0)
+			skillManager->removeAbilities(ghost, toRemove, true);
 	}
 
 	// Gives a Grey Jedi the starter schematics and the Grey Jedi robes their skills earn: the starter robe with the

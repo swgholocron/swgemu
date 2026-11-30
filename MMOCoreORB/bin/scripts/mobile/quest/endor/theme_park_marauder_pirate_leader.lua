@@ -27,8 +27,7 @@ theme_park_marauder_pirate_leader = Creature:new {
 	diet = HERBIVORE,
 
 	templates = {"object/mobile/dressed_scarab_pirate_general_twilek_male_01.iff"},
-	lootGroups =
-	{
+	lootGroups = {
 		{
 			groups = {
 				{group = "theme_park_loot_marauder_pirate_rifle", chance = 10000000}

@@ -8,6 +8,7 @@
 #include "CombatManager.h"
 #include "CreatureAttackData.h"
 #include "DefenderHitList.h"
+#include "server/features/Features.h"
 #include "server/zone/objects/scene/variables/DeltaVector.h"
 #include "server/zone/objects/building/BuildingObject.h"
 #include "server/zone/objects/creature/CreatureObject.h"
@@ -2316,7 +2317,18 @@ float CombatManager::getDefenderToughnessModifier(CreatureObject* defender, int 
 */
 
 ArmorObject* CombatManager::getArmorObject(CreatureObject* defender, uint8 hitLocation) const {
-	Vector<ManagedReference<ArmorObject*>> armor = defender->getWearablesDeltaVector()->getArmorAtHitLocation(hitLocation);
+	auto wearables = defender->getWearablesDeltaVector();
+
+	Vector<ManagedReference<ArmorObject*>> armor = wearables->getArmorAtHitLocation(hitLocation);
+
+	// Mini suits (conf/features.lua: feature("armorProtection", "minisuits")): head, chest and legs/boots covered is as
+	// good as a full suit. A hit on an arm with no arm armor on is taken by the chest piece, so the arms need no armor of
+	// their own.
+	if (armor.isEmpty() && (hitLocation == HIT_RARM || hitLocation == HIT_LARM)
+			&& server::features::Features::instance()->getFeature("armorProtection", "normal") == "minisuits") {
+		if (!wearables->getArmorAtHitLocation(HIT_HEAD).isEmpty() && !wearables->getArmorAtHitLocation(HIT_LLEG).isEmpty())
+			armor = wearables->getArmorAtHitLocation(HIT_BODY);
+	}
 
 	if (armor.isEmpty())
 		return nullptr;

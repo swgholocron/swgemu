@@ -1984,8 +1984,10 @@ void PlayerObjectImplementation::notifyOnline() {
 	}
 
 	// Grey Jedi who learned their first skill before the starter kit existed get it on login.
+	// Abilities moved between Grey Jedi boxes in the skills table reach existing Grey Jedi on login.
 	if (GreyJedi::hasGreyJediSkill(playerCreature)) {
 		GreyJedi::giveStarterKit(playerCreature, asPlayerObject());
+		GreyJedi::syncAbilities(playerCreature, asPlayerObject());
 	}
 
 	// Force Run drains Force through a task that does not survive a logout or restart, so it ends on login.

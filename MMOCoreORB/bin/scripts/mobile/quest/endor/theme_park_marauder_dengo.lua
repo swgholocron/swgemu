@@ -28,8 +28,7 @@ theme_park_marauder_dengo = Creature:new {
 	diet = HERBIVORE,
 
 	templates = {"object/mobile/dressed_scarab_pirate_general_human_male_01.iff"},
-	lootGroups =
-	{
+	lootGroups = {
 		{
 			groups = {
 				{group = "theme_park_loot_marauder_commlink", chance = 10000000}

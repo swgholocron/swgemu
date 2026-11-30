@@ -35,8 +35,7 @@ theme_park_rebel_pirate_holocron = Creature:new {
 		"object/mobile/dressed_marooned_pirate_rod_m.iff",
 		"object/mobile/dressed_marooned_pirate_tran_m.iff"
 		},
-	lootGroups =
-	{
+	lootGroups = {
 		{
 			groups = {
 				{group = "theme_park_loot_rebel_pirate_holocron", chance = 10000000}

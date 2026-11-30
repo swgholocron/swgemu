@@ -34,16 +34,51 @@ death_watch_s_battle_droid_alt = Creature:new {
 	lootGroups = {
 		{
 			groups = {
-				{group = "armor_attachments", chance = 10000000},
+				{group = "wearables_uncommon", chance = 10000000}
 			},
-			lootChance = 1000000
+			lootChance = 5000000
 		},
 		{
 			groups = {
-				{group = "death_watch_bunker_commoners", chance = 6000000},   -- 25% * 60% = 15%
-				{group = "stap_speeder", chance = 4000000}     -- 25% * 40% = 10%
+				{group = "wearables_common", chance = 10000000}
 			},
-			lootChance = 2500000    -- 25% chance of this group
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "jetpack_base", chance = 10000000}
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "death_watch_bunker_commoners", chance = 10000000}
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "carbines", chance = 10000000}
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "pistols", chance = 10000000}
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "junk", chance = 10000000}
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "rifles", chance = 10000000}
+			},
+			lootChance = 5000000
 		}
 	},
 	conversationTemplate = "",

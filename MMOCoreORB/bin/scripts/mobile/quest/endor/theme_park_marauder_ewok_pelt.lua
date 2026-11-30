@@ -27,8 +27,7 @@ theme_park_marauder_ewok_pelt = Creature:new {
 	diet = HERBIVORE,
 
 	templates = {"object/mobile/dressed_ewok_f_03.iff"},
-	lootGroups =
-	{
+	lootGroups = {
 		{
 			groups = {
 				{group = "theme_park_loot_marauder_ewok_pelt", chance = 10000000}

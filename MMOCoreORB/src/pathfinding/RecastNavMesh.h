@@ -70,6 +70,9 @@ public:
 
 	void copyMeshTo(dtNavMesh* mesh);
 
+	// Links (in any tile) to polygons that don't exist or link chains that run off the tile; 0 for a sound mesh.
+	static int countInvalidLinks(const dtNavMesh* mesh);
+
 	void saveToFile();
 };
 #endif /* RECASTNAVMESH_H_ */

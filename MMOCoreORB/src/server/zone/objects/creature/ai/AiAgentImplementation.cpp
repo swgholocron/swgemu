@@ -29,6 +29,7 @@
 #include "server/zone/managers/reaction/ReactionManager.h"
 #include "server/zone/objects/cell/CellObject.h"
 #include "server/zone/objects/creature/ai/AiAgent.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 #include "server/zone/objects/creature/ai/Creature.h"
 #include "server/zone/objects/creature/conversation/ConversationObserver.h"
 #include "server/zone/objects/creature/commands/CombatQueueCommand.h"
@@ -1656,6 +1657,22 @@ SceneObject* AiAgentImplementation::getTargetFromTargetsDefenders() {
 	return newTarget;
 }
 
+// An Artisan kneeling to sample resources, and not in combat, is not seen by creatures and NPCs at all: they don't notice
+// them, target them or chase them, until the Artisan stands up (or the sample run ends) and is fair game again.
+static bool isSamplingArtisan(CreatureObject* creature) {
+	if (creature == nullptr || !creature->isPlayerCreature())
+		return false;
+
+	// A player who already has aggro gets no protection until the combat has cleared (sampling is refused while in combat).
+	if (creature->isInCombat())
+		return false;
+
+	if (creature->getPosture() != CreaturePosture::CROUCHED || creature->getPendingTask("sample") == nullptr)
+		return false;
+
+	return CraftersGuild::hasSkill(creature, "crafting_artisan_novice");
+}
+
 bool AiAgentImplementation::validateTarget() {
 	ManagedReference<SceneObject*> followCopy = getFollowObject().get();
 
@@ -1680,6 +1697,13 @@ bool AiAgentImplementation::validateTarget(SceneObject* target) {
 			// info("validateTarget - target is null or invisible", true);
 			return false;
 		}
+
+		if (isSamplingArtisan(targetCreO))
+			return false;
+
+		// Never keep a vehicle as the target; the player on it is the target.
+		if (targetCreO->isVehicleObject())
+			return false;
 
 		if (targetCreO->isIncapacitated() || !targetCreO->isAttackableBy(asAiAgent())) {
 			// info("validateTarget - target is incapacitated or failed isAttackable check", true);
@@ -3732,6 +3756,7 @@ bool AiAgentImplementation::isWaiting() {
 	return true;
 }
 
+
 bool AiAgentImplementation::isCamouflaged(CreatureObject* creature) {
 	if (creature == nullptr)
 		return false;
@@ -3746,6 +3771,9 @@ bool AiAgentImplementation::isCamouflaged(CreatureObject* creature) {
 
 	if (effectiveTarget == nullptr || !effectiveTarget->isPlayerCreature())
 		return false;
+
+	if (isSamplingArtisan(effectiveTarget))
+		return true;
 
 	uint32 concealCRC = STRING_HASHCODE("skill_buff_mask_scent");
 
@@ -4221,8 +4249,16 @@ bool AiAgentImplementation::isAggressive(TangibleObject* target) {
 	if (targetCreo == nullptr)
 		return false;
 
+	// Aggressive creatures and NPCs go for the player, not their vehicle, so speeders are no longer shot to pieces. Other
+	// players can still attack a vehicle (PvP), that is decided in isAttackableBy, not here.
+	if (targetCreo->isVehicleObject())
+		return false;
+
 	bool targetIsPlayer = targetCreo->isPlayerCreature();
 	bool targetIsAgent = targetCreo->isAiAgent();
+
+	if (targetIsPlayer && isSamplingArtisan(targetCreo))
+		return false;
 
 	if (targetIsAgent && targetCreo->isPet() && !targetCreo->asAiAgent()->isMindTricked()) {
 		ManagedReference<PetControlDevice*> pcd = targetCreo->getControlDevice().get().castTo<PetControlDevice*>();

@@ -59,6 +59,16 @@ public:
 			int mod = skills->get("jedi_force_power_max");
 			alm->insertAttribute("jedi_robe_power", "+" + String::valueOf(mod));
 		}
+
+		// Any other robe mod (e.g. jedi_toughness on the Grey Jedi robe) is listed like it is on other clothing.
+		for (int i = 0; i < skills->size(); ++i) {
+			const String& key = skills->elementAt(i).getKey();
+
+			if (key == "jedi_force_power_regen" || key == "jedi_force_power_max")
+				continue;
+
+			alm->insertAttribute("cat_skill_mod_bonus.@stat_n:" + key, skills->elementAt(i).getValue());
+		}
 	}
 };
 

@@ -17,6 +17,8 @@ cd "$ROOT"
 # Standing rule: Force Sensitive skills cost 0 skill points. Refuse to deploy an archive that says otherwise.
 for f in TRE/pending/holocron_server.tre TRE/pending/holocron_client.tre TRE/pending/holocron3.tre; do
   [ -f "$f" ] && { python3 tools/lock_fs_skill_points.py verify "$f" || { echo "Not deploying: $f gives Force Sensitive skills a point cost."; exit 1; }; }
+  # The Grey Jedi boxes must keep the reworked layout (no duplicate abilities); a stock or older skills table undoes it.
+  [ -f "$f" ] && { python3 tools/grey_jedi_layout.py verify "$f" || { echo "Not deploying: $f has the old Grey Jedi skill box layout (see tools/grey_jedi_layout.py)."; exit 1; }; }
 done
 # Every species/profession starting layout must sit inside its stat migration limits, or players get stuck in the
 # stat migration window. Checks the tables as they will be after this deploy.

@@ -7,7 +7,6 @@ nightsister_tier_1 = {
 	lootItems = {
 		{groupTemplate = "armor_attachments", weight = 100000},
 		{groupTemplate = "clothing_attachments", weight = 100000},
-		{groupTemplate = "weapon_attachments", weight = 100000},
 		{groupTemplate = "color_crystals", weight = 200000},
 		{groupTemplate = "junk", weight = 2400000},
 		{groupTemplate = "loot_kit_parts", weight = 1000000},
@@ -17,9 +16,6 @@ nightsister_tier_1 = {
 		{groupTemplate = "ranged_weapons", weight = 1400000},
 		{groupTemplate = "tailor_components", weight = 300000},
 		{groupTemplate = "wearables_common", weight = 700000},
-		{groupTemplate = "resource_creature", weight = 750000},
-		{groupTemplate = "resource_water", weight = 250000},
-		{groupTemplate = "crafting_component", weight = 250000},
 	}
 }
 

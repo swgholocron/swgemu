@@ -7,7 +7,6 @@ mtn_clan_tier_3 = {
 	lootItems = {
 		{groupTemplate = "armor_attachments", weight = 300000},
 		{groupTemplate = "clothing_attachments", weight = 300000},
-		{groupTemplate = "weapon_attachments", weight = 300000},
 		{groupTemplate = "color_crystals", weight = 500000},
 		{groupTemplate = "junk", weight = 1400000},
 		{groupTemplate = "melee_weapons", weight = 2500000},
@@ -15,10 +14,6 @@ mtn_clan_tier_3 = {
 		{groupTemplate = "ranged_weapons", weight = 2500000},
 		{groupTemplate = "tailor_components", weight = 400000},
 		{groupTemplate = "wearables_uncommon", weight = 400000},
-		{groupTemplate = "resource_creature", weight = 450000},
-		{groupTemplate = "resource_water", weight = 150000},
-		{groupTemplate = "crafting_component", weight = 175000},
-		{groupTemplate = "crafting_component_advanced", weight = 175000},
 	}
 }
 

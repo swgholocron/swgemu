@@ -67,7 +67,7 @@
 
 --Armor Protection
 --Values: "normal", "minisuits"
---feature("armorProtection", "minisuits")
+feature("armorProtection", "minisuits")
 
 --GCW System
 --Values: "specialForces", "TEF"

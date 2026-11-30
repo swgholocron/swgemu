@@ -32,9 +32,28 @@ singing_mountain_clan_slave = Creature:new {
 	lootGroups = {
 		{
 			groups = {
-				{group = "mtn_clan_tier_1", chance = 10000000}
-			}
-		}
+				{group = "junk", chance = 10000000},
+			},
+			lootChance = 4000000
+		},
+		{
+			groups = {
+				{group = "wearables_common", chance = 10000000},
+			},
+			lootChance = 2000000
+		},
+		{
+			groups = {
+				{group = "loot_kit_parts", chance = 10000000},
+			},
+			lootChance = 2500000
+		},
+		{
+			groups = {
+				{group = "tailor_components", chance = 10000000},
+			},
+			lootChance = 1500000
+		},
 	},
 
 	-- Primary and secondary weapon should be different types (rifle/carbine, carbine/pistol, rifle/unarmed, etc)

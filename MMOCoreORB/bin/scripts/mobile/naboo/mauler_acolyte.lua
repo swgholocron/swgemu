@@ -32,8 +32,39 @@ mauler_acolyte = Creature:new {
 	lootGroups = {
 		{
 			groups = {
-				{group = "mauler_tier_1", chance = 10000000}
-			}
+				{group = "g_named_crystals", chance = 10000000},
+			},
+			lootChance = 8000000
+		},
+		{
+			groups = {
+				{group = "power_crystals", chance = 10000000},
+			},
+			lootChance = 8000000
+		},
+		{
+			groups = {
+				{group = "mauler_common", chance = 10000000},
+			},
+			lootChance = 10000000
+		},
+		{
+			groups = {
+				{group = "tierone", chance = 1500000},
+				{group = "tiertwo", chance = 3500000},
+				{group = "tierthree", chance = 2500000},
+				{group = "tierdiamond", chance = 2500000},
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "tierone", chance = 1500000},
+				{group = "tiertwo", chance = 3500000},
+				{group = "tierthree", chance = 2500000},
+				{group = "tierdiamond", chance = 2500000},
+			},
+			lootChance = 10000000
 		}
 	},
 

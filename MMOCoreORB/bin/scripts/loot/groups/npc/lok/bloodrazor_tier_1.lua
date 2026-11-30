@@ -8,7 +8,6 @@ bloodrazor_tier_1 = {
 		{groupTemplate = "armor_attachments", weight = 300000},
 		{groupTemplate = "bloodrazor_common", weight = 1800000},
 		{groupTemplate = "clothing_attachments", weight = 300000},
-		{groupTemplate = "weapon_attachments", weight = 300000},
 		{groupTemplate = "color_crystals", weight = 400000},
 		{groupTemplate = "junk", weight = 3050000},
 		{groupTemplate = "melee_polearm", weight = 500000},
@@ -16,11 +15,6 @@ bloodrazor_tier_1 = {
 		{groupTemplate = "pistols", weight = 500000},
 		{groupTemplate = "power_crystals", weight = 300000},
 		{groupTemplate = "tailor_components", weight = 800000},
-		{groupTemplate = "resource_gemstone", weight = 250000},
-		{groupTemplate = "resource_metal", weight = 250000},
-		{groupTemplate = "resource_ore", weight = 250000},
-		{groupTemplate = "resource_water", weight = 250000},
-		{groupTemplate = "crafting_component", weight = 250000},
 	}
 }
 

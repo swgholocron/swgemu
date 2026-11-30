@@ -8,17 +8,10 @@ rebel_tier_2 = {
 		{groupTemplate = "armor_all", weight = 1100000},
 		{groupTemplate = "armor_attachments", weight = 100000},
 		{groupTemplate = "clothing_attachments", weight = 100000},
-		{groupTemplate = "weapon_attachments", weight = 100000},
 		{groupTemplate = "color_crystals", weight = 100000},
 		{groupTemplate = "junk", weight = 5600000},
 		{groupTemplate = "weapons_all", weight = 1000000},
 		{groupTemplate = "wearables_all", weight = 800000},
-		{groupTemplate = "resource_gemstone", weight = 200000},
-		{groupTemplate = "resource_metal", weight = 200000},
-		{groupTemplate = "resource_ore", weight = 200000},
-		{groupTemplate = "resource_water", weight = 200000},
-		{groupTemplate = "crafting_component", weight = 225000},
-		{groupTemplate = "crafting_component_advanced", weight = 75000},
 	}
 }
 

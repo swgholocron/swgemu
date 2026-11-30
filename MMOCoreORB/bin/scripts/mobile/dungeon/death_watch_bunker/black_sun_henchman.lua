@@ -33,44 +33,52 @@ black_sun_henchman = Creature:new {
 	lootGroups = {
 		{
 			groups = {
-				{group = "pistols", chance = 3300000},
-				{group = "rifles", chance = 3400000},
-				{group = "carbines", chance = 3300000},
+				{group = "wearables_uncommon", chance = 10000000}
 			},
-			lootChance = 7500000,
+			lootChance = 5000000
 		},
 		{
 			groups = {
-				{group = "junk", chance = 3400000},
-				{group = "wearables_common", chance = 3300000},
-				{group = "wearables_uncommon", chance = 3300000},
+				{group = "wearables_common", chance = 10000000}
 			},
-			lootChance = 7500000,
+			lootChance = 5000000
 		},
 		{
 			groups = {
-				{group = "jetpack_base", chance = 10000000},
+				{group = "jetpack_base", chance = 10000000}
 			},
-			lootChance = 1000000
+			lootChance = 5000000
 		},
 		{
 			groups = {
-				{group = "bounty_hunter_armor", chance = 10000000},
+				{group = "death_watch_bunker_commoners", chance = 10000000}
 			},
-			lootChance = 1500000
+			lootChance = 5000000
 		},
 		{
 			groups = {
-				{group = "bounty_hunter_armor", chance = 10000000},
+				{group = "carbines", chance = 10000000}
 			},
-			lootChance = 1500000
+			lootChance = 5000000
 		},
 		{
 			groups = {
-				{group = "bounty_hunter_armor", chance = 10000000},
+				{group = "pistols", chance = 10000000}
 			},
-			lootChance = 1500000
+			lootChance = 5000000
 		},
+		{
+			groups = {
+				{group = "junk", chance = 10000000}
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "rifles", chance = 10000000}
+			},
+			lootChance = 5000000
+		}
 	},
 
 	-- Primary and secondary weapon should be different types (rifle/carbine, carbine/pistol, rifle/unarmed, etc)

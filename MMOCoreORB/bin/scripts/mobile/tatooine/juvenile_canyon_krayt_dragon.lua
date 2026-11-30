@@ -40,6 +40,12 @@ juvenile_canyon_krayt_dragon = Creature:new {
 				{group = "weapons_all", chance = 1750000},
 			},
 			lootChance = 5500000
+		},
+		{
+			groups = {
+				{group = "krayt_crystal_pack", chance = 10000000}
+			},
+			lootChance = 300000
 		}
 	},
 

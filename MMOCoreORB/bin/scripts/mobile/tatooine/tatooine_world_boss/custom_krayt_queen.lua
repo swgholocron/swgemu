@@ -77,8 +77,14 @@
 				{group = "g_jedi_robes", chance = 10000000}
 			},
 			lootChance = 1000000
+		},
+		{
+			groups = {
+				{group = "krayt_crystal_pack", chance = 10000000}
+			},
+			lootChance = 1000000
 		}
- 
+
     },
     weapons = {},
     conversationTemplate = "",

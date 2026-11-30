@@ -29,8 +29,7 @@ theme_park_rebel_disgruntled_citizen = Creature:new {
 	templates = {"object/mobile/dressed_bountyhunter_trainer_01.iff",
 			"object/mobile/dressed_bountyhunter_trainer_02.iff",
 			"object/mobile/dressed_bountyhunter_trainer_03.iff"},
-	lootGroups = 
-	{
+	lootGroups = {
 		{
 			groups = {
 				{group = "theme_park_loot_information", chance = 10000000}

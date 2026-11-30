@@ -7,7 +7,6 @@ lok_mercenaries_tier_1 = {
 	lootItems = {
 		{groupTemplate = "armor_attachments", weight = 200000},
 		{groupTemplate = "clothing_attachments", weight = 200000},
-		{groupTemplate = "weapon_attachments", weight = 200000},
 		{groupTemplate = "color_crystals", weight = 200000},
 		{groupTemplate = "junk", weight = 2800000},
 		{groupTemplate = "loot_kit_parts", weight = 1200000},
@@ -18,11 +17,6 @@ lok_mercenaries_tier_1 = {
 		{groupTemplate = "ranged_weapons", weight = 1500000},
 		{groupTemplate = "tailor_components", weight = 500000},
 		{groupTemplate = "wearables_common", weight = 600000},
-		{groupTemplate = "resource_chemical", weight = 250000},
-		{groupTemplate = "resource_gemstone", weight = 250000},
-		{groupTemplate = "resource_metal", weight = 250000},
-		{groupTemplate = "resource_water", weight = 250000},
-		{groupTemplate = "crafting_component", weight = 250000},
 	}
 }
 

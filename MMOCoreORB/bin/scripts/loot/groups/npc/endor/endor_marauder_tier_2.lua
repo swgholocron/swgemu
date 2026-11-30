@@ -9,7 +9,6 @@ endor_marauder_tier_2 = {
 		{groupTemplate = "bone_armor", weight = 800000},
 		{groupTemplate = "chitin_armor", weight = 800000},
 		{groupTemplate = "clothing_attachments", weight = 500000},
-		{groupTemplate = "weapon_attachments", weight = 500000},
 		{groupTemplate = "color_crystals", weight = 600000},
 		{groupTemplate = "loot_kit_parts", weight = 800000},
 		{groupTemplate = "mabari_armor", weight = 700000},
@@ -17,12 +16,6 @@ endor_marauder_tier_2 = {
 		{groupTemplate = "ranged_weapons", weight = 1500000},
 		{groupTemplate = "tantel_armor", weight = 700000},
 		{groupTemplate = "ubese_armor", weight = 700000},
-		{groupTemplate = "resource_gemstone", weight = 200000},
-		{groupTemplate = "resource_metal", weight = 200000},
-		{groupTemplate = "resource_ore", weight = 200000},
-		{groupTemplate = "resource_water", weight = 200000},
-		{groupTemplate = "crafting_component", weight = 225000},
-		{groupTemplate = "crafting_component_advanced", weight = 75000},
 	}
 }
 

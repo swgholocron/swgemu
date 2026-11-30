@@ -8,7 +8,6 @@ mercenary_tier_1 = {
 		{groupTemplate = "armor_all", weight = 600000},
 		{groupTemplate = "armor_attachments", weight = 100000},
 		{groupTemplate = "clothing_attachments", weight = 100000},
-		{groupTemplate = "weapon_attachments", weight = 100000},
 		{groupTemplate = "color_crystals", weight = 100000},
 		{groupTemplate = "grenades_looted", weight = 600000},
 		{groupTemplate = "junk", weight = 2150000},
@@ -17,11 +16,6 @@ mercenary_tier_1 = {
 		{groupTemplate = "ranged_weapons", weight = 1900000},
 		{groupTemplate = "tailor_components", weight = 600000},
 		{groupTemplate = "wearables_common", weight = 1200000},
-		{groupTemplate = "resource_gemstone", weight = 250000},
-		{groupTemplate = "resource_metal", weight = 250000},
-		{groupTemplate = "resource_ore", weight = 250000},
-		{groupTemplate = "resource_water", weight = 250000},
-		{groupTemplate = "crafting_component", weight = 250000},
 	}
 }
 

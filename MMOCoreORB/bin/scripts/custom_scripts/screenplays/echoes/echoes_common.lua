@@ -502,7 +502,16 @@ function Echoes:sendForceStatus(pPlayer)
 	local player = CreatureObject(pPlayer)
 	local msg
 
-	if (self:hasState(pPlayer, self.COMPLETE) or (self:isGlowing(pPlayer) and not self:hasState(pPlayer, self.STARTED))) then
+	-- An alt inherits glowing from another character on the account a few seconds after login
+	-- (village_account_access.lua); read the account flags too so /check is right before that lands.
+	local glowing = self:isGlowing(pPlayer) or self:hasAccountCompletion(pPlayer)
+
+	if (not glowing and VillageAccountAccess ~= nil) then
+		local key = VillageAccountAccess:getGlowingKey(pPlayer)
+		glowing = key ~= nil and getQuestStatus(key) == "1"
+	end
+
+	if (self:hasState(pPlayer, self.COMPLETE) or (glowing and not self:hasState(pPlayer, self.STARTED))) then
 		msg = "The Force flows through you. You are no longer only listening; it is listening back."
 	elseif (self:hasState(pPlayer, self.STARTED) and self:hasAllShards(pPlayer)) then
 		local passed = self:getTrialsPassed(pPlayer)

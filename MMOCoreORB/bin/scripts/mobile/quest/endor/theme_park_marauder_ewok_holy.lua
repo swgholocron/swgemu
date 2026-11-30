@@ -28,8 +28,7 @@ theme_park_marauder_ewok_holy = Creature:new {
 	diet = HERBIVORE,
 
 	templates = {"object/mobile/dressed_ewok_m_07.iff"},
-	lootGroups =
-	{
+	lootGroups = {
 		{
 			groups = {
 				{group = "theme_park_loot_marauder_ewok_staff", chance = 10000000}

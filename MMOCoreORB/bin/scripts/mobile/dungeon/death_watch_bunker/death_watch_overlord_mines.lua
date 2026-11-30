@@ -33,53 +33,57 @@ death_watch_overlord_mines = Creature:new {
 	lootGroups = {
 		{
 			groups = {
-				{group = "death_watch_bunker_overlord_shared", chance =  10000000}
-			},
-			lootChance = 10000000
-		},
-		{
-			groups = {
-				{group = "death_watch_bunker_overlord_shared", chance =  500000},
-				{group = "death_watch_bunker_overlord_quest", chance  = 9500000}
+				{group = "wearables_uncommon", chance = 10000000}
 			},
 			lootChance = 5000000
 		},
 		{
 			groups = {
-				{group = "clothing_attachments", chance = 10000000},
+				{group = "death_watch_bunker_overlord_shared", chance = 10000000}
 			},
-			lootChance = 500000
+			lootChance = 5000000
 		},
 		{
 			groups = {
-				{group = "armor_attachments", chance = 10000000},
+				{group = "wearables_common", chance = 10000000}
 			},
-			lootChance = 2000000
+			lootChance = 5000000
 		},
 		{
 			groups = {
-				{group = "death_watch_bunker_lootbox", chance = 10000000},
+				{group = "jetpack_base", chance = 10000000}
 			},
-			lootChance = 3500000
+			lootChance = 5000000
 		},
 		{
-			groups =
-			{
-				{group = "power_crystals", chance = 10000000},
-			},
-			lootChance = 3000000,
-		},
-		{--- Musty Bunker Group
 			groups = {
-				{group = "musty_house_group", chance =  10000000},    -- 15% * 100% = 15%
+				{group = "death_watch_bunker_commoners", chance = 10000000}
 			},
-			lootChance = 1500000
+			lootChance = 5000000
 		},
-		{--- Mandalorian Armor Segment Group
+		{
 			groups = {
-				{group = "armor_segment_mandalorian", chance =  10000000},    -- 10% * 100% = 10%
+				{group = "carbines", chance = 10000000}
 			},
-			lootChance = 1000000
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "pistols", chance = 10000000}
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "junk", chance = 10000000}
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "rifles", chance = 10000000}
+			},
+			lootChance = 5000000
 		}
 	},
 

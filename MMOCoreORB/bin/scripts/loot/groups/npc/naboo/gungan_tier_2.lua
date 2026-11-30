@@ -7,17 +7,12 @@ gungan_tier_2 = {
 	lootItems = {
 		{groupTemplate = "armor_attachments", weight = 300000},
 		{groupTemplate = "clothing_attachments", weight = 300000},
-		{groupTemplate = "weapon_attachments", weight = 300000},
 		{groupTemplate = "composite_armor", weight = 900000},
 		{groupTemplate = "junk", weight = 1900000},
 		{groupTemplate = "loot_kit_parts", weight = 1400000},
 		{groupTemplate = "melee_two_handed", weight = 800000},
 		{groupTemplate = "tailor_components", weight = 1300000},
 		{groupTemplate = "wearables_common", weight = 1700000},
-		{groupTemplate = "resource_creature", weight = 600000},
-		{groupTemplate = "resource_water", weight = 200000},
-		{groupTemplate = "crafting_component", weight = 225000},
-		{groupTemplate = "crafting_component_advanced", weight = 75000},
 	}
 }
 
