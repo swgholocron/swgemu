@@ -1,0 +1,54 @@
+# SWGEmu Core3 game server, as a systemd *user* service with crash auto-restart.
+# Installed by tools/core3-service/install.sh - edit this copy, then re-run it.
+#
+#   - Crash (segfault, abort, any non-zero exit) -> restarted 15s later, and a
+#     line goes to ~/Projects/swgemu/Logs/core3-crashes.log.
+#   - Clean exit (console "shutdown"/"exit", or systemctl stop) -> stays down.
+#   - Starts at boot with no one logged in (needs `loginctl enable-linger`).
+#   - Stops crash-looping after 5 crashes in 30 minutes (a server that dies on
+#     startup every time needs a human); `systemctl --user reset-failed core3`
+#     then start it again.
+#
+# The console is a named pipe instead of a terminal, so console commands still
+# work: tools/core3-service/core3-console "shutdown 5"
+
+[Unit]
+Description=SWGEmu Core3 game server
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=30min
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Projects/swgemu/MMOCoreORB/bin
+
+# MariaDB is a system service a user unit can't order itself after, so wait
+# for its port (up to 3 minutes) instead of failing at boot.
+ExecStartPre=/bin/bash -c 'for i in $(seq 180); do (exec 3<>/dev/tcp/127.0.0.1/3306) 2>/dev/null && exit 0; sleep 1; done; echo "MariaDB not reachable on 127.0.0.1:3306" >&2; exit 1'
+
+# Console pipe. Opened read-write ("<>") so core3 never sees end-of-file on
+# stdin (with /dev/null it would spin a CPU core in its console reader).
+ExecStartPre=/bin/sh -c 'test -p "%t/core3.console" || { rm -f "%t/core3.console"; mkfifo -m 600 "%t/core3.console"; }'
+ExecStart=/bin/sh -c 'exec ./core3 <>"%t/core3.console"'
+
+ExecStopPost=%h/Projects/swgemu/tools/core3-service/on-exit.sh
+
+StandardOutput=append:%h/Projects/swgemu/Logs/core3.log
+StandardError=inherit
+
+Restart=on-failure
+RestartSec=15
+
+# core3 turns SIGINT/SIGTERM into a clean "exit" with a final save; give that
+# save plenty of time before systemd falls back to SIGKILL.
+KillSignal=SIGINT
+KillMode=mixed
+TimeoutStopSec=15min
+TimeoutStartSec=5min
+
+LimitCORE=infinity
+LimitNOFILE=65536
+
+[Install]
+WantedBy=default.target

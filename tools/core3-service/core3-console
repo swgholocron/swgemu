@@ -1,0 +1,22 @@
+#!/bin/bash
+# Send a console command to core3 running under core3.service, e.g.
+#   core3-console "shutdown 5"
+#   core3-console save
+# Output shows up in ~/Projects/swgemu/Logs/core3.log (this follows it for a few seconds).
+set -euo pipefail
+PIPE="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/core3.console"
+LOG="$HOME/Projects/swgemu/Logs/core3.log"
+
+if [ $# -eq 0 ]; then
+  echo "usage: $0 <console command>" >&2
+  exit 2
+fi
+if ! systemctl --user is-active --quiet core3; then
+  echo "core3.service is not running." >&2
+  exit 1
+fi
+
+timeout 5 tail -n 0 -f "$LOG" &
+sleep 0.3
+echo "$*" >"$PIPE"
+wait || true
