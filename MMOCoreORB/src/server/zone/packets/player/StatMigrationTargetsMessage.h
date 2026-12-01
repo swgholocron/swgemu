@@ -29,7 +29,7 @@ public:
 		insertInt(0xEFAC38C4);  // CRC
 
 		// The pool to spend is the species total (staff holding more keep their current total).
-		int totalLimit = PlayerCreationManager::instance()->getTotalAttributeLimit(creo->getSpeciesName());
+		int totalLimit = PlayerCreationManager::instance()->getTotalAttributeLimit(PlayerCreationManager::instance()->getLimitsRace(creo));
 		int currentTotal = 0;
 
 		for (int i = 0; i < 9; ++i)

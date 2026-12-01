@@ -220,6 +220,12 @@ dtNavMeshQuery* PathFinderManager::getNavQuery() {
 }
 
 bool PathFinderManager::getRecastPath(const Vector3& start, const Vector3& end, NavArea* area, Vector<WorldCoordinates>* path, float& len, bool allowPartial) {
+	ReadLocker rLocker(area);
+
+	return getRecastPathLocked(start, end, area, path, len, allowPartial);
+}
+
+bool PathFinderManager::getRecastPathLocked(const Vector3& start, const Vector3& end, NavArea* area, Vector<WorldCoordinates>* path, float& len, bool allowPartial) {
 	const Vector3 startPosition(start.getX(), start.getZ(), -start.getY());
 	const Vector3 targetPosition(end.getX(), end.getZ(), -end.getY());
 	const float* startPosAsFloat = startPosition.toFloatArray();
@@ -237,8 +243,6 @@ bool PathFinderManager::getRecastPath(const Vector3& start, const Vector3& end, 
 	areaPos.setZ(area->getAreaTerrainHeight());
 
 	dtNavMeshQuery* query = getNavQuery();
-
-	ReadLocker rLocker(area);
 
 	RecastNavMesh* navMesh = area->getNavMesh();
 
@@ -1350,7 +1354,7 @@ bool PathFinderManager::getSpawnPointInArea(const Sphere& area, Zone *zone, Vect
 					}
 				}
 
-				if (checkPath && !getRecastPath(center, point, navArea, nullptr, radius, false)) {
+				if (checkPath && !getRecastPathLocked(center, point, navArea, nullptr, radius, false)) {
 					continue;
 				}
 

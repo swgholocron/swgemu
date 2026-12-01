@@ -22,7 +22,7 @@ public:
 	// migration window that can't be submitted. Returns false (values untouched) if no such layout exists.
 	static bool fitToSpeciesLimits(CreatureObject* creature, int values[9]) {
 		auto creationManager = PlayerCreationManager::instance();
-		String species = creature->getSpeciesName();
+		String species = PlayerCreationManager::instance()->getLimitsRace(creature);
 
 		int fitted[9], mins[9], maxs[9];
 		int total = creationManager->getTotalAttributeLimit(species);

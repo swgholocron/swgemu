@@ -85,6 +85,13 @@ protected:
 	void addTriangleNodeEdges(const Vector3& source, const Vector3& goal, Vector<const Triangle*>* trianglePath, Vector<WorldCoordinates>* path, CellObject* cell);
 
 	dtNavMeshQuery* getNavQuery();
+
+	// Same as getRecastPath(), but assumes the caller already holds a lock (read or write) on area.
+	// pthread_rwlock (which ReadLocker/Locker wrap) is not safe to read-lock recursively from the
+	// same thread: getRecastPath() takes its own ReadLocker, so a caller that is already holding one
+	// on the same NavArea (e.g. getSpawnPointInArea()) must call this instead to avoid a self-deadlock
+	// whenever a navmesh rebuild (NavMeshManager) is concurrently waiting on the write lock.
+	bool getRecastPathLocked(const Vector3& start, const Vector3& end, NavArea* area, Vector<WorldCoordinates>* path, float& len, bool allowPartial);
 private:
 	dtQueryFilter m_filter;
 	dtQueryFilter m_spawnFilter;

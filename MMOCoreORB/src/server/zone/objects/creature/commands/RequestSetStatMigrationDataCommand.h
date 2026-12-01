@@ -15,15 +15,15 @@ public:
 	}
 
 	static uint32 getMaxAttribute(CreatureObject* creature, uint8 attribute) {
-		return PlayerCreationManager::instance()->getMaximumAttributeLimit(creature->getSpeciesName(), attribute);
+		return PlayerCreationManager::instance()->getMaximumAttributeLimit(PlayerCreationManager::instance()->getLimitsRace(creature), attribute);
 	}
 
 	static uint32 getMinAttribute(CreatureObject* creature, uint8 attribute) {
-		return PlayerCreationManager::instance()->getMinimumAttributeLimit(creature->getSpeciesName(), attribute);
+		return PlayerCreationManager::instance()->getMinimumAttributeLimit(PlayerCreationManager::instance()->getLimitsRace(creature), attribute);
 	}
 
 	static uint32 getTotalAttribPoints(CreatureObject* creature) {
-		return PlayerCreationManager::instance()->getTotalAttributeLimit(creature->getSpeciesName());
+		return PlayerCreationManager::instance()->getTotalAttributeLimit(PlayerCreationManager::instance()->getLimitsRace(creature));
 	}
 
 	int doQueueCommand(CreatureObject* creature, const uint64& target, const UnicodeString& arguments) const {

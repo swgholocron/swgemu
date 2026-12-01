@@ -135,6 +135,13 @@ public:
 	int getTotalAttributeLimit(const String& race) const;
 
 	/**
+	 * The name to look a player's attribute limits up by: their own player template (e.g. "togruta_female"), so every
+	 * species gets its own limits row whatever species number its client template reports. Falls back to the species
+	 * name for a template that has no row.
+	 */
+	String getLimitsRace(CreatureObject* creature) const;
+
+	/**
 	 * Adds starting Weapons into the target container
 	 * @param creature the player creature
 	 * @param container the target container

@@ -635,7 +635,7 @@ bool PlayerCreationManager::createCharacter(ClientCreateCharacterCallback* callb
 
 int PlayerCreationManager::getMaximumAttributeLimit(const String& race,
 		int attributeNumber) const {
-	String maleRace = race + "_male";
+	String maleRace = racialCreationData.contains(race) ? race : race + "_male";
 
 	if (attributeNumber < 0 || attributeNumber > 8) {
 		attributeNumber = 0;
@@ -654,7 +654,7 @@ int PlayerCreationManager::getMaximumAttributeLimit(const String& race,
 
 int PlayerCreationManager::getMinimumAttributeLimit(const String& race,
 		int attributeNumber) const {
-	String maleRace = race + "_male";
+	String maleRace = racialCreationData.contains(race) ? race : race + "_male";
 
 	if (attributeNumber < 0 || attributeNumber > 8) {
 		attributeNumber = 0;
@@ -672,7 +672,7 @@ int PlayerCreationManager::getMinimumAttributeLimit(const String& race,
 }
 
 int PlayerCreationManager::getTotalAttributeLimit(const String& race) const {
-	String maleRace = race + "_male";
+	String maleRace = racialCreationData.contains(race) ? race : race + "_male";
 
 	Reference<RacialCreationData*> racialData = racialCreationData.get(
 			maleRace);
@@ -682,6 +682,27 @@ int PlayerCreationManager::getTotalAttributeLimit(const String& race) const {
 	} else {
 		return racialCreationData.get("human_male")->getAttributeTotal();
 	}
+}
+
+String PlayerCreationManager::getLimitsRace(CreatureObject* creature) const {
+	if (creature == nullptr)
+		return "human";
+
+	auto templateObject = creature->getObjectTemplate();
+
+	if (templateObject != nullptr) {
+		String templateString = templateObject->getFullTemplateString();
+		int slash = templateString.lastIndexOf('/');
+		String key = templateString.subString(slash + 1);
+
+		if (key.endsWith(".iff"))
+			key = key.subString(0, key.length() - 4);
+
+		if (racialCreationData.contains(key))
+			return key;
+	}
+
+	return creature->getSpeciesName();
 }
 
 bool PlayerCreationManager::validateCharacterName(const String& characterName) const {
