@@ -12,6 +12,12 @@ nym_tier_1 = {
 		{groupTemplate = "tailor_components", weight = 300000},
 		{groupTemplate = "wearables_uncommon", weight = 1300000},
 		{groupTemplate = "component_enhancement", weight = 250000},
+		{groupTemplate = "resource_gemstone", weight = 875000},
+		{groupTemplate = "resource_metal", weight = 875000},
+		{groupTemplate = "resource_ore", weight = 875000},
+		{groupTemplate = "resource_water", weight = 875000},
+		{groupTemplate = "crafting_component", weight = 875000},
+		{groupTemplate = "crafting_component_advanced", weight = 350000},
 	}
 }
 

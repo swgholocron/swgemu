@@ -9,6 +9,12 @@ kobola_tier_1 = {
 		{groupTemplate = "kobola_common", weight = 2450000},
 		{groupTemplate = "loot_kit_parts", weight = 1300000},
 		{groupTemplate = "tailor_components", weight = 1300000},
+		{groupTemplate = "resource_gemstone", weight = 675000},
+		{groupTemplate = "resource_metal", weight = 675000},
+		{groupTemplate = "resource_ore", weight = 675000},
+		{groupTemplate = "resource_water", weight = 675000},
+		{groupTemplate = "crafting_component", weight = 675000},
+		{groupTemplate = "crafting_component_advanced", weight = 270000},
 	}
 }
 

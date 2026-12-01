@@ -13,6 +13,12 @@ narmle_tier_1 = {
 		{groupTemplate = "ranged_weapons", weight = 3000000},
 		{groupTemplate = "tailor_components", weight = 750000},
 		{groupTemplate = "wearables_all", weight = 1600000},
+		{groupTemplate = "resource_gemstone", weight = 875000},
+		{groupTemplate = "resource_metal", weight = 875000},
+		{groupTemplate = "resource_ore", weight = 875000},
+		{groupTemplate = "resource_water", weight = 875000},
+		{groupTemplate = "crafting_component", weight = 875000},
+		{groupTemplate = "crafting_component_advanced", weight = 350000},
 	}
 }
 

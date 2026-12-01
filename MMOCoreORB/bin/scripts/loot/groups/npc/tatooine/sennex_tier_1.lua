@@ -11,6 +11,12 @@ sennex_tier_1 = {
 		{groupTemplate = "tailor_components", weight = 1200000},
 		{groupTemplate = "wearables_common", weight = 1500000},
 		{groupTemplate = "wearables_uncommon", weight = 300000},
+		{groupTemplate = "resource_gemstone", weight = 875000},
+		{groupTemplate = "resource_metal", weight = 875000},
+		{groupTemplate = "resource_ore", weight = 875000},
+		{groupTemplate = "resource_water", weight = 875000},
+		{groupTemplate = "crafting_component", weight = 875000},
+		{groupTemplate = "crafting_component_advanced", weight = 350000},
 	}
 }
 

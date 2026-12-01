@@ -15,6 +15,12 @@ imperial_marshall_tier_5 = {
 		{groupTemplate = "power_crystals", weight = 850000},
 		{groupTemplate = "weapons_all", weight = 2800000},
 		{groupTemplate = "wearables_all", weight = 400000},
+		{groupTemplate = "resource_gemstone", weight = 905000},
+		{groupTemplate = "resource_metal", weight = 905000},
+		{groupTemplate = "resource_ore", weight = 905000},
+		{groupTemplate = "resource_water", weight = 905000},
+		{groupTemplate = "crafting_component", weight = 905000},
+		{groupTemplate = "crafting_component_advanced", weight = 362000},
 	}
 }
 

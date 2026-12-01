@@ -9,6 +9,12 @@ sif_tier_2 = {
 		{groupTemplate = "melee_weapons", weight = 900000},
 		{groupTemplate = "ranged_weapons", weight = 2700000},
 		{groupTemplate = "wearables_common", weight = 800000},
+		{groupTemplate = "resource_gemstone", weight = 890000},
+		{groupTemplate = "resource_metal", weight = 890000},
+		{groupTemplate = "resource_ore", weight = 890000},
+		{groupTemplate = "resource_water", weight = 890000},
+		{groupTemplate = "crafting_component", weight = 890000},
+		{groupTemplate = "crafting_component_advanced", weight = 356000},
 	}
 }
 

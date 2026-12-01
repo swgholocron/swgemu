@@ -10,6 +10,12 @@ naboo_tier_1 = {
 		{groupTemplate = "melee_knife", weight = 1600000},
 		{groupTemplate = "tailor_components", weight = 1100000},
 		{groupTemplate = "wearables_common", weight = 1800000},
+		{groupTemplate = "resource_gemstone", weight = 900000},
+		{groupTemplate = "resource_metal", weight = 900000},
+		{groupTemplate = "resource_ore", weight = 900000},
+		{groupTemplate = "resource_water", weight = 900000},
+		{groupTemplate = "crafting_component", weight = 900000},
+		{groupTemplate = "crafting_component_advanced", weight = 360000},
 	}
 }
 

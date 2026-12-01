@@ -11,6 +11,12 @@ mauler_tier_2 = {
 		{groupTemplate = "mauler_common", weight = 1800000},
 		{groupTemplate = "tailor_components", weight = 900000},
 		{groupTemplate = "wearables_uncommon", weight = 800000},
+		{groupTemplate = "resource_gemstone", weight = 890000},
+		{groupTemplate = "resource_metal", weight = 890000},
+		{groupTemplate = "resource_ore", weight = 890000},
+		{groupTemplate = "resource_water", weight = 890000},
+		{groupTemplate = "crafting_component", weight = 890000},
+		{groupTemplate = "crafting_component_advanced", weight = 356000},
 	}
 }
 

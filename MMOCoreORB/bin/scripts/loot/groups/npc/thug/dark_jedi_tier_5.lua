@@ -13,6 +13,12 @@ dark_jedi_tier_5 = {
 		{groupTemplate = "melee_weapons", weight = 1200000},
 		{groupTemplate = "power_crystals", weight = 500000},
 		{groupTemplate = "ranged_weapons", weight = 2500000},
+		{groupTemplate = "resource_chemical", weight = 825000},
+		{groupTemplate = "resource_gemstone", weight = 825000},
+		{groupTemplate = "resource_metal", weight = 825000},
+		{groupTemplate = "resource_water", weight = 825000},
+		{groupTemplate = "crafting_component", weight = 825000},
+		{groupTemplate = "crafting_component_advanced", weight = 330000},
 	}
 }
 

@@ -10,6 +10,10 @@ dantari_raiders_tier_1 = {
 		{groupTemplate = "junk", weight = 3200000},
 		{groupTemplate = "loot_kit_parts", weight = 2700000},
 		{groupTemplate = "wearables_common", weight = 1800000},
+		{groupTemplate = "resource_creature", weight = 860000},
+		{groupTemplate = "resource_water", weight = 860000},
+		{groupTemplate = "crafting_component", weight = 860000},
+		{groupTemplate = "crafting_component_advanced", weight = 344000},
 	}
 }
 

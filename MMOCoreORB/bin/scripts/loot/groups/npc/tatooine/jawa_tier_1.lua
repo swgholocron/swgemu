@@ -11,6 +11,12 @@ jawa_tier_1 = {
 		{groupTemplate = "junk", weight = 3300000},
 		{groupTemplate = "loot_kit_parts", weight = 1000000},
 		{groupTemplate = "tailor_components", weight = 600000},
+		{groupTemplate = "resource_gemstone", weight = 675000},
+		{groupTemplate = "resource_metal", weight = 675000},
+		{groupTemplate = "resource_ore", weight = 675000},
+		{groupTemplate = "resource_water", weight = 675000},
+		{groupTemplate = "crafting_component", weight = 675000},
+		{groupTemplate = "crafting_component_advanced", weight = 270000},
 	}
 }
 

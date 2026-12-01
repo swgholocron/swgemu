@@ -13,6 +13,12 @@ force_tier_2 = {
 		{groupTemplate = "power_crystals", weight = 400000},
 		{groupTemplate = "wearables_common", weight = 800000},
 		{groupTemplate = "wearables_uncommon", weight = 800000},
+		{groupTemplate = "resource_chemical", weight = 840000},
+		{groupTemplate = "resource_gemstone", weight = 840000},
+		{groupTemplate = "resource_metal", weight = 840000},
+		{groupTemplate = "resource_water", weight = 840000},
+		{groupTemplate = "crafting_component", weight = 840000},
+		{groupTemplate = "crafting_component_advanced", weight = 336000},
 	}
 }
 

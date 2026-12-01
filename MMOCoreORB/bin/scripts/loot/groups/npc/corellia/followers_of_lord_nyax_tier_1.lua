@@ -8,6 +8,12 @@ followers_of_lord_nyax_tier_1 = {
 		{groupTemplate = "color_crystals", weight = 750000},
 		{groupTemplate = "junk", weight = 5300000},
 		{groupTemplate = "ranged_weapons", weight = 2700000},
+		{groupTemplate = "resource_chemical", weight = 875000},
+		{groupTemplate = "resource_gemstone", weight = 875000},
+		{groupTemplate = "resource_metal", weight = 875000},
+		{groupTemplate = "resource_water", weight = 875000},
+		{groupTemplate = "crafting_component", weight = 875000},
+		{groupTemplate = "crafting_component_advanced", weight = 350000},
 	}
 }
 

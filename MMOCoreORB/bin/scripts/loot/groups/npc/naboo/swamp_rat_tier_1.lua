@@ -9,6 +9,12 @@ swamp_rat_tier_1 = {
 		{groupTemplate = "loot_kit_parts", weight = 450000},
 		{groupTemplate = "melee_weapons", weight = 800000},
 		{groupTemplate = "ranged_weapons", weight = 2600000},
+		{groupTemplate = "resource_gemstone", weight = 875000},
+		{groupTemplate = "resource_metal", weight = 875000},
+		{groupTemplate = "resource_ore", weight = 875000},
+		{groupTemplate = "resource_water", weight = 875000},
+		{groupTemplate = "crafting_component", weight = 875000},
+		{groupTemplate = "crafting_component_advanced", weight = 350000},
 	}
 }
 

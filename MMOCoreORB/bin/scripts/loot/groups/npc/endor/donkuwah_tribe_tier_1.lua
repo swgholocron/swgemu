@@ -7,6 +7,10 @@ donkuwah_tribe_tier_1 = {
 	lootItems = {
 		{groupTemplate = "donkuwah_common", weight = 8100000},
 		{groupTemplate = "wearables_uncommon", weight = 900000},
+		{groupTemplate = "resource_creature", weight = 900000},
+		{groupTemplate = "resource_water", weight = 900000},
+		{groupTemplate = "crafting_component", weight = 900000},
+		{groupTemplate = "crafting_component_advanced", weight = 360000},
 	}
 }
 

@@ -14,6 +14,10 @@ nightsister_tier_3 = {
 		{groupTemplate = "ranged_weapons", weight = 2600000},
 		{groupTemplate = "tailor_components", weight = 400000},
 		{groupTemplate = "wearables_common", weight = 400000},
+		{groupTemplate = "resource_creature", weight = 885000},
+		{groupTemplate = "resource_water", weight = 885000},
+		{groupTemplate = "crafting_component", weight = 885000},
+		{groupTemplate = "crafting_component_advanced", weight = 354000},
 	}
 }
 

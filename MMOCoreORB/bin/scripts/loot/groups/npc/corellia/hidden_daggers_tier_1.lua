@@ -10,6 +10,12 @@ hidden_daggers_tier_1 = {
 		{groupTemplate = "loot_kit_parts", weight = 1200000},
 		{groupTemplate = "tailor_components", weight = 600000},
 		{groupTemplate = "wearables_all", weight = 600000},
+		{groupTemplate = "resource_gemstone", weight = 700000},
+		{groupTemplate = "resource_metal", weight = 700000},
+		{groupTemplate = "resource_ore", weight = 700000},
+		{groupTemplate = "resource_water", weight = 700000},
+		{groupTemplate = "crafting_component", weight = 700000},
+		{groupTemplate = "crafting_component_advanced", weight = 280000},
 	}
 }
 

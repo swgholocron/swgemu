@@ -15,6 +15,12 @@ bloodrazor_tier_1 = {
 		{groupTemplate = "pistols", weight = 500000},
 		{groupTemplate = "power_crystals", weight = 300000},
 		{groupTemplate = "tailor_components", weight = 800000},
+		{groupTemplate = "resource_gemstone", weight = 845000},
+		{groupTemplate = "resource_metal", weight = 845000},
+		{groupTemplate = "resource_ore", weight = 845000},
+		{groupTemplate = "resource_water", weight = 845000},
+		{groupTemplate = "crafting_component", weight = 845000},
+		{groupTemplate = "crafting_component_advanced", weight = 338000},
 	}
 }
 

@@ -10,6 +10,12 @@ cor_swoop_tier_1 = {
 		{groupTemplate = "printer_parts", weight = 700000},
 		{groupTemplate = "swooper_common", weight = 1400000},
 		{groupTemplate = "tailor_components", weight = 1000000},
+		{groupTemplate = "resource_gemstone", weight = 700000},
+		{groupTemplate = "resource_metal", weight = 700000},
+		{groupTemplate = "resource_ore", weight = 700000},
+		{groupTemplate = "resource_water", weight = 700000},
+		{groupTemplate = "crafting_component", weight = 700000},
+		{groupTemplate = "crafting_component_advanced", weight = 280000},
 	}
 }
 

@@ -11,6 +11,12 @@ aakuans_tier_1 = {
 		{groupTemplate = "data_storage_unit_parts", weight = 1000000},
 		{groupTemplate = "junk", weight = 2250000},
 		{groupTemplate = "wearables_all", weight = 600000},
+		{groupTemplate = "resource_gemstone", weight = 630000},
+		{groupTemplate = "resource_metal", weight = 630000},
+		{groupTemplate = "resource_ore", weight = 630000},
+		{groupTemplate = "resource_water", weight = 630000},
+		{groupTemplate = "crafting_component", weight = 630000},
+		{groupTemplate = "crafting_component_advanced", weight = 252000},
 	}
 }
 

@@ -14,6 +14,12 @@ imperial_tier_1 = {
 		{groupTemplate = "tailor_components", weight = 700000},
 		{groupTemplate = "weapons_all", weight = 2700000},
 		{groupTemplate = "wearables_all", weight = 900000},
+		{groupTemplate = "resource_gemstone", weight = 865000},
+		{groupTemplate = "resource_metal", weight = 865000},
+		{groupTemplate = "resource_ore", weight = 865000},
+		{groupTemplate = "resource_water", weight = 865000},
+		{groupTemplate = "crafting_component", weight = 865000},
+		{groupTemplate = "crafting_component_advanced", weight = 346000},
 	}
 }
 

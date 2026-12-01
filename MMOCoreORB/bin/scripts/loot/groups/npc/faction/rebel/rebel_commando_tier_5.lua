@@ -14,6 +14,12 @@ rebel_commando_tier_5 = {
 		{groupTemplate = "junk", weight = 5750000},
 		{groupTemplate = "weapons_all", weight = 900000},
 		{groupTemplate = "wearables_all", weight = 900000},
+		{groupTemplate = "resource_gemstone", weight = 925000},
+		{groupTemplate = "resource_metal", weight = 925000},
+		{groupTemplate = "resource_ore", weight = 925000},
+		{groupTemplate = "resource_water", weight = 925000},
+		{groupTemplate = "crafting_component", weight = 925000},
+		{groupTemplate = "crafting_component_advanced", weight = 370000},
 	}
 }
 

@@ -11,6 +11,10 @@ kunga_tribe_tier_3 = {
 		{groupTemplate = "loot_kit_parts", weight = 2400000},
 		{groupTemplate = "power_crystals", weight = 300000},
 		{groupTemplate = "wearables_all", weight = 2700000},
+		{groupTemplate = "resource_creature", weight = 900000},
+		{groupTemplate = "resource_water", weight = 900000},
+		{groupTemplate = "crafting_component", weight = 900000},
+		{groupTemplate = "crafting_component_advanced", weight = 360000},
 	}
 }
 

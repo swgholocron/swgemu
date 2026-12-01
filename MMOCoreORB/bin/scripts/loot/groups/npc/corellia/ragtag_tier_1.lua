@@ -10,6 +10,12 @@ ragtag_tier_1 = {
 		{groupTemplate = "power_crystals", weight = 300000},
 		{groupTemplate = "tailor_components", weight = 700000},
 		{groupTemplate = "wearables_common", weight = 2100000},
+		{groupTemplate = "resource_gemstone", weight = 700000},
+		{groupTemplate = "resource_metal", weight = 700000},
+		{groupTemplate = "resource_ore", weight = 700000},
+		{groupTemplate = "resource_water", weight = 700000},
+		{groupTemplate = "crafting_component", weight = 700000},
+		{groupTemplate = "crafting_component_advanced", weight = 280000},
 	}
 }
 

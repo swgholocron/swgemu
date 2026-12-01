@@ -16,6 +16,12 @@ bloodrazor_tier_2 = {
 		{groupTemplate = "power_crystals", weight = 200000},
 		{groupTemplate = "tailor_components", weight = 800000},
 		{groupTemplate = "wearables_all", weight = 800000},
+		{groupTemplate = "resource_gemstone", weight = 870000},
+		{groupTemplate = "resource_metal", weight = 870000},
+		{groupTemplate = "resource_ore", weight = 870000},
+		{groupTemplate = "resource_water", weight = 870000},
+		{groupTemplate = "crafting_component", weight = 870000},
+		{groupTemplate = "crafting_component_advanced", weight = 348000},
 	}
 }
 

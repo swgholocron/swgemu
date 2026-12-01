@@ -16,6 +16,12 @@ imperial_marshall_tier_3 = {
 		{groupTemplate = "weapons_all", weight = 3400000},
 		{groupTemplate = "wearables_all", weight = 400000},
 		{groupTemplate = "wearables_rare", weight = 300000},
+		{groupTemplate = "resource_gemstone", weight = 885000},
+		{groupTemplate = "resource_metal", weight = 885000},
+		{groupTemplate = "resource_ore", weight = 885000},
+		{groupTemplate = "resource_water", weight = 885000},
+		{groupTemplate = "crafting_component", weight = 885000},
+		{groupTemplate = "crafting_component_advanced", weight = 354000},
 	}
 }
 

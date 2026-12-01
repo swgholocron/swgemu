@@ -15,6 +15,12 @@ kun_tier_3 = {
 		{groupTemplate = "power_crystals", weight = 400000},
 		{groupTemplate = "wearables_common", weight = 500000},
 		{groupTemplate = "wearables_uncommon", weight = 500000},
+		{groupTemplate = "resource_chemical", weight = 805000},
+		{groupTemplate = "resource_gemstone", weight = 805000},
+		{groupTemplate = "resource_metal", weight = 805000},
+		{groupTemplate = "resource_water", weight = 805000},
+		{groupTemplate = "crafting_component", weight = 805000},
+		{groupTemplate = "crafting_component_advanced", weight = 322000},
 	}
 }
 

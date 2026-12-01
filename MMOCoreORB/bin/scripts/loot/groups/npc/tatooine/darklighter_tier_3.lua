@@ -10,6 +10,12 @@ darklighter_tier_3 = {
 		{groupTemplate = "pistols", weight = 1800000},
 		{groupTemplate = "tailor_components", weight = 1800000},
 		{groupTemplate = "wearables_common", weight = 1800000},
+		{groupTemplate = "resource_gemstone", weight = 905000},
+		{groupTemplate = "resource_metal", weight = 905000},
+		{groupTemplate = "resource_ore", weight = 905000},
+		{groupTemplate = "resource_water", weight = 905000},
+		{groupTemplate = "crafting_component", weight = 905000},
+		{groupTemplate = "crafting_component_advanced", weight = 362000},
 	}
 }
 

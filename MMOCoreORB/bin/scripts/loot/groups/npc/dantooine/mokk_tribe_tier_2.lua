@@ -12,6 +12,10 @@ mokk_tribe_tier_2 = {
 		{groupTemplate = "loot_kit_parts", weight = 2500000},
 		{groupTemplate = "wearables_common", weight = 800000},
 		{groupTemplate = "wearables_uncommon", weight = 800000},
+		{groupTemplate = "resource_creature", weight = 880000},
+		{groupTemplate = "resource_water", weight = 880000},
+		{groupTemplate = "crafting_component", weight = 880000},
+		{groupTemplate = "crafting_component_advanced", weight = 352000},
 	}
 }
 

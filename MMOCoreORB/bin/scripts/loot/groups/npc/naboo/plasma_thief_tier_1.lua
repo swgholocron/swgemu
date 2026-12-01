@@ -9,6 +9,12 @@ plasma_thief_tier_1 = {
 		{groupTemplate = "loot_kit_parts", weight = 1400000},
 		{groupTemplate = "plasma_thief_common", weight = 700000},
 		{groupTemplate = "tailor_components", weight = 1400000},
+		{groupTemplate = "resource_gemstone", weight = 700000},
+		{groupTemplate = "resource_metal", weight = 700000},
+		{groupTemplate = "resource_ore", weight = 700000},
+		{groupTemplate = "resource_water", weight = 700000},
+		{groupTemplate = "crafting_component", weight = 700000},
+		{groupTemplate = "crafting_component_advanced", weight = 280000},
 	}
 }
 

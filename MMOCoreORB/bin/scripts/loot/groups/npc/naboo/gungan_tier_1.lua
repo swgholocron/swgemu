@@ -15,6 +15,10 @@ gungan_tier_1 = {
 		{groupTemplate = "ranged_weapons", weight = 1300000},
 		{groupTemplate = "tailor_components", weight = 700000},
 		{groupTemplate = "wearables_all", weight = 2100000},
+		{groupTemplate = "resource_creature", weight = 865000},
+		{groupTemplate = "resource_water", weight = 865000},
+		{groupTemplate = "crafting_component", weight = 865000},
+		{groupTemplate = "crafting_component_advanced", weight = 346000},
 	}
 }
 

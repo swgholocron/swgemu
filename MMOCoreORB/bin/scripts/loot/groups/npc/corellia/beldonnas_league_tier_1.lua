@@ -10,6 +10,12 @@ beldonnas_league_tier_1 = {
 		{groupTemplate = "loot_kit_parts", weight = 1100000},
 		{groupTemplate = "tailor_components", weight = 550000},
 		{groupTemplate = "wearables_all", weight = 2300000},
+		{groupTemplate = "resource_gemstone", weight = 675000},
+		{groupTemplate = "resource_metal", weight = 675000},
+		{groupTemplate = "resource_ore", weight = 675000},
+		{groupTemplate = "resource_water", weight = 675000},
+		{groupTemplate = "crafting_component", weight = 675000},
+		{groupTemplate = "crafting_component_advanced", weight = 270000},
 	}
 }
 

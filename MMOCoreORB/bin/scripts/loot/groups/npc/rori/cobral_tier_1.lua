@@ -12,6 +12,12 @@ cobral_tier_1 = {
 		{groupTemplate = "ranged_weapons", weight = 2750000},
 		{groupTemplate = "tailor_components", weight = 700000},
 		{groupTemplate = "wearables_all", weight = 1700000},
+		{groupTemplate = "resource_gemstone", weight = 875000},
+		{groupTemplate = "resource_metal", weight = 875000},
+		{groupTemplate = "resource_ore", weight = 875000},
+		{groupTemplate = "resource_water", weight = 875000},
+		{groupTemplate = "crafting_component", weight = 875000},
+		{groupTemplate = "crafting_component_advanced", weight = 350000},
 	}
 }
 

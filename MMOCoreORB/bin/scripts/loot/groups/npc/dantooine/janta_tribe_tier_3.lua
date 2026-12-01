@@ -9,6 +9,10 @@ janta_tribe_tier_3 = {
 		{groupTemplate = "junk", weight = 5000000},
 		{groupTemplate = "loot_kit_parts", weight = 2700000},
 		{groupTemplate = "wearables_all", weight = 300000},
+		{groupTemplate = "resource_creature", weight = 940000},
+		{groupTemplate = "resource_water", weight = 940000},
+		{groupTemplate = "crafting_component", weight = 940000},
+		{groupTemplate = "crafting_component_advanced", weight = 376000},
 	}
 }
 

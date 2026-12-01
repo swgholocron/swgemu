@@ -13,6 +13,10 @@ spider_nightsister_tier_5 = {
 		{groupTemplate = "power_crystals", weight = 400000},
 		{groupTemplate = "ranged_weapons", weight = 2200000},
 		{groupTemplate = "wearables_scarce", weight = 400000},
+		{groupTemplate = "resource_creature", weight = 875000},
+		{groupTemplate = "resource_water", weight = 875000},
+		{groupTemplate = "crafting_component", weight = 875000},
+		{groupTemplate = "crafting_component_advanced", weight = 350000},
 	}
 }
 

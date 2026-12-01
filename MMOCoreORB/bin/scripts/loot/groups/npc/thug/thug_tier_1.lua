@@ -14,6 +14,12 @@ thug_tier_1 = {
 		{groupTemplate = "ranged_weapons", weight = 1900000},
 		{groupTemplate = "tailor_components", weight = 500000},
 		{groupTemplate = "wearables_common", weight = 1200000},
+		{groupTemplate = "resource_gemstone", weight = 875000},
+		{groupTemplate = "resource_metal", weight = 875000},
+		{groupTemplate = "resource_ore", weight = 875000},
+		{groupTemplate = "resource_water", weight = 875000},
+		{groupTemplate = "crafting_component", weight = 875000},
+		{groupTemplate = "crafting_component_advanced", weight = 350000},
 	}
 }
 

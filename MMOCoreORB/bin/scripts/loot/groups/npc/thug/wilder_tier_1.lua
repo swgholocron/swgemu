@@ -9,6 +9,10 @@ wilder_tier_1 = {
 		{groupTemplate = "loot_kit_parts", weight = 1350000},
 		{groupTemplate = "tailor_components", weight = 600000},
 		{groupTemplate = "wearables_common", weight = 2000000},
+		{groupTemplate = "resource_creature", weight = 675000},
+		{groupTemplate = "resource_water", weight = 675000},
+		{groupTemplate = "crafting_component", weight = 675000},
+		{groupTemplate = "crafting_component_advanced", weight = 270000},
 	}
 }
 

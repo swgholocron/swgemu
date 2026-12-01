@@ -9,6 +9,10 @@ pubam_tier_1 = {
 		{groupTemplate = "clothing_attachments", weight = 300000},
 		{groupTemplate = "ewok", weight = 6700000},
 		{groupTemplate = "wearables_all", weight = 1400000},
+		{groupTemplate = "resource_creature", weight = 870000},
+		{groupTemplate = "resource_water", weight = 870000},
+		{groupTemplate = "crafting_component", weight = 870000},
+		{groupTemplate = "crafting_component_advanced", weight = 348000},
 	}
 }
 

@@ -17,6 +17,12 @@ lok_mercenaries_tier_1 = {
 		{groupTemplate = "ranged_weapons", weight = 1500000},
 		{groupTemplate = "tailor_components", weight = 500000},
 		{groupTemplate = "wearables_common", weight = 600000},
+		{groupTemplate = "resource_chemical", weight = 855000},
+		{groupTemplate = "resource_gemstone", weight = 855000},
+		{groupTemplate = "resource_metal", weight = 855000},
+		{groupTemplate = "resource_water", weight = 855000},
+		{groupTemplate = "crafting_component", weight = 855000},
+		{groupTemplate = "crafting_component_advanced", weight = 342000},
 	}
 }
 

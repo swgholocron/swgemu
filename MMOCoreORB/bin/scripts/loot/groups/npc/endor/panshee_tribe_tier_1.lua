@@ -7,6 +7,10 @@ panshee_tribe_tier_1 = {
 	lootItems = {
 		{groupTemplate = "ewok", weight = 8200000},
 		{groupTemplate = "wearables_uncommon", weight = 800000},
+		{groupTemplate = "resource_creature", weight = 900000},
+		{groupTemplate = "resource_water", weight = 900000},
+		{groupTemplate = "crafting_component", weight = 900000},
+		{groupTemplate = "crafting_component_advanced", weight = 360000},
 	}
 }
 

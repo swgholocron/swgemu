@@ -15,6 +15,12 @@ imperial_stormtrooper_tier_1 = {
 		{groupTemplate = "tailor_components", weight = 900000},
 		{groupTemplate = "weapons_all", weight = 1600000},
 		{groupTemplate = "wearables_all", weight = 2200000},
+		{groupTemplate = "resource_gemstone", weight = 865000},
+		{groupTemplate = "resource_metal", weight = 865000},
+		{groupTemplate = "resource_ore", weight = 865000},
+		{groupTemplate = "resource_water", weight = 865000},
+		{groupTemplate = "crafting_component", weight = 865000},
+		{groupTemplate = "crafting_component_advanced", weight = 346000},
 	}
 }
 

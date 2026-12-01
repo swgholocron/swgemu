@@ -9,6 +9,10 @@ jinda_tribe_tier_1 = {
 		{groupTemplate = "clothing_attachments", weight = 400000},
 		{groupTemplate = "ewok", weight = 6900000},
 		{groupTemplate = "wearables_uncommon", weight = 900000},
+		{groupTemplate = "resource_creature", weight = 860000},
+		{groupTemplate = "resource_water", weight = 860000},
+		{groupTemplate = "crafting_component", weight = 860000},
+		{groupTemplate = "crafting_component_advanced", weight = 344000},
 	}
 }
 

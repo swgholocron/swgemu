@@ -12,6 +12,10 @@ rorgungan_tier_1 = {
 		{groupTemplate = "power_crystals", weight = 0},
 		{groupTemplate = "tailor_components", weight = 200000},
 		{groupTemplate = "wearables_common", weight = 600000},
+		{groupTemplate = "resource_creature", weight = 675000},
+		{groupTemplate = "resource_water", weight = 675000},
+		{groupTemplate = "crafting_component", weight = 675000},
+		{groupTemplate = "crafting_component_advanced", weight = 270000},
 	}
 }
 

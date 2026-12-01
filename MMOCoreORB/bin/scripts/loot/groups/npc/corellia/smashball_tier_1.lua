@@ -8,6 +8,12 @@ smashball_tier_1 = {
 		{groupTemplate = "junk", weight = 4300000},
 		{groupTemplate = "loot_kit_parts", weight = 1700000},
 		{groupTemplate = "tailor_components", weight = 1000000},
+		{groupTemplate = "resource_gemstone", weight = 700000},
+		{groupTemplate = "resource_metal", weight = 700000},
+		{groupTemplate = "resource_ore", weight = 700000},
+		{groupTemplate = "resource_water", weight = 700000},
+		{groupTemplate = "crafting_component", weight = 700000},
+		{groupTemplate = "crafting_component_advanced", weight = 280000},
 	}
 }
 

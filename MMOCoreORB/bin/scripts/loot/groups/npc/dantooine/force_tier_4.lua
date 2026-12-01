@@ -12,6 +12,12 @@ force_tier_4 = {
 		{groupTemplate = "melee_weapons", weight = 1300000},
 		{groupTemplate = "power_crystals", weight = 400000},
 		{groupTemplate = "wearables_all", weight = 900000},
+		{groupTemplate = "resource_chemical", weight = 850000},
+		{groupTemplate = "resource_gemstone", weight = 850000},
+		{groupTemplate = "resource_metal", weight = 850000},
+		{groupTemplate = "resource_water", weight = 850000},
+		{groupTemplate = "crafting_component", weight = 850000},
+		{groupTemplate = "crafting_component_advanced", weight = 340000},
 	}
 }
 

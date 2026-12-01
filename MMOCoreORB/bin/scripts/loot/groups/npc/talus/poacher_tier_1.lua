@@ -9,6 +9,10 @@ poacher_tier_1 = {
 		{groupTemplate = "loot_kit_parts", weight = 950000},
 		{groupTemplate = "tailor_components", weight = 900000},
 		{groupTemplate = "wearables_common", weight = 600000},
+		{groupTemplate = "resource_creature", weight = 675000},
+		{groupTemplate = "resource_water", weight = 675000},
+		{groupTemplate = "crafting_component", weight = 675000},
+		{groupTemplate = "crafting_component_advanced", weight = 270000},
 	}
 }
 

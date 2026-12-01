@@ -13,6 +13,12 @@ borvo_tier_3 = {
 		{groupTemplate = "melee_two_handed", weight = 1300000},
 		{groupTemplate = "tailor_components", weight = 1300000},
 		{groupTemplate = "wearables_common", weight = 900000},
+		{groupTemplate = "resource_gemstone", weight = 855000},
+		{groupTemplate = "resource_metal", weight = 855000},
+		{groupTemplate = "resource_ore", weight = 855000},
+		{groupTemplate = "resource_water", weight = 855000},
+		{groupTemplate = "crafting_component", weight = 855000},
+		{groupTemplate = "crafting_component_advanced", weight = 342000},
 	}
 }
 

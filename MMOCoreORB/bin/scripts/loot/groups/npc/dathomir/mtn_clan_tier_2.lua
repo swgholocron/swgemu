@@ -14,6 +14,10 @@ mtn_clan_tier_2 = {
 		{groupTemplate = "ranged_weapons", weight = 2400000},
 		{groupTemplate = "tailor_components", weight = 400000},
 		{groupTemplate = "wearables_uncommon", weight = 400000},
+		{groupTemplate = "resource_creature", weight = 860000},
+		{groupTemplate = "resource_water", weight = 860000},
+		{groupTemplate = "crafting_component", weight = 860000},
+		{groupTemplate = "crafting_component_advanced", weight = 344000},
 	}
 }
 

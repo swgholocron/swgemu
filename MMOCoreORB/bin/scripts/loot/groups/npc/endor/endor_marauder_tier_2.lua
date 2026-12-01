@@ -16,6 +16,12 @@ endor_marauder_tier_2 = {
 		{groupTemplate = "ranged_weapons", weight = 1500000},
 		{groupTemplate = "tantel_armor", weight = 700000},
 		{groupTemplate = "ubese_armor", weight = 700000},
+		{groupTemplate = "resource_gemstone", weight = 840000},
+		{groupTemplate = "resource_metal", weight = 840000},
+		{groupTemplate = "resource_ore", weight = 840000},
+		{groupTemplate = "resource_water", weight = 840000},
+		{groupTemplate = "crafting_component", weight = 840000},
+		{groupTemplate = "crafting_component_advanced", weight = 336000},
 	}
 }
 

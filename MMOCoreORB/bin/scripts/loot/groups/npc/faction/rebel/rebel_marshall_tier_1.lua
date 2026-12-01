@@ -13,6 +13,12 @@ rebel_marshall_tier_1 = {
 		{groupTemplate = "melee_weapons", weight = 700000},
 		{groupTemplate = "ranged_weapons", weight = 3300000},
 		{groupTemplate = "wearables_common", weight = 400000},
+		{groupTemplate = "resource_gemstone", weight = 855000},
+		{groupTemplate = "resource_metal", weight = 855000},
+		{groupTemplate = "resource_ore", weight = 855000},
+		{groupTemplate = "resource_water", weight = 855000},
+		{groupTemplate = "crafting_component", weight = 855000},
+		{groupTemplate = "crafting_component_advanced", weight = 342000},
 	}
 }
 

@@ -10,6 +10,12 @@ flail_tier_1 = {
 		{groupTemplate = "junk", weight = 2250000},
 		{groupTemplate = "rifles", weight = 1300000},
 		{groupTemplate = "wearables_all", weight = 4200000},
+		{groupTemplate = "resource_gemstone", weight = 875000},
+		{groupTemplate = "resource_metal", weight = 875000},
+		{groupTemplate = "resource_ore", weight = 875000},
+		{groupTemplate = "resource_water", weight = 875000},
+		{groupTemplate = "crafting_component", weight = 875000},
+		{groupTemplate = "crafting_component_advanced", weight = 350000},
 	}
 }
 

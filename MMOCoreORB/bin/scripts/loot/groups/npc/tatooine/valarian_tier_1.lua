@@ -12,6 +12,12 @@ valarian_tier_1 = {
 		{groupTemplate = "valarian_common", weight = 800000},
 		{groupTemplate = "wearables_common", weight = 1200000},
 		{groupTemplate = "wearables_uncommon", weight = 600000},
+		{groupTemplate = "resource_gemstone", weight = 675000},
+		{groupTemplate = "resource_metal", weight = 675000},
+		{groupTemplate = "resource_ore", weight = 675000},
+		{groupTemplate = "resource_water", weight = 675000},
+		{groupTemplate = "crafting_component", weight = 675000},
+		{groupTemplate = "crafting_component_advanced", weight = 270000},
 	}
 }
 

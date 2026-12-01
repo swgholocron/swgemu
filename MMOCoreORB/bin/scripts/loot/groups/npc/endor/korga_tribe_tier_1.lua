@@ -9,6 +9,10 @@ korga_tribe_tier_1 = {
 		{groupTemplate = "clothing_attachments", weight = 300000},
 		{groupTemplate = "ewok", weight = 7300000},
 		{groupTemplate = "wearables_uncommon", weight = 800000},
+		{groupTemplate = "resource_creature", weight = 870000},
+		{groupTemplate = "resource_water", weight = 870000},
+		{groupTemplate = "crafting_component", weight = 870000},
+		{groupTemplate = "crafting_component_advanced", weight = 348000},
 	}
 }
 

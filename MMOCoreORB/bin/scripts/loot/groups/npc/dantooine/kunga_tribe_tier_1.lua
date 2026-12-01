@@ -12,6 +12,10 @@ kunga_tribe_tier_1 = {
 		{groupTemplate = "power_crystals", weight = 400000},
 		{groupTemplate = "wearables_common", weight = 900000},
 		{groupTemplate = "wearables_uncommon", weight = 900000},
+		{groupTemplate = "resource_creature", weight = 850000},
+		{groupTemplate = "resource_water", weight = 850000},
+		{groupTemplate = "crafting_component", weight = 850000},
+		{groupTemplate = "crafting_component_advanced", weight = 340000},
 	}
 }
 

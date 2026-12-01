@@ -8,6 +8,12 @@ afarathu_tier_1 = {
 		{groupTemplate = "junk", weight = 4900000},
 		{groupTemplate = "loot_kit_parts", weight = 1400000},
 		{groupTemplate = "tailor_components", weight = 700000},
+		{groupTemplate = "resource_chemical", weight = 700000},
+		{groupTemplate = "resource_gemstone", weight = 700000},
+		{groupTemplate = "resource_metal", weight = 700000},
+		{groupTemplate = "resource_water", weight = 700000},
+		{groupTemplate = "crafting_component", weight = 700000},
+		{groupTemplate = "crafting_component_advanced", weight = 280000},
 	}
 }
 

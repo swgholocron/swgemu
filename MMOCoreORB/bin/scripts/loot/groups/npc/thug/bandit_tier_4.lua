@@ -13,6 +13,12 @@ bandit_tier_4 = {
 		{groupTemplate = "pistols", weight = 500000},
 		{groupTemplate = "power_crystals", weight = 300000},
 		{groupTemplate = "wearables_all", weight = 900000},
+		{groupTemplate = "resource_gemstone", weight = 840000},
+		{groupTemplate = "resource_metal", weight = 840000},
+		{groupTemplate = "resource_ore", weight = 840000},
+		{groupTemplate = "resource_water", weight = 840000},
+		{groupTemplate = "crafting_component", weight = 840000},
+		{groupTemplate = "crafting_component_advanced", weight = 336000},
 	}
 }
 

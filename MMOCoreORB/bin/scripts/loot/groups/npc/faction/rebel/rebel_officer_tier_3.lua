@@ -13,6 +13,12 @@ rebel_officer_tier_3 = {
 		{groupTemplate = "rebel_officer_common", weight = 350000},
 		{groupTemplate = "weapons_all", weight = 900000},
 		{groupTemplate = "wearables_all", weight = 900000},
+		{groupTemplate = "resource_gemstone", weight = 895000},
+		{groupTemplate = "resource_metal", weight = 895000},
+		{groupTemplate = "resource_ore", weight = 895000},
+		{groupTemplate = "resource_water", weight = 895000},
+		{groupTemplate = "crafting_component", weight = 895000},
+		{groupTemplate = "crafting_component_advanced", weight = 358000},
 	}
 }
 

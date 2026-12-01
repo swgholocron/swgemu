@@ -12,6 +12,12 @@ weequay_tier_1 = {
 		{groupTemplate = "tailor_components", weight = 900000},
 		{groupTemplate = "wearables_common", weight = 1300000},
 		{groupTemplate = "weequay_common", weight = 200000},
+		{groupTemplate = "resource_gemstone", weight = 700000},
+		{groupTemplate = "resource_metal", weight = 700000},
+		{groupTemplate = "resource_ore", weight = 700000},
+		{groupTemplate = "resource_water", weight = 700000},
+		{groupTemplate = "crafting_component", weight = 700000},
+		{groupTemplate = "crafting_component_advanced", weight = 280000},
 	}
 }
 

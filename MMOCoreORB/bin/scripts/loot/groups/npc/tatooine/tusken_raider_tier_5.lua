@@ -14,6 +14,12 @@ tusken_raider_tier_5 = {
 		{groupTemplate = "power_crystals", weight = 400000},
 		{groupTemplate = "tusken_common", weight = 2300000},
 		{groupTemplate = "wearables_scarce", weight = 1800000},
+		{groupTemplate = "resource_gemstone", weight = 885000},
+		{groupTemplate = "resource_metal", weight = 885000},
+		{groupTemplate = "resource_ore", weight = 885000},
+		{groupTemplate = "resource_water", weight = 885000},
+		{groupTemplate = "crafting_component", weight = 885000},
+		{groupTemplate = "crafting_component_advanced", weight = 354000},
 	}
 }
 
