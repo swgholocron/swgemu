@@ -109,6 +109,7 @@ class PlayerManager extends Observer implements Logger {
 	transient CharacterNameMap nameMap;
 	private float globalExpMultiplier;
 	private float craftingExpMultiplier;
+	private float jediOverflowXpRate;
 	private float groupExpMultiplier;
 
 	@dereferenced

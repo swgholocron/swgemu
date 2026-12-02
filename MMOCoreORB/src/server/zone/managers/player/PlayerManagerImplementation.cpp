@@ -256,6 +256,7 @@ void PlayerManagerImplementation::loadLuaConfig() {
 
 	globalExpMultiplier = lua->getGlobalFloat("globalExpMultiplier");
 	craftingExpMultiplier = lua->getGlobalFloat("craftingExpMultiplier");
+	jediOverflowXpRate = lua->getGlobalFloat("jediOverflowXpRate");
 
 	baseStoredCreaturePets = lua->getGlobalInt("baseStoredCreaturePets");
 	baseStoredFactionPets = lua->getGlobalInt("baseStoredFactionPets");
@@ -2693,11 +2694,14 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 			&& (playerObject->isJedi() || player->hasSkill("force_title_jedi_novice"))) {
 		int overflowXp = requestedXp - Math::max(xp, 0);
 
-		if (overflowXp > 0) {
-			awardExperience(player, "jedi_general", overflowXp, false, 1.f, false);
+		// Only a fraction of the overflow becomes Jedi experience (jediOverflowXpRate in player_manager.lua).
+		int jediXp = (int) (overflowXp * jediOverflowXpRate);
+
+		if (overflowXp > 0 && jediXp > 0) {
+			awardExperience(player, "jedi_general", jediXp, false, 1.f, false);
 
 			StringBuffer overflowMsg;
-			overflowMsg << overflowXp << " experience over your " << xpType << " limit was converted to Jedi experience.";
+			overflowMsg << overflowXp << " experience over your " << xpType << " limit was converted to " << jediXp << " Jedi experience.";
 			player->sendSystemMessage(overflowMsg.toString());
 		}
 	}
