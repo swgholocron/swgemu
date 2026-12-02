@@ -15,7 +15,7 @@ pistol_d18 = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",0,0,0},
 		{"midrange",15,15,0},
-		{"midrangemod",24,24,0},
+		{"midrangemod",25,46,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-60,-60,0},
 		{"attackhealthcost",19,11,0},

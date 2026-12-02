@@ -13,6 +13,7 @@ krayt_dragon_scales = {
 		{"kineticeffectiveness",4,8,10},
 		{"heateffectiveness",4,8,10},
 		{"useCount",1,11,0},
+		{"armor_special_type",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

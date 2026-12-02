@@ -7,7 +7,7 @@ gorax_bone_shards = {
 	directObjectTemplate = "object/tangible/component/weapon/projectile_feed_mechanism_enhancement_gorax.iff",
 	craftingValues = {
 		{"maxdamage",30,60,0},
-		{"attackspeed",-0.3,-0.6,2},
+		{"attackspeed",-0.3,-1,2},
 		{"useCount",1,11,0},
 	},
 	customizationStringNames = {},

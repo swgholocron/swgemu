@@ -15,7 +15,7 @@ rifle_dlt20a = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",-50,-50,0},
 		{"midrange",45,45,0},
-		{"midrangemod",14,14,0},
+		{"midrangemod",21,39,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-50,-50,0},
 		{"attackhealthcost",26,13,0},

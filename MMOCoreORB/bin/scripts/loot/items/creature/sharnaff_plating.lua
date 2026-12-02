@@ -8,11 +8,12 @@ sharnaff_plating = {
 	craftingValues = {
 		{"armor_health_encumbrance",5,0,0},
 		{"armor_action_encumbrance",5,0,0},
-		{"armor_mind_encumbrance",5,0,0},
+		{"armor_mind_encumbrance",4,-1,0},
 		{"heateffectiveness",3,6,10},
 		{"coldeffectiveness",3,6,10},
 		{"acideffectiveness",3,6,10},
 		{"useCount",1,11,0},
+		{"armor_special_type",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

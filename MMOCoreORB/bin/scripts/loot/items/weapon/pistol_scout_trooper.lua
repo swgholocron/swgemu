@@ -13,7 +13,7 @@ pistol_scout_trooper = {
 		{"roundsused",10,50,0},
 		{"hitpoints",750,750,0},
 		{"zerorange",0,0,0},
-		{"zerorangemod",14,14,0},
+		{"zerorangemod",14,26,0},
 		{"midrange",19,19,0},
 		{"midrangemod",0,0,0},
 		{"maxrange",64,64,0},

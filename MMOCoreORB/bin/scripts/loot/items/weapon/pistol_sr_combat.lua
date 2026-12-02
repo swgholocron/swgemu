@@ -13,7 +13,7 @@ pistol_sr_combat = {
 		{"roundsused",5,20,0},
 		{"hitpoints",750,750,0},
 		{"zerorange",0,0,0},
-		{"zerorangemod",3,3,0},
+		{"zerorangemod",3,10,0},
 		{"midrange",12,12,0},
 		{"midrangemod",-20,-20,0},
 		{"maxrange",64,64,0},

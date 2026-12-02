@@ -15,7 +15,7 @@ carbine_laser = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",-10,-10,0},
 		{"midrange",50,50,0},
-		{"midrangemod",3,3,0},
+		{"midrangemod",3,10,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-40,-40,0},
 		{"attackhealthcost",33,18,0},

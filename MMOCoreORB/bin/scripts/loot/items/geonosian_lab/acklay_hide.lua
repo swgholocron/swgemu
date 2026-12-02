@@ -13,6 +13,8 @@ acklay_hide = {
 		{"heateffectiveness",10,20,10},
 		{"energyeffectiveness",10,20,10},
 		{"useCount",1,11,0},
+		{"armor_special_type",0,0,0},
+		{"hitpoints",0,0,0, 0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

@@ -15,7 +15,7 @@ rifle_spraystick = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",-20,-20,0},
 		{"midrange",30,30,0},
-		{"midrangemod",0,0,0},
+		{"midrangemod",0,5,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-60,-60,0},
 		{"attackhealthcost",18,7,0},

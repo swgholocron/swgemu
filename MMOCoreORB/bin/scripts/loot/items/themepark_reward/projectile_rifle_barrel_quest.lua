@@ -12,6 +12,7 @@ projectile_rifle_barrel_quest = {
 		{"woundchance",20,20,0},
 		{"useCount",2,10,0},
 		{"hitpoints",0,0,0},
+		{"midrangemod",15,15,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

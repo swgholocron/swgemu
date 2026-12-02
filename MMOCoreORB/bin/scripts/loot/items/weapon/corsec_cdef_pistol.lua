@@ -15,7 +15,7 @@ corsec_cdef_pistol = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",20,20,0},
 		{"midrange",15,15,0},
-		{"midrangemod",35,35,0},
+		{"midrangemod",35,65,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-80,-80,0},
 		{"attackhealthcost",17,11,0},

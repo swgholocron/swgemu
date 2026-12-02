@@ -15,7 +15,9 @@ reinforcement_core_advanced = {
 		{"attackhealthcost",10,0,0},
 		{"attackactioncost",10,0,0},
 		{"attackmindcost",10,0,0},
-		{"useCount",1,11,0}
+		{"zerorangemod",8,40,0},
+		{"maxrangemod",8,40,0},
+		{"useCount",3,7,0}
 	},
 	customizationStringName = {},
 	customizationValues = {}

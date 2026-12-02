@@ -9,7 +9,7 @@ dispersal_mechanism = {
 		{"charges",5,10,0},
 		{"area",5,10,0},
 		{"range",5,10,0},
-		{"useCount",1,11,0}
+		{"useCount",3,7,0}
 	},
 	customizationStringName = {},
 	customizationValues = {}

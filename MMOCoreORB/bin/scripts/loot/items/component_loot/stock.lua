@@ -8,14 +8,14 @@ stock = {
 	craftingValues = {
 		{"mindamage",10,20,0},
 		{"maxdamage",10,20,0},
-		{"attackspeed",1.0,0.0,2},
+		{"attackspeed",0.8,0,2},
 		{"woundchance",5,10,0},
 		{"hitpoints",50,100,0, true},
 		{"midrangemod",10,20,0},
 		{"attackhealthcost",10,0,0},
 		{"attackactioncost",10,0,0},
 		{"attackmindcost",10,0,0},
-		{"useCount",1,11,0}
+		{"useCount",3,7,0}
 	},
 	customizationStringName = {},
 	customizationValues = {}

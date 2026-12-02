@@ -15,7 +15,7 @@ rifle_laser = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",-80,-80,0},
 		{"midrange",60,60,0},
-		{"midrangemod",14,14,0},
+		{"midrangemod",14,26,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-50,-50,0},
 		{"attackhealthcost",21,12,0},

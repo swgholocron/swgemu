@@ -14,7 +14,7 @@ pistol_launcher = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",0,0,0},
 		{"midrange",15,15,0},
-		{"midrangemod",-15,-15,0},
+		{"midrangemod",-15,0,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-70,-70,0},
 		{"attackhealthcost",20,10,0},

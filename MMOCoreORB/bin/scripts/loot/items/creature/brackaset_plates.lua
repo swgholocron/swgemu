@@ -9,8 +9,9 @@ brackaset_plates = {
 		{"armor_health_encumbrance",3,0,0},
 		{"armor_action_encumbrance",3,0,0},
 		{"armor_mind_encumbrance",3,0,0},
-		{"blasteffectiveness",3,6,10},
+		{"blasteffectiveness",4,12,10},
 		{"useCount",1,11,0},
+		{"armor_special_type",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

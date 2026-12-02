@@ -12,10 +12,12 @@ reinforcement_core = {
 		{"woundchance",5,10,0},
 		{"hitpoints",50,100,0, true},
 		{"midrangemod",5,10,0},
-		{"attackhealthcost",10,0,0},
-		{"attackactioncost",10,0,0},
-		{"attackmindcost",10,0,0},
-		{"useCount",1,11,0}
+		{"attackhealthcost",8,0,0},
+		{"attackactioncost",8,0,0},
+		{"attackmindcost",8,0,0},
+		{"zerorangemod",2,10,0},
+		{"maxrangemod",2,10,0},
+		{"useCount",3,7,0}
 	},
 	customizationStringName = {},
 	customizationValues = {}

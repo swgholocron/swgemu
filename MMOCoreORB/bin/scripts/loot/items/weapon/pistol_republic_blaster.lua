@@ -14,7 +14,7 @@ pistol_republic_blaster = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",0,0,0},
 		{"midrange",10,10,0},
-		{"midrangemod",-40,-40,0},
+		{"midrangemod",-40,-28,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-70,-70,0},
 		{"attackhealthcost",23,11,0},
