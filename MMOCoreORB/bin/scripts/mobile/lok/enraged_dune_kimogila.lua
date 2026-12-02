@@ -3,7 +3,7 @@ enraged_dune_kimogila = Creature:new {
 	socialGroup = "kimogila",
 	faction = "",
 	mobType = MOB_CARNIVORE,
-	level = 148,
+	level = 300,
 	chanceHit = 6.25,
 	damageMin = 940,
 	damageMax = 1590,
@@ -34,7 +34,7 @@ enraged_dune_kimogila = Creature:new {
 	        groups = {
 				{group = "kimogila_common", chance = 10000000}
 			},
-			lootChance = 3960000
+			lootChance = 9000000
 		}
 	},
 

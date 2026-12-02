@@ -3,7 +3,7 @@ kimogila_dwarf = Creature:new {
 	socialGroup = "kimogila",
 	faction = "",
 	mobType = MOB_CARNIVORE,
-	level = 139,
+	level = 300,
 	chanceHit = 4.5,
 	damageMin = 800,
 	damageMax = 1400,
@@ -34,7 +34,7 @@ kimogila_dwarf = Creature:new {
 	        groups = {
 				{group = "kimogila_common", chance = 10000000}
 			},
-			lootChance = 3460000
+			lootChance = 5000000
 		}
 	},
 

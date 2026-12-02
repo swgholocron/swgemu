@@ -4,9 +4,9 @@
 --
 -- Unlock:
 --   1. Ossa Tarlen recruits a character that has completed the village. Recorded for the whole account.
---   2. The Crafting Guild Tradesmaster checks Master Artisan once per character, then tells them to surrender
+--   2. The Crafting Guild Tradesmaster checks Master Merchant once per character, then tells them to surrender
 --      all skills. That check is recorded on the character (CraftersGuild/verified), so dropping and retraining
---      Novice Jack of All Trades later needs no Master Artisan. The server refuses the novice box without it.
+--      Novice Jack of All Trades later needs no Master Merchant. The server refuses the novice box without it.
 --   3. Novice Jack of All Trades costs all 250 skill points; Grey Jedi and the guild exclude each other.
 
 includeFile("../custom_scripts/screenplays/crafters_guild/crafters_guild_skills.lua")
@@ -15,7 +15,7 @@ includeFile("../custom_scripts/screenplays/crafters_guild/crafters_guild_convos.
 CraftersGuild = ScreenPlay:new {
 	firstSkill = "crafting_guild_joat_novice",
 	greyJediSkill = "combat_jedi_novice",
-	requiredSkill = "crafting_artisan_master",
+	merchantSkill = "crafting_merchant_master",
 	tradesmaster = "trainer_craftingguild_tradesmaster",
 
 	greetings = {
@@ -30,8 +30,8 @@ CraftersGuild = ScreenPlay:new {
 	gateText = {
 		not_recruited = "The Guild doesn't train strangers. If you've finished with this village, speak with Ossa Tarlen. She decides who walks our road.",
 		grey_jedi = "You've taken the Grey path. The Guild and the Grey Jedi ask for everything a person has; nobody gives both. I can't train you.",
-		need_artisan = "Ossa sent you, but every Guild crafter starts at the artisan's bench. Come back when you are a Master Artisan.",
-		verify = "A Master Artisan. Ossa said you'd come. Hear me well: the Guild teaches nothing to a crafter still clinging to old ways. Surrender all of your skills and prepare for advanced training to begin. Your Force training stays with you. When your slate is clean, come back and I will teach you everything.",
+		need_merchant = "Ossa sent you, but the Guild starts with a merchant's ledger. Come back when you are a Master Merchant.",
+		verify = "A Master Merchant. Ossa said you'd come. Hear me well: the Guild teaches nothing to a crafter still clinging to old ways. Surrender all of your skills and prepare for advanced training to begin. Your Force training stays with you. When your slate is clean, come back and I will teach you everything.",
 	},
 
 	-- What each trainer says to a player who doesn't qualify yet.
@@ -111,7 +111,7 @@ function CraftersGuild:setVerified(pPlayer)
 end
 
 -- Why the trainer can't train this character yet, or nil to run the normal trainer.
---   Tradesmaster: not_recruited, grey_jedi, need_artisan, verify (the Master Artisan check passes now).
+--   Tradesmaster: not_recruited, grey_jedi, need_merchant, verify (the Master Merchant check passes now).
 --   Quartermaster / Elder: grey_jedi, not_member, in_training (still working through the previous trainer).
 function CraftersGuild:getTrainerGate(pPlayer, trainerType)
 	local info = self.trainerInfo[trainerType]
@@ -140,8 +140,8 @@ function CraftersGuild:getTrainerGate(pPlayer, trainerType)
 		return "grey_jedi"
 	elseif (not self:isRecruited(pPlayer)) then
 		return "not_recruited"
-	elseif (not creature:hasSkill(self.requiredSkill)) then
-		return "need_artisan"
+	elseif (not creature:hasSkill(self.merchantSkill)) then
+		return "need_merchant"
 	end
 
 	return "verify"
@@ -219,11 +219,11 @@ function CraftersGuild:getRequirementsText(pPlayer, trainerType)
 		end
 
 		if (self:isVerified(pPlayer)) then
-			text = text .. "I've already seen your work at the artisan's bench. "
-		elseif (creature:hasSkill(self.requiredSkill)) then
-			text = text .. "You're a Master Artisan; that will do. "
+			text = text .. "I've seen your merchant's ledger already. "
+		elseif (creature:hasSkill(self.merchantSkill)) then
+			text = text .. "You're a Master Merchant; that will do. "
 		else
-			text = text .. "Then you must be a Master Artisan. Every Guild crafter starts with the foundations: tools, cloth, trade and the ground beneath their feet. "
+			text = text .. "Then you must be a Master Merchant. Every Guild crafter starts by learning what things are worth. "
 		end
 
 		return text .. "Last, you surrender every skill but your Force training. Novice Jack of All Trades takes all 250 of your skill points, and every lesson after it is paid in Crafting Guild experience, earned at the crafting bench."

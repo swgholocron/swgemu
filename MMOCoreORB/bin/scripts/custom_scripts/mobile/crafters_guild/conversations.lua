@@ -67,7 +67,7 @@ craftingGuildRecruiterConvoTemplate:addScreen(guild_rec_corps);
 
 guild_rec_guild = ConvoScreen:new {
 	id = "guild",
-	customDialogText = "We make things. All things. A Guild crafter learns every trade: armor and blades, droids and starships, bread and cloth, homes and storefronts. It is a hard road, and it begins at the artisan's bench. Will you walk it?",
+	customDialogText = "We make things. All things. A Guild crafter learns every trade: armor and blades, droids and starships, bread and cloth, homes and storefronts. It is a hard road, and it begins with a merchant's ledger. Will you walk it?",
 	stopConversation = "false",
 	options = {
 		{"I'll walk it.", "accept"},
@@ -78,7 +78,7 @@ craftingGuildRecruiterConvoTemplate:addScreen(guild_rec_guild);
 
 guild_rec_accept = ConvoScreen:new {
 	id = "accept",
-	customDialogText = "Good. I'll send word. Go to the Crafting Guild Tradesmaster across the plaza, and bring proof that you've mastered the artisan's trade. The Tradesmaster will tell you the rest. Fair warning: the Guild asks for everything.",
+	customDialogText = "Good. I'll send word. Go to the Crafting Guild Tradesmaster across the plaza, and bring proof that you've mastered the merchant's trade. The Tradesmaster will tell you the rest. Fair warning: the Guild asks for everything.",
 	stopConversation = "true",
 	options = {}
 }

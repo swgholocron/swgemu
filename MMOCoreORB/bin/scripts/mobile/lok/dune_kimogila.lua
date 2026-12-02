@@ -3,7 +3,7 @@ dune_kimogila = Creature:new {
 	socialGroup = "kimogila",
 	faction = "",
 	mobType = MOB_CARNIVORE,
-	level = 123,
+	level = 300,
 	chanceHit = 4,
 	damageMin = 785,
 	damageMax = 1280,
@@ -33,7 +33,7 @@ dune_kimogila = Creature:new {
 	        groups = {
 				{group = "kimogila_common", chance = 10000000}
 			},
-			lootChance = 3460000
+			lootChance = 6000000
 		}
 	},
 

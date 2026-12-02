@@ -38,7 +38,7 @@ namespace CraftersGuild {
 		return creature != nullptr && creature->hasSkill(firstSkill());
 	}
 
-	// Set by the Crafting Guild Tradesmaster (Lua) once the character has shown Master Artisan. Lets the character
+	// Set by the Crafting Guild Tradesmaster (Lua) once the character has shown Master Merchant. Lets the character
 	// learn, and later retrain, Novice Jack of All Trades.
 	inline bool isTrainerVerified(PlayerObject* ghost) {
 		return ghost != nullptr && ghost->getScreenPlayData("CraftersGuild", "verified") == "1";

@@ -5,13 +5,13 @@ bh_mercenary_warlord = Creature:new {
 	mobType = MOB_NPC,
 	socialGroup = "lok_mercenaries",
 	faction = "lok_mercenaries",
-	level = 44,
+	level = 100,
 	chanceHit = 0.47,
 	damageMin = 370,
 	damageMax = 450,
 	baseXp = 4370,
-	baseHAM = 9700,
-	baseHAMmax = 11900,
+	baseHAM = 19700,
+	baseHAMmax = 111900,
 	armor = 1,
 	resists = {0,0,0,0,0,-1,0,0,-1},
 	meatType = "",
@@ -36,9 +36,9 @@ bh_mercenary_warlord = Creature:new {
 	lootGroups = {
 		{
 			groups = {
-				{group = "junk", chance = 2500000},
-				{group = "tailor_components", chance = 500000},
-				{group = "loot_kit_parts", chance = 500000},
+				{group = "tierone", chance = 2500000},
+				{group = "tiertwo", chance = 500000},
+				{group = "tierthree", chance = 500000},
 				{group = "color_crystals", chance = 500000},
 				{group = "power_crystals", chance = 1000000},
 				{group = "wearables_all", chance = 1000000},
@@ -47,16 +47,16 @@ bh_mercenary_warlord = Creature:new {
 				{group = "clothing_attachments", chance = 1000000},
 				{group = "armor_attachments", chance = 1000000}
 			},
-			lootChance = 3880000
+			lootChance = 10000000
 		},
 		{
 			groups = {
-				{group = "junk", chance = 2500000},
-				{group = "tailor_components", chance = 500000},
-				{group = "loot_kit_parts", chance = 500000},
+				{group = "tierone", chance = 2500000},
+				{group = "tiertwo", chance = 500000},
+				{group = "tierthree", chance = 500000},
 				{group = "color_crystals", chance = 500000},
 				{group = "power_crystals", chance = 1000000},
-				{group = "wearables_all", chance = 1000000},
+				{group = "nge_all", chance = 1000000},
 				{group = "weapons_all", chance = 1000000},
 				{group = "armor_all", chance = 1000000},
 				{group = "clothing_attachments", chance = 1000000},
