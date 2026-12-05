@@ -3,8 +3,8 @@
 elite_arm_wearable_backpack_recon = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "wearable backpack recon schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/wearable_backpack_recon.iff",
+	customObjectName = "Recon Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/wearable_backpack_recon_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

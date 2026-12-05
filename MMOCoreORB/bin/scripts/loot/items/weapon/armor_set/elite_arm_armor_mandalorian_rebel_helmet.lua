@@ -3,8 +3,8 @@
 elite_arm_armor_mandalorian_rebel_helmet = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor mandalorian rebel helmet schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_mandalorian_rebel_helmet.iff",
+	customObjectName = "Crusader Mark II Helmet Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_mandalorian_rebel_helmet_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

@@ -3,7 +3,7 @@
 -- village plaza (screenplays/village/village_spawn_table.lua).
 --
 -- Unlock:
---   1. Ossa Tarlen recruits a character that has completed the village. Recorded for the whole account.
+--   1. Ossa Tarlen recruits a character that is glowing (Force-sensitive). Recorded for the whole account.
 --   2. The Crafting Guild Tradesmaster checks Master Merchant once per character, then tells them to surrender
 --      all skills. That check is recorded on the character (CraftersGuild/verified), so dropping and retraining
 --      Novice Jack of All Trades later needs no Master Merchant. The server refuses the novice box without it.
@@ -92,11 +92,10 @@ function CraftersGuild:recruit(pPlayer)
 	end
 end
 
--- QuestManager is not loaded in the screenplay Lua state, so only the village progression states are checked. The
--- village sets COMPLETED_VILLAGE before the Old Man's final quest, so that quest needs no separate check.
-function CraftersGuild:hasCompletedVillage(pPlayer)
-	return VillageJediManagerCommon.hasJediProgressionScreenPlayState(pPlayer, VILLAGE_JEDI_PROGRESSION_COMPLETED_VILLAGE)
-		or VillageJediManagerCommon.hasJediProgressionScreenPlayState(pPlayer, VILLAGE_JEDI_PROGRESSION_DEFEATED_MELLIACHAE)
+-- Recruitment only needs the character to be glowing (Force-sensitive, badge path or the Echoes hunt), not to have
+-- finished the village - the GLOWING bit is set once and never cleared, so this also covers anyone further along.
+function CraftersGuild:isGlowing(pPlayer)
+	return VillageJediManagerCommon.hasJediProgressionScreenPlayState(pPlayer, VILLAGE_JEDI_PROGRESSION_GLOWING)
 end
 
 ---------------------------------------------------------------------------
@@ -255,7 +254,7 @@ local function withCommas(n)
 end
 
 -- "Would you like to continue?" line for a guild skill, or nil to keep the stock text.
-function CraftersGuild:getLearnText(skillName)
+function CraftersGuild:getLearnText(pPlayer, skillName)
 	if (skillName == nil or CraftersGuildSkillNames[skillName] == nil) then
 		return nil
 	end
@@ -272,12 +271,24 @@ function CraftersGuild:getLearnText(skillName)
 	local xp = skill:getXpCost()
 	local cost
 
+	-- Same price the stock trainer charges: 75% of the table cost, less any Force persuasion.
+	local credits = SkillTrainer:getTrainingCost(skill, skillName)
+	local persuasion = CreatureObject(pPlayer):getSkillMod("force_persuade")
+
+	if (persuasion > 0) then
+		credits = credits - ((credits * persuasion) / 100)
+	end
+
+	local price = credits > 0 and (withCommas(credits) .. " credits, ") or ""
+
 	if (points >= 250) then
-		cost = "costs all 250 of your skill points. Your Force training stays with you"
+		cost = "costs " .. (credits > 0 and (withCommas(credits) .. " credits and ") or "") .. "all 250 of your skill points. Your Force training stays with you"
 	elseif (points > 0) then
-		cost = "costs " .. points .. " skill points"
+		cost = "costs " .. price .. points .. " skill points"
 	elseif (xp > 0) then
-		cost = "costs no skill points and " .. withCommas(xp) .. " Crafting Guild experience"
+		cost = "costs " .. price .. "no skill points and " .. withCommas(xp) .. " Crafting Guild experience"
+	elseif (credits > 0) then
+		cost = "costs " .. withCommas(credits) .. " credits"
 	else
 		cost = "costs nothing"
 	end

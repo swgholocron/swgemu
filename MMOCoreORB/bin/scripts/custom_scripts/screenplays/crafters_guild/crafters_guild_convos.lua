@@ -55,7 +55,7 @@ function craftingGuildTrainerConvoHandler:runScreenHandlers(pConvTemplate, pPlay
 	-- The stock cost line names credits only; guild training is paid in skill points and guild experience.
 	if (screenID == "learn" and pResult ~= nil) then
 		local skillList = SkillTrainer:getTeachableSkills(pPlayer, trainerType, true)
-		local text = CraftersGuild:getLearnText(skillList[math.floor(selectedOption + 1)])
+		local text = CraftersGuild:getLearnText(pPlayer, skillList[math.floor(selectedOption + 1)])
 
 		if (text ~= nil) then
 			LuaConversationScreen(pResult):setCustomDialogText(text)
@@ -83,7 +83,7 @@ function craftingGuildRecruiterConvoHandler:getInitialScreen(pPlayer, pNpc, pCon
 
 	if (CraftersGuild:isRecruited(pPlayer)) then
 		return convoTemplate:getScreen("recruited")
-	elseif (not CraftersGuild:hasCompletedVillage(pPlayer)) then
+	elseif (not CraftersGuild:isGlowing(pPlayer)) then
 		return convoTemplate:getScreen("not_ready")
 	end
 
@@ -94,7 +94,7 @@ function craftingGuildRecruiterConvoHandler:runScreenHandlers(pConvTemplate, pPl
 	local screenID = LuaConversationScreen(pConvScreen):getScreenID()
 
 	-- Re-check in case the player sat on an old conversation window.
-	if (screenID == "accept" and CraftersGuild:hasCompletedVillage(pPlayer)) then
+	if (screenID == "accept" and CraftersGuild:isGlowing(pPlayer)) then
 		CraftersGuild:recruit(pPlayer)
 		CreatureObject(pPlayer):sendSystemMessage("Ossa Tarlen has vouched for you. Find the Crafting Guild Tradesmaster in the village plaza.")
 	end

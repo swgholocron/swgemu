@@ -3,8 +3,8 @@
 elite_arm_clothing_armor_rebel_spec_force_belt = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "clothing armor rebel spec force belt schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/clothing_armor_rebel_spec_force_belt.iff",
+	customObjectName = "Rebel SpecForce Belt Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/clothing_armor_rebel_spec_force_belt_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

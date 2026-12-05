@@ -3,8 +3,8 @@
 elite_arm_armor_mandalorian_rebel_gloves = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor mandalorian rebel gloves schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_mandalorian_rebel_gloves.iff",
+	customObjectName = "Crusader Mark II Gloves Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_mandalorian_rebel_gloves_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

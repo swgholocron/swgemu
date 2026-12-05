@@ -3,8 +3,8 @@
 elite_arm_empireday_sandtrooper_backpack = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "empireday sandtrooper backpack schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/empireday_sandtrooper_backpack.iff",
+	customObjectName = "Snowtrooper Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/empireday_sandtrooper_backpack_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

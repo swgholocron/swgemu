@@ -3,8 +3,8 @@
 elite_arm_armor_rebel_battle_bracer_r = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor rebel battle bracer r schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_rebel_battle_bracer_r.iff",
+	customObjectName = "Rebel Battle Armor Right Bracer Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_rebel_battle_bracer_r_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

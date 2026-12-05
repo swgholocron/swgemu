@@ -3,8 +3,8 @@
 elite_arm_armor_marauder_s02_bracer_l = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor marauder s02 bracer l schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_marauder_s02_bracer_l.iff",
+	customObjectName = "Marauder Armor Left Bracer Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_marauder_s02_bracer_l_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

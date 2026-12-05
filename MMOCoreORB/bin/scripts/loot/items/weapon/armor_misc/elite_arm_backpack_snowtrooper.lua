@@ -3,8 +3,8 @@
 elite_arm_backpack_snowtrooper = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "backpack snowtrooper schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/backpack_snowtrooper.iff",
+	customObjectName = "Snowtrooper Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/backpack_snowtrooper_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

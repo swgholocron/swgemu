@@ -1,7 +1,7 @@
 stap_speeder_schematic = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "",
+	customObjectName = "STAP Speeder Schematic",
 	directObjectTemplate = "object/tangible/loot/loot_schematic/stap_speeder_schematic.iff",
 	craftingValues = {
 	},

@@ -3,8 +3,8 @@
 elite_arm_nym_themepark_backpack = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "nym themepark backpack schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/nym_themepark_backpack.iff",
+	customObjectName = "Nym Themepark Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/nym_themepark_backpack_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

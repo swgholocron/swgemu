@@ -162,7 +162,14 @@ public:
 			}
 		}
 
-		if (!(getWeaponType() & weapon->getWeaponBitmask()))
+		uint32 weaponMask = weapon->getWeaponBitmask();
+
+		// The Training Lightsaber counts as a one-handed, two-handed and polearm lightsaber, so every saber attack
+		// a Jedi has learned works with it.
+		if (weapon->isJediWeapon() && weapon->getObjectTemplate() != nullptr && weapon->getObjectTemplate()->getFullTemplateString().contains("_training.iff"))
+			weaponMask |= SharedWeaponObjectTemplate::JEDIWEAPON;
+
+		if (!(getWeaponType() & weaponMask))
 			return INVALIDWEAPON;
 
 		if (rangeToCheck == -1)

@@ -3,8 +3,8 @@
 elite_arm_armor_mandalorian_rebel_bracer_l = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor mandalorian rebel bracer l schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_mandalorian_rebel_bracer_l.iff",
+	customObjectName = "Crusader Mark II Left Bracer Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_mandalorian_rebel_bracer_l_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

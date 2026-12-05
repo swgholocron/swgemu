@@ -3,8 +3,8 @@
 elite_arm_armor_snowtrooper_helmet = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor snowtrooper helmet schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_snowtrooper_helmet.iff",
+	customObjectName = "Snowtrooper Armor Helmet Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_snowtrooper_helmet_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

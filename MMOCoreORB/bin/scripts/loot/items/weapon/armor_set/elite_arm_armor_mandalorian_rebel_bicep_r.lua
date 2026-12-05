@@ -3,8 +3,8 @@
 elite_arm_armor_mandalorian_rebel_bicep_r = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor mandalorian rebel bicep r schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_mandalorian_rebel_bicep_r.iff",
+	customObjectName = "Crusader Mark II Right Bicep Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_mandalorian_rebel_bicep_r_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

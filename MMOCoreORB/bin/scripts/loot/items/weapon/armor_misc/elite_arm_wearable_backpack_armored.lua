@@ -3,8 +3,8 @@
 elite_arm_wearable_backpack_armored = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "wearable backpack armored schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/wearable_backpack_armored.iff",
+	customObjectName = "Armored Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/wearable_backpack_armored_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

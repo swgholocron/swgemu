@@ -3,8 +3,8 @@
 elite_arm_empireday_rebel_endor_backpack = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "empireday rebel endor backpack schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/empireday_rebel_endor_backpack.iff",
+	customObjectName = "Rebel Endor Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/empireday_rebel_endor_backpack_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

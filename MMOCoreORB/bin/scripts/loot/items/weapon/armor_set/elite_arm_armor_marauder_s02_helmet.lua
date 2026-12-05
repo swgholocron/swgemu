@@ -3,8 +3,8 @@
 elite_arm_armor_marauder_s02_helmet = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor marauder s02 helmet schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_marauder_s02_helmet.iff",
+	customObjectName = "Marauder Armor Helmet Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_marauder_s02_helmet_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

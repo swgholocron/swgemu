@@ -3,8 +3,8 @@
 elite_arm_clothing_armor_mandalorian_helmet_invis = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "clothing armor mandalorian helmet invis schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/clothing_armor_mandalorian_helmet_invis.iff",
+	customObjectName = "Mandalorian Armor Helmet Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/clothing_armor_mandalorian_helmet_invis_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

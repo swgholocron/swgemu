@@ -3,8 +3,8 @@
 elite_arm_armor_rebel_battle_leggings = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor rebel battle leggings schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_rebel_battle_leggings.iff",
+	customObjectName = "Rebel Battle Armor Leggings Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_rebel_battle_leggings_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

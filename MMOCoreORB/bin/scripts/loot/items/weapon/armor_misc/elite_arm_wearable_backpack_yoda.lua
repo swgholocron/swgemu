@@ -3,8 +3,8 @@
 elite_arm_wearable_backpack_yoda = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "wearable backpack yoda schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/wearable_backpack_yoda.iff",
+	customObjectName = "Yoda Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/wearable_backpack_yoda_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

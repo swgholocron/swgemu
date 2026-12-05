@@ -3,8 +3,8 @@
 elite_arm_clothing_armor_infiltrator_s01_bracer_r = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "clothing armor infiltrator s01 bracer r schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/clothing_armor_infiltrator_s01_bracer_r.iff",
+	customObjectName = "Infiltrator Armor Right Bracer Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/clothing_armor_infiltrator_s01_bracer_r_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

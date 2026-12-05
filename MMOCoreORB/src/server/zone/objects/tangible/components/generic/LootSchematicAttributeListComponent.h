@@ -34,6 +34,10 @@ public:
 
 		if(!skill.isEmpty())
 			alm->insertAttribute("skill_required", skill);
+
+		// Schematics that roll their number of crafts when learned show the range.
+		if (schematicData->hasUseCountRange())
+			alm->insertAttribute("crafts", String::valueOf(schematicData->getTargetUseCountMin()) + " - " + String::valueOf(schematicData->getTargetUseCountMax()));
 	}
 
 };

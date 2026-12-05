@@ -3,8 +3,8 @@
 elite_arm_backpack_tauntaun_skull = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "backpack tauntaun skull schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/backpack_tauntaun_skull.iff",
+	customObjectName = "Taun Taun Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/backpack_tauntaun_skull_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

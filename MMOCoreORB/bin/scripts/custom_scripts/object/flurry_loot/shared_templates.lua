@@ -417,7 +417,8 @@ object_tangible_item_loot_crates_shared_diamond_crate = SharedTangibleObjectTemp
 ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_diamond_crate, "object/tangible/item/loot_crates/shared_diamond_crate.iff")
 
 object_tangible_item_loot_crates_shared_gold_crate = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/loot/misc/shared_heroic_token_box.iff"
+	-- Own gold crate template: shared_heroic_token_box.iff is not in the client object CRC table, so the crate was invisible.
+	clientTemplateFileName = "object/tangible/item/loot_crates/shared_gold_crate.iff"
 }
 ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_gold_crate, "object/tangible/item/loot_crates/shared_gold_crate.iff")
 

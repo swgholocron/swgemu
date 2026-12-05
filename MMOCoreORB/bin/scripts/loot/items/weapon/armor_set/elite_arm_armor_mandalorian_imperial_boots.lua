@@ -3,8 +3,8 @@
 elite_arm_armor_mandalorian_imperial_boots = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor mandalorian imperial boots schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_mandalorian_imperial_boots.iff",
+	customObjectName = "Crusader Mark III Boots Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_mandalorian_imperial_boots_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

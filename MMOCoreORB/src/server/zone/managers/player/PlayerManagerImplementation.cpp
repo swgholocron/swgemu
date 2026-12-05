@@ -2655,9 +2655,10 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 	if (player->hasBuff(BuffCRC::FOOD_XP_INCREASE) && !player->containsActiveSession(SessionFacadeType::CRAFTING))
 		buffMultiplier += player->getSkillModFromBuffs("xp_increase") / 100.f;
 
-	// +25% crafting xp across the board (crafting_artisan, crafting_architect, crafting_chef, etc.
-	// and Crafters Guild xp), on top of the usual globalExpMultiplier.
-	float craftingTypeMultiplier = CraftersGuild::isCraftingXpType(xpType) ? craftingExpMultiplier : 1.f;
+	// craftingExpMultiplier (player_manager.lua) applies to every crafting xp type and to Crafting Guild xp (the 20%
+	// guild share of each craft), on top of globalExpMultiplier. Overflow into guild xp is awarded without modifiers,
+	// so it is not multiplied twice.
+	float craftingTypeMultiplier = (CraftersGuild::isCraftingXpType(xpType) || xpType == CraftersGuild::xpType()) ? craftingExpMultiplier : 1.f;
 
 	int xp = 0;
 	int requestedXp = 0;

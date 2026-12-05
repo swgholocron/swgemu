@@ -3,8 +3,8 @@
 elite_arm_armor_rebel_battle_boots = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor rebel battle boots schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_rebel_battle_boots.iff",
+	customObjectName = "Rebel Battle Armor Boots Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_rebel_battle_boots_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

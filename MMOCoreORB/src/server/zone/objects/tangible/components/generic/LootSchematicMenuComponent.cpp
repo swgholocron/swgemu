@@ -13,6 +13,7 @@
 
 #include "templates/tangible/LootSchematicTemplate.h"
 #include "server/zone/managers/crafting/schematicmap/SchematicMap.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 
 void LootSchematicMenuComponent::fillObjectMenuResponse(SceneObject* sceneObject, ObjectMenuResponse* menuResponse, CreatureObject* player) const {
 
@@ -32,7 +33,7 @@ void LootSchematicMenuComponent::fillObjectMenuResponse(SceneObject* sceneObject
 
 	String skillNeeded = schematicData->getRequiredSkill();
 
-	if((skillNeeded.isEmpty() || player->hasSkill(skillNeeded))) {
+	if((skillNeeded.isEmpty() || CraftersGuild::hasSkill(player, skillNeeded))) {
 		menuResponse->addRadialMenuItem(50, 3, "@loot_schematic:use_schematic"); //Learn Schematic
 	}
 
@@ -64,7 +65,7 @@ int LootSchematicMenuComponent::handleObjectMenuSelect(SceneObject* sceneObject,
 
 		String skillNeeded = schematicData->getRequiredSkill();
 
-		if((!skillNeeded.isEmpty() && !player->hasSkill(skillNeeded))) {
+		if((!skillNeeded.isEmpty() && !CraftersGuild::hasSkill(player, skillNeeded))) {
 			StringIdChatParameter noSkill("@loot_schematic:not_enough_skill"); // You must have %TO skill in order to understand this.
 			noSkill.setTO(skillNeeded);
 			player->sendSystemMessage(noSkill);
@@ -79,7 +80,7 @@ int LootSchematicMenuComponent::handleObjectMenuSelect(SceneObject* sceneObject,
 			return 0;
 		}
 
-		if(ghost->addRewardedSchematic(schematic, SchematicList::LOOT, schematicData->getTargetUseCount(), true)) {
+		if(ghost->addRewardedSchematic(schematic, SchematicList::LOOT, schematicData->rollTargetUseCount(), true)) {
 
 			TangibleObject* tano = cast<TangibleObject*>(sceneObject);
 			if(tano != nullptr)

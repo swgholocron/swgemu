@@ -89,12 +89,14 @@ object_tangible_deed_vehicle_deed_shared_speeder_stap_deed = SharedTangibleObjec
 ObjectTemplates:addClientTemplate(object_tangible_deed_vehicle_deed_shared_speeder_stap_deed, "object/tangible/deed/vehicle_deed/shared_speeder_stap_deed.iff")
 
 object_tangible_loot_loot_schematic_shared_armor_segment_mandalorian_schematic = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/loot/loot_schematic/shared_armor_segment_mandalorian_schematic.iff"
+	-- Stock schematic disk: the Infinity template is not in the client object CRC table (the item was invisible). Name comes from the loot item.
+	clientTemplateFileName = "object/tangible/loot/loot_schematic/shared_generic_limited_use.iff"
 }
 ObjectTemplates:addClientTemplate(object_tangible_loot_loot_schematic_shared_armor_segment_mandalorian_schematic, "object/tangible/loot/loot_schematic/shared_armor_segment_mandalorian_schematic.iff")
 
 object_tangible_loot_loot_schematic_shared_grenade_cortosis_schematic = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/loot/loot_schematic/shared_cortosis_grenade.iff"
+	-- Stock schematic disk: the Infinity template is not in the client object CRC table (the item was invisible). Name comes from the loot item.
+	clientTemplateFileName = "object/tangible/loot/loot_schematic/shared_generic_limited_use.iff"
 }
 ObjectTemplates:addClientTemplate(object_tangible_loot_loot_schematic_shared_grenade_cortosis_schematic, "object/tangible/loot/loot_schematic/shared_cortosis_grenade.iff")
 
@@ -162,7 +164,8 @@ object_tangible_loot_loot_schematic_shared_musty_house_loot_schem = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_loot_loot_schematic_shared_musty_house_loot_schem, "object/tangible/loot/loot_schematic/shared_musty_house_loot_schem.iff")
 
 object_tangible_loot_loot_schematic_shared_stap_speeder_schematic = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/loot/loot_schematic/shared_stap_speeder_schematic.iff"
+	-- Stock vehicle schematic disk: the Infinity template is not in the client object CRC table (the item was invisible). Name comes from the loot item.
+	clientTemplateFileName = "object/tangible/loot/loot_schematic/shared_generic_vehicle.iff"
 }
 ObjectTemplates:addClientTemplate(object_tangible_loot_loot_schematic_shared_stap_speeder_schematic, "object/tangible/loot/loot_schematic/shared_stap_speeder_schematic.iff")
 

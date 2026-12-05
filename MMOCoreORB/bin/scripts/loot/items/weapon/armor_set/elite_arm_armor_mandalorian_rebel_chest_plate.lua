@@ -3,8 +3,8 @@
 elite_arm_armor_mandalorian_rebel_chest_plate = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor mandalorian rebel chest plate schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_mandalorian_rebel_chest_plate.iff",
+	customObjectName = "Crusader Mark II Chest Plate Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_mandalorian_rebel_chest_plate_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

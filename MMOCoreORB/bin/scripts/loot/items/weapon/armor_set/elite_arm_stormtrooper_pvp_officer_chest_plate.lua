@@ -3,8 +3,8 @@
 elite_arm_stormtrooper_pvp_officer_chest_plate = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "stormtrooper pvp officer chest plate schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/stormtrooper_pvp_officer_chest_plate.iff",
+	customObjectName = "Stormtrooper Pvp Officer Chest Plate Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/stormtrooper_pvp_officer_chest_plate_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

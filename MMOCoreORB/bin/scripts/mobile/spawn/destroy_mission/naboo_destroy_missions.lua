@@ -123,12 +123,6 @@ naboo_destroy_missions = {
 			size = 25,
 		},
 		{
-			lairTemplateName = "naboo_mauler_sect_neutral_medium_theater",
-			minDifficulty = 10,
-			maxDifficulty = 14,
-			size = 25,
-		},
-		{
 			lairTemplateName = "naboo_gualama_small_lair_neutral_medium",
 			minDifficulty = 11,
 			maxDifficulty = 15,

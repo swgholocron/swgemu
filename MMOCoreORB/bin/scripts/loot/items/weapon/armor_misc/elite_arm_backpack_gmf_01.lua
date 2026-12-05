@@ -3,8 +3,8 @@
 elite_arm_backpack_gmf_01 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "backpack gmf 01 schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/backpack_gmf_01.iff",
+	customObjectName = "Gmf 01 Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/backpack_gmf_01_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

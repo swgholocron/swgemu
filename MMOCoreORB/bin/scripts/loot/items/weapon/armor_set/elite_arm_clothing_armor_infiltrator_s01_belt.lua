@@ -3,8 +3,8 @@
 elite_arm_clothing_armor_infiltrator_s01_belt = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "clothing armor infiltrator s01 belt schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/clothing_armor_infiltrator_s01_belt.iff",
+	customObjectName = "Infiltrator Armor Belt Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/clothing_armor_infiltrator_s01_belt_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

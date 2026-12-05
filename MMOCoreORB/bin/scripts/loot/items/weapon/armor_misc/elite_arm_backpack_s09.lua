@@ -3,8 +3,8 @@
 elite_arm_backpack_s09 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "backpack s09 schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/backpack_s09.iff",
+	customObjectName = "Pilot Ace Field Pack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/backpack_s09_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

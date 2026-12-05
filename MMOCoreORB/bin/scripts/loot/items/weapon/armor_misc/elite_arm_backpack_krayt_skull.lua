@@ -3,8 +3,8 @@
 elite_arm_backpack_krayt_skull = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "backpack krayt skull schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/backpack_krayt_skull.iff",
+	customObjectName = "Rucksack of the Tusken King Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/backpack_krayt_skull_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},
