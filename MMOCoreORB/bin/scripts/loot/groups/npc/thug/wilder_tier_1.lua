@@ -5,14 +5,14 @@ wilder_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 2800000},
-		{groupTemplate = "loot_kit_parts", weight = 1350000},
-		{groupTemplate = "tailor_components", weight = 600000},
-		{groupTemplate = "wearables_common", weight = 2000000},
-		{groupTemplate = "resource_creature", weight = 675000},
-		{groupTemplate = "resource_water", weight = 675000},
-		{groupTemplate = "crafting_component", weight = 675000},
-		{groupTemplate = "crafting_component_advanced", weight = 270000},
+		{groupTemplate = "junk", weight = 3095633},
+		{groupTemplate = "loot_kit_parts", weight = 1492537},
+		{groupTemplate = "tailor_components", weight = 663350},
+		{groupTemplate = "wearables_common", weight = 2211166},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746269},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

@@ -5,16 +5,16 @@ rogue_corsec_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "corsec_common", weight = 1900000},
-		{groupTemplate = "junk", weight = 4500000},
-		{groupTemplate = "tailor_components", weight = 1100000},
-		{groupTemplate = "wearables_common", weight = 1500000},
-		{groupTemplate = "resource_chemical", weight = 900000},
-		{groupTemplate = "resource_gemstone", weight = 900000},
-		{groupTemplate = "resource_metal", weight = 900000},
-		{groupTemplate = "resource_water", weight = 900000},
-		{groupTemplate = "crafting_component", weight = 900000},
-		{groupTemplate = "crafting_component_advanced", weight = 360000},
+		{groupTemplate = "corsec_common", weight = 1370851},
+		{groupTemplate = "junk", weight = 3246753},
+		{groupTemplate = "tailor_components", weight = 793651},
+		{groupTemplate = "wearables_common", weight = 1082251},
+		{groupTemplate = "resource_chemical", weight = 649351},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

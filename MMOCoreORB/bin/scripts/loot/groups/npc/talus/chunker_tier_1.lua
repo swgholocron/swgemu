@@ -5,16 +5,16 @@ chunker_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "chunker_common", weight = 5500000},
-		{groupTemplate = "junk", weight = 1100000},
-		{groupTemplate = "melee_knife", weight = 600000},
-		{groupTemplate = "ranged_weapons", weight = 1800000},
-		{groupTemplate = "resource_gemstone", weight = 900000},
-		{groupTemplate = "resource_metal", weight = 900000},
-		{groupTemplate = "resource_ore", weight = 900000},
-		{groupTemplate = "resource_water", weight = 900000},
-		{groupTemplate = "crafting_component", weight = 900000},
-		{groupTemplate = "crafting_component_advanced", weight = 360000},
+		{groupTemplate = "chunker_common", weight = 3968254},
+		{groupTemplate = "junk", weight = 793651},
+		{groupTemplate = "melee_knife", weight = 432900},
+		{groupTemplate = "ranged_weapons", weight = 1298701},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

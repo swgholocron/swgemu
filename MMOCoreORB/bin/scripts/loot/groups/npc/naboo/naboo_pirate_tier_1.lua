@@ -5,16 +5,16 @@ naboo_pirate_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 2800000},
-		{groupTemplate = "loot_kit_parts", weight = 1350000},
-		{groupTemplate = "tailor_components", weight = 1300000},
-		{groupTemplate = "wearables_common", weight = 1300000},
-		{groupTemplate = "resource_gemstone", weight = 675000},
-		{groupTemplate = "resource_metal", weight = 675000},
-		{groupTemplate = "resource_ore", weight = 675000},
-		{groupTemplate = "resource_water", weight = 675000},
-		{groupTemplate = "crafting_component", weight = 675000},
-		{groupTemplate = "crafting_component_advanced", weight = 270000},
+		{groupTemplate = "junk", weight = 2693603},
+		{groupTemplate = "loot_kit_parts", weight = 1298701},
+		{groupTemplate = "tailor_components", weight = 1250601},
+		{groupTemplate = "wearables_common", weight = 1250601},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

@@ -5,17 +5,17 @@ brigand_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "color_crystals", weight = 300000},
-		{groupTemplate = "junk", weight = 2800000},
-		{groupTemplate = "loot_kit_parts", weight = 1250000},
-		{groupTemplate = "tailor_components", weight = 600000},
-		{groupTemplate = "wearables_common", weight = 1800000},
-		{groupTemplate = "resource_gemstone", weight = 675000},
-		{groupTemplate = "resource_metal", weight = 675000},
-		{groupTemplate = "resource_ore", weight = 675000},
-		{groupTemplate = "resource_water", weight = 675000},
-		{groupTemplate = "crafting_component", weight = 675000},
-		{groupTemplate = "crafting_component_advanced", weight = 270000},
+		{groupTemplate = "color_crystals", weight = 288600},
+		{groupTemplate = "junk", weight = 2693603},
+		{groupTemplate = "loot_kit_parts", weight = 1202501},
+		{groupTemplate = "tailor_components", weight = 577200},
+		{groupTemplate = "wearables_common", weight = 1731602},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

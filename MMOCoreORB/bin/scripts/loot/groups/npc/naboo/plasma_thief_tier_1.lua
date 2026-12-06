@@ -5,16 +5,16 @@ plasma_thief_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 3500000},
-		{groupTemplate = "loot_kit_parts", weight = 1400000},
-		{groupTemplate = "plasma_thief_common", weight = 700000},
-		{groupTemplate = "tailor_components", weight = 1400000},
-		{groupTemplate = "resource_gemstone", weight = 700000},
-		{groupTemplate = "resource_metal", weight = 700000},
-		{groupTemplate = "resource_ore", weight = 700000},
-		{groupTemplate = "resource_water", weight = 700000},
-		{groupTemplate = "crafting_component", weight = 700000},
-		{groupTemplate = "crafting_component_advanced", weight = 280000},
+		{groupTemplate = "junk", weight = 3246753},
+		{groupTemplate = "loot_kit_parts", weight = 1298701},
+		{groupTemplate = "plasma_thief_common", weight = 649351},
+		{groupTemplate = "tailor_components", weight = 1298701},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

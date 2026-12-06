@@ -5,14 +5,14 @@ korga_tribe_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "armor_attachments", weight = 300000},
-		{groupTemplate = "clothing_attachments", weight = 300000},
-		{groupTemplate = "ewok", weight = 7300000},
-		{groupTemplate = "wearables_uncommon", weight = 800000},
-		{groupTemplate = "resource_creature", weight = 870000},
-		{groupTemplate = "resource_water", weight = 870000},
-		{groupTemplate = "crafting_component", weight = 870000},
-		{groupTemplate = "crafting_component_advanced", weight = 348000},
+		{groupTemplate = "armor_attachments", weight = 257334},
+		{groupTemplate = "clothing_attachments", weight = 257334},
+		{groupTemplate = "ewok", weight = 6261794},
+		{groupTemplate = "wearables_uncommon", weight = 686224},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746269},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

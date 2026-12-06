@@ -5,17 +5,17 @@ mummer_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 2900000},
-		{groupTemplate = "loot_kit_parts", weight = 1400000},
-		{groupTemplate = "mummer_common", weight = 1000000},
-		{groupTemplate = "printer_parts", weight = 700000},
-		{groupTemplate = "tailor_components", weight = 1000000},
-		{groupTemplate = "resource_gemstone", weight = 700000},
-		{groupTemplate = "resource_metal", weight = 700000},
-		{groupTemplate = "resource_ore", weight = 700000},
-		{groupTemplate = "resource_water", weight = 700000},
-		{groupTemplate = "crafting_component", weight = 700000},
-		{groupTemplate = "crafting_component_advanced", weight = 280000},
+		{groupTemplate = "junk", weight = 2690167},
+		{groupTemplate = "loot_kit_parts", weight = 1298701},
+		{groupTemplate = "mummer_common", weight = 927644},
+		{groupTemplate = "printer_parts", weight = 649351},
+		{groupTemplate = "tailor_components", weight = 927644},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649350},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

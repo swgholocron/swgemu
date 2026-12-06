@@ -5,17 +5,17 @@ darklighter_tier_3 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 1850000},
-		{groupTemplate = "loot_kit_parts", weight = 1800000},
-		{groupTemplate = "pistols", weight = 1800000},
-		{groupTemplate = "tailor_components", weight = 1800000},
-		{groupTemplate = "wearables_common", weight = 1800000},
-		{groupTemplate = "resource_gemstone", weight = 905000},
-		{groupTemplate = "resource_metal", weight = 905000},
-		{groupTemplate = "resource_ore", weight = 905000},
-		{groupTemplate = "resource_water", weight = 905000},
-		{groupTemplate = "crafting_component", weight = 905000},
-		{groupTemplate = "crafting_component_advanced", weight = 362000},
+		{groupTemplate = "junk", weight = 1327402},
+		{groupTemplate = "loot_kit_parts", weight = 1291526},
+		{groupTemplate = "pistols", weight = 1291526},
+		{groupTemplate = "tailor_components", weight = 1291526},
+		{groupTemplate = "wearables_common", weight = 1291526},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

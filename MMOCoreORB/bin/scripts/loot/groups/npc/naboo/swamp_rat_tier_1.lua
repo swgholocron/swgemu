@@ -5,16 +5,16 @@ swamp_rat_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 4900000},
-		{groupTemplate = "loot_kit_parts", weight = 450000},
-		{groupTemplate = "melee_weapons", weight = 800000},
-		{groupTemplate = "ranged_weapons", weight = 2600000},
-		{groupTemplate = "resource_gemstone", weight = 875000},
-		{groupTemplate = "resource_metal", weight = 875000},
-		{groupTemplate = "resource_ore", weight = 875000},
-		{groupTemplate = "resource_water", weight = 875000},
-		{groupTemplate = "crafting_component", weight = 875000},
-		{groupTemplate = "crafting_component_advanced", weight = 350000},
+		{groupTemplate = "junk", weight = 3636363},
+		{groupTemplate = "loot_kit_parts", weight = 333952},
+		{groupTemplate = "melee_weapons", weight = 593692},
+		{groupTemplate = "ranged_weapons", weight = 1929499},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

@@ -5,15 +5,15 @@ dantari_raiders_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "armor_attachments", weight = 500000},
-		{groupTemplate = "clothing_attachments", weight = 400000},
-		{groupTemplate = "junk", weight = 3200000},
-		{groupTemplate = "loot_kit_parts", weight = 2700000},
-		{groupTemplate = "wearables_common", weight = 1800000},
-		{groupTemplate = "resource_creature", weight = 860000},
-		{groupTemplate = "resource_water", weight = 860000},
-		{groupTemplate = "crafting_component", weight = 860000},
-		{groupTemplate = "crafting_component_advanced", weight = 344000},
+		{groupTemplate = "armor_attachments", weight = 433877},
+		{groupTemplate = "clothing_attachments", weight = 347102},
+		{groupTemplate = "junk", weight = 2776813},
+		{groupTemplate = "loot_kit_parts", weight = 2342936},
+		{groupTemplate = "wearables_common", weight = 1561958},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746269},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

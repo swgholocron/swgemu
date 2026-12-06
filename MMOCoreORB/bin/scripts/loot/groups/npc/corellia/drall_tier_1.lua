@@ -5,15 +5,15 @@ drall_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 4800000},
-		{groupTemplate = "loot_kit_parts", weight = 1350000},
-		{groupTemplate = "tailor_components", weight = 600000},
-		{groupTemplate = "resource_gemstone", weight = 675000},
-		{groupTemplate = "resource_metal", weight = 675000},
-		{groupTemplate = "resource_ore", weight = 675000},
-		{groupTemplate = "resource_water", weight = 675000},
-		{groupTemplate = "crafting_component", weight = 675000},
-		{groupTemplate = "crafting_component_advanced", weight = 270000},
+		{groupTemplate = "junk", weight = 4617604},
+		{groupTemplate = "loot_kit_parts", weight = 1298701},
+		{groupTemplate = "tailor_components", weight = 577200},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649351},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

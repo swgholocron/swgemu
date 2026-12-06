@@ -5,15 +5,15 @@ bandit_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 4600000},
-		{groupTemplate = "loot_kit_parts", weight = 1400000},
-		{groupTemplate = "tailor_components", weight = 1000000},
-		{groupTemplate = "resource_gemstone", weight = 700000},
-		{groupTemplate = "resource_metal", weight = 700000},
-		{groupTemplate = "resource_ore", weight = 700000},
-		{groupTemplate = "resource_water", weight = 700000},
-		{groupTemplate = "crafting_component", weight = 700000},
-		{groupTemplate = "crafting_component_advanced", weight = 280000},
+		{groupTemplate = "junk", weight = 4267161},
+		{groupTemplate = "loot_kit_parts", weight = 1298701},
+		{groupTemplate = "tailor_components", weight = 927644},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

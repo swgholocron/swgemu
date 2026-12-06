@@ -5,15 +5,15 @@ followers_of_lord_nyax_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "color_crystals", weight = 750000},
-		{groupTemplate = "junk", weight = 5300000},
-		{groupTemplate = "ranged_weapons", weight = 2700000},
-		{groupTemplate = "resource_chemical", weight = 875000},
-		{groupTemplate = "resource_gemstone", weight = 875000},
-		{groupTemplate = "resource_metal", weight = 875000},
-		{groupTemplate = "resource_water", weight = 875000},
-		{groupTemplate = "crafting_component", weight = 875000},
-		{groupTemplate = "crafting_component_advanced", weight = 350000},
+		{groupTemplate = "color_crystals", weight = 556586},
+		{groupTemplate = "junk", weight = 3933209},
+		{groupTemplate = "ranged_weapons", weight = 2003710},
+		{groupTemplate = "resource_chemical", weight = 649351},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649351},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

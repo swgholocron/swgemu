@@ -5,16 +5,16 @@ sif_tier_2 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 4500000},
-		{groupTemplate = "melee_weapons", weight = 900000},
-		{groupTemplate = "ranged_weapons", weight = 2700000},
-		{groupTemplate = "wearables_common", weight = 800000},
-		{groupTemplate = "resource_gemstone", weight = 890000},
-		{groupTemplate = "resource_metal", weight = 890000},
-		{groupTemplate = "resource_ore", weight = 890000},
-		{groupTemplate = "resource_water", weight = 890000},
-		{groupTemplate = "crafting_component", weight = 890000},
-		{groupTemplate = "crafting_component_advanced", weight = 356000},
+		{groupTemplate = "junk", weight = 3283233},
+		{groupTemplate = "melee_weapons", weight = 656647},
+		{groupTemplate = "ranged_weapons", weight = 1969940},
+		{groupTemplate = "wearables_common", weight = 583686},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

@@ -5,17 +5,17 @@ meatlump_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "color_crystals", weight = 100000},
-		{groupTemplate = "junk", weight = 2100000},
-		{groupTemplate = "loot_kit_parts", weight = 1000000},
-		{groupTemplate = "meatlump_common", weight = 3500000},
-		{groupTemplate = "tailor_components", weight = 300000},
-		{groupTemplate = "resource_gemstone", weight = 700000},
-		{groupTemplate = "resource_metal", weight = 700000},
-		{groupTemplate = "resource_ore", weight = 700000},
-		{groupTemplate = "resource_water", weight = 700000},
-		{groupTemplate = "crafting_component", weight = 700000},
-		{groupTemplate = "crafting_component_advanced", weight = 280000},
+		{groupTemplate = "color_crystals", weight = 92764},
+		{groupTemplate = "junk", weight = 1948052},
+		{groupTemplate = "loot_kit_parts", weight = 927644},
+		{groupTemplate = "meatlump_common", weight = 3246753},
+		{groupTemplate = "tailor_components", weight = 278293},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

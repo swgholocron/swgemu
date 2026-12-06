@@ -5,17 +5,17 @@ beldonnas_league_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "beldonnas_common", weight = 1100000},
-		{groupTemplate = "junk", weight = 1700000},
-		{groupTemplate = "loot_kit_parts", weight = 1100000},
-		{groupTemplate = "tailor_components", weight = 550000},
-		{groupTemplate = "wearables_all", weight = 2300000},
-		{groupTemplate = "resource_gemstone", weight = 675000},
-		{groupTemplate = "resource_metal", weight = 675000},
-		{groupTemplate = "resource_ore", weight = 675000},
-		{groupTemplate = "resource_water", weight = 675000},
-		{groupTemplate = "crafting_component", weight = 675000},
-		{groupTemplate = "crafting_component_advanced", weight = 270000},
+		{groupTemplate = "beldonnas_common", weight = 1058201},
+		{groupTemplate = "junk", weight = 1635401},
+		{groupTemplate = "loot_kit_parts", weight = 1058201},
+		{groupTemplate = "tailor_components", weight = 529100},
+		{groupTemplate = "wearables_all", weight = 2212602},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649351},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

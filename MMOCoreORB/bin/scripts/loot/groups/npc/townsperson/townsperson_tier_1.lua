@@ -5,17 +5,17 @@ townsperson_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 3200000},
-		{groupTemplate = "loot_kit_parts", weight = 1000000},
-		{groupTemplate = "melee_weapons", weight = 750000},
-		{groupTemplate = "printer_parts", weight = 400000},
-		{groupTemplate = "ranged_weapons", weight = 1500000},
-		{groupTemplate = "tailor_components", weight = 600000},
-		{groupTemplate = "wearables_common", weight = 1300000},
-		{groupTemplate = "resource_creature", weight = 875000},
-		{groupTemplate = "resource_water", weight = 875000},
-		{groupTemplate = "crafting_component", weight = 875000},
-		{groupTemplate = "crafting_component_advanced", weight = 350000},
+		{groupTemplate = "junk", weight = 2729211},
+		{groupTemplate = "loot_kit_parts", weight = 852878},
+		{groupTemplate = "melee_weapons", weight = 639659},
+		{groupTemplate = "printer_parts", weight = 341151},
+		{groupTemplate = "ranged_weapons", weight = 1279318},
+		{groupTemplate = "tailor_components", weight = 511727},
+		{groupTemplate = "wearables_common", weight = 1108742},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746269},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

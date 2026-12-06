@@ -48,14 +48,14 @@ eliteWalkerDeeds = {
 	minimumLevel = 0,
 	maximumLevel = 0,
 	lootItems = {
-		{itemTemplate = "elite_veh_walker_atat", weight = 1000000},
-		{itemTemplate = "elite_veh_walker_atpt", weight = 1000000},
-		{itemTemplate = "elite_veh_walker_atrt", weight = 1000000},
-		{itemTemplate = "elite_veh_walker_atst", weight = 1000000},
-		{itemTemplate = "elite_veh_walker_atxt_h2", weight = 1000000},
-		{itemTemplate = "elite_veh_walker_at_rt_camo", weight = 1000000},
-		{itemTemplate = "elite_veh_walker_at_xt_legacy", weight = 1000000},
-		{itemTemplate = "elite_veh_walker_at_pt_tcg", weight = 1000000},
+		{itemTemplate = "elite_veh_walker_atat", weight = 1250000},
+		{itemTemplate = "elite_veh_walker_atpt", weight = 1250000},
+		{itemTemplate = "elite_veh_walker_atrt", weight = 1250000},
+		{itemTemplate = "elite_veh_walker_atst", weight = 1250000},
+		{itemTemplate = "elite_veh_walker_atxt_h2", weight = 1250000},
+		{itemTemplate = "elite_veh_walker_at_rt_camo", weight = 1250000},
+		{itemTemplate = "elite_veh_walker_at_xt_legacy", weight = 1250000},
+		{itemTemplate = "elite_veh_walker_at_pt_tcg", weight = 1250000},
 	}
 }
 

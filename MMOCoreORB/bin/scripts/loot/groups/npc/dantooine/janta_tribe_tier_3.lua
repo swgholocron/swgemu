@@ -5,14 +5,14 @@ janta_tribe_tier_3 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "janta_common", weight = 1400000},
-		{groupTemplate = "junk", weight = 5000000},
-		{groupTemplate = "loot_kit_parts", weight = 2700000},
-		{groupTemplate = "wearables_all", weight = 300000},
-		{groupTemplate = "resource_creature", weight = 940000},
-		{groupTemplate = "resource_water", weight = 940000},
-		{groupTemplate = "crafting_component", weight = 940000},
-		{groupTemplate = "crafting_component_advanced", weight = 376000},
+		{groupTemplate = "janta_common", weight = 1111464},
+		{groupTemplate = "junk", weight = 3969514},
+		{groupTemplate = "loot_kit_parts", weight = 2143537},
+		{groupTemplate = "wearables_all", weight = 238171},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746269},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

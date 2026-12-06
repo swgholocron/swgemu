@@ -5,17 +5,17 @@ dim_u_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "dim_u_common", weight = 400000},
-		{groupTemplate = "junk", weight = 3200000},
-		{groupTemplate = "loot_kit_parts", weight = 1000000},
-		{groupTemplate = "tailor_components", weight = 1000000},
-		{groupTemplate = "wearables_common", weight = 1400000},
-		{groupTemplate = "resource_gemstone", weight = 700000},
-		{groupTemplate = "resource_metal", weight = 700000},
-		{groupTemplate = "resource_ore", weight = 700000},
-		{groupTemplate = "resource_water", weight = 700000},
-		{groupTemplate = "crafting_component", weight = 700000},
-		{groupTemplate = "crafting_component_advanced", weight = 280000},
+		{groupTemplate = "dim_u_common", weight = 371057},
+		{groupTemplate = "junk", weight = 2968460},
+		{groupTemplate = "loot_kit_parts", weight = 927644},
+		{groupTemplate = "tailor_components", weight = 927644},
+		{groupTemplate = "wearables_common", weight = 1298701},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

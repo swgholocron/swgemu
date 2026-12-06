@@ -5,17 +5,17 @@ mokk_tribe_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "armor_attachments", weight = 500000},
-		{groupTemplate = "clothing_attachments", weight = 500000},
-		{groupTemplate = "color_crystals", weight = 400000},
-		{groupTemplate = "junk", weight = 2600000},
-		{groupTemplate = "loot_kit_parts", weight = 2700000},
-		{groupTemplate = "wearables_common", weight = 900000},
-		{groupTemplate = "wearables_uncommon", weight = 900000},
-		{groupTemplate = "resource_creature", weight = 850000},
-		{groupTemplate = "resource_water", weight = 850000},
-		{groupTemplate = "crafting_component", weight = 850000},
-		{groupTemplate = "crafting_component_advanced", weight = 340000},
+		{groupTemplate = "armor_attachments", weight = 438982},
+		{groupTemplate = "clothing_attachments", weight = 438981},
+		{groupTemplate = "color_crystals", weight = 351185},
+		{groupTemplate = "junk", weight = 2282704},
+		{groupTemplate = "loot_kit_parts", weight = 2370500},
+		{groupTemplate = "wearables_common", weight = 790167},
+		{groupTemplate = "wearables_uncommon", weight = 790167},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746269},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

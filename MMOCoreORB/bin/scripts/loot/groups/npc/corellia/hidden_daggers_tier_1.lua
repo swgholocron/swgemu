@@ -5,17 +5,17 @@ hidden_daggers_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "hidden_dagger_common", weight = 1800000},
-		{groupTemplate = "junk", weight = 2800000},
-		{groupTemplate = "loot_kit_parts", weight = 1200000},
-		{groupTemplate = "tailor_components", weight = 600000},
-		{groupTemplate = "wearables_all", weight = 600000},
-		{groupTemplate = "resource_gemstone", weight = 700000},
-		{groupTemplate = "resource_metal", weight = 700000},
-		{groupTemplate = "resource_ore", weight = 700000},
-		{groupTemplate = "resource_water", weight = 700000},
-		{groupTemplate = "crafting_component", weight = 700000},
-		{groupTemplate = "crafting_component_advanced", weight = 280000},
+		{groupTemplate = "hidden_dagger_common", weight = 1669759},
+		{groupTemplate = "junk", weight = 2597402},
+		{groupTemplate = "loot_kit_parts", weight = 1113172},
+		{groupTemplate = "tailor_components", weight = 556586},
+		{groupTemplate = "wearables_all", weight = 556586},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649351},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 
