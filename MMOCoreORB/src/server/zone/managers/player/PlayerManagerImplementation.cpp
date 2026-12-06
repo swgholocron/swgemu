@@ -2629,6 +2629,15 @@ void PlayerManagerImplementation::setExperienceMultiplier(float globalMultiplier
 	globalExpMultiplier = globalMultiplier;
 }
 
+// Experience earned without acting: vendor takings, sampling, camps, performances, teaching and group XP. It is
+// never converted into another pool, so it simply stops at its cap. Creature handler experience is deliberately
+// not here: taming and pet kills are player work, so it rolls over like the rest.
+static bool isIdleXpType(const String& xpType) {
+	return xpType == "merchant" || xpType == "resource_harvesting_inorganic" || xpType == "bio_engineer_dna_harvesting" || xpType == "camp"
+			|| xpType == "dance" || xpType == "music" || xpType == "entertainer_healing" || xpType == "apprenticeship"
+			|| xpType == "squadleader" || xpType == "political";
+}
+
 /*
  * Award experience to a player.
  * Ex.
@@ -2680,7 +2689,7 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 	xp = playerObject->addExperience(trx, xpType, requestedXp);
 
 	// Crafting Guild members convert crafting experience that overflowed its cap into guild experience.
-	if (requestedXp > 0 && CraftersGuild::isCraftingXpType(xpType) && CraftersGuild::isGuildMember(player)) {
+	if (requestedXp > 0 && CraftersGuild::convertsToGuildXp(xpType) && CraftersGuild::isGuildMember(player)) {
 		int overflowXp = requestedXp - Math::max(xp, 0);
 
 		if (overflowXp > 0) {
@@ -2691,8 +2700,8 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 			player->sendSystemMessage(overflowMsg.toString());
 		}
 	// Force Sensitive characters convert experience that overflowed the cap of another type into Jedi experience.
-	} else if (requestedXp > 0 && xpType != "jedi_general" && xpType != "force_rank_xp" && xpType != CraftersGuild::xpType() && !xpType.beginsWith("prestige_")
-			&& (playerObject->isJedi() || player->hasSkill("force_title_jedi_novice"))) {
+	} else if (requestedXp > 0 && xpType != "jedi_general" && xpType != "force_rank_xp" && !xpType.beginsWith("prestige_")
+			&& !isIdleXpType(xpType) && (playerObject->isJedi() || player->hasSkill("force_title_jedi_novice"))) {
 		int overflowXp = requestedXp - Math::max(xp, 0);
 
 		// Only a fraction of the overflow becomes Jedi experience (jediOverflowXpRate in player_manager.lua).

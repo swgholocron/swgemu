@@ -1403,7 +1403,7 @@ void CraftingSessionImplementation::createPrototype(int clientCounter, bool crea
 		playerManager->awardExperience(crafter, xpType, xp, true);
 
 		// Crafting Guild members earn guild experience on top of the normal crafting experience.
-		if (CraftersGuild::isGuildMember(crafter) && xp > 0)
+		if (xp > 0 && CraftersGuild::convertsToGuildXp(xpType) && CraftersGuild::isGuildMember(crafter))
 			playerManager->awardExperience(crafter, CraftersGuild::xpType(), round(xp * CraftersGuild::craftingShare()), true);
 
 		manufactureSchematic->setCompleted();

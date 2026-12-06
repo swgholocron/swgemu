@@ -44,10 +44,17 @@ namespace CraftersGuild {
 		return ghost != nullptr && ghost->getScreenPlayData("CraftersGuild", "verified") == "1";
 	}
 
-	// Experience earned in the trades the guild teaches. For guild members, what overflows these caps becomes guild
-	// experience instead of Jedi experience.
+	// Experience earned at the crafting bench; these types take the crafting experience multiplier.
 	inline bool isCraftingXpType(const String& type) {
-		return type != xpType() && (type.beginsWith("crafting_") || type == "shipwright" || type == "merchant");
+		return type != xpType() && (type.beginsWith("crafting_") || type == "shipwright");
+	}
+
+	// Experience that becomes Crafting Guild experience: the bench share of each craft and what overflows these
+	// caps. Medicine and bio-engineer crafting are excluded because the doctor and bio-engineer trees that spend
+	// them can earn experience without the bench; merchant and sampling (resource_harvesting_inorganic) never
+	// qualified, being earned by idling. Excluded types stay in their own pools.
+	inline bool convertsToGuildXp(const String& type) {
+		return isCraftingXpType(type) && type != "crafting_medicine_general" && type != "crafting_bio_engineer_creature";
 	}
 
 	// The guild box that teaches the same thing as a stock crafting skill, or nullptr.
