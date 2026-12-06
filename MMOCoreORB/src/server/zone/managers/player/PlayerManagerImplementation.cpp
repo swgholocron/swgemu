@@ -2699,19 +2699,33 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 			overflowMsg << overflowXp << " experience over your " << xpType << " limit was converted to Crafting Guild experience.";
 			player->sendSystemMessage(overflowMsg.toString());
 		}
-	// Force Sensitive characters convert experience that overflowed the cap of another type into Jedi experience.
+	// Force Sensitive characters convert experience that overflowed the cap of another type into Force Sensitive
+	// experience, split evenly between the four branches (2% of the overflow in total).
 	} else if (requestedXp > 0 && xpType != "jedi_general" && xpType != "force_rank_xp" && !xpType.beginsWith("prestige_")
-			&& !isIdleXpType(xpType) && (playerObject->isJedi() || player->hasSkill("force_title_jedi_novice"))) {
+			&& !xpType.beginsWith("fs_") && !isIdleXpType(xpType)
+			&& (playerObject->isJedi() || player->hasSkill("force_title_jedi_novice"))) {
 		int overflowXp = requestedXp - Math::max(xp, 0);
 
-		// Only a fraction of the overflow becomes Jedi experience (jediOverflowXpRate in player_manager.lua).
-		int jediXp = (int) (overflowXp * jediOverflowXpRate);
+		// Only a fraction of the overflow becomes Force Sensitive experience (jediOverflowXpRate in player_manager.lua).
+		int fsXp = (int) (overflowXp * jediOverflowXpRate);
 
-		if (overflowXp > 0 && jediXp > 0) {
-			awardExperience(player, "jedi_general", jediXp, false, 1.f, false);
+		if (overflowXp > 0 && fsXp > 0) {
+			const char* branchTypes[] = { "fs_crafting", "fs_combat", "fs_senses", "fs_reflex" };
+			int branchXp[] = { fsXp / 4, fsXp / 4, fsXp / 4, fsXp / 4 };
+
+			// The points that do not divide evenly go to the branches in order, so the four add up to fsXp exactly.
+			for (int i = 0; i < fsXp % 4; ++i)
+				branchXp[i]++;
+
+			for (int i = 0; i < 4; ++i) {
+				if (branchXp[i] > 0)
+					awardExperience(player, branchTypes[i], branchXp[i], false, 1.f, false);
+			}
 
 			StringBuffer overflowMsg;
-			overflowMsg << overflowXp << " experience over your " << xpType << " limit was converted to " << jediXp << " Jedi experience.";
+			overflowMsg << overflowXp << " experience over your " << xpType << " limit was converted to " << fsXp
+					<< " Force Sensitive experience (Crafting " << branchXp[0] << ", Combat " << branchXp[1]
+					<< ", Senses " << branchXp[2] << ", Reflex " << branchXp[3] << ").";
 			player->sendSystemMessage(overflowMsg.toString());
 		}
 	}
