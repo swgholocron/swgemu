@@ -4,6 +4,7 @@ force_crystal_bnars_sacrifice = {
 	customObjectName = "B'nar's Sacrifice",
 	directObjectTemplate = "object/tangible/component/weapon/lightsaber/lightsaber_module_force_crystal.iff",
 	craftingValues = {
+		{"namedcrystal",1,1,0,true},
 		{"mindamage",54,55,0},
 		{"maxdamage",84,85,0},
 		{"attackspeed",1,-1,5},

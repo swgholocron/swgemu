@@ -17,6 +17,8 @@
 #include "server/zone/managers/stringid/StringIdManager.h"
 #include "server/zone/managers/loot/CrystalData.h"
 #include "server/zone/managers/loot/LootManager.h"
+#include "server/zone/managers/loot/LootGroupMap.h"
+#include "templates/LootItemTemplate.h"
 #include "server/zone/ZoneServer.h"
 
 void LightsaberCrystalComponentImplementation::initializeTransientMembers() {
@@ -55,6 +57,18 @@ void LightsaberCrystalComponentImplementation::notifyLoadFromDatabase() {
 		floatForceCost = 0.0;
 
 		generateCrystalStats();
+	}
+
+	// Named crystals looted before their colour was kept were clamped to brown (11);
+	// restore their palette colour from the loot item template that named them.
+	if (getColor() == 11 && isNamedCrystal())
+		restoreNamedCrystalColor();
+
+	// Color crystals tuned before the tuning damage bonus existed get their roll now. The saber
+	// they are installed in picks the bonus up when it loads (WeaponObjectImplementation::notifyLoadFromDatabase).
+	if (getColor() != 31 && ownerID != 0 && damage == 0) {
+		rollTuningDamage();
+		tuningDamagePending = true;
 	}
 
 	TangibleObjectImplementation::notifyLoadFromDatabase();
@@ -296,6 +310,11 @@ void LightsaberCrystalComponentImplementation::fillAttributeList(AttributeListMe
 			StringBuffer str3;
 			str3 << "@jedi_spam:saber_color_" << getColor();
 			alm->insertAttribute("color", str3);
+
+			if (damage > 0) {
+				alm->insertAttribute("mindamage", damage);
+				alm->insertAttribute("maxdamage", damage);
+			}
 		} else {
 			if (ownerID != 0 || player->isPrivileged()) {
 				alm->insertAttribute("mindamage", damage);
@@ -364,13 +383,11 @@ int LightsaberCrystalComponentImplementation::handleObjectMenuSelect(CreatureObj
 		} else if (selectedID == 131 && ownerID != 0) {
 			ownerID = 0;
 
-			String tuneName = StringIdManager::instance()->getStringId(objectName.getFullPath().hashCode()).toString();
-			if (getCustomObjectName().toString().contains("(Exceptional)"))
-				tuneName = tuneName + " (Exceptional)\\#.";
-			else if (getCustomObjectName().toString().contains("(Legendary)"))
-				tuneName = tuneName + " (Legendary)\\#.";
-			else
-				tuneName = tuneName + "\\#.";
+			// Put back the name the crystal had before it was tuned
+			if (!postTuneName.isEmpty())
+				setCustomObjectName(postTuneName, true);
+
+			postTuneName = "";
 		}
 	}
 
@@ -426,22 +443,79 @@ void LightsaberCrystalComponentImplementation::tuneCrystal(CreatureObject* playe
 	if (ownerID == 0) {
 		validateCrystalStats();
 
+		// Color crystals (color != 31) add a damage bonus to the blade when tuned.
+		if (getColor() != 31)
+			rollTuningDamage();
+
 		ownerID = player->getObjectID();
 		ownerName = player->getDisplayedName();
 
+		// Keep the name the crystal had before tuning so untuning can put it back.
+		// Named crystals carry their name as a custom name, not as the template string.
+		if (postTuneName.isEmpty())
+			postTuneName = getDisplayedName();
+
 		// Color code is lime green.
-		String tuneName = StringIdManager::instance()->getStringId(objectName.getFullPath().hashCode()).toString();
-		if (getCustomObjectName().toString().contains("(Exceptional)"))
-			tuneName = "\\#00FF00" + tuneName + " (Exceptional) (tuned)\\#.";
-		else if (getCustomObjectName().toString().contains("(Legendary)"))
-			tuneName = "\\#00FF00" + tuneName + " (Legendary) (tuned)\\#.";
-		else
-			tuneName = "\\#00FF00" + tuneName + " (tuned)\\#.";
+		String tuneName = "\\#00FF00" + getDisplayedName() + " (tuned)\\#.";
 
 		setCustomObjectName(tuneName, true);
 		player->notifyObservers(ObserverEventType::TUNEDCRYSTAL, _this.getReferenceUnsafeStaticCast(), 0);
 		player->sendSystemMessage("@jedi_spam:crystal_tune_success");
 	}
+}
+
+bool LightsaberCrystalComponentImplementation::isNamedCrystal() {
+	// The named crystal loot item templates carry the explicit "namedcrystal" marker. Crystals
+	// created before that marker existed keep the mindamage check so they still count as named.
+	return hasKey("namedcrystal") || hasKey("mindamage");
+}
+
+void LightsaberCrystalComponentImplementation::restoreNamedCrystalColor() {
+	String itemName = getDisplayedName();
+
+	if (itemName.endsWith(" (Exceptional)"))
+		itemName = itemName.subString(0, itemName.length() - 14);
+	else if (itemName.endsWith(" (Legendary)"))
+		itemName = itemName.subString(0, itemName.length() - 12);
+
+	const String& objectTemplate = getObjectTemplate()->getTemplateFileName();
+
+	LootGroupMap* lootMap = LootGroupMap::instance();
+
+	HashTable<String, Reference<LootItemTemplate*> > itemTemplates = lootMap->itemTemplates;
+	HashTableIterator<String, Reference<LootItemTemplate*> > iter = itemTemplates.iterator();
+
+	while (iter.hasNext()) {
+		Reference<LootItemTemplate*> itemTemplate = iter.next();
+
+		if (itemTemplate == nullptr || itemTemplate->getDirectObjectTemplate() != objectTemplate)
+			continue;
+
+		if (itemTemplate->getCustomObjectName() != itemName)
+			continue;
+
+		AttributesMap attributes = itemTemplate->getAttributesMapCopy();
+
+		if (!attributes.hasExperimentalAttribute("color"))
+			return;
+
+		int templateColor = (int)attributes.getMaxValue("color");
+
+		if (templateColor == getColor())
+			return;
+
+		setColor(templateColor);
+		updateCrystal(templateColor);
+
+		return;
+	}
+}
+
+void LightsaberCrystalComponentImplementation::rollTuningDamage() {
+	if (getColor() == 31)
+		return;
+
+	damage = isNamedCrystal() ? 50 + System::random(150) : 25 + System::random(25); // named 50-200, plain 25-50
 }
 
 void LightsaberCrystalComponentImplementation::updateCrystal(int value){
@@ -454,7 +528,11 @@ void LightsaberCrystalComponentImplementation::updateCraftingValues(CraftingValu
 	int color = values->getCurrentValue("color");
 
 	if (colorMax != 31) {
-		int finalColor = Math::min(color, 11);
+		// Named crystals have their own blade colours (12-30); only plain crystals stay in 0-11.
+		// Clamping the named ones turned every named crystal brown (11).
+		bool namedCrystal = values->hasExperimentalAttribute("namedcrystal") || values->hasExperimentalAttribute("mindamage");
+		int finalColor = namedCrystal ? Math::min(color, 30) : Math::min(color, 11);
+
 		setColor(finalColor);
 		updateCrystal(finalColor);
 	} else {
@@ -492,6 +570,10 @@ int LightsaberCrystalComponentImplementation::inflictDamage(TangibleObject* atta
 				weapon->setMindAttackCost(weapon->getMindAttackCost() - getSacMind());
 				weapon->setWoundsRatio(weapon->getWoundsRatio() - getWoundChance());
 				weapon->setForceCost(weapon->getForceCost() - getForceCost());
+			} else if (getDamage() > 0) {
+				// A destroyed color crystal takes its tuning damage bonus with it
+				weapon->setMinDamage(weapon->getMinDamage() - getDamage());
+				weapon->setMaxDamage(weapon->getMaxDamage() - getDamage());
 			}
 
 			if (getColor() != 31) {

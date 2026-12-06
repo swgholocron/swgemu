@@ -44,6 +44,10 @@ class LightsaberCrystalComponent extends Component {
 	protected string postTuneName;
 	// ----
 
+	// Set when a tuned color crystal rolled its damage bonus on load, until the saber it
+	// ends up in picks the bonus up. Transient: the weapon is synced in the same load.
+	protected transient boolean tuningDamagePending;
+
 	public LightsaberCrystalComponent() {
 		attackSpeed = 0.0;
 		sacHealth = 0;
@@ -64,6 +68,8 @@ class LightsaberCrystalComponent extends Component {
 		maximumDamage = 0;
 		postTuneName = "";
 		// ----
+
+		tuningDamagePending = false;
 
 		Logger.setLoggingName("LightsaberCrystal");
 	}
@@ -93,6 +99,33 @@ class LightsaberCrystalComponent extends Component {
 	public native boolean hasPlayerAsParent(CreatureObject player);
 
 	public native void tuneCrystal(CreatureObject player);
+
+	/**
+	 * The named crystals (custom_loot/items/crystals) are marked with an explicit "namedcrystal"
+	 * attribute by their loot item templates.
+	 */
+	public native boolean isNamedCrystal();
+
+	/**
+	 * Gives a color crystal its tuning damage roll (25-50 plain, 50-200 named).
+	 */
+	public native void rollTuningDamage();
+
+	/**
+	 * Restores the palette colour of a named crystal that was looted while named
+	 * crystals were clamped to brown.
+	 */
+	@local
+	public native void restoreNamedCrystalColor();
+
+	@read
+	public boolean hasPendingTuningDamage() {
+		return tuningDamagePending;
+	}
+
+	public void setTuningDamagePending(boolean value) {
+		tuningDamagePending = value;
+	}
 
 	public native void updateCrystal(int value);
 

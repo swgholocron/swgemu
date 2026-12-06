@@ -51,6 +51,19 @@ void WeaponObjectImplementation::notifyLoadFromDatabase() {
 	}
 
 	TangibleObjectImplementation::notifyLoadFromDatabase();
+
+	if (isJediWeapon()) {
+		// A color crystal that rolled its tuning damage on load never reached the blade
+		for (int i = 0; i < getContainerObjectsSize(); ++i) {
+			ManagedReference<LightsaberCrystalComponent*> crystal = getContainerObject(i).castTo<LightsaberCrystalComponent*>();
+
+			if (crystal != nullptr && crystal->hasPendingTuningDamage()) {
+				setMinDamage(getMinDamage() + crystal->getDamage());
+				setMaxDamage(getMaxDamage() + crystal->getDamage());
+				crystal->setTuningDamagePending(false);
+			}
+		}
+	}
 }
 
 void WeaponObjectImplementation::loadTemplateData(SharedObjectTemplate* templateData) {
