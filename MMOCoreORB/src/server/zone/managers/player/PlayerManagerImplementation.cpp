@@ -2645,7 +2645,7 @@ static bool isIdleXpType(const String& xpType) {
 	playerManager->awardExperience(playerCreature, "resource_harvesting_inorganic", 500);
  *
  */
-int PlayerManagerImplementation::awardExperience(CreatureObject* player, const String& xpType, int amount, bool sendSystemMessage, float localMultiplier, bool applyModifiers, bool spaceBonus) {
+int PlayerManagerImplementation::awardExperience(CreatureObject* player, const String& xpType, int amount, bool sendSystemMessage, float localMultiplier, bool applyModifiers, bool spaceBonus, bool notifyObservers) {
 	PlayerObject* playerObject = player->getPlayerObject();
 
 	if (playerObject == nullptr)
@@ -2717,9 +2717,11 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 			for (int i = 0; i < fsXp % 4; ++i)
 				branchXp[i]++;
 
+			// The branches are awarded without an XPAWARDED event: the award being converted already sends one, and the
+			// event-driven food buffs (xp_increase) spend a charge per event.
 			for (int i = 0; i < 4; ++i) {
 				if (branchXp[i] > 0)
-					awardExperience(player, branchTypes[i], branchXp[i], false, 1.f, false);
+					awardExperience(player, branchTypes[i], branchXp[i], false, 1.f, false, false, false);
 			}
 
 			StringBuffer overflowMsg;
@@ -2730,7 +2732,8 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 		}
 	}
 
-	player->notifyObservers(ObserverEventType::XPAWARDED, player, xp);
+	if (notifyObservers)
+		player->notifyObservers(ObserverEventType::XPAWARDED, player, xp);
 
 	if (sendSystemMessage) {
 		if (xp > 0) {
