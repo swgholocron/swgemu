@@ -1,0 +1,11 @@
+-- Server Objects
+includeFile("tangible/component/camp/camp_module_battery.lua")
+includeFile("tangible/component/camp/camp_module_entertainment_area.lua")
+includeFile("tangible/component/camp/camp_module_crafting_food.lua")
+includeFile("tangible/component/camp/camp_module_cloning_tube.lua")
+includeFile("tangible/component/camp/camp_module_crafting_clothing.lua")
+includeFile("tangible/component/camp/camp_module_crafting_structure.lua")
+includeFile("tangible/component/camp/camp_module_crafting_weapon.lua")
+includeFile("tangible/component/camp/camp_module_crafting_space.lua")
+includeFile("tangible/component/camp/camp_module_junk_dealer.lua")
+includeFile("tangible/component/camp/camp_module_shuttle_beacon.lua")
