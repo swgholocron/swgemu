@@ -156,23 +156,6 @@ int SpawnAreaImplementation::notifyObserverEvent(unsigned int eventType, Observa
 		--totalSpawnCount;
 
 		locker.release();
-
-		Zone* thisZone = getZone();
-
-		if (sceneO->isLairObject() && thisZone != nullptr) {
-			ManagedReference<ActiveArea*> area = (ServerCore::getZoneServer()->createObject(STRING_HASHCODE("object/active_area.iff"), 0)).castTo<ActiveArea*>();
-
-			Locker locker(area);
-
-			area->setRadius(ConfigManager::instance()->getSpawnCheckRange());
-			area->addAreaFlag(ActiveArea::NOSPAWNAREA);
-			area->initializePosition(sceneO->getPositionX(), sceneO->getPositionZ(), sceneO->getPositionY());
-
-			thisZone->transferObject(area, -1, true);
-
-			Reference<Task*> task = new RemoveNoSpawnAreaTask(area);
-			task->schedule(30000);
-		}
 	}
 
 	return 1;

@@ -21,6 +21,9 @@
 #include "server/zone/managers/creature/SpawnLairMobileTask.h"
 #include "server/chat/ChatManager.h"
 #include "server/zone/managers/combat/CombatManager.h"
+#include "server/zone/objects/area/ActiveArea.h"
+#include "server/zone/objects/area/events/RemoveNoSpawnAreaTask.h"
+#include "conf/ConfigManager.h"
 
 //#define DEBUG_WILD_LAIRS
 // #define DEBUG_LAIR_HEALING
@@ -229,6 +232,28 @@ void LairObserverImplementation::notifyDestruction(TangibleObject* lair, Tangibl
 
 	PlayClientEffectLoc* explodeLoc = new PlayClientEffectLoc("clienteffect/lair_damage_heavy.cef", lair->getZone()->getZoneName(), lair->getPositionX(), lair->getPositionZ(), lair->getPositionY());
 	lair->broadcastMessage(explodeLoc, false);
+
+	// Leave a short no-spawn zone behind so another lair cannot repopulate the cleared spot right away.
+	// Destroy mission lairs never register with a spawn area, so without this nothing suppresses spawning there.
+	auto zoneServer = lair->getZoneServer();
+	Zone* zone = lair->getZone();
+
+	if (zoneServer != nullptr && zone != nullptr) {
+		ManagedReference<ActiveArea*> noSpawnArea = (zoneServer->createObject(STRING_HASHCODE("object/active_area.iff"), 0)).castTo<ActiveArea*>();
+
+		if (noSpawnArea != nullptr) {
+			Locker areaLocker(noSpawnArea);
+
+			noSpawnArea->setRadius(ConfigManager::instance()->getSpawnCheckRange());
+			noSpawnArea->addAreaFlag(ActiveArea::NOSPAWNAREA);
+			noSpawnArea->initializePosition(lair->getPositionX(), lair->getPositionZ(), lair->getPositionY());
+
+			zone->transferObject(noSpawnArea, -1, true);
+
+			Reference<Task*> task = new RemoveNoSpawnAreaTask(noSpawnArea);
+			task->schedule(30000);
+		}
+	}
 
 	lair->destroyObjectFromWorld(true);
 }
