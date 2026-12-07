@@ -17,3 +17,6 @@ loot_secrets.html
 # Runtime logs (core3.service output, crash log) and Python bytecode
 Logs/
 __pycache__/
+
+# Resource spawn table is generated per server from that server's own resource database
+MMOCoreORB/bin/scripts/managers/resource_manager_spawns.lua
