@@ -5,17 +5,17 @@ lok_droid_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 5600000},
-		{groupTemplate = "nyms_common", weight = 800000},
-		{groupTemplate = "ranged_weapons", weight = 1700000},
-		{groupTemplate = "tailor_components", weight = 400000},
-		{groupTemplate = "component_enhancement", weight = 250000},
-		{groupTemplate = "resource_gemstone", weight = 875000},
-		{groupTemplate = "resource_metal", weight = 875000},
-		{groupTemplate = "resource_ore", weight = 875000},
-		{groupTemplate = "resource_water", weight = 875000},
-		{groupTemplate = "crafting_component", weight = 875000},
-		{groupTemplate = "crafting_component_advanced", weight = 350000},
+		{groupTemplate = "junk", weight = 4155844},
+		{groupTemplate = "nyms_common", weight = 593692},
+		{groupTemplate = "ranged_weapons", weight = 1261595},
+		{groupTemplate = "tailor_components", weight = 296846},
+		{groupTemplate = "component_enhancement", weight = 185529},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

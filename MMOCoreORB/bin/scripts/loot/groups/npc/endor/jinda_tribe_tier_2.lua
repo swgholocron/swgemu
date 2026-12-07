@@ -5,14 +5,14 @@ jinda_tribe_tier_2 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "armor_attachments", weight = 400000},
-		{groupTemplate = "clothing_attachments", weight = 400000},
-		{groupTemplate = "ewok", weight = 7100000},
-		{groupTemplate = "wearables_uncommon", weight = 900000},
-		{groupTemplate = "resource_creature", weight = 880000},
-		{groupTemplate = "resource_water", weight = 880000},
-		{groupTemplate = "crafting_component", weight = 880000},
-		{groupTemplate = "crafting_component_advanced", weight = 352000},
+		{groupTemplate = "armor_attachments", weight = 339213},
+		{groupTemplate = "clothing_attachments", weight = 339213},
+		{groupTemplate = "ewok", weight = 6021031},
+		{groupTemplate = "wearables_uncommon", weight = 763229},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746269},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

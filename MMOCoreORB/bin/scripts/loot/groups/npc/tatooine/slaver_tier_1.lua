@@ -5,17 +5,17 @@ slaver_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 2100000},
-		{groupTemplate = "loot_kit_parts", weight = 1500000},
-		{groupTemplate = "ranged_weapons", weight = 3200000},
-		{groupTemplate = "tailor_components", weight = 800000},
-		{groupTemplate = "wearables_common", weight = 1400000},
-		{groupTemplate = "resource_gemstone", weight = 900000},
-		{groupTemplate = "resource_metal", weight = 900000},
-		{groupTemplate = "resource_ore", weight = 900000},
-		{groupTemplate = "resource_water", weight = 900000},
-		{groupTemplate = "crafting_component", weight = 900000},
-		{groupTemplate = "crafting_component_advanced", weight = 360000},
+		{groupTemplate = "junk", weight = 1515151},
+		{groupTemplate = "loot_kit_parts", weight = 1082251},
+		{groupTemplate = "ranged_weapons", weight = 2308802},
+		{groupTemplate = "tailor_components", weight = 577200},
+		{groupTemplate = "wearables_common", weight = 1010101},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649351},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

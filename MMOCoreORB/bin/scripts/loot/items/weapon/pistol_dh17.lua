@@ -15,7 +15,7 @@ pistol_dh17 = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",0,0,0},
 		{"midrange",20,20,0},
-		{"midrangemod",7,7,0},
+		{"midrangemod",7,13,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-60,-60,0},
 		{"attackhealthcost",31,17,0},

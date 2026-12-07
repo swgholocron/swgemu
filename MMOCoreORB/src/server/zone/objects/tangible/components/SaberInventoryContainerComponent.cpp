@@ -89,6 +89,13 @@ int SaberInventoryContainerComponent::notifyObjectInserted(SceneObject* sceneObj
 			int color = crystal->getColor();
 			weao->setBladeColor(color);
 			weao->setCustomizationVariable("/private/index_color_blade", color, true);
+
+			// A tuned color crystal also adds its damage bonus to the blade
+			if (crystal->getDamage() > 0) {
+				weao->setMinDamage(weao->getMinDamage() + crystal->getDamage());
+				weao->setMaxDamage(weao->getMaxDamage() + crystal->getDamage());
+				crystal->setTuningDamagePending(false);
+			}
 		}
 	}
 
@@ -125,6 +132,12 @@ int SaberInventoryContainerComponent::notifyObjectRemoved(SceneObject* sceneObje
 			if (crystal->getColor() != 31) {
 				weao->setBladeColor(31);
 				weao->setCustomizationVariable("/private/index_color_blade", 31, true);
+
+				// Remove the damage bonus the color crystal was adding to the blade
+				if (crystal->getDamage() > 0) {
+					weao->setMinDamage(weao->getMinDamage() - crystal->getDamage());
+					weao->setMaxDamage(weao->getMaxDamage() - crystal->getDamage());
+				}
 			}
 		}
 

@@ -7,7 +7,7 @@ donkuwah_poison = {
 	directObjectTemplate = "object/tangible/component/chemistry/infection_amplifier_donkuwah.iff",
 	craftingValues = {
 		{"power",10,25,0},
-		{"potency",10,20,0},
+		{"potency",10,30,0},
 		{"useCount",1,11,0},
 	},
 	customizationStringNames = {},

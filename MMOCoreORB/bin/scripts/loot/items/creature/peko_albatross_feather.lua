@@ -7,6 +7,8 @@ peko_albatross_feather = {
 	directObjectTemplate = "object/tangible/component/armor/feather_peko_albatross.iff",
 	craftingValues = {
 		{"useCount",1,11,0},
+		{"armor_special_type",0,0,0, 0},
+		{"armor_special_effectiveness",0,0,0, 0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

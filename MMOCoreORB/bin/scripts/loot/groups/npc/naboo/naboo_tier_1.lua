@@ -5,17 +5,17 @@ naboo_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 2900000},
-		{groupTemplate = "loot_kit_parts", weight = 1600000},
-		{groupTemplate = "melee_knife", weight = 1600000},
-		{groupTemplate = "tailor_components", weight = 1100000},
-		{groupTemplate = "wearables_common", weight = 1800000},
-		{groupTemplate = "resource_gemstone", weight = 900000},
-		{groupTemplate = "resource_metal", weight = 900000},
-		{groupTemplate = "resource_ore", weight = 900000},
-		{groupTemplate = "resource_water", weight = 900000},
-		{groupTemplate = "crafting_component", weight = 900000},
-		{groupTemplate = "crafting_component_advanced", weight = 360000},
+		{groupTemplate = "junk", weight = 2092352},
+		{groupTemplate = "loot_kit_parts", weight = 1154401},
+		{groupTemplate = "melee_knife", weight = 1154401},
+		{groupTemplate = "tailor_components", weight = 793651},
+		{groupTemplate = "wearables_common", weight = 1298701},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

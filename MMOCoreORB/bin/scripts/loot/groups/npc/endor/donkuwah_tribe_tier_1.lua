@@ -5,12 +5,12 @@ donkuwah_tribe_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "donkuwah_common", weight = 8100000},
-		{groupTemplate = "wearables_uncommon", weight = 900000},
-		{groupTemplate = "resource_creature", weight = 900000},
-		{groupTemplate = "resource_water", weight = 900000},
-		{groupTemplate = "crafting_component", weight = 900000},
-		{groupTemplate = "crafting_component_advanced", weight = 360000},
+		{groupTemplate = "donkuwah_common", weight = 6716418},
+		{groupTemplate = "wearables_uncommon", weight = 746269},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746268},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

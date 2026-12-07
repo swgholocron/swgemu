@@ -62,7 +62,7 @@ revan_clone = Creature:new {
 			groups = {
 				{group = "eliteVehicleDeeds", chance = 10000000}
 			},
-			lootChance = 1500000
+			lootChance = 750000
 		},
 		{
 			groups = {

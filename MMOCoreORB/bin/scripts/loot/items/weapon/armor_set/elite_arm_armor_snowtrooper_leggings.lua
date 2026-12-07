@@ -3,8 +3,8 @@
 elite_arm_armor_snowtrooper_leggings = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor snowtrooper leggings schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_snowtrooper_leggings.iff",
+	customObjectName = "Snowtrooper Armor Leggings Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_snowtrooper_leggings_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

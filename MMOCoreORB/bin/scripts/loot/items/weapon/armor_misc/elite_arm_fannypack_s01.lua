@@ -3,8 +3,8 @@
 elite_arm_fannypack_s01 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "fannypack s01 schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/fannypack_s01.iff",
+	customObjectName = "Fannypack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/fannypack_s01_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

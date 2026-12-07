@@ -3,8 +3,8 @@
 elite_arm_padawan_pouch = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "padawan pouch schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/padawan_pouch.iff",
+	customObjectName = "Pouch Belt Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/padawan_pouch_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

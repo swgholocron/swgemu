@@ -5,16 +5,16 @@ kunga_tribe_tier_3 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "armor_attachments", weight = 400000},
-		{groupTemplate = "clothing_attachments", weight = 400000},
-		{groupTemplate = "junk", weight = 2800000},
-		{groupTemplate = "loot_kit_parts", weight = 2400000},
-		{groupTemplate = "power_crystals", weight = 300000},
-		{groupTemplate = "wearables_all", weight = 2700000},
-		{groupTemplate = "resource_creature", weight = 900000},
-		{groupTemplate = "resource_water", weight = 900000},
-		{groupTemplate = "crafting_component", weight = 900000},
-		{groupTemplate = "crafting_component_advanced", weight = 360000},
+		{groupTemplate = "armor_attachments", weight = 331675},
+		{groupTemplate = "clothing_attachments", weight = 331675},
+		{groupTemplate = "junk", weight = 2321725},
+		{groupTemplate = "loot_kit_parts", weight = 1990050},
+		{groupTemplate = "power_crystals", weight = 248756},
+		{groupTemplate = "wearables_all", weight = 2238806},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746268},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

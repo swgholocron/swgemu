@@ -15,7 +15,7 @@ rifle_cdef = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",20,20,0},
 		{"midrange",35,35,0},
-		{"midrangemod",50,50,0},
+		{"midrangemod",50,65,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-80,-80,0},
 		{"attackhealthcost",14,9,0},

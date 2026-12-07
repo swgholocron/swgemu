@@ -8,7 +8,7 @@ resilience_compound = {
 	craftingValues = {
 		{"potency",15,30,0},
 		{"duration",30,60,0},
-		{"useCount",1,11,0}
+		{"useCount",3,7,0}
 	},
 	customizationStringName = {},
 	customizationValues = {}

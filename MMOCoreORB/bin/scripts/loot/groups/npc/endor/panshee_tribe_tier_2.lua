@@ -5,12 +5,12 @@ panshee_tribe_tier_2 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "ewok", weight = 7600000},
-		{groupTemplate = "wearables_all", weight = 1600000},
-		{groupTemplate = "resource_creature", weight = 920000},
-		{groupTemplate = "resource_water", weight = 920000},
-		{groupTemplate = "crafting_component", weight = 920000},
-		{groupTemplate = "crafting_component_advanced", weight = 368000},
+		{groupTemplate = "ewok", weight = 6164828},
+		{groupTemplate = "wearables_all", weight = 1297858},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746269},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

@@ -3,8 +3,8 @@
 elite_arm_wearable_backpack_c3po = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "wearable backpack c3po schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/wearable_backpack_c3po.iff",
+	customObjectName = "C3PO Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/wearable_backpack_c3po_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

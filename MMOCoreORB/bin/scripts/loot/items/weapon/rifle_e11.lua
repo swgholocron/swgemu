@@ -15,7 +15,7 @@ rifle_e11 = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",-70,-70,0},
 		{"midrange",50,50,0},
-		{"midrangemod",21,21,0},
+		{"midrangemod",21,39,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-50,-50,0},
 		{"attackhealthcost",19,12,0},

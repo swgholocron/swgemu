@@ -48,13 +48,13 @@ eliteSwoopSchematics = {
 	minimumLevel = 0,
 	maximumLevel = 0,
 	lootItems = {
-		{itemTemplate = "elite_vehls_swoop_black", weight = 1000000},
-		{itemTemplate = "elite_vehls_swoop_blue", weight = 1000000},
-		{itemTemplate = "elite_vehls_swoop_gold", weight = 1000000},
-		{itemTemplate = "elite_vehls_swoop_green", weight = 1000000},
-		{itemTemplate = "elite_vehls_swoop_purple", weight = 1000000},
-		{itemTemplate = "elite_vehls_swoop_red", weight = 1000000},
-		{itemTemplate = "elite_vehls_swoop_silver", weight = 1000000},
+		{itemTemplate = "elite_vehls_swoop_black", weight = 1428572},
+		{itemTemplate = "elite_vehls_swoop_blue", weight = 1428572},
+		{itemTemplate = "elite_vehls_swoop_gold", weight = 1428572},
+		{itemTemplate = "elite_vehls_swoop_green", weight = 1428571},
+		{itemTemplate = "elite_vehls_swoop_purple", weight = 1428571},
+		{itemTemplate = "elite_vehls_swoop_red", weight = 1428571},
+		{itemTemplate = "elite_vehls_swoop_silver", weight = 1428571},
 	}
 }
 

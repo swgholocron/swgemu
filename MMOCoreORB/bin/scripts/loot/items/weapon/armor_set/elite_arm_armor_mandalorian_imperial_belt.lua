@@ -3,8 +3,8 @@
 elite_arm_armor_mandalorian_imperial_belt = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor mandalorian imperial belt schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_mandalorian_imperial_belt.iff",
+	customObjectName = "Crusader Mark III Belt Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_mandalorian_imperial_belt_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

@@ -5,15 +5,15 @@ rorgungan_tier_3 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 4600000},
-		{groupTemplate = "loot_kit_parts", weight = 1850000},
-		{groupTemplate = "tailor_components", weight = 1800000},
-		{groupTemplate = "wearables_common", weight = 400000},
-		{groupTemplate = "wearables_uncommon", weight = 400000},
-		{groupTemplate = "resource_creature", weight = 905000},
-		{groupTemplate = "resource_water", weight = 905000},
-		{groupTemplate = "crafting_component", weight = 905000},
-		{groupTemplate = "crafting_component_advanced", weight = 362000},
+		{groupTemplate = "junk", weight = 3793189},
+		{groupTemplate = "loot_kit_parts", weight = 1525522},
+		{groupTemplate = "tailor_components", weight = 1484291},
+		{groupTemplate = "wearables_common", weight = 329842},
+		{groupTemplate = "wearables_uncommon", weight = 329842},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746269},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

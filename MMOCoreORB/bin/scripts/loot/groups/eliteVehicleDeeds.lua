@@ -48,12 +48,12 @@ eliteVehicleDeeds = {
 	minimumLevel = 0,
 	maximumLevel = 0,
 	lootItems = {
-		{itemTemplate = "elite_veh_veh_grievous_wheel_bike_deed", weight = 1000000},
-		{itemTemplate = "elite_veh_veh_light_bending_barc_deed", weight = 1000000},
-		{itemTemplate = "elite_veh_veh_military_transport_deed", weight = 1000000},
-		{itemTemplate = "elite_veh_veh_pod_racer_light_bending_deed", weight = 1000000},
-		{itemTemplate = "elite_veh_veh_tcg_merr_sonn_jt12_jetpack_deed", weight = 1000000},
-		{itemTemplate = "elite_veh_veh_temp_walker1_deed", weight = 1000000},
+		{itemTemplate = "elite_veh_veh_grievous_wheel_bike_deed", weight = 1666667},
+		{itemTemplate = "elite_veh_veh_light_bending_barc_deed", weight = 1666667},
+		{itemTemplate = "elite_veh_veh_military_transport_deed", weight = 1666667},
+		{itemTemplate = "elite_veh_veh_pod_racer_light_bending_deed", weight = 1666667},
+		{itemTemplate = "elite_veh_veh_tcg_merr_sonn_jt12_jetpack_deed", weight = 1666666},
+		{itemTemplate = "elite_veh_veh_temp_walker1_deed", weight = 1666666},
 	}
 }
 

@@ -14,6 +14,7 @@ kliknik_chitin_armor_segment = {
 		{"armor_mind_encumbrance",-7,-14,0},
 		{"armor_rating",1,1,0, true},
 		{"useCount",1,11,0},
+		{"armor_special_type",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

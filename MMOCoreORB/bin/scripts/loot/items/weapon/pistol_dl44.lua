@@ -15,7 +15,7 @@ pistol_dl44 = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",0,0,0},
 		{"midrange",8,8,0},
-		{"midrangemod",17,17,0},
+		{"midrangemod",18,88,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-80,-80,0},
 		{"attackhealthcost",20,11,0},

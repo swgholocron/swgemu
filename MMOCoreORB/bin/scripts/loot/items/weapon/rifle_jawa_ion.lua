@@ -15,7 +15,7 @@ rifle_jawa_ion = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",-50,-50,0},
 		{"midrange",40,40,0},
-		{"midrangemod",-5,-5,0},
+		{"midrangemod",-5,5,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-80,-80,0},
 		{"attackhealthcost",23,14,0},

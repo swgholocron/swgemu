@@ -3,8 +3,8 @@
 elite_arm_armor_snowtrooper_gloves = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor snowtrooper gloves schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_snowtrooper_gloves.iff",
+	customObjectName = "Snowtrooper Gloves Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_snowtrooper_gloves_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

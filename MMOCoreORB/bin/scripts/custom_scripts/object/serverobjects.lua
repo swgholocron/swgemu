@@ -85,6 +85,8 @@ includeFile("../custom_scripts/object/draft_schematic/armor_elite/elite_serverob
 includeFile("../custom_scripts/object/tangible/wearables/armor_elite/elite_serverobjects.lua")
 includeFile("../custom_scripts/object/tangible/wearables/base_fannypack.lua")
 includeFile("../custom_scripts/object/tangible/wearables/misc_elite/elite_serverobjects.lua")
+-- Elite armor and wearables crafted from the boss schematics (tools/elite_crafting.py)
+includeFile("../custom_scripts/object/elite_crafting/serverobjects.lua")
 
 -- Elite vehicles ported from Bloodfin.Net client assets + a large pre-existing
 -- registration gap in the baseline deployed client (holocron.tre/mtg_patch_022.tre):

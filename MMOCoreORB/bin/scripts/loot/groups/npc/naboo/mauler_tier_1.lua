@@ -5,17 +5,17 @@ mauler_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "carbines", weight = 900000},
-		{groupTemplate = "junk", weight = 3600000},
-		{groupTemplate = "loot_kit_parts", weight = 1750000},
-		{groupTemplate = "mauler_common", weight = 1700000},
-		{groupTemplate = "tailor_components", weight = 800000},
-		{groupTemplate = "resource_gemstone", weight = 875000},
-		{groupTemplate = "resource_metal", weight = 875000},
-		{groupTemplate = "resource_ore", weight = 875000},
-		{groupTemplate = "resource_water", weight = 875000},
-		{groupTemplate = "crafting_component", weight = 875000},
-		{groupTemplate = "crafting_component_advanced", weight = 350000},
+		{groupTemplate = "carbines", weight = 667903},
+		{groupTemplate = "junk", weight = 2671614},
+		{groupTemplate = "loot_kit_parts", weight = 1298701},
+		{groupTemplate = "mauler_common", weight = 1261595},
+		{groupTemplate = "tailor_components", weight = 593692},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649351},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

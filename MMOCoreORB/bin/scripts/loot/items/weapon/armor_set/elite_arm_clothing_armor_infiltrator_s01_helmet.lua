@@ -3,8 +3,8 @@
 elite_arm_clothing_armor_infiltrator_s01_helmet = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "clothing armor infiltrator s01 helmet schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/clothing_armor_infiltrator_s01_helmet.iff",
+	customObjectName = "Infiltrator Armor Helmet Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/clothing_armor_infiltrator_s01_helmet_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

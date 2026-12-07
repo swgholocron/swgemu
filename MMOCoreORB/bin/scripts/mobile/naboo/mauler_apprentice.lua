@@ -5,14 +5,14 @@ mauler_apprentice = Creature:new {
 	mobType = MOB_NPC,
 	socialGroup = "mauler",
 	faction = "",
-	level = 12,
-	chanceHit = 0.29,
-	damageMin = 140,
-	damageMax = 150,
+	level = 300,
+	chanceHit = 25.00,
+	damageMin = 1500,
+	damageMax = 1900,
 	baseXp = 609,
-	baseHAM = 810,
-	baseHAMmax = 990,
-	armor = 0,
+	baseHAM = 90000,
+	baseHAMmax = 100000,
+	armor = 1,
 	resists = {0,0,10,0,0,0,0,-1,-1},
 	meatType = "",
 	meatAmount = 0,
@@ -49,19 +49,17 @@ mauler_apprentice = Creature:new {
 		},
 		{
 			groups = {
-				{group = "tierone", chance = 1500000},
-				{group = "tiertwo", chance = 3500000},
-				{group = "tierthree", chance = 2500000},
-				{group = "tierdiamond", chance = 2500000},
+				{group = "tierone", chance = 2000000},
+				{group = "tiertwo", chance = 4666667},
+				{group = "tierthree", chance = 3333333},
 			},
 			lootChance = 5000000
 		},
 		{
 			groups = {
-				{group = "tierone", chance = 1500000},
-				{group = "tiertwo", chance = 3500000},
-				{group = "tierthree", chance = 2500000},
-				{group = "tierdiamond", chance = 2500000},
+				{group = "tierone", chance = 2000000},
+				{group = "tiertwo", chance = 4666667},
+				{group = "tierthree", chance = 3333333},
 			},
 			lootChance = 10000000
 		}

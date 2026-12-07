@@ -3,8 +3,8 @@
 elite_arm_clothing_armor_rebel_spec_force_bicep_l = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "clothing armor rebel spec force bicep l schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/clothing_armor_rebel_spec_force_bicep_l.iff",
+	customObjectName = "Rebel SpecForce Armor Left Bicep Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/clothing_armor_rebel_spec_force_bicep_l_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

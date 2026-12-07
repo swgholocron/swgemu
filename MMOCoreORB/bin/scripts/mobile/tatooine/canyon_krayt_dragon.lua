@@ -35,6 +35,7 @@ canyon_krayt_dragon = Creature:new {
 			groups = {
 				{group = "krayt_dragon_common", chance = 5000000},
 				{group = "krayt_tissue_uncommon", chance = 5000000},
+				{group = "krayt_pearls", chance = 1500000},
 			},
 			lootChance = 10000000
 		},

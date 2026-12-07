@@ -5,14 +5,14 @@ mauler_acolyte = Creature:new {
 	mobType = MOB_NPC,
 	socialGroup = "mauler",
 	faction = "",
-	level = 14,
-	chanceHit = 0.3,
-	damageMin = 150,
-	damageMax = 160,
+	level = 300,
+	chanceHit = 25.00,
+	damageMin = 1600,
+	damageMax = 2000,
 	baseXp = 714,
-	baseHAM = 2000,
-	baseHAMmax = 2400,
-	armor = 0,
+	baseHAM = 80000,
+	baseHAMmax = 90000,
+	armor = 2,
 	resists = {0,0,0,0,0,0,0,0,-1},
 	meatType = "",
 	meatAmount = 0,
@@ -50,19 +50,17 @@ mauler_acolyte = Creature:new {
 		},
 		{
 			groups = {
-				{group = "tierone", chance = 1500000},
-				{group = "tiertwo", chance = 3500000},
-				{group = "tierthree", chance = 2500000},
-				{group = "tierdiamond", chance = 2500000},
+				{group = "tierone", chance = 2000000},
+				{group = "tiertwo", chance = 4666667},
+				{group = "tierthree", chance = 3333333},
 			},
 			lootChance = 5000000
 		},
 		{
 			groups = {
-				{group = "tierone", chance = 1500000},
-				{group = "tiertwo", chance = 3500000},
-				{group = "tierthree", chance = 2500000},
-				{group = "tierdiamond", chance = 2500000},
+				{group = "tierone", chance = 2000000},
+				{group = "tiertwo", chance = 4666667},
+				{group = "tierthree", chance = 3333333},
 			},
 			lootChance = 10000000
 		}

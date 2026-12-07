@@ -3,8 +3,8 @@
 elite_arm_armor_snowtrooper_boots = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor snowtrooper boots schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_snowtrooper_boots.iff",
+	customObjectName = "Snowtrooper Armor Boots Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_snowtrooper_boots_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

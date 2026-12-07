@@ -15,6 +15,9 @@ protected:
 
 	String targetDraftSchematic;
 	int targetUseCount;
+	// Optional: when targetUseCountMax > 0, each learn rolls targetUseCountMin..targetUseCountMax crafts instead.
+	int targetUseCountMin;
+	int targetUseCountMax;
 	String requiredSkill;
 
 
@@ -22,6 +25,8 @@ public:
 	LootSchematicTemplate() {
 		targetDraftSchematic = "";
 		targetUseCount = 1;
+		targetUseCountMin = 0;
+		targetUseCountMax = 0;
 		requiredSkill = "";
 	}
 
@@ -34,6 +39,8 @@ public:
 
 		targetDraftSchematic = templateData->getStringField("targetDraftSchematic");
 		targetUseCount = templateData->getIntField("targetUseCount");
+		targetUseCountMin = templateData->getIntField("targetUseCountMin");
+		targetUseCountMax = templateData->getIntField("targetUseCountMax");
 		requiredSkill = templateData->getStringField("requiredSkill");
 
 	}
@@ -48,6 +55,26 @@ public:
 
 	int getTargetUseCount() {
 		return targetUseCount;
+	}
+
+	bool hasUseCountRange() {
+		return targetUseCountMax > 0 && targetUseCountMax >= targetUseCountMin;
+	}
+
+	int getTargetUseCountMin() {
+		return targetUseCountMin;
+	}
+
+	int getTargetUseCountMax() {
+		return targetUseCountMax;
+	}
+
+	// Number of crafts a player gets when learning the schematic: the fixed count, or a fresh roll in the range.
+	int rollTargetUseCount() {
+		if (!hasUseCountRange())
+			return targetUseCount;
+
+		return targetUseCountMin + System::random(targetUseCountMax - targetUseCountMin);
 	}
 
 };

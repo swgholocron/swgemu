@@ -15,7 +15,7 @@ carbine_dh17_snubnose = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",-25,-25,0},
 		{"midrange",25,25,0},
-		{"midrangemod",0,0,0},
+		{"midrangemod",0,5,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-80,-80,0},
 		{"attackhealthcost",29,15,0},

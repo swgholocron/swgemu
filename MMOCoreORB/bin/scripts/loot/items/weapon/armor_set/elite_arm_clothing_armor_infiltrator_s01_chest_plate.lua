@@ -3,8 +3,8 @@
 elite_arm_clothing_armor_infiltrator_s01_chest_plate = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "clothing armor infiltrator s01 chest plate schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/clothing_armor_infiltrator_s01_chest_plate.iff",
+	customObjectName = "Infiltrator Armor Chest Plate Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/clothing_armor_infiltrator_s01_chest_plate_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

@@ -3,15 +3,15 @@ kimogila = Creature:new {
 	socialGroup = "kimogila",
 	faction = "",
 	mobType = MOB_CARNIVORE,
-	level = 95,
-	chanceHit = 0.9,
-	damageMin = 630,
-	damageMax = 970,
-	baseXp = 9057,
-	baseHAM = 22000,
-	baseHAMmax = 27000,
+	level = 300,
+	chanceHit = 30.0,
+	damageMin = 1900,
+	damageMax = 2500,
+	baseXp = 20000,
+	baseHAM = 150000,
+	baseHAMmax = 200000,
 	armor = 2,
-	resists = {145,175,0,175,0,0,200,-1,-1},
+	resists = {120,120,120,120,120,120,120,120,110},
 	meatType = "meat_carnivore",
 	meatAmount = 1000,
 	hideType = "hide_leathery",
@@ -19,8 +19,8 @@ kimogila = Creature:new {
 	boneType = "",
 	boneAmount = 0,
 	milk = 0,
-	tamingChance = 0,
-	ferocity = 0,
+	tamingChance = 0.25,
+	ferocity = 30,
 	pvpBitmask = AGGRESSIVE + ATTACKABLE + ENEMY,
 	creatureBitmask = PACK + KILLER,
 	optionsBitmask = AIENABLED,
@@ -34,7 +34,7 @@ kimogila = Creature:new {
 	        groups = {
 				{group = "kimogila_common", chance = 10000000}
 			},
-			lootChance = 2900000
+			lootChance = 5000000
 		}
 	},
 

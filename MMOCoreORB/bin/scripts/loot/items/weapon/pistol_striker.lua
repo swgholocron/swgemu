@@ -15,7 +15,7 @@ pistol_striker = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",0,0,0},
 		{"midrange",20,20,0},
-		{"midrangemod",7,7,0},
+		{"midrangemod",7,15,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-70,-70,0},
 		{"attackhealthcost",18,11,0},

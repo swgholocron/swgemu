@@ -3,8 +3,8 @@
 elite_arm_armor_rebel_battle_chest_plate = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor rebel battle chest plate schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_rebel_battle_chest_plate.iff",
+	customObjectName = "Rebel Battle Armor Chest Plate Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_rebel_battle_chest_plate_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

@@ -256,6 +256,7 @@ void PlayerManagerImplementation::loadLuaConfig() {
 
 	globalExpMultiplier = lua->getGlobalFloat("globalExpMultiplier");
 	craftingExpMultiplier = lua->getGlobalFloat("craftingExpMultiplier");
+	jediOverflowXpRate = lua->getGlobalFloat("jediOverflowXpRate");
 
 	baseStoredCreaturePets = lua->getGlobalInt("baseStoredCreaturePets");
 	baseStoredFactionPets = lua->getGlobalInt("baseStoredFactionPets");
@@ -2628,6 +2629,15 @@ void PlayerManagerImplementation::setExperienceMultiplier(float globalMultiplier
 	globalExpMultiplier = globalMultiplier;
 }
 
+// Experience earned without acting: vendor takings, sampling, camps, performances, teaching and group XP. It is
+// never converted into another pool, so it simply stops at its cap. Creature handler experience is deliberately
+// not here: taming and pet kills are player work, so it rolls over like the rest.
+static bool isIdleXpType(const String& xpType) {
+	return xpType == "merchant" || xpType == "resource_harvesting_inorganic" || xpType == "bio_engineer_dna_harvesting" || xpType == "camp"
+			|| xpType == "dance" || xpType == "music" || xpType == "entertainer_healing" || xpType == "apprenticeship"
+			|| xpType == "squadleader" || xpType == "political";
+}
+
 /*
  * Award experience to a player.
  * Ex.
@@ -2635,7 +2645,7 @@ void PlayerManagerImplementation::setExperienceMultiplier(float globalMultiplier
 	playerManager->awardExperience(playerCreature, "resource_harvesting_inorganic", 500);
  *
  */
-int PlayerManagerImplementation::awardExperience(CreatureObject* player, const String& xpType, int amount, bool sendSystemMessage, float localMultiplier, bool applyModifiers, bool spaceBonus) {
+int PlayerManagerImplementation::awardExperience(CreatureObject* player, const String& xpType, int amount, bool sendSystemMessage, float localMultiplier, bool applyModifiers, bool spaceBonus, bool notifyObservers) {
 	PlayerObject* playerObject = player->getPlayerObject();
 
 	if (playerObject == nullptr)
@@ -2654,9 +2664,10 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 	if (player->hasBuff(BuffCRC::FOOD_XP_INCREASE) && !player->containsActiveSession(SessionFacadeType::CRAFTING))
 		buffMultiplier += player->getSkillModFromBuffs("xp_increase") / 100.f;
 
-	// +25% crafting xp across the board (crafting_artisan, crafting_architect, crafting_chef, etc.
-	// and Crafters Guild xp), on top of the usual globalExpMultiplier.
-	float craftingTypeMultiplier = CraftersGuild::isCraftingXpType(xpType) ? craftingExpMultiplier : 1.f;
+	// craftingExpMultiplier (player_manager.lua) applies to every crafting xp type and to Crafting Guild xp (the 20%
+	// guild share of each craft), on top of globalExpMultiplier. Overflow into guild xp is awarded without modifiers,
+	// so it is not multiplied twice.
+	float craftingTypeMultiplier = (CraftersGuild::isCraftingXpType(xpType) || xpType == CraftersGuild::xpType()) ? craftingExpMultiplier : 1.f;
 
 	int xp = 0;
 	int requestedXp = 0;
@@ -2678,7 +2689,7 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 	xp = playerObject->addExperience(trx, xpType, requestedXp);
 
 	// Crafting Guild members convert crafting experience that overflowed its cap into guild experience.
-	if (requestedXp > 0 && CraftersGuild::isCraftingXpType(xpType) && CraftersGuild::isGuildMember(player)) {
+	if (requestedXp > 0 && CraftersGuild::convertsToGuildXp(xpType) && CraftersGuild::isGuildMember(player)) {
 		int overflowXp = requestedXp - Math::max(xp, 0);
 
 		if (overflowXp > 0) {
@@ -2688,21 +2699,41 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 			overflowMsg << overflowXp << " experience over your " << xpType << " limit was converted to Crafting Guild experience.";
 			player->sendSystemMessage(overflowMsg.toString());
 		}
-	// Force Sensitive characters convert experience that overflowed the cap of another type into Jedi experience.
-	} else if (requestedXp > 0 && xpType != "jedi_general" && xpType != "force_rank_xp" && xpType != CraftersGuild::xpType() && !xpType.beginsWith("prestige_")
+	// Force Sensitive characters convert experience that overflowed the cap of another type into Force Sensitive
+	// experience, split evenly between the four branches (2% of the overflow in total).
+	} else if (requestedXp > 0 && xpType != "jedi_general" && xpType != "force_rank_xp" && !xpType.beginsWith("prestige_")
+			&& !xpType.beginsWith("fs_") && !isIdleXpType(xpType)
 			&& (playerObject->isJedi() || player->hasSkill("force_title_jedi_novice"))) {
 		int overflowXp = requestedXp - Math::max(xp, 0);
 
-		if (overflowXp > 0) {
-			awardExperience(player, "jedi_general", overflowXp, false, 1.f, false);
+		// Only a fraction of the overflow becomes Force Sensitive experience (jediOverflowXpRate in player_manager.lua).
+		int fsXp = (int) (overflowXp * jediOverflowXpRate);
+
+		if (overflowXp > 0 && fsXp > 0) {
+			const char* branchTypes[] = { "fs_crafting", "fs_combat", "fs_senses", "fs_reflex" };
+			int branchXp[] = { fsXp / 4, fsXp / 4, fsXp / 4, fsXp / 4 };
+
+			// The points that do not divide evenly go to the branches in order, so the four add up to fsXp exactly.
+			for (int i = 0; i < fsXp % 4; ++i)
+				branchXp[i]++;
+
+			// The branches are awarded without an XPAWARDED event: the award being converted already sends one, and the
+			// event-driven food buffs (xp_increase) spend a charge per event.
+			for (int i = 0; i < 4; ++i) {
+				if (branchXp[i] > 0)
+					awardExperience(player, branchTypes[i], branchXp[i], false, 1.f, false, false, false);
+			}
 
 			StringBuffer overflowMsg;
-			overflowMsg << overflowXp << " experience over your " << xpType << " limit was converted to Jedi experience.";
+			overflowMsg << overflowXp << " experience over your " << xpType << " limit was converted to " << fsXp
+					<< " Force Sensitive experience (Crafting " << branchXp[0] << ", Combat " << branchXp[1]
+					<< ", Senses " << branchXp[2] << ", Reflex " << branchXp[3] << ").";
 			player->sendSystemMessage(overflowMsg.toString());
 		}
 	}
 
-	player->notifyObservers(ObserverEventType::XPAWARDED, player, xp);
+	if (notifyObservers)
+		player->notifyObservers(ObserverEventType::XPAWARDED, player, xp);
 
 	if (sendSystemMessage) {
 		if (xp > 0) {

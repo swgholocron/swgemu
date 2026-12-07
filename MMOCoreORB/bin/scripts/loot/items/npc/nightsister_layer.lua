@@ -7,10 +7,11 @@ nightsister_layer = {
 	directObjectTemplate = "object/tangible/component/armor/armor_layer_nightsister.iff",
 	craftingValues = {
 		{"hit_points",1000,1000,0, true},
-		{"armor_effectiveness",3,6,10},
+		{"armor_effectiveness",3,7,10},
 		{"armor_action_encumbrance",-4,-8,0},
 		{"armor_rating",1,1,0, true},
 		{"useCount",1,11,0},
+		{"armor_special_type",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

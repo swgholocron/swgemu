@@ -15,7 +15,7 @@ rifle_sg82 = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",-50,-50,0},
 		{"midrange",35,35,0},
-		{"midrangemod",10,10,0},
+		{"midrangemod",11,32,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-50,-50,0},
 		{"attackhealthcost",33,17,0},

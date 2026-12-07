@@ -7,7 +7,7 @@ infection_amplifier = {
 	directObjectTemplate = "object/tangible/component/chemistry/infection_amplifier.iff",
 	craftingValues = {
 		{"power",10,25,0},
-		{"useCount",1,11,0}
+		{"useCount",3,7,0}
 	},
 	customizationStringName = {},
 	customizationValues = {}

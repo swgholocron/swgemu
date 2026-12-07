@@ -3,8 +3,8 @@
 elite_arm_backpack_galactic_marine = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "backpack galactic marine schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/backpack_galactic_marine.iff",
+	customObjectName = "Galactic Marine Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/backpack_galactic_marine_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

@@ -11,6 +11,7 @@ krayt_composite_segment = {
 		{"armor_integrity",5000,10000,0},
 		{"armor_rating",1,1,0, true},
 		{"useCount",1,11,0},
+		{"armor_special_type",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

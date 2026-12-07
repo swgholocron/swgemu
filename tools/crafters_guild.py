@@ -14,7 +14,7 @@ Tier I   Jack of All Trades     the Artisan tree, box for box. Novice costs all 
 Tier II  Outfitter              the 8 novice boxes, then ranks 01-02 of architect, armorsmith, weaponsmith, shipwright,
                                 droid engineer, chef, tailor and merchant, paired into four trees.
 Tier III Master of All Trades   ranks 03-04 of the same trees; the final box holds all 8 master boxes.
-Every box past the novice costs Crafting Guild Experience (crafting_guild) on the Grey Jedi scale.
+Every box past the novice costs Crafting Guild Experience (crafting_guild): 5.5% of the Grey Jedi scale.
 """
 import os
 import re
@@ -38,6 +38,11 @@ XP_TYPE = "crafting_guild"
 XP_NAME = "Crafting Guild Experience"
 XP_LIMIT = 50000000
 GREY_JEDI_NOVICE = "combat_jedi_novice"
+# Granted in full by Novice Jack of All Trades instead of being spread over the Tier I boxes (players asked for the
+# whole surveying total up front).
+FRONT_LOADED_MODS = ["surveying"]
+# Credit costs, see Builder.set_credits.
+CREDITS_NOVICE, CREDITS_BOX_BASE, CREDITS_MASTER = 5000, 5000, 10000
 
 ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
 CRAFTERS = ["architect", "armorsmith", "weaponsmith", "shipwright", "droidengineer", "chef", "tailor", "merchant"]
@@ -97,7 +102,7 @@ TIERS = [
                    "all 250 skill points."),
         "master": ("Adept of All Trades",
                    "An Adept of All Trades has mastered the foundations of every craft and may now train as an Outfitter."),
-        "xp": (0, [100000, 200000, 300000, 400000], 500000),
+        "xp": (0, [5500, 11000, 16500, 22000], 27500),
     },
     {
         "key": "crafting_guild_outfitter", "parent": "crafting", "trainer": "trainer_craftingguild_quartermaster",
@@ -109,7 +114,7 @@ TIERS = [
                    "engineer, chef, tailor and merchant."),
         "master": ("Master Outfitter",
                    "A Master Outfitter can kit out a crew from boots to starship. The Guild Elders will now train them."),
-        "xp": (600000, [700000, 800000, 900000, 1000000], 1100000),
+        "xp": (33000, [38500, 44000, 49500, 55000], 60500),
     },
     {
         "key": "crafting_guild_alltrades", "parent": "crafting", "trainer": "trainer_craftingguild_elder",
@@ -122,7 +127,7 @@ TIERS = [
         "master": ("Master Jack of All Trades",
                    "A Master Jack of All Trades holds the mastery of architect, armorsmith, weaponsmith, shipwright, droid "
                    "engineer, chef, tailor and merchant. There is nothing left to learn, only to make."),
-        "xp": (1200000, [1300000, 1400000, 1500000, 1600000], 1700000),
+        "xp": (66000, [71500, 77000, 82500, 88000], 93500),
     },
 ]
 
@@ -287,12 +292,47 @@ class Builder:
             boxes.append(master)
             self.trainers[tier["trainer"]] = boxes
 
+        self.front_load_tier1()
+        self.set_credits()
+
         # Grey Jedi and the Jack of All Trades exclude each other, both ways.
         gj = self.rows[GREY_JEDI_NOVICE]
         pre = split_list(gj["PRECLUSION_SKILLS"])
         if TIERS[0]["key"] + "_novice" not in pre:
             pre.append(TIERS[0]["key"] + "_novice")
         gj["PRECLUSION_SKILLS"] = ",".join(pre)
+
+    def set_credits(self):
+        """Trainer credit cost (table value; trainers charge 75% of it): the elite ladder (novice 5,000, boxes
+        6,000-9,000, master 10,000) times 1 / 2 / 3 for Jack of All Trades / Outfitter / Master of All Trades."""
+        for ti, tier in enumerate(TIERS):
+            mult = ti + 1
+            for row in self.new:
+                name = row["NAME"]
+                if row["IS_PROFESSION"] or not name.startswith(tier["key"] + "_"):
+                    continue
+                if name.endswith("_novice"):
+                    row["MONEY_REQUIRED"] = CREDITS_NOVICE * mult
+                elif name.endswith("_master"):
+                    row["MONEY_REQUIRED"] = CREDITS_MASTER * mult
+                else:
+                    rank = int(name.rsplit("_", 1)[1])
+                    row["MONEY_REQUIRED"] = (CREDITS_BOX_BASE + 1000 * rank) * mult
+
+    def front_load_tier1(self):
+        """Tier I skill mods listed in FRONT_LOADED_MODS all go into Novice Jack of All Trades, so a new member can use
+        them right away (the total is unchanged, only where it is granted)."""
+        novice = self.rows[TIERS[0]["key"] + "_novice"]
+        tier1 = [r for r in self.new if r["NAME"].startswith(TIERS[0]["key"] + "_") and r is not novice]
+        for mod in FRONT_LOADED_MODS:
+            moved = 0
+            for row in tier1:
+                mods = parse_mods(row["SKILL_MODS"])
+                moved += mods.pop(mod, 0)
+                row["SKILL_MODS"] = ",".join("%s=%d" % kv for kv in mods.items())
+            nov = parse_mods(novice["SKILL_MODS"])
+            nov[mod] = nov.get(mod, 0) + moved
+            novice["SKILL_MODS"] = ",".join("%s=%d" % kv for kv in nov.items())
 
     def check(self):
         """Every stock crafting box of the nine source professions must land in exactly one guild box."""

@@ -5,17 +5,17 @@ restuss_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "color_crystals", weight = 400000},
-		{groupTemplate = "junk", weight = 3800000},
-		{groupTemplate = "loot_kit_parts", weight = 350000},
-		{groupTemplate = "ranged_weapons", weight = 1400000},
-		{groupTemplate = "wearables_all", weight = 2800000},
-		{groupTemplate = "resource_gemstone", weight = 875000},
-		{groupTemplate = "resource_metal", weight = 875000},
-		{groupTemplate = "resource_ore", weight = 875000},
-		{groupTemplate = "resource_water", weight = 875000},
-		{groupTemplate = "crafting_component", weight = 875000},
-		{groupTemplate = "crafting_component_advanced", weight = 350000},
+		{groupTemplate = "color_crystals", weight = 296846},
+		{groupTemplate = "junk", weight = 2820037},
+		{groupTemplate = "loot_kit_parts", weight = 259740},
+		{groupTemplate = "ranged_weapons", weight = 1038961},
+		{groupTemplate = "wearables_all", weight = 2077922},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

@@ -12,10 +12,12 @@ vibro_unit_advanced = {
 		{"woundchance",15,30,0},
 		{"hitpoints",50,100,0, true},
 		{"midrangemod",15,30,0},
-		{"attackhealthcost",10,0,0},
-		{"attackactioncost",10,0,0},
-		{"attackmindcost",10,0,0},
-		{"useCount",1,11,0}
+		{"attackhealthcost",7,-3,0},
+		{"attackactioncost",7,-3,0},
+		{"attackmindcost",7,-3,0},
+		{"zerorangemod",6,30,0},
+		{"maxrangemod",6,30,0},
+		{"useCount",3,7,0}
 	},
 	customizationStringName = {},
 	customizationValues = {}

@@ -3,8 +3,8 @@
 elite_arm_cape_imperial_01 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "cape imperial 01 schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/cape_imperial_01.iff",
+	customObjectName = "Cape Imperial 01 Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/cape_imperial_01_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

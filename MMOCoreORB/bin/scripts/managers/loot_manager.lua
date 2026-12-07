@@ -267,6 +267,34 @@ lootableClothingAttachmentStatMods = {
 	"weapon_repair"
 }
 
+-- Jedi mods that can roll on clothing attachments. They are part of the same clothing attachment
+-- pool, but roll at half the weight of every other clothing attachment mod.
+lootableClothingAttachmentJediStatMods = {
+	"force_assembly",
+	"force_choke",
+	"force_experimentation",
+	"force_failure_reduction",
+	"force_repair_bonus",
+	"forcethrow_accuracy",
+	"forceintimidate_accuracy",
+	"forceknockdown_accuracy",
+	"forcelightning_accuracy",
+	"forceweaken_accuracy",
+	"jedi_force_power_max",
+	"jedi_force_power_regen",
+	"jedi_saber_assembly",
+	"jedi_saber_experimentation",
+	"jedi_state_defense",
+	"jedi_toughness",
+	"lightsaber_toughness",
+	"onehandlightsaber_accuracy",
+	"onehandlightsaber_speed",
+	"polearmlightsaber_accuracy",
+	"polearmlightsaber_speed",
+	"twohandlightsaber_accuracy",
+	"twohandlightsaber_speed"
+}
+
 lootableArmorStatMods = {
 	"aim",
 	"alert",

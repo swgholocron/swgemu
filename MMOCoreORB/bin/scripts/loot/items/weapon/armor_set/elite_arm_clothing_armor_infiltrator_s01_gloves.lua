@@ -3,8 +3,8 @@
 elite_arm_clothing_armor_infiltrator_s01_gloves = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "clothing armor infiltrator s01 gloves schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/clothing_armor_infiltrator_s01_gloves.iff",
+	customObjectName = "Infiltrator Armor Gloves Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/clothing_armor_infiltrator_s01_gloves_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

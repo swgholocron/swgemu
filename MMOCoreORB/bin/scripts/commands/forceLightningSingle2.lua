@@ -63,6 +63,21 @@ ForceLightningSingle2Command = {
 		)
 	},
 
+	dotEffects = {
+		DotEffect(
+			FORCELIGHTNING,
+			{ "" },
+			HEALTH,
+			false,
+			0,
+			100,
+			110,
+			20,
+			100,
+			100
+		)
+	},
+
 	animation = "force_lightning_1_particle_level_3",
 	animType = GENERATE_INTENSITY,
 

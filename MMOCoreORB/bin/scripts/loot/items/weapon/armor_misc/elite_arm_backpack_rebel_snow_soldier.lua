@@ -3,8 +3,8 @@
 elite_arm_backpack_rebel_snow_soldier = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "backpack rebel snow soldier schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/backpack_rebel_snow_soldier.iff",
+	customObjectName = "Alliance Cold Weather Backpack Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/backpack_rebel_snow_soldier_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

@@ -15,7 +15,7 @@ carbine_e11 = {
 		{"zerorange",0,0,0},
 		{"zerorangemod",-40,-40,0},
 		{"midrange",30,30,0},
-		{"midrangemod",0,0,0},
+		{"midrangemod",0,5,0},
 		{"maxrange",64,64,0},
 		{"maxrangemod",-80,-80,0},
 		{"attackhealthcost",33,18,0},

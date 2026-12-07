@@ -12,7 +12,7 @@ projectile_pistol_barrel_advanced = {
 		{"woundchance",10,20,0},
 		{"hitpoints",50,100,0, true},
 		{"midrangemod",10,25,0},
-		{"useCount",1,11,0}
+		{"useCount",3,7,0}
 	},
 	customizationStringName = {},
 	customizationValues = {}

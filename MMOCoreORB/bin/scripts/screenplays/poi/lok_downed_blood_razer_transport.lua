@@ -96,4 +96,22 @@ function BloodRazerTransportScreenPlay:spawnMobiles()
 	spawnMobile("lok", "blood_razor_officer", 300, 4.1, 0, 4.1, 0, 568758)
 	spawnMobile("lok", "blood_razor_captain", 300, -4.1, 0, -1.8, -180, 568760)
 
+	--Mandalorian Invasion
+	spawnMobile("lok", "booba_fett", 3600, 3641.66, 1, 2208.25, -167, 0)
+	spawnMobile("lok", "mandalorian_aliitalor", 1800, 3645.13, 1, 2198.08, -174, 0)
+	spawnMobile("lok", "mandalorian_aliitalor", 1800, 3633.67, 1, 2201.54, -171, 0)
+	spawnMobile("lok", "mandalorian_kandoalor", 1500, 3674.21, 1, 2204.8, 38, 0)
+	spawnMobile("lok", "mandalorian_kandoalor", 1500, 3618.55, 1, 2209.56, -21, 0)
+	spawnMobile("lok", "mandalorian_kandoalor", 1500, 3623.76, 1, 2142.19, -166, 0)
+	spawnMobile("lok", "mandalorian_ruusalor", 1200, 3605.59, 1, 2160.69, 93, 0)
+	spawnMobile("lok", "mandalorian_ruusalor", 1200, 3647.55, 1, 2146.78, -85, 0)
+	spawnMobile("lok", "mandalorian_ruusalor", 1200, 3627.01, 1, 2167.5, -168, 0)
+	spawnMobile("lok", "mandalorian_ruusalor", 1200, 3661.08, 1, 2170.57, -50, 0)
+	spawnMobile("lok", "mandalorian_aloruus", 900, 3627.56, 1, 2117.56, -173, 0)
+	spawnMobile("lok", "mandalorian_aloruus", 900, 3611.31, 1, 2120.98, -172, 0)
+	spawnMobile("lok", "mandalorian_aloruus", 900, 3605.53, 1, 2226.2, -25, 0)
+	spawnMobile("lok", "mandalorian_aloruus", 900, 3617.99, 1, 2231.33, -20, 0)
+	spawnMobile("lok", "mandalorian_aloruus", 900, 3682.01, 1, 2223.47, 9, 0)
+	spawnMobile("lok", "mandalorian_aloruus", 900, 3692.01, 1, 2223.47, 36, 0)
+
 end

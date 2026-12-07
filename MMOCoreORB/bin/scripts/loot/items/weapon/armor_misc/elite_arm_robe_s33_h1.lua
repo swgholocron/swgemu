@@ -3,8 +3,8 @@
 elite_arm_robe_s33_h1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "robe s33 h1 schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/robe_s33_h1.iff",
+	customObjectName = "Shatterpoint Cloak (Hood Up) Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/robe_s33_h1_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

@@ -970,7 +970,7 @@ bool SkillManager::fulfillsSkillPrerequisites(const String& skillName, CreatureO
 	if (ghost->isPrivileged())
 		return true;
 
-	// Novice Jack of All Trades is taught only once the Crafting Guild Tradesmaster has seen Master Artisan.
+	// Novice Jack of All Trades is taught only once the Crafting Guild Tradesmaster has seen Master Merchant.
 	if (skillName == CraftersGuild::firstSkill() && !CraftersGuild::isTrainerVerified(ghost)) {
 		return false;
 	}

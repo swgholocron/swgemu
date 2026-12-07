@@ -3,15 +3,15 @@ dune_kimogila = Creature:new {
 	socialGroup = "kimogila",
 	faction = "",
 	mobType = MOB_CARNIVORE,
-	level = 123,
-	chanceHit = 4,
-	damageMin = 785,
-	damageMax = 1280,
-	baseXp = 11671,
-	baseHAM = 53000,
-	baseHAMmax = 65000,
+	level = 300,
+	chanceHit = 30,
+	damageMin = 1900,
+	damageMax = 2500,
+	baseXp = 20000,
+	baseHAM = 250000,
+	baseHAMmax = 350000,
 	armor = 2,
-	resists = {140,165,15,200,-1,15,200,-1,-1},
+	resists = {140,165,115,200,115,115,200,115,115},
 	meatType = "meat_carnivore",
 	meatAmount = 1000,
 	hideType = "hide_leathery",
@@ -19,8 +19,8 @@ dune_kimogila = Creature:new {
 	boneType = "",
 	boneAmount = 0,
 	milk = 0,
-	tamingChance = 0,
-	ferocity = 0,
+	tamingChance = 0.25,
+	ferocity = 30,
 	pvpBitmask = AGGRESSIVE + ATTACKABLE + ENEMY,
 	creatureBitmask = PACK + KILLER,
 	optionsBitmask = AIENABLED,
@@ -33,7 +33,7 @@ dune_kimogila = Creature:new {
 	        groups = {
 				{group = "kimogila_common", chance = 10000000}
 			},
-			lootChance = 3460000
+			lootChance = 6000000
 		}
 	},
 

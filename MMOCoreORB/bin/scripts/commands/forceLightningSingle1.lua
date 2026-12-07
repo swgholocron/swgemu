@@ -52,6 +52,21 @@ ForceLightningSingle1Command = {
 
 	accuracySkillMod = "forcelightning_accuracy",
 
+	dotEffects = {
+		DotEffect(
+			FORCELIGHTNING,
+			{ "" },
+			HEALTH,
+			false,
+			0,
+			100,
+			60,
+			15,
+			100,
+			100
+		)
+	},
+
 	animation = "force_lightning_1_particle_level_1",
 	animType = GENERATE_INTENSITY,
 

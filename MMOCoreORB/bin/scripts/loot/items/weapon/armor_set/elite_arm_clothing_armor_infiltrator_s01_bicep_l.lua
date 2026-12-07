@@ -3,8 +3,8 @@
 elite_arm_clothing_armor_infiltrator_s01_bicep_l = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "clothing armor infiltrator s01 bicep l schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/clothing_armor_infiltrator_s01_bicep_l.iff",
+	customObjectName = "Infiltrator Armor Left Bicep Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/clothing_armor_infiltrator_s01_bicep_l_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

@@ -62,6 +62,9 @@ globalExpMultiplier = 10.0
 --Sets an additional experience multiplier applied only to crafting xp types (on top of globalExpMultiplier)
 craftingExpMultiplier = 1.75
 
+--Fraction of experience over a type's cap that Force Sensitive characters convert into Jedi experience (0 turns it off, 1 is one for one)
+jediOverflowXpRate = 0.02
+
 --Sets the base number of control devices of each type that a player can have in their datapad at once
 --For creature pets, A Creature Handler will have the base number + their stored pets skill mod as limit
 baseStoredCreaturePets = 20

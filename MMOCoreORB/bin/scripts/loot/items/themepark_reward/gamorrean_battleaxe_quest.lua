@@ -14,7 +14,7 @@ gamorrean_battleaxe_quest = {
 		{"zerorangemod",7,7,0},
 		{"midrange",3,3,0},
 		{"midrangemod",7,7,0},
-		{"maxrange",4,4,0},
+		{"maxrange",7,7,0},
 		{"maxrangemod",7,7,0},
 		{"attackhealthcost",33,33,0},
 		{"attackactioncost",11,11,0},

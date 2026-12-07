@@ -93,12 +93,6 @@ rori_destroy_missions = {
 			size = 20,
 		},
 		{
-			lairTemplateName = "rori_mauler_sect_neutral_medium_theater",
-			minDifficulty = 10,
-			maxDifficulty = 14,
-			size = 20,
-		},
-		{
 			lairTemplateName = "rori_nudfuh_lair_neutral_medium",
 			minDifficulty = 11,
 			maxDifficulty = 15,

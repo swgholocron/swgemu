@@ -8,6 +8,7 @@
 
 #include "templates/tangible/XpPurchaseTemplate.h"
 #include "server/zone/managers/crafting/schematicmap/SchematicMap.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 
 void XpPurchaseMenuComponent::fillObjectMenuResponse(SceneObject* sceneObject, ObjectMenuResponse* menuResponse, CreatureObject* player) const {
 	if (!sceneObject->isTangibleObject())
@@ -54,7 +55,7 @@ int XpPurchaseMenuComponent::handleObjectMenuSelect(SceneObject* sceneObject, Cr
 
 		String skillNeeded = templateData->getRequiredSkill();
 
-		if((!skillNeeded.isEmpty() && !player->hasSkill(skillNeeded))) {
+		if((!skillNeeded.isEmpty() && !CraftersGuild::hasSkill(player, skillNeeded))) {
 			UnicodeString skill = stringIdManager->getStringId("@skl_n:" + skillNeeded);
 			StringIdChatParameter stringID("item/xp_purchase", "msg_no_min_skill"); // You must have %TO skill in order to understand this.
 			stringID.setTO(skill);

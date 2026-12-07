@@ -53,6 +53,7 @@
 #include "server/zone/objects/player/FactionStatus.h"
 #include "templates/building/CampStructureTemplate.h"
 #include "templates/customization/CustomizationIdManager.h"
+#include "server/zone/objects/player/CraftersGuild.h"
 
 namespace StorageManagerNamespace {
 int indexCallback(DB* secondary, const DBT* key, const DBT* data, DBT* result) {
@@ -1549,7 +1550,7 @@ void StructureManager::promptSelectSign(StructureObject* structure, CreatureObje
 		if (signTemplate->getRequiredSkill().isEmpty()) {
 			signBox->addMenuItem(signTemplate->getSuiItem());
 		} else {
-			if (player->hasSkill(signTemplate->getRequiredSkill())) {
+			if (CraftersGuild::hasSkill(player, signTemplate->getRequiredSkill())) {
 				signBox->addMenuItem(signTemplate->getSuiItem());
 			}
 		}

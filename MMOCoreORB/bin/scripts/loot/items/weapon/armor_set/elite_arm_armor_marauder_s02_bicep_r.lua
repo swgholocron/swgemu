@@ -3,8 +3,8 @@
 elite_arm_armor_marauder_s02_bicep_r = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor marauder s02 bicep r schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_marauder_s02_bicep_r.iff",
+	customObjectName = "Crusader Mark II Right Bicep Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_marauder_s02_bicep_r_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

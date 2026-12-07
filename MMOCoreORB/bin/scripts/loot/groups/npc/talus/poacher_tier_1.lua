@@ -5,14 +5,14 @@ poacher_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "junk", weight = 4300000},
-		{groupTemplate = "loot_kit_parts", weight = 950000},
-		{groupTemplate = "tailor_components", weight = 900000},
-		{groupTemplate = "wearables_common", weight = 600000},
-		{groupTemplate = "resource_creature", weight = 675000},
-		{groupTemplate = "resource_water", weight = 675000},
-		{groupTemplate = "crafting_component", weight = 675000},
-		{groupTemplate = "crafting_component_advanced", weight = 270000},
+		{groupTemplate = "junk", weight = 4754008},
+		{groupTemplate = "loot_kit_parts", weight = 1050304},
+		{groupTemplate = "tailor_components", weight = 995025},
+		{groupTemplate = "wearables_common", weight = 663350},
+		{groupTemplate = "resource_creature", weight = 746269},
+		{groupTemplate = "resource_water", weight = 746269},
+		{groupTemplate = "crafting_component", weight = 746268},
+		{groupTemplate = "crafting_component_advanced", weight = 298507},
 	}
 }
 

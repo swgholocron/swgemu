@@ -566,8 +566,11 @@ bool FactoryObjectImplementation::startFactory() {
 	timer = 30;
 	info(true) << "Factory Testing Timer Set To: " << timer;
 #else
-	// Production time reduced 75% (was complexity * 8).
-	timer = ((int)schematic->getComplexity()) * 2;
+	// Flurry's factory production speed: one item every complexity milliseconds.
+	timer = ((int)schematic->getComplexity()) * 1;
+
+	if (timer < 1)
+		timer = 1; // prevent negative run time
 #endif
 
 	if (!populateSchematicBlueprint(schematic))
@@ -575,7 +578,7 @@ bool FactoryObjectImplementation::startFactory() {
 
 	// Add sampletask
 	Reference<CreateFactoryObjectTask*> createFactoryObjectTask = new CreateFactoryObjectTask(_this.getReferenceUnsafeStaticCast());
-	addPendingTask("createFactoryObject", createFactoryObjectTask, timer * 1000);
+	addPendingTask("createFactoryObject", createFactoryObjectTask, timer * 1);
 
 	setActive(true, true);
 
@@ -760,7 +763,7 @@ void FactoryObjectImplementation::createNewObject() {
 	Reference<Task*> pending = getPendingTask("createFactoryObject");
 
 	if (pending != nullptr)
-		pending->reschedule(timer * 1000);
+		pending->reschedule(timer * 1);
 	else
 		stopFactory("manf_error", "", "", -1);
 }

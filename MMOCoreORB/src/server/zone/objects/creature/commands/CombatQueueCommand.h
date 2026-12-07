@@ -162,7 +162,14 @@ public:
 			}
 		}
 
-		if (!(getWeaponType() & weapon->getWeaponBitmask()))
+		uint32 weaponMask = weapon->getWeaponBitmask();
+
+		// A lightsaber accepts every saber attack: one-handed, two-handed and polearm, whatever its own type.
+		// This also covers the Training Lightsaber, so all saber abilities a Jedi has learned work with it.
+		if (weapon->isJediWeapon())
+			weaponMask |= SharedWeaponObjectTemplate::JEDIWEAPON;
+
+		if (!(getWeaponType() & weaponMask))
 			return INVALIDWEAPON;
 
 		if (rangeToCheck == -1)

@@ -5,17 +5,17 @@ binayre_tier_1 = {
 	minimumLevel = 0,
 	maximumLevel = -1,
 	lootItems = {
-		{groupTemplate = "binayre_common", weight = 3300000},
-		{groupTemplate = "color_crystals", weight = 250000},
-		{groupTemplate = "junk", weight = 1400000},
-		{groupTemplate = "loot_kit_parts", weight = 900000},
-		{groupTemplate = "tailor_components", weight = 900000},
-		{groupTemplate = "resource_gemstone", weight = 675000},
-		{groupTemplate = "resource_metal", weight = 675000},
-		{groupTemplate = "resource_ore", weight = 675000},
-		{groupTemplate = "resource_water", weight = 675000},
-		{groupTemplate = "crafting_component", weight = 675000},
-		{groupTemplate = "crafting_component_advanced", weight = 270000},
+		{groupTemplate = "binayre_common", weight = 3174603},
+		{groupTemplate = "color_crystals", weight = 240500},
+		{groupTemplate = "junk", weight = 1346801},
+		{groupTemplate = "loot_kit_parts", weight = 865801},
+		{groupTemplate = "tailor_components", weight = 865801},
+		{groupTemplate = "resource_gemstone", weight = 649351},
+		{groupTemplate = "resource_metal", weight = 649351},
+		{groupTemplate = "resource_ore", weight = 649351},
+		{groupTemplate = "resource_water", weight = 649351},
+		{groupTemplate = "crafting_component", weight = 649350},
+		{groupTemplate = "crafting_component_advanced", weight = 259740},
 	}
 }
 

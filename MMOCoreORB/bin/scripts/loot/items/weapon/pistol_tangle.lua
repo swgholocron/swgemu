@@ -12,7 +12,7 @@ pistol_tangle = {
 		{"roundsused",1,8,0},
 		{"hitpoints",750,750,0},
 		{"zerorange",0,0,0},
-		{"zerorangemod",-5,-5,0},
+		{"zerorangemod",-5,5,0},
 		{"midrange",10,10,0},
 		{"midrangemod",-10,-10,0},
 		{"maxrange",48,48,0},

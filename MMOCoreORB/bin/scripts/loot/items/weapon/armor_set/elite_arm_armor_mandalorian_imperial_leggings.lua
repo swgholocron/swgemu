@@ -3,8 +3,8 @@
 elite_arm_armor_mandalorian_imperial_leggings = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor mandalorian imperial leggings schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_mandalorian_imperial_leggings.iff",
+	customObjectName = "Crusader Mark III Leggings Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_mandalorian_imperial_leggings_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},

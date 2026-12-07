@@ -3,8 +3,10 @@ dark_jedi_common = {
 	minimumLevel = 0,
 	maximumLevel = 0,
 	lootItems = {
-		{groupTemplate = "wearables_rare", weight = 3500000},
-		{groupTemplate = "junk", weight = 1000000},
+		{groupTemplate = "wearables_rare", weight = 2000000},
+		{groupTemplate = "junk", weight = 500000},
+		{groupTemplate = "clothing_attachments", weight = 1000000},
+		{groupTemplate = "armor_attachments", weight = 1000000},
 		{itemTemplate = "skill_buff_heavy_weapon_accuracy", weight = 500000},
 		{itemTemplate = "skill_buff_heavy_weapon_speed", weight = 500000},
 		{itemTemplate = "skill_buff_melee_accuracy", weight = 500000},

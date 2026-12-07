@@ -3,8 +3,8 @@
 elite_arm_armor_rebel_battle_gloves = {
 	minimumLevel = 0,
 	maximumLevel = -1,
-	customObjectName = "armor rebel battle gloves schematic",
-	directObjectTemplate = "object/draft_schematic/clothing/armor_rebel_battle_gloves.iff",
+	customObjectName = "Rebel Battle Armor Gloves Schematic",
+	directObjectTemplate = "object/tangible/loot/loot_schematic/elite_crafted/armor_rebel_battle_gloves_schematic.iff",
 	craftingValues = {
 	},
 	customizationStringNames = {},
