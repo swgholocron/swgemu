@@ -65,6 +65,45 @@ ForceLightningCone2Command = {
 		)
 	},
 
+	dotEffects = {
+		DotEffect(
+			FORCELIGHTNING,
+			{ "" },
+			HEALTH,
+			false,
+			0,
+			100,
+			37,
+			20,
+			100,
+			100
+		),
+		DotEffect(
+			FORCELIGHTNING,
+			{ "" },
+			ACTION,
+			false,
+			0,
+			100,
+			37,
+			20,
+			100,
+			100
+		),
+		DotEffect(
+			FORCELIGHTNING,
+			{ "" },
+			MIND,
+			false,
+			0,
+			100,
+			36,
+			20,
+			100,
+			100
+		)
+	},
+
 	animation = "force_lightning_1_arc_particle_level_3",
 	animType = GENERATE_INTENSITY,
 

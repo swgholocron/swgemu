@@ -6,6 +6,7 @@
  */
 
 #include "server/zone/objects/tangible/weapon/WeaponObject.h"
+#include "server/zone/objects/player/GreyJedi.h"
 #include "server/zone/packets/tangible/WeaponObjectMessage3.h"
 #include "server/zone/packets/tangible/WeaponObjectMessage6.h"
 #include "server/zone/objects/creature/CreatureObject.h"
@@ -861,9 +862,16 @@ bool WeaponObjectImplementation::isCertifiedFor(CreatureObject* object) const {
 	for (int i = 0; i < certificationsRequired->size(); ++i) {
 		const String& cert = certificationsRequired->get(i);
 
-		if (!ghost->hasAbility(cert) && !object->hasSkill(cert)) {
-			return false;
-		}
+		if (ghost->hasAbility(cert) || object->hasSkill(cert))
+			continue;
+
+		// The training saber certification comes with the first Grey Jedi box, so a Grey Jedi wielding a training
+		// lightsaber is certified even if their saved ability list predates it (GreyJedi::syncAbilities adds it on
+		// login). Without this the saber is clamped to 5-10 damage and every swing prints "no proficiency".
+		if (GreyJedi::hasGreyJediSkill(object) && cert == "cert_onehandlightsaber_training")
+			continue;
+
+		return false;
 	}
 
 	return true;

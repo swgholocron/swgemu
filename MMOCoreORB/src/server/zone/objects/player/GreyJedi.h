@@ -228,6 +228,16 @@ namespace GreyJedi {
 			}
 		}
 
+		// Every Grey Jedi went through the first box, and it has always taught these two: Saber One Hand Hit 1 is the
+		// basic saber attack, and cert_onehandlightsaber_training is what keeps a training lightsaber from being
+		// clamped to 5-10 damage. A character saved before the box listed them would otherwise never use either.
+		const char* starterAbilities[] = { "cert_onehandlightsaber_training", "saber1hHit1" };
+
+		for (int i = 0; i < 2; ++i) {
+			if (!ghost->hasAbility(starterAbilities[i]) && !toAdd.contains(starterAbilities[i]))
+				toAdd.add(starterAbilities[i]);
+		}
+
 		Vector<String> toRemove;
 		const AbilityList* abilityList = ghost->getAbilityList();
 

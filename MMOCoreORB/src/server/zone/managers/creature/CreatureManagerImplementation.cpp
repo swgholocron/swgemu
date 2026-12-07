@@ -1000,6 +1000,9 @@ void CreatureManagerImplementation::harvest(Creature* creature, CreatureObject* 
 		creatureHealth = "creature_quality_skinny";
 	}
 
+	// Scout and Ranger harvesting yields are doubled.
+	quantityExtracted *= 2;
+
 	float modifier = 1;
 	int baseAmount = quantityExtracted;
 
