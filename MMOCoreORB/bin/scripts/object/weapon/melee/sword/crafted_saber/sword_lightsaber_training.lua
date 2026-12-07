@@ -80,6 +80,9 @@ object_weapon_melee_sword_crafted_saber_sword_lightsaber_training = object_weapo
 	-- combat_meleespecialize_twohandlightsaber, combat_meleespecialize_polearmlightsaber, jedi_general
 	xpType = "jedi_general",
 
+	-- One-handed lightsaber combat type.
+	weaponType = ONEHANDJEDIWEAPON,
+
 	-- See http://www.ocdsoft.com/files/certifications.xls
 	certificationsRequired = { "cert_onehandlightsaber_training" },
 	-- See http://www.ocdsoft.com/files/accuracy.xls

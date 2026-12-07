@@ -121,7 +121,7 @@ uint32 DamageOverTime::applyDot(CreatureObject* victim) {
 		return 0;
 	}
 
-	if ((!victim->hasState(type) && type != CommandEffect::FORCECHOKE) || !nextTick.isPast()) {
+	if ((!victim->hasState(type) && type != CommandEffect::FORCECHOKE && type != CommandEffect::FORCELIGHTNING) || !nextTick.isPast()) {
 #ifdef DEBUG_DOTS
 		if (!victim->hasState(type))
 			info(true) << "Victim does not have the state.";
@@ -169,6 +169,10 @@ uint32 DamageOverTime::applyDot(CreatureObject* victim) {
 		power = doForceChokeTick(victim, attacker);
 		time = 5000;
 		break;
+	case CommandEffect::FORCELIGHTNING:
+		power = doForceLightningTick(victim, attacker);
+		time = 5000;
+		break;
 	}
 
 	if (reschedule) {
@@ -213,6 +217,9 @@ uint32 DamageOverTime::initDot(CreatureObject* victim, CreatureObject* attacker)
 		strength *= ((100 - System::random(20)) * 0.01f);
 		victim->showFlyText("combat_effects", "choke", 0xFF, 0, 0);
 
+		break;
+	case CommandEffect::FORCELIGHTNING:
+		nextTick.addMiliTime(5000);
 		break;
 	}
 
@@ -483,6 +490,45 @@ uint32 DamageOverTime::doForceChokeTick(CreatureObject* victim, CreatureObject* 
 
 #ifdef DEBUG_DOTS
 	info(true) << "doForceChokeTick -- Damage: " << strength;
+#endif
+
+	return strength;
+}
+
+uint32 DamageOverTime::doForceLightningTick(CreatureObject* victim, CreatureObject* attacker) {
+	// we need to allow dots to tick while incapped, but not do damage
+	if (victim->isIncapacitated() && victim->isFeigningDeath() == false)
+		return 0;
+
+	Reference<CreatureObject*> attackerRef = attacker;
+	Reference<CreatureObject*> victimRef = victim;
+	auto attribute = this->attribute;
+	auto strength = this->strength;
+
+	Core::getTaskManager()->executeTask([victimRef, attackerRef, attribute, strength] () {
+		Locker locker(victimRef);
+
+		Locker crossLocker(attackerRef, victimRef);
+
+		int lightningDam = strength;
+
+		// Force Shield absorbs part of the tick, same as Force Choke.
+		int forceShield = victimRef->getSkillMod("force_shield");
+		if (forceShield > 0) {
+			float jediBuffDamage = lightningDam * (forceShield / 100.f);
+			lightningDam -= (int)jediBuffDamage;
+			victimRef->notifyObservers(ObserverEventType::FORCESHIELD, attackerRef, jediBuffDamage);
+			CombatManager::instance()->sendMitigationCombatSpam(victimRef, nullptr, (int)jediBuffDamage, CombatManager::FORCESHIELD);
+		}
+
+		victimRef->inflictDamage(attackerRef, attribute, lightningDam, true, "dotDMG", true, false);
+
+		if (victimRef->hasAttackDelay())
+			victimRef->removeAttackDelay();
+	}, "ForceLightningTickLambda");
+
+#ifdef DEBUG_DOTS
+	info(true) << "doForceLightningTick -- Damage: " << strength;
 #endif
 
 	return strength;

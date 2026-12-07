@@ -164,9 +164,9 @@ public:
 
 		uint32 weaponMask = weapon->getWeaponBitmask();
 
-		// The Training Lightsaber counts as a one-handed, two-handed and polearm lightsaber, so every saber attack
-		// a Jedi has learned works with it.
-		if (weapon->isJediWeapon() && weapon->getObjectTemplate() != nullptr && weapon->getObjectTemplate()->getFullTemplateString().contains("_training.iff"))
+		// A lightsaber accepts every saber attack: one-handed, two-handed and polearm, whatever its own type.
+		// This also covers the Training Lightsaber, so all saber abilities a Jedi has learned work with it.
+		if (weapon->isJediWeapon())
 			weaponMask |= SharedWeaponObjectTemplate::JEDIWEAPON;
 
 		if (!(getWeaponType() & weaponMask))

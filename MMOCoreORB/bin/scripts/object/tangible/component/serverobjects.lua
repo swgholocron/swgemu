@@ -46,6 +46,7 @@
 includeFile("tangible/component/armor/serverobjects.lua")
 includeFile("tangible/component/base/serverobjects.lua")
 includeFile("tangible/component/bio/serverobjects.lua")
+includeFile("tangible/component/camp/serverobjects.lua")
 includeFile("tangible/component/chemistry/serverobjects.lua")
 includeFile("tangible/component/clothing/serverobjects.lua")
 includeFile("tangible/component/dna/serverobjects.lua")

@@ -39,6 +39,7 @@ void LootManagerImplementation::initialize() {
 
 	info(true) << "Loaded " << lootableArmorAttachmentMods.size() << " lootable Armor Attachment Stat Mods.";
 	info(true) << "Loaded " << lootableClothingAttachmentMods.size() << " lootable Clothing Attachment Stat Mods.";
+	info(true) << "Loaded " << lootableClothingAttachmentJediMods.size() << " lootable Jedi Clothing Attachment Stat Mods.";
 	info(true) << "Loaded " << lootableWeaponAttachmentMods.size() << " lootable Weapon Attachment Stat Mods.";
 	info(true) << "Loaded " << lootableArmorMods.size() << " lootable Armor Stat Mods.";
 	info(true) << "Loaded " << lootableClothingMods.size() << " lootable Clothing Stat Mods.";
@@ -155,6 +156,9 @@ bool LootManagerImplementation::loadConfigData() {
 
 	modsTable = lua->getGlobalObject("lootableClothingAttachmentStatMods");
 	loadLootableMods( &modsTable, &lootableClothingAttachmentMods );
+
+	modsTable = lua->getGlobalObject("lootableClothingAttachmentJediStatMods");
+	loadLootableMods( &modsTable, &lootableClothingAttachmentJediMods );
 
 	modsTable = lua->getGlobalObject("lootableWeaponAttachmentStatMods");
 	loadLootableMods( &modsTable, &lootableWeaponAttachmentMods );
@@ -637,7 +641,24 @@ String LootManagerImplementation::getRandomLootableMod(uint32 sceneObjectType) {
 	if (sceneObjectType == SceneObjectType::ARMORATTACHMENT) {
 		return lootableArmorAttachmentMods.get(System::random(lootableArmorAttachmentMods.size() - 1));
 	} else if (sceneObjectType == SceneObjectType::CLOTHINGATTACHMENT) {
-		return lootableClothingAttachmentMods.get(System::random(lootableClothingAttachmentMods.size() - 1));
+		int normalMods = lootableClothingAttachmentMods.size();
+
+		if (normalMods == 0)
+			return "";
+
+		int jediMods = lootableClothingAttachmentJediMods.size();
+
+		if (jediMods == 0)
+			return lootableClothingAttachmentMods.get(System::random(normalMods - 1));
+
+		// Jedi mods are part of the same clothing attachment pool but weigh half as much as any other mod.
+		int normalWeight = normalMods * 2;
+		int roll = System::random(normalWeight + jediMods - 1);
+
+		if (roll < normalWeight)
+			return lootableClothingAttachmentMods.get(roll / 2);
+
+		return lootableClothingAttachmentJediMods.get(roll - normalWeight);
 	} else if (sceneObjectType == SceneObjectType::WEAPONATTACHMENT) {
 		if (lootableWeaponAttachmentMods.size() == 0)
 			return "";

@@ -164,7 +164,7 @@ uint32 DamageOverTimeList::addDot(CreatureObject* victim, CreatureObject* attack
 	// only 1 disease per bar allowed
 	if (dotType == CreatureState::DISEASED) {
 		objectID = Long::hashCode(CreatureState::DISEASED);
-	} else if (dotType == CommandEffect::FORCECHOKE) {
+	} else if (dotType == CommandEffect::FORCECHOKE || dotType == CommandEffect::FORCELIGHTNING) {
 		objectID = 0;
 	}
 
@@ -216,7 +216,7 @@ uint32 DamageOverTimeList::addDot(CreatureObject* victim, CreatureObject* attack
 
 	locker.release();
 
-	if (dotType != CommandEffect::FORCECHOKE)
+	if (dotType != CommandEffect::FORCECHOKE && dotType != CommandEffect::FORCELIGHTNING)
 		victim->setState(dotType);
 
 	return dotPower;

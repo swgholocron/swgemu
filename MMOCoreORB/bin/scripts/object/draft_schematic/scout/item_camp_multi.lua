@@ -63,12 +63,12 @@ object_draft_schematic_scout_item_camp_multi = object_draft_schematic_scout_shar
    customizationStringNames = {},
    customizationDefaults = {},
 
-   ingredientTemplateNames = {"craft_item_ingredients_n", "craft_item_ingredients_n"},
-   ingredientTitleNames = {"shelter_canvas", "shelter_structure"},
-   ingredientSlotType = {0, 0},
-   resourceTypes = {"hide", "bone"},
-   resourceQuantities = {20, 8},
-   contribution = {100, 100},
+   ingredientTemplateNames = {"craft_item_ingredients_n", "craft_item_ingredients_n", "craft_item_ingredients_n", "craft_item_ingredients_n"},
+   ingredientTitleNames = {"shelter_canvas", "shelter_structure", "battery_module", "entertainment_area_module"},
+   ingredientSlotType = {0, 0, 1, 1},
+   resourceTypes = {"hide", "bone", "object/tangible/component/camp/shared_camp_module_battery.iff", "object/tangible/component/camp/shared_camp_module_entertainment_area.iff"},
+   resourceQuantities = {20, 8, 1, 1},
+   contribution = {100, 100, 100, 100},
 
 
    targetTemplate = "object/tangible/scout/camp/camp_multi.iff",

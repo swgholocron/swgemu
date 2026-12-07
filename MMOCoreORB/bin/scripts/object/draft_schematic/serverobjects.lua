@@ -44,6 +44,7 @@
 includeFile("draft_schematic/armor/serverobjects.lua")
 includeFile("draft_schematic/base/serverobjects.lua")
 includeFile("draft_schematic/bio_engineer/serverobjects.lua")
+includeFile("draft_schematic/camp/modules/serverobjects.lua")
 includeFile("draft_schematic/chemistry/serverobjects.lua")
 includeFile("draft_schematic/clothing/serverobjects.lua")
 includeFile("draft_schematic/community_crafting/serverobjects.lua")

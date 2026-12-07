@@ -63,12 +63,12 @@ object_draft_schematic_scout_item_camp_elite = object_draft_schematic_scout_shar
    customizationStringNames = {},
    customizationDefaults = {},
 
-   ingredientTemplateNames = {"craft_item_ingredients_n", "craft_item_ingredients_n", "craft_item_ingredients_n"},
-   ingredientTitleNames = {"shelter_canvas", "shelter_structure", "shelter_reinforcement"},
-   ingredientSlotType = {0, 0, 0},
-   resourceTypes = {"hide", "bone", "metal"},
-   resourceQuantities = {40, 25, 20},
-   contribution = {100, 100, 100},
+   ingredientTemplateNames = {"craft_item_ingredients_n", "craft_item_ingredients_n", "craft_item_ingredients_n", "craft_item_ingredients_n", "craft_item_ingredients_n"},
+   ingredientTitleNames = {"shelter_canvas", "shelter_structure", "shelter_reinforcement", "crafting_weapon_module", "crafting_space_module"},
+   ingredientSlotType = {0, 0, 0, 1, 1},
+   resourceTypes = {"hide", "bone", "metal", "object/tangible/component/camp/shared_camp_module_crafting_weapon.iff", "object/tangible/component/camp/shared_camp_module_crafting_space.iff"},
+   resourceQuantities = {40, 25, 20, 1, 1},
+   contribution = {100, 100, 100, 100, 100},
 
 
    targetTemplate = "object/tangible/scout/camp/camp_elite.iff",
