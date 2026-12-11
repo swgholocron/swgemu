@@ -3302,6 +3302,12 @@ bool AiAgentImplementation::generatePatrol(int num, float dist) {
 		clearSavedPatrolPoints();
 	}
 
+	// Elite DNA creatures (tools/elite_dna_creatures.py) roam 200 m around their spawn.
+	const CreatureTemplate* eliteTemplate = getCreatureTemplate();
+
+	if (!isPet() && eliteTemplate != nullptr && eliteTemplate->getTemplateName().beginsWith("elite_dna_"))
+		dist = 200.f;
+
 	Vector3 currentPosition = getPosition();
 	dist += getTemplateRadius();
 

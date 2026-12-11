@@ -8,6 +8,7 @@
 #include "GeneticLabratory.h"
 #include "server/zone/objects/tangible/component/genetic/GeneticComponent.h"
 #include "server/zone/objects/tangible/component/dna/DnaComponent.h"
+#include "server/zone/objects/tangible/component/genetic/EliteGenome.h"
 #include "Genetics.h"
 #include "server/zone/objects/draftschematic/DraftSchematic.h"
 #include "server/zone/objects/manufactureschematic/ingredientslots/ComponentSlot.h"
@@ -273,6 +274,23 @@ void GeneticLabratory::setInitialCraftingValues(TangibleObject* prototype, Manuf
 	// Ensure none of the components have a nullptr
 	if (physique == nullptr || prowess == nullptr || mental == nullptr || psychological == nullptr || aggression == nullptr)
 		return;
+
+	// Elite genome: each elite DNA slot gives a fifth of the elite bonus, and the armor is rolled once here (luck helps).
+	int eliteSlots = 0;
+	DnaComponent* dnaSlots[] = {physique, prowess, mental, psychological, aggression};
+
+	for (auto dna : dnaSlots) {
+		if (EliteGenome::isElite(dna))
+			eliteSlots++;
+	}
+
+	if (eliteSlots > 0) {
+		genetic->setLuaStringData(EliteGenome::key(), String::valueOf(eliteSlots));
+		genetic->setLuaStringData(EliteGenome::armorKey(), String::valueOf(EliteGenome::rollArmor(manufactureSchematic->getCrafter().get(), eliteSlots)));
+	} else {
+		genetic->deleteLuaStringData(EliteGenome::key());
+		genetic->deleteLuaStringData(EliteGenome::armorKey());
+	}
 
 	/*
 

@@ -1,5 +1,6 @@
 
 #include "server/zone/managers/creature/PetManager.h"
+#include "server/zone/objects/tangible/component/genetic/EliteGenome.h"
 #include "server/zone/ZoneServer.h"
 #include "server/zone/managers/creature/ValidMountScaleRange.h"
 #include "server/zone/objects/creature/MovementSpeedScale.h"
@@ -618,7 +619,10 @@ void PetManagerImplementation::killPet(TangibleObject* attacker, AiAgent* pet, b
 
 		} else if (!attacker->isPlayerCreature() && !attacker->isPet()) {
 			if (pet->getCooldownTimerMap() != nullptr && pet->getCooldownTimerMap()->isPast("vitalityLossCooldown")) {
-				petControlDevice->setVitality(petControlDevice->getVitality() - 2);
+				// Elite genome pets lose twice the vitality.
+				int vitalityLoss = EliteGenome::isElitePet(pet) ? 2 * EliteGenome::DEATH_VITALITY_MULTIPLIER : 2;
+
+				petControlDevice->setVitality(petControlDevice->getVitality() - vitalityLoss);
 				pet->getCooldownTimerMap()->updateToCurrentAndAddMili("vitalityLossCooldown", 300000);
 			}
 		}

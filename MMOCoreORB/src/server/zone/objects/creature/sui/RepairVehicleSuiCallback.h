@@ -21,8 +21,16 @@ public:
 	void run(CreatureObject* player, SuiBox* suiBox, uint32 eventIndex, Vector<UnicodeString>* args) {
 		bool cancelPressed = (eventIndex == 1);
 
-		if (!suiBox->isListBox() || cancelPressed)
+		if (!suiBox->isListBox() || cancelPressed || args->size() < 1)
 			return;
+
+		// 0 = Cash, 1 = Bank
+		int index = Integer::valueOf(args->get(0).toString());
+
+		if (index < 0 || index > 1)
+			return;
+
+		bool fromBank = index == 1;
 
 		SuiListBox* listBox = cast<SuiListBox*>( suiBox);
 
@@ -41,7 +49,7 @@ public:
 		}
 
 		int repairCost = vehicle->calculateRepairCost(player);
-		int totalFunds = player->getBankCredits();
+		int totalFunds = fromBank ? player->getBankCredits() : player->getCashCredits();
 		int tax = 0;
 
 		ManagedReference<CityRegion*> city =vehicle->getCityRegion().get();
@@ -56,8 +64,12 @@ public:
 		}
 
 		{
-			TransactionLog trx(player, TrxCode::VEHICLEREPAIRS, repairCost);
-			player->subtractBankCredits(repairCost);
+			TransactionLog trx(player, TrxCode::VEHICLEREPAIRS, repairCost, !fromBank);
+
+			if (fromBank)
+				player->subtractBankCredits(repairCost);
+			else
+				player->subtractCashCredits(repairCost);
 		}
 
 		StringIdChatParameter params("@base_player:prose_pay_success_no_target"); //You successfully make a payment of %DI credits.

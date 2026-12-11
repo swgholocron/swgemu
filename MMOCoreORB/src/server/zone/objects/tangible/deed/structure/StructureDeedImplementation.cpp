@@ -90,14 +90,8 @@ void StructureDeedImplementation::fillAttributeList(AttributeListMessage* alm, C
 	if (extractionRate > 0)
 		alm->insertAttribute("examine_extractionrate", String::valueOf(Math::getPrecision(extractionRate, 2)));
 
-	for (int i = 0; i < structureTemplate->getTotalAllowedZones(); ++i) {
-		String zoneName = structureTemplate->getAllowedZone(i);
-
-		if (zoneName.isEmpty())
-			continue;
-
-		alm->insertAttribute("examine_scene", "@planet_n:" + zoneName); //Can Be Built On
-	}
+	// Every structure may be built on any planet (see StructureManager::placeStructure).
+	alm->insertAttribute("examine_scene", "Any planet"); //Can Be Built On
 }
 
 void StructureDeedImplementation::updateCraftingValues(CraftingValues* values, bool firstUpdate){

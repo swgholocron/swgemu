@@ -21,6 +21,7 @@
 #include "server/zone/objects/creature/ai/AiAgent.h"
 #include "server/zone/objects/creature/ai/Creature.h"
 #include "server/zone/objects/tangible/component/genetic/GeneticComponent.h"
+#include "server/zone/objects/tangible/component/genetic/EliteGenome.h"
 #include "server/zone/managers/creature/CreatureManager.h"
 #include "server/zone/objects/creature/CreatureObject.h"
 #include "templates/customization/CustomizationIdManager.h"
@@ -45,6 +46,11 @@ void PetDeedImplementation::fillAttributeList(AttributeListMessage* alm, Creatur
 	DeedImplementation::fillAttributeList(alm, object);
 
 	alm->insertAttribute("challenge_level", level);
+
+	int eliteSlots = EliteGenome::eliteSlots(_this.getReferenceUnsafeStaticCast());
+
+	if (eliteSlots > 0)
+		alm->insertAttribute("Elite Genome", String::valueOf(eliteSlots) + " of " + String::valueOf(EliteGenome::SLOTS) + " (Master Creature Handler or Grey Jedi Grand Master)");
 	alm->insertAttribute("creature_health", health);
 	alm->insertAttribute("creature_action", action);
 	alm->insertAttribute("creature_mind", mind);
@@ -279,6 +285,11 @@ void PetDeedImplementation::updateCraftingValues(CraftingValues* values, bool fi
 		// Now we can input the values from the Genetic Component
 		clFactor = component->getLevel();
 
+		if (EliteGenome::isElite(component))
+			setLuaStringData(EliteGenome::key(), String::valueOf(EliteGenome::eliteSlots(component)));
+		else
+			deleteLuaStringData(EliteGenome::key());
+
 		quality = component->getQuality();
 		chanceHit = component->getHit();
 		attackSpeed = component->getSpeed();
@@ -407,7 +418,9 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 			return 1;
 		}
 		int skillMod = player->getSkillMod("dna_harvesting");
-		if (skillMod < 1 || level > skillMod + 15) {
+		bool eliteSample = EliteGenome::isElite(_this.getReferenceUnsafeStaticCast()) && EliteGenome::canSampleDeed(player, level);
+
+		if (skillMod < 1 || (!eliteSample && level > skillMod + 15)) {
 			player->sendSystemMessage("@bio_engineer:harvest_dna_skill_too_low");
 			return 1;
 		}
@@ -466,11 +479,23 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 		// Can the player control it
 		ManagedReference<PlayerObject*> ghost = player->getPlayerObject();
 
+		// Elite genome pets answer only to Master Creature Handlers and Grey Jedi Grand Masters, and skip the control
+		// level and aggressive creature checks.
+		bool elite = EliteGenome::isElite(_this.getReferenceUnsafeStaticCast());
+
+		if (elite && !EliteGenome::canControl(player)) {
+			player->sendSystemMessage(EliteGenome::cannotControlMessage());
+			return 1;
+		}
+
 		int currentlySpawned = 0;
 		int spawnedLevel = 0;
-		int cLevel = level;
+		int cLevel = elite ? 0 : level;
 		int maxPets = player->getSkillMod("keep_creature");
 		int maxLevelofPets = player->getSkillMod("tame_level");
+
+		if (maxPets < 1 && elite)
+			maxPets = 1;
 
 		for (int i = 0; i < ghost->getActivePetsSize(); ++i) {
 			ManagedReference<AiAgent*> object = ghost->getActivePet(i);
@@ -481,9 +506,10 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 					return 1;
 				}
 
-				spawnedLevel += object->getLevel();
+				if (!EliteGenome::isElitePet(object))
+					spawnedLevel += object->getLevel();
 
-				if ((spawnedLevel + cLevel) > maxLevelofPets) {
+				if (!elite && (spawnedLevel + cLevel) > maxLevelofPets) {
 					player->sendSystemMessage("Taming this pet would exceed your control level ability.");
 					return 1;
 				}
@@ -507,7 +533,7 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 
 		bool isVicious = petTemplate->getPvpBitmask() & ObjectFlag::AGGRESSIVE;
 
-		if (level > 10 || isVicious) {
+		if (!elite && (level > 10 || isVicious)) {
 			if (!player->hasSkill("outdoors_creaturehandler_novice") || (level > maxLevelofPets)) {
 				player->sendSystemMessage("@pet/pet_menu:sys_lack_skill"); // You lack the skill to be able to tame that creature.
 				return 1;

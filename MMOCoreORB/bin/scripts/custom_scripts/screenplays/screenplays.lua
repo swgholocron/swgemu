@@ -21,3 +21,6 @@ includeFile("../custom_scripts/screenplays/camp_modules.lua")
 
 -- Account-wide village entry (one character completing the Village Elder quest opens the village to the account)
 includeFile("../custom_scripts/screenplays/village_account_access.lua")
+
+-- Elite DNA creatures: one spawn each, random 15 min - 2 hour respawn
+includeFile("../custom_scripts/screenplays/elite_dna_spawns.lua")

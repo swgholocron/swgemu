@@ -218,24 +218,23 @@ void VehicleObjectImplementation::repairVehicle(CreatureObject* player) {
 
 void VehicleObjectImplementation::sendRepairConfirmTo(CreatureObject* player) {
 	ManagedReference<SuiListBox*> listbox = new SuiListBox(player, SuiWindowType::GARAGE_REPAIR);
-    listbox->setCallback(new RepairVehicleSuiCallback(getZoneServer()));
+	listbox->setCallback(new RepairVehicleSuiCallback(getZoneServer()));
 	listbox->setPromptTitle("@pet/pet_menu:confirm_repairs_t"); //Confirm Vehicle Repairs
-	listbox->setPromptText("@pet/pet_menu:vehicle_repair_d"); //You have chosen to repair your vehicle. Please review the listed details and confirm your selection.
 	listbox->setUsingObject(_this.getReferenceUnsafeStaticCast());
 	listbox->setCancelButton(true, "@cancel");
 
 	int repairCost = calculateRepairCost(player);
-	int totalFunds = player->getBankCredits();
-	int tax = 0;
 
 	ManagedReference<CityRegion*> city = getCityRegion().get();
 	if(city != nullptr && city->getGarageTax() > 0){
 		repairCost += repairCost * city->getGarageTax() / 100;
 	}
 
-	listbox->addMenuItem("@pet/pet_menu:vehicle_prompt " + getDisplayedName()); //Vehicle:
-	listbox->addMenuItem("@pet/pet_menu:repair_cost_prompt " + String::valueOf(repairCost)); //Repair Cost:
-	listbox->addMenuItem("@pet/pet_menu:total_funds_prompt " + String::valueOf(totalFunds)); //Total Funds Available:
+	// Like paying structure maintenance, the player picks whether the repair is paid with cash or from the bank.
+	listbox->setPromptText("@pet/pet_menu:vehicle_prompt " + getDisplayedName() + "\n@pet/pet_menu:repair_cost_prompt " + String::valueOf(repairCost) +
+		"\n\nCash: " + String::valueOf(player->getCashCredits()) + "\nBank: " + String::valueOf(player->getBankCredits()) + "\n\nChoose how to pay.");
+	listbox->addMenuItem("Cash");
+	listbox->addMenuItem("Bank");
 
 	player->getPlayerObject()->addSuiBox(listbox);
 	player->sendMessage(listbox->generateMessage());

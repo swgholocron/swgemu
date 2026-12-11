@@ -6,6 +6,7 @@
  */
 
 #include "CombatManager.h"
+#include "server/zone/objects/tangible/component/genetic/EliteGenome.h"
 #include "CreatureAttackData.h"
 #include "DefenderHitList.h"
 #include "server/features/Features.h"
@@ -1178,6 +1179,19 @@ float CombatManager::calculateDamage(CreatureObject* attacker, WeaponObject* wea
 	// PvP Damage Reduction.
 	if (attacker->isPlayerCreature() && defender->isPlayerCreature() && !data.isForceAttack())
 		damage *= 0.25;
+
+	// Elite genome pets hit players and players' pets for half damage.
+	if (attacker->isPet() && attacker->isAiAgent() && EliteGenome::isElitePet(attacker->asAiAgent())) {
+		bool playerTarget = defender->isPlayerCreature();
+
+		if (!playerTarget && defender->isPet()) {
+			ManagedReference<CreatureObject*> defenderOwner = defender->getLinkedCreature().get();
+			playerTarget = defenderOwner != nullptr && defenderOwner->isPlayerCreature();
+		}
+
+		if (playerTarget)
+			damage *= EliteGenome::PVP_DAMAGE_MULTIPLIER;
+	}
 
 	if (damage < 1)
 		damage = 1;

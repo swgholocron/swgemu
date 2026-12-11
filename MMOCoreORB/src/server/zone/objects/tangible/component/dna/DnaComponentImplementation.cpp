@@ -3,6 +3,7 @@
 		See file COPYING for copying conditions.*/
 
 #include "server/zone/objects/tangible/component/dna/DnaComponent.h"
+#include "server/zone/objects/tangible/component/genetic/EliteGenome.h"
 
 void DnaComponentImplementation::initializeTransientMembers() {
 	ComponentImplementation::initializeTransientMembers();
@@ -39,6 +40,9 @@ void DnaComponentImplementation::fillAttributeList(AttributeListMessage* alm, Cr
 	alm->insertAttribute("crafter", craftersName);
 	alm->insertAttribute("serial_number", objectSerial);
 	alm->insertAttribute("dna_comp_source", source);
+
+	if (EliteGenome::isElite(_this.getReferenceUnsafeStaticCast()))
+		alm->insertAttribute("Elite Genome", "Yes");
 
 	switch (quality) {
 	case 1:

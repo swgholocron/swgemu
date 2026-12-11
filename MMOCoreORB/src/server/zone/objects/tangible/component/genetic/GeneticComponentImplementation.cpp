@@ -3,6 +3,7 @@
 		See file COPYING for copying conditions.*/
 
 #include "server/zone/objects/tangible/component/genetic/GeneticComponent.h"
+#include "server/zone/objects/tangible/component/genetic/EliteGenome.h"
 #include "templates/tangible/SharedWeaponObjectTemplate.h"
 #include "server/zone/objects/player/PlayerObject.h"
 
@@ -248,6 +249,36 @@ void GeneticComponentImplementation::updateCraftingValues(CraftingValues* values
 
 	minDam += (5 - (minDam % 5));
 
+	// Elite genome: each elite DNA slot moves the pet a fifth of the way to 12.5x HAM and 1.35x / 4.5x power damage
+	// (225,000 HAM and 1,350 - 4,500 damage when perfect), and the armor rolled in the lab replaces lighter armor.
+	int eliteSlots = EliteGenome::eliteSlots(_this.getReferenceUnsafeStaticCast());
+
+	if (eliteSlots > 0) {
+		float share = eliteSlots / float(EliteGenome::SLOTS);
+		float hamScale = 1.0f + (EliteGenome::HAM_MULTIPLIER - 1.0f) * share;
+
+		health = health * hamScale;
+		action = action * hamScale;
+		mind = mind * hamScale;
+
+		int eliteMin = power * EliteGenome::ELITE_MIN_DAMAGE_PER_POWER;
+		int eliteMax = power * EliteGenome::ELITE_MAX_DAMAGE_PER_POWER;
+
+		if (eliteMin > minDam)
+			minDam += (eliteMin - minDam) * share;
+
+		if (eliteMax > maxDam)
+			maxDam += (eliteMax - maxDam) * share;
+
+		if (maxDam < minDam)
+			maxDam = minDam;
+
+		int eliteArmor = Integer::valueOf(getLuaStringData(EliteGenome::armorKey()));
+
+		if (eliteArmor > armorRating)
+			armorRating = eliteArmor > 3 ? 3 : eliteArmor;
+	}
+
 #ifdef DEBUG_GENETIC_LAB
 	info(true) << "Damage: " << damage << " Damage Variable: " << damageVar;
 	info(true) << "Min Damage: " << minDam;
@@ -294,6 +325,11 @@ void GeneticComponentImplementation::fillAttributeList(AttributeListMessage* alm
 	alm->insertAttribute("volume", 1);
 	alm->insertAttribute("crafter", craftersName);
 	alm->insertAttribute("serial_number", objectSerial);
+
+	int eliteSlots = EliteGenome::eliteSlots(_this.getReferenceUnsafeStaticCast());
+
+	if (eliteSlots > 0)
+		alm->insertAttribute("Elite Genome", String::valueOf(eliteSlots) + " of " + String::valueOf(EliteGenome::SLOTS));
 
 	switch (quality){
 		case 1:

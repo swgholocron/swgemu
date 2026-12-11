@@ -314,8 +314,12 @@ int StructureManager::placeStructureFromDeed(CreatureObject* creature, Structure
 
 	Reference<SharedStructureObjectTemplate*> serverTemplate = dynamic_cast<SharedStructureObjectTemplate*>(templateManager->getTemplate(serverTemplatePath.hashCode()));
 
-	// Check to see if this zone allows this structure.
-	if (serverTemplate == nullptr || !serverTemplate->isAllowedZone(zone->getZoneName())) {
+	// Structures may be placed on any ground planet, whatever planets their template lists. Space, the tutorial and the
+	// instanced dungeon zones are still off limits.
+	String zoneName = zone->getZoneName();
+	bool groundPlanet = !zone->isSpaceZone() && zoneName != "tutorial" && !zoneName.beginsWith("dungeon");
+
+	if (serverTemplate == nullptr || (!groundPlanet && !serverTemplate->isAllowedZone(zoneName))) {
 		creature->sendSystemMessage("@player_structure:wrong_planet"); // That deed cannot be used on this planet.
 		return 1;
 	}

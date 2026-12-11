@@ -11,6 +11,36 @@
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/objects/player/sessions/SlicingSession.h"
 
+// No-trade items are bound to the account, not the character: a structure owned by any character on the same account
+// counts as the player's own.
+static bool sameAccountAs(SceneObject* player, uint64 ownerID) {
+	if (player == nullptr || ownerID == 0)
+		return false;
+
+	if (player->getObjectID() == ownerID)
+		return true;
+
+	CreatureObject* creature = player->asCreatureObject();
+	ZoneServer* zoneServer = player->getZoneServer();
+
+	if (creature == nullptr || zoneServer == nullptr)
+		return false;
+
+	PlayerObject* ghost = creature->getPlayerObject();
+
+	if (ghost == nullptr)
+		return false;
+
+	ManagedReference<CreatureObject*> owner = zoneServer->getObject(ownerID).castTo<CreatureObject*>();
+
+	if (owner == nullptr || !owner->isPlayerCreature())
+		return false;
+
+	PlayerObject* ownerGhost = owner->getPlayerObject();
+
+	return ownerGhost != nullptr && ownerGhost->getAccountID() == ghost->getAccountID();
+}
+
 int ContainerComponent::canAddObject(SceneObject* sceneObject, SceneObject* object, int containmentType, String& errorDescription) const {
 	if (sceneObject == object) {
 		errorDescription = "@container_error_message:container02"; //You cannot add something to itself.
@@ -37,7 +67,7 @@ int ContainerComponent::canAddObject(SceneObject* sceneObject, SceneObject* obje
 			if (buio != nullptr ) {
 				uint64 bid = buio->getOwnerObjectID();
 
-				if ((containerPlayerParent != nullptr && bid != containerPlayerParent->getObjectID()) || (sceneObject->isPlayerCreature() && bid != sceneObject->getObjectID())) {
+				if ((containerPlayerParent != nullptr && !sameAccountAs(containerPlayerParent, bid)) || (sceneObject->isPlayerCreature() && !sameAccountAs(sceneObject, bid))) {
 					errorDescription = "@container_error_message:container27";
 					return TransferErrorCode::CANTREMOVE;
 				}
@@ -45,7 +75,7 @@ int ContainerComponent::canAddObject(SceneObject* sceneObject, SceneObject* obje
 		} else if (objPlayerParent != nullptr && containerPlayerParent == nullptr && containerBuildingParent != nullptr && !sceneObject->isPlayerCreature()) {
 			ManagedReference<BuildingObject*> buio = cast<BuildingObject*>( containerBuildingParent.get());
 
-			if (buio != nullptr && (buio->getOwnerObjectID() != objPlayerParent->getObjectID() || buio->isCivicStructure())) {
+			if (buio != nullptr && (!sameAccountAs(objPlayerParent, buio->getOwnerObjectID()) || buio->isCivicStructure())) {
 				errorDescription = "@container_error_message:container28";
 				return TransferErrorCode::CANTADD;
 			}

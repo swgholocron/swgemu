@@ -10,6 +10,7 @@
 #include "server/zone/objects/creature/CreatureObject.h"
 #include "server/zone/objects/creature/ai/CreatureTemplate.h"
 #include "server/zone/objects/tangible/component/dna/DnaComponent.h"
+#include "server/zone/objects/tangible/component/genetic/EliteGenome.h"
 #include "server/zone/objects/tangible/deed/pet/PetDeed.h"
 #include "server/zone/managers/crafting/labratories/Genetics.h"
 #include "server/zone/managers/crafting/CraftingManager.h"
@@ -281,6 +282,10 @@ void DnaManager::generationalSample(PetDeed* deed, CreatureObject* player, int q
 	// Set Serial Number
 	prototype->setSerialNumber(serial);
 
+	// A sample from an elite genome pet deed carries the elite genome on.
+	if (EliteGenome::isElite(deed))
+		prototype->setLuaStringData(EliteGenome::key(), "1");
+
 	// Set Genetic Stats
 	prototype->setStats(cleverness, endurance, fierceness, power, intellect, courage, dependability, dexterity, fortitude, hardiness);
 
@@ -443,6 +448,11 @@ void DnaManager::generateSample(Creature* creature, CreatureObject* player, int 
 	String serial = craftingManager->generateSerial();
 
 	prototype->setSerialNumber(serial);
+
+	// DNA from the elite DNA creatures carries the elite genome (see EliteGenome.h).
+	if (creatureTemplate->getTemplateName().beginsWith(EliteGenome::templatePrefix()))
+		prototype->setLuaStringData(EliteGenome::key(), "1");
+
 	prototype->setStats(cleverness, endurance, fierceness, power, intellect, courage, dependability, dexterity, fortitude, hardiness);
 	prototype->setStun(creatureTemplate->getStun());
 	prototype->setKinetic(creatureTemplate->getKinetic());

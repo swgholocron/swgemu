@@ -4,6 +4,7 @@
 #include "server/zone/managers/creature/DnaManager.h"
 #include "server/zone/objects/creature/CreatureObject.h"
 #include "server/zone/objects/tangible/deed/pet/PetDeed.h"
+#include "server/zone/objects/tangible/component/genetic/EliteGenome.h"
 #include "templates/params/creature/CreatureAttribute.h"
 #include "engine/engine.h"
 
@@ -43,7 +44,10 @@ public:
 		int skillMod = player->getSkillMod("dna_harvesting");
 		int cl = deed->getLevel();
 
-		if (skillMod < 1 || cl > skillMod + 15) {
+		// Elite genome pet deeds can be sampled by a Master Bio-Engineer whatever their level (see EliteGenome.h).
+		bool eliteSample = EliteGenome::isElite(deed) && EliteGenome::canSampleDeed(player, cl);
+
+		if (skillMod < 1 || (!eliteSample && cl > skillMod + 15)) {
 			player->sendSystemMessage("@bio_engineer:harvest_dna_skill_too_low");
 			return;
 		}
@@ -73,6 +77,10 @@ public:
 			int level = deed->getLevel();
 			int skillMod = player->getSkillMod("dna_harvesting");
 
+			// An elite deed rolls as if it were at the Bio-Engineer's own level.
+			if (eliteSample && level > skillMod)
+				level = skillMod;
+
 			float rollMod = (((skillMod - level) / level)) + (skillMod - level);
 			int sampleRoll = System::random(100);
 
@@ -83,7 +91,7 @@ public:
 
 			deed->incrementSampleCount();
 
-			if ((30 + rollMod) < sampleRoll || cl > 75) {
+			if ((30 + rollMod) < sampleRoll || (cl > 75 && !eliteSample)) {
 				// failure but we increment the count
 				player->sendSystemMessage("@bio_engineer:harvest_dna_failed");
 			} else {

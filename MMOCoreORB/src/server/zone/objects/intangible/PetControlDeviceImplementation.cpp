@@ -1,4 +1,5 @@
 #include "server/zone/objects/intangible/PetControlDevice.h"
+#include "server/zone/objects/tangible/component/genetic/EliteGenome.h"
 #include "server/zone/objects/intangible/PetControlObserver.h"
 #include "server/zone/objects/intangible/tasks/EnqueuePetCommand.h"
 #include "server/zone/managers/creature/PetManager.h"
@@ -183,7 +184,16 @@ void PetControlDeviceImplementation::callObject(CreatureObject* player, bool ini
 	if (!growPet(player))
 		return;
 
-	if (petType == PetManager::CREATUREPET && !isValidPet(pet)) {
+	// Elite genome pets answer only to Master Creature Handlers and Grey Jedi Grand Masters, and their level does not
+	// count against the control level.
+	bool elitePet = petType == PetManager::CREATUREPET && EliteGenome::isElitePet(pet);
+
+	if (elitePet && !EliteGenome::canControl(player)) {
+		player->sendSystemMessage(EliteGenome::cannotControlMessage());
+		return;
+	}
+
+	if (petType == PetManager::CREATUREPET && !elitePet && !isValidPet(pet)) {
 		ManagedReference<SuiMessageBox*> box = new SuiMessageBox(player,SuiWindowType::PET_FIX_DIALOG);
 		box->setCallback(new PetFixSuiCallback(player->getZoneServer(), _this.getReferenceUnsafeStaticCast()));
 		box->setPromptText("@bio_engineer:pet_sui_text");
@@ -221,14 +231,21 @@ void PetControlDeviceImplementation::callObject(CreatureObject* player, bool ini
 			maxLevelofPets = player->getSkillMod("tame_level");
 		}
 
-		if (creaturePet->getAdultLevel() > maxLevelofPets) {
-			player->sendSystemMessage("@pet/pet_menu:control_exceeded"); // Calling this pet would exceed your Control Level ability.
-			return;
-		}
+		if (elitePet) {
+			level = 0;
 
-		if (creaturePet->isVicious() && (player->getSkillMod("tame_aggro") <= 0 || !ch)) {
-			player->sendSystemMessage("@pet/pet_menu:lack_skill"); // You lack the skill to call a pet of this type.
-			return;
+			if (maxPets < 1)
+				maxPets = 1;
+		} else {
+			if (creaturePet->getAdultLevel() > maxLevelofPets) {
+				player->sendSystemMessage("@pet/pet_menu:control_exceeded"); // Calling this pet would exceed your Control Level ability.
+				return;
+			}
+
+			if (creaturePet->isVicious() && (player->getSkillMod("tame_aggro") <= 0 || !ch)) {
+				player->sendSystemMessage("@pet/pet_menu:lack_skill"); // You lack the skill to call a pet of this type.
+				return;
+			}
 		}
 
 	} else if (petType == PetManager::FACTIONPET){
@@ -250,9 +267,10 @@ void PetControlDeviceImplementation::callObject(CreatureObject* player, bool ini
 					return;
 				}
 
-				spawnedLevel += object->getLevel();
+				if (!EliteGenome::isElitePet(object))
+					spawnedLevel += object->getLevel();
 
-				if ((spawnedLevel + level) > maxLevelofPets) {
+				if (!elitePet && (spawnedLevel + level) > maxLevelofPets) {
 					player->sendSystemMessage("@pet/pet_menu:control_exceeded"); // Calling this pet would exceed your Control Level ability.
 					return;
 				}
@@ -867,13 +885,21 @@ bool PetControlDeviceImplementation::canBeTradedTo(CreatureObject* player, Creat
 			maxLevelofPets = receiver->getSkillMod("tame_level");
 		}
 
-		if (level > maxLevelofPets) {
+		bool elitePet = EliteGenome::isElitePet(pet);
+
+		if (elitePet && !EliteGenome::canControl(receiver)) {
+			player->sendSystemMessage("@pet/pet_menu:no_chance"); // That person has no chance of controlling this creature. Transfer failed.
+			receiver->sendSystemMessage(EliteGenome::cannotControlMessage());
+			return false;
+		}
+
+		if (!elitePet && level > maxLevelofPets) {
 			player->sendSystemMessage("@pet/pet_menu:no_chance"); // That person has no chance of controlling this creature. Transfer failed.
 			receiver->sendSystemMessage("@pet/pet_menu:cannot_control"); // You have no chance of controlling that creature.
 			return false;
 		}
 
-		if (pet->isVicious() && (receiver->getSkillMod("tame_aggro") <= 0 || !ch)) {
+		if (!elitePet && pet->isVicious() && (receiver->getSkillMod("tame_aggro") <= 0 || !ch)) {
 			player->sendSystemMessage("@pet/pet_menu:no_chance"); // That person has no chance of controlling this creature. Transfer failed.
 			receiver->sendSystemMessage("@pet/pet_menu:cannot_control"); // You have no chance of controlling that creature.
 			return false;
@@ -1286,6 +1312,14 @@ void PetControlDeviceImplementation::setTrainingCommand(unsigned int commandID) 
 			(commandID == PetManager::TRICK2)){
 			return;
 		}
+	}
+	else if (petType == PetManager::CREATUREPET && EliteGenome::isElitePet(pet) && EliteGenome::canControl(owner)) {
+		// An elite genome pet obeys every command from the Master Creature Handler or Grey Jedi Grand Master who owns it.
+		if ((commandID == PetManager::SPECIAL_ATTACK1 && !pet->hasSpecialAttack(1)) ||
+			(commandID == PetManager::SPECIAL_ATTACK2 && !pet->hasSpecialAttack(2)) ||
+			(commandID == PetManager::RANGED_ATTACK && !pet->hasRangedWeapon()) ||
+			(commandID == PetManager::RECHARGEOTHER))
+				return;
 	}
 	else if (petType == PetManager::CREATUREPET) {
 		if (((commandID == PetManager::ATTACK || commandID == PetManager::FOLLOW || commandID == PetManager::STORE) && !owner->hasSkill("outdoors_creaturehandler_novice") ) ||
