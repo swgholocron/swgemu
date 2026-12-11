@@ -30,7 +30,98 @@ elite_dna_vesp = Creature:new {
 	pvpBitmask = AGGRESSIVE + ATTACKABLE + ENEMY,
 	creatureBitmask = KILLER,
 	optionsBitmask = AIENABLED,
-	lootGroups = {},
+	lootGroups = {
+		{
+			groups = {
+				{group = "tierone", chance = 1500000},
+				{group = "tiertwo", chance = 3500000},
+				{group = "tierthree", chance = 2500000},
+				{group = "tierdiamond", chance = 2500000}
+			},
+			lootChance = 10000000
+		},
+		{
+			groups = {
+				{group = "tierone", chance = 1500000},
+				{group = "tiertwo", chance = 3500000},
+				{group = "tierthree", chance = 2500000},
+				{group = "tierdiamond", chance = 2500000}
+			},
+			lootChance = 10000000
+		},
+		{
+			groups = {
+				{group = "armor_attachments", chance = 10000000}
+			},
+			lootChance = 10000000
+		},
+		{
+			groups = {
+				{group = "clothing_attachments", chance = 10000000}
+			},
+			lootChance = 10000000
+		},
+		{
+			groups = {
+				{group = "weapon_attachments", chance = 10000000}
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "g_named_crystals", chance = 10000000}
+			},
+			lootChance = 833000
+		},
+		{
+			groups = {
+				{group = "power_crystals", chance = 10000000}
+			},
+			lootChance = 417000
+		},
+		{
+			groups = {
+				{group = "eliteWeaponsNamed", chance = 10000000}
+			},
+			lootChance = 417000
+		},
+		{
+			groups = {
+				{group = "eliteArmorSchematics", chance = 10000000}
+			},
+			lootChance = 333000
+		},
+		{
+			groups = {
+				{group = "goggles_all", chance = 10000000}
+			},
+			lootChance = 417000
+		},
+		{
+			groups = {
+				{group = "non_jedi_rings", chance = 10000000}
+			},
+			lootChance = 417000
+		},
+		{
+			groups = {
+				{group = "neck_crafter", chance = 10000000}
+			},
+			lootChance = 250000
+		},
+		{
+			groups = {
+				{group = "eliteharvesterdeeds", chance = 10000000}
+			},
+			lootChance = 250000
+		},
+		{
+			groups = {
+				{group = "eliteVehicleDeeds", chance = 10000000}
+			},
+			lootChance = 208000
+		}
+	},
 	primaryWeapon = "unarmed",
 	secondaryWeapon = "none",
 	conversationTemplate = "",

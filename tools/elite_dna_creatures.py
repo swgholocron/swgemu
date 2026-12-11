@@ -47,6 +47,65 @@ CREATURES = [
 ]
 
 
+# Loot: between the level 300 Tusken elites (two tier rolls and attachments) and the world bosses (every elite group).
+# Every kill drops the species' own loot (when it has a *_common group), two tier rolls and armor and clothing
+# attachments. The boss-style rare rolls below are for a level 300 creature and scale down with level; Jedi robes,
+# lightsabers and legendary weapons stay boss-only. Chances are out of 10,000,000.
+TIER_ROLL = [("tierone", 1500000), ("tiertwo", 3500000), ("tierthree", 2500000), ("tierdiamond", 2500000)]
+
+GUARANTEED = [
+    ("armor_attachments", 10000000),
+    ("clothing_attachments", 10000000),
+    ("weapon_attachments", 5000000),
+]
+
+RARE = [
+    ("g_named_crystals", 1000000),
+    ("power_crystals", 500000),
+    ("eliteWeaponsNamed", 500000),
+    ("eliteArmorSchematics", 400000),
+    ("goggles_all", 500000),
+    ("non_jedi_rings", 500000),
+    ("neck_crafter", 300000),
+    ("eliteharvesterdeeds", 300000),
+    ("eliteVehicleDeeds", 250000),
+]
+
+
+def loot(base, level):
+    """The lootGroups table for an elite creature of this level built from this species template."""
+    rolls = []
+
+    for g in re.findall(r'group = "([a-z0-9_]+_common)"', base)[:1]:
+        rolls.append(([(g, 10000000)], 10000000))
+
+    rolls.append((TIER_ROLL, 10000000))
+    rolls.append((TIER_ROLL, 10000000))
+
+    for g, chance in GUARANTEED:
+        rolls.append(([(g, 10000000)], chance))
+
+    scale = min(level, 300) / 300.0
+
+    for g, chance in RARE:
+        rolls.append(([(g, 10000000)], int(round(chance * scale / 1000.0)) * 1000))
+
+    out = ["{"]
+
+    for i, (groups, chance) in enumerate(rolls):
+        out.append("\t\t{")
+        out.append("\t\t\tgroups = {")
+        for j, (g, c) in enumerate(groups):
+            out.append('\t\t\t\t{group = "%s", chance = %d}%s' % (g, c, "," if j < len(groups) - 1 else ""))
+        out.append("\t\t\t},")
+        out.append("\t\t\tlootChance = %d" % chance)
+        out.append("\t\t}%s" % ("," if i < len(rolls) - 1 else ""))
+
+    out.append("\t}")
+
+    return "\n".join(out)
+
+
 def field(base, name):
     m = re.search(r"^\t%s = (.*?),?\n" % re.escape(name), base, re.M)
     return m.group(1).rstrip(",") if m else None
@@ -104,8 +163,7 @@ def build(c):
         "\toptionsBitmask = AIENABLED,",
     ]
 
-    loot = block(base, "lootGroups")
-    lines.append("\tlootGroups = %s," % (loot if loot else "{}"))
+    lines.append("\tlootGroups = %s," % loot(base, level))
 
     lines += [
         '\tprimaryWeapon = "unarmed",',

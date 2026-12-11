@@ -31,27 +31,93 @@ elite_dna_torton = Creature:new {
 	lootGroups = {
 		{
 			groups = {
-				{group = "tierdiamond", chance = 10000000}			
-		},
-			lootChance = 10000
-		},
-		{
-			groups = {
-				{group = "tierone", chance = 10000000}
-		},
-			lootChance = 50000
+				{group = "tierone", chance = 1500000},
+				{group = "tiertwo", chance = 3500000},
+				{group = "tierthree", chance = 2500000},
+				{group = "tierdiamond", chance = 2500000}
+			},
+			lootChance = 10000000
 		},
 		{
 			groups = {
-				{group = "tiertwo", chance = 10000000}
-		},
-			lootChance = 25000
+				{group = "tierone", chance = 1500000},
+				{group = "tiertwo", chance = 3500000},
+				{group = "tierthree", chance = 2500000},
+				{group = "tierdiamond", chance = 2500000}
+			},
+			lootChance = 10000000
 		},
 		{
 			groups = {
-				{group = "tierthree", chance = 10000000}
+				{group = "armor_attachments", chance = 10000000}
+			},
+			lootChance = 10000000
 		},
-			lootChance = 10000
+		{
+			groups = {
+				{group = "clothing_attachments", chance = 10000000}
+			},
+			lootChance = 10000000
+		},
+		{
+			groups = {
+				{group = "weapon_attachments", chance = 10000000}
+			},
+			lootChance = 5000000
+		},
+		{
+			groups = {
+				{group = "g_named_crystals", chance = 10000000}
+			},
+			lootChance = 900000
+		},
+		{
+			groups = {
+				{group = "power_crystals", chance = 10000000}
+			},
+			lootChance = 450000
+		},
+		{
+			groups = {
+				{group = "eliteWeaponsNamed", chance = 10000000}
+			},
+			lootChance = 450000
+		},
+		{
+			groups = {
+				{group = "eliteArmorSchematics", chance = 10000000}
+			},
+			lootChance = 360000
+		},
+		{
+			groups = {
+				{group = "goggles_all", chance = 10000000}
+			},
+			lootChance = 450000
+		},
+		{
+			groups = {
+				{group = "non_jedi_rings", chance = 10000000}
+			},
+			lootChance = 450000
+		},
+		{
+			groups = {
+				{group = "neck_crafter", chance = 10000000}
+			},
+			lootChance = 270000
+		},
+		{
+			groups = {
+				{group = "eliteharvesterdeeds", chance = 10000000}
+			},
+			lootChance = 270000
+		},
+		{
+			groups = {
+				{group = "eliteVehicleDeeds", chance = 10000000}
+			},
+			lootChance = 225000
 		}
 	},
 	primaryWeapon = "unarmed",
