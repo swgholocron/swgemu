@@ -112,6 +112,12 @@ class LightsaberCrystalComponent extends Component {
 	public native void rollTuningDamage();
 
 	/**
+	 * Holocron crystal attunement: rolls the crystal's stats again and keeps the better result (higher damage).
+	 * Returns 1 when the new roll was kept, 0 when the old stats were kept.
+	 */
+	public native int holocronAttune();
+
+	/**
 	 * Restores the palette colour of a named crystal that was looted while named
 	 * crystals were clamped to brown.
 	 */

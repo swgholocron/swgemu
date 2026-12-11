@@ -167,12 +167,20 @@ public:
 	void promptPayUncondemnMaintenance(CreatureObject* creature, StructureObject* structure);
 
 	/**
-	 * Sends the transfer box prompting for maintenance to be paid.
+	 * Sends the list box that lets the player pick cash or bank as the maintenance source.
 	 * @param structure The structure being paid maintenance to.
 	 * @param creature The creature attempting to pay maintenance.
 	 * @param terminal The terminal used in the process. Defaults to null.
 	 */
 	void promptPayMaintenance(StructureObject* structure, CreatureObject* creature, SceneObject* terminal = nullptr);
+
+	/**
+	 * Sends the input box prompting for the maintenance amount for the chosen source.
+	 * @param structure The structure being paid maintenance to.
+	 * @param creature The creature attempting to pay maintenance.
+	 * @param fromBank True to pay from the bank, false to pay from cash.
+	 */
+	void promptPayMaintenanceAmount(StructureObject* structure, CreatureObject* creature, bool fromBank);
 
 	/**
 	 * Sends the transfer box prompting for maintenance to be withdrawn.
@@ -203,6 +211,15 @@ public:
 	 * @param amount The amount to pay maintenance.
 	 */
 	void payMaintenance(StructureObject* structure, CreatureObject* creature, int amount);
+
+	/**
+	 * Attempts to pay the requested amount from the selected source only.
+	 * @param structure The structure being paid maintenance.
+	 * @param creature The creature attempting to pay maintenance.
+	 * @param amount The amount to pay maintenance.
+	 * @param fromBank True to pay from the bank, false to pay from cash.
+	 */
+	void payMaintenance(StructureObject* structure, CreatureObject* creature, int amount, bool fromBank);
 
 	/**
 	 * Attempts to withdraw the requested amount from the structure, and notifies the creature.

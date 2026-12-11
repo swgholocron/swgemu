@@ -511,6 +511,44 @@ void LightsaberCrystalComponentImplementation::restoreNamedCrystalColor() {
 	}
 }
 
+int LightsaberCrystalComponentImplementation::holocronAttune() {
+	// Color crystals: only the tuning damage bonus is rolled.
+	if (getColor() != 31) {
+		int oldDamage = damage;
+
+		rollTuningDamage();
+
+		if (damage <= oldDamage) {
+			damage = oldDamage;
+			return 0;
+		}
+
+		return 1;
+	}
+
+	// Power crystals and pearls: every stat is rolled again; the new set is kept only if it hits harder.
+	int oldDamage = damage, oldSacHealth = sacHealth, oldSacAction = sacAction, oldSacMind = sacMind, oldWound = woundChance;
+	int oldQuality = quality, oldMaxCondition = getMaxCondition();
+	float oldForceCost = floatForceCost, oldSpeed = attackSpeed;
+
+	generateCrystalStats();
+
+	if (damage <= oldDamage) {
+		damage = oldDamage;
+		sacHealth = oldSacHealth;
+		sacAction = oldSacAction;
+		sacMind = oldSacMind;
+		woundChance = oldWound;
+		floatForceCost = oldForceCost;
+		attackSpeed = oldSpeed;
+		quality = oldQuality;
+		setMaxCondition(oldMaxCondition);
+		return 0;
+	}
+
+	return 1;
+}
+
 void LightsaberCrystalComponentImplementation::rollTuningDamage() {
 	if (getColor() == 31)
 		return;

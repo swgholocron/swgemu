@@ -15,6 +15,7 @@
 #include "server/zone/managers/collision/CollisionManager.h"
 #include "CombatQueueCommand.h"
 #include "server/zone/managers/visibility/VisibilityManager.h"
+#include "server/zone/objects/player/HolocronEffects.h"
 
 class ForcePowersQueueCommand : public CombatQueueCommand {
 public:
@@ -48,7 +49,10 @@ public:
 
 		ManagedReference<PlayerObject*> ghost = creature->getPlayerObject();
 
-		if (ghost != nullptr && ghost->getForcePower() < getFrsModifiedForceCost(creature)) {
+		// A holocron's Force mastery charge makes this power free and twice as strong.
+		bool mastery = HolocronEffects::hasForceMastery(creature);
+
+		if (ghost != nullptr && !mastery && ghost->getForcePower() < getFrsModifiedForceCost(creature)) {
 			creature->sendSystemMessage("@jedi_spam:no_force_power"); //"You do not have enough Force Power to peform that action.
 			return GENERALERROR;
 		}
@@ -56,7 +60,12 @@ public:
 		CombatManager* combatManager = CombatManager::instance();
 
 		try {
-			int res = combatManager->doCombatAction(creature, creature->getWeapon(), cast<TangibleObject*>(targetObject.get()), CreatureAttackData(arguments, this, target));
+			CreatureAttackData attackData(arguments, this, target);
+
+			if (mastery)
+				attackData.setDamageMultiplier(attackData.getDamageMultiplier() * 2.f);
+
+			int res = combatManager->doCombatAction(creature, creature->getWeapon(), cast<TangibleObject*>(targetObject.get()), attackData);
 
 			switch (res) {
 			case -1:
@@ -65,7 +74,9 @@ public:
 				return GENERALERROR;
 			}
 
-			if (ghost != nullptr)
+			if (mastery)
+				HolocronEffects::useForceMastery(creature);
+			else if (ghost != nullptr)
 				ghost->setForcePower(ghost->getForcePower() - getFrsModifiedForceCost(creature));
 
 		} catch (Exception& e) {

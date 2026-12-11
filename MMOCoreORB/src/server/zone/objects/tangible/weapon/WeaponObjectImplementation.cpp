@@ -260,6 +260,12 @@ void WeaponObjectImplementation::fillAttributeList(AttributeListMessage* alm, Cr
 	/*if (usesRemaining > 0)
 		alm->insertAttribute("count", usesRemaining);*/
 
+	// Named through a holocron (Name the blade), by a fallen Jedi Master or a Sith Lord.
+	String holocronNamer = getLuaStringData("holocronForged");
+
+	if (!holocronNamer.isEmpty())
+		alm->insertAttribute("Holocron-forged", "named by " + holocronNamer);
+
 	for(int i = 0; i < wearableSkillMods.size(); ++i) {
 		const String& key = wearableSkillMods.elementAt(i).getKey();
 		String statname = "cat_skill_mod_bonus.@stat_n:" + key;

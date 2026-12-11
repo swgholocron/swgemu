@@ -4430,13 +4430,13 @@ object_tangible_terminal_terminal_character_builder = object_tangible_terminal_s
 				--		"A Blacksun Razor Knuckler", "object/weapon/melee/special/blacksun_razor.iff"
 				}
 			},
-			--"Holocrons",
-			--{
-			--	"Dark Jedi Holocron", "object/tangible/jedi/jedi_holocron_dark.iff",
-			--	"Light Jedi Holocron", "object/tangible/jedi/jedi_holocron_light.iff",
-			--	"Dark Jedi Holocron (gift)", "object/tangible/jedi/no_drop_jedi_holocron_dark.iff",
-			--	"Light Jedi Holocron (gift)", "object/tangible/jedi/no_drop_jedi_holocron_light.iff"
-			--}
+			"Holocrons",
+			{
+				"Jedi Holocron", "object/tangible/jedi/jedi_holocron_light.iff",
+				"Sith Holocron", "object/tangible/jedi/jedi_holocron_dark.iff",
+				"Jedi Holocron (no trade)", "object/tangible/jedi/no_drop_jedi_holocron_light.iff",
+				"Sith Holocron (no trade)", "object/tangible/jedi/no_drop_jedi_holocron_dark.iff"
+			},
 			"Village Testing (Temporary)",
 			{
 				"Resources",

@@ -3,6 +3,7 @@
 		See file COPYING for copying conditions.*/
 
 #include "ForceHealQueueCommand.h"
+#include "server/zone/objects/player/HolocronEffects.h"
 #include "server/zone/managers/combat/CombatManager.h"
 #include "templates/params/creature/CreatureAttribute.h"
 #include "server/zone/managers/stringid/StringIdManager.h"
@@ -51,7 +52,12 @@ int ForceHealQueueCommand::runCommand(CreatureObject* creature, CreatureObject* 
 	if (playerObject == nullptr)
 		return GENERALERROR;
 
-	int currentForce = playerObject->getForcePower();
+	// A holocron's Force mastery charge makes this heal free and twice as strong.
+	bool mastery = HolocronEffects::hasForceMastery(creature);
+	int currentForce = mastery ? 1000000000 : playerObject->getForcePower();
+	int healAmount = (mastery && this->healAmount > 0) ? this->healAmount * 2 : this->healAmount;
+	int healWoundAmount = (mastery && this->healWoundAmount > 0) ? this->healWoundAmount * 2 : this->healWoundAmount;
+	int healBattleFatigue = (mastery && this->healBattleFatigue > 0) ? this->healBattleFatigue * 2 : this->healBattleFatigue;
 	int totalCost = forceCost;
 	bool healPerformed = false;
 
@@ -249,7 +255,9 @@ int ForceHealQueueCommand::runCommand(CreatureObject* creature, CreatureObject* 
 		else
 			creature->doCombatAnimation(targetCreature, animationCRC, 0, 0xFF);
 
-		if (currentForce < totalCost) {
+		if (mastery) {
+			HolocronEffects::useForceMastery(creature);
+		} else if (currentForce < totalCost) {
 			playerObject->setForcePower(0);
 			creature->error("Did not have enough force to pay for the healing he did. Total cost of command: " + String::valueOf(totalCost) + ", player's current force: " + String::valueOf(currentForce));
 		} else {

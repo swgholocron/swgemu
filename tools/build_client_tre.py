@@ -64,6 +64,12 @@ FORCE_INCLUDE = {
     # Gen 4 one- and two-handed damage equalized to the polearm
     "object/draft_schematic/weapon/lightsaber/shared_lightsaber_one_hand_gen4.iff",
     "object/draft_schematic/weapon/lightsaber/shared_lightsaber_two_hand_gen4.iff",
+    # Lightsaber classes carry their real type (1-handed / 2-handed / polearm melee weapon) so the
+    # crafting window groups them correctly; the stock bases all declare 2-handed
+    "object/weapon/melee/sword/crafted_saber/shared_sword_lightsaber_training.iff",
+    "object/weapon/melee/sword/base/shared_crafted_lightsaber_base.iff",
+    "object/weapon/melee/sword/base/shared_generic_lightsaber_base.iff",
+    "object/weapon/melee/polearm/base/shared_crafted_lance_lightsaber_base.iff",
 }
 
 

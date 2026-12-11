@@ -67,40 +67,40 @@ ForceLightningCone2Command = {
 
 	dotEffects = {
 		DotEffect(
-			FORCELIGHTNING,
-			{ "" },
+			ONFIRE,
+			{ "resistance_fire", "fire_resist" },
 			HEALTH,
-			false,
+			true,
 			0,
 			100,
-			37,
-			20,
 			100,
-			100
+			60,
+			10,
+			2
 		),
 		DotEffect(
-			FORCELIGHTNING,
-			{ "" },
+			ONFIRE,
+			{ "resistance_fire", "fire_resist" },
 			ACTION,
-			false,
+			true,
 			0,
 			100,
-			37,
-			20,
 			100,
-			100
+			60,
+			10,
+			2
 		),
 		DotEffect(
-			FORCELIGHTNING,
-			{ "" },
+			ONFIRE,
+			{ "resistance_fire", "fire_resist" },
 			MIND,
-			false,
+			true,
 			0,
 			100,
-			36,
-			20,
 			100,
-			100
+			60,
+			10,
+			2
 		)
 	},
 

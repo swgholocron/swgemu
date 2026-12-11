@@ -5,6 +5,7 @@
 #ifndef STEADYAIMCOMMAND_H_
 #define STEADYAIMCOMMAND_H_
 
+#include "server/zone/objects/player/HolocronEffects.h"
 #include "SquadLeaderCommand.h"
 
 class SteadyaimCommand : public SquadLeaderCommand {
@@ -88,7 +89,7 @@ public:
 			if (!weapon->isRangedWeapon())
 				continue;
 
-			int duration = 300;
+			int duration = 300 * HolocronEffects::commanderDurationMultiplier(leader);
 
 			ManagedReference<Buff*> buff = new Buff(member, actionCRC, duration, BuffType::SKILL);
 

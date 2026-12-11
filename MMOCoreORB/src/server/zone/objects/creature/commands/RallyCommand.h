@@ -5,6 +5,7 @@
 #ifndef RALLYCOMMAND_H_
 #define RALLYCOMMAND_H_
 
+#include "server/zone/objects/player/HolocronEffects.h"
 #include "server/zone/objects/scene/SceneObject.h"
 #include "SquadLeaderCommand.h"
 
@@ -58,7 +59,7 @@ public:
 		if (leader == nullptr || group == nullptr)
 			return false;
 
-		int duration = 30;
+		int duration = 30 * HolocronEffects::commanderDurationMultiplier(leader);
 
 		leader->sendSystemMessage("@cbt_spam:rally_success_single"); //"You rally the group!"
 		sendRallyCombatSpam(leader, group, true);

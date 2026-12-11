@@ -140,6 +140,10 @@ public:
 		return damageMultiplier;
 	}
 
+	void setDamageMultiplier(float value) {
+		damageMultiplier = value;
+	}
+
 	float getForceCostMultiplier() const {
 		return forceCostMultiplier;
 	}

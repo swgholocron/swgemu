@@ -186,7 +186,7 @@ namespace GreyJedi {
 
 	// Abilities are saved on the character, so when the skills table moves an ability between Grey Jedi boxes the
 	// character keeps whatever their boxes gave at the time. This brings them in line with the current table: abilities
-	// their Grey Jedi boxes grant are added, and Grey Jedi abilities that none of their skills grant any more are removed.
+	// their Grey Jedi boxes grant are added (with the schematics those boxes grant), and Grey Jedi abilities that none of their skills grant any more are removed.
 	// Abilities that no Grey Jedi box has ever granted are never touched. Safe to call on every login.
 	inline void syncAbilities(CreatureObject* creature, PlayerObject* ghost) {
 		if (creature == nullptr || ghost == nullptr || !creature->isPlayerCreature() || !hasGreyJediSkill(creature))
@@ -207,6 +207,7 @@ namespace GreyJedi {
 		granted.setNoDuplicateInsertPlan();
 
 		Vector<String> toAdd;
+		Vector<String> schematicGroups;
 		const SkillList* skillList = creature->getSkillList();
 
 		for (int i = 0; i < skillList->size(); ++i) {
@@ -217,6 +218,16 @@ namespace GreyJedi {
 
 			const Vector<String>* abilities = skill->getAbilities();
 			bool greySkill = isGreyJediSkillName(skill->getSkillName());
+
+			// Schematics move between boxes too (e.g. the first real saber now comes with Light Side II).
+			if (greySkill) {
+				const Vector<String>* groups = skill->getSchematicsGranted();
+
+				for (int j = 0; j < groups->size(); ++j) {
+					if (!schematicGroups.contains(groups->get(j)))
+						schematicGroups.add(groups->get(j));
+				}
+			}
 
 			for (int j = 0; j < abilities->size(); ++j) {
 				const String& name = abilities->get(j);
@@ -258,6 +269,10 @@ namespace GreyJedi {
 
 		if (toRemove.size() > 0)
 			skillManager->removeAbilities(ghost, toRemove, true);
+
+		// Already known schematics are skipped and nothing is sent when there is nothing new.
+		if (schematicGroups.size() > 0)
+			SchematicMap::instance()->addSchematics(ghost, schematicGroups, true);
 	}
 
 	// Gives a Grey Jedi the starter schematics and the Grey Jedi robes their skills earn: the starter robe with the

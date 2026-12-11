@@ -3,6 +3,7 @@
 		See file COPYING for copying conditions. */
 
 #include "VisibilityManager.h"
+#include "server/zone/objects/player/HolocronEffects.h"
 #include "server/zone/managers/mission/MissionManager.h"
 #include "server/zone/managers/collision/CollisionManager.h"
 #include "server/zone/objects/player/PlayerObject.h"
@@ -142,6 +143,10 @@ void VisibilityManager::removeFromVisibilityList(CreatureObject* creature) {
 
 void VisibilityManager::increaseVisibility(CreatureObject* creature, int visibilityMultiplier) {
 	//info("Increasing visibility for " + creature->getFirstName(), true);
+	// A holocron's Shroud keeps the character hidden while it lasts.
+	if (HolocronEffects::isShrouded(creature))
+		return;
+
 	Reference<PlayerObject*> ghost = creature->getSlottedObject("ghost").castTo<PlayerObject*>();
 
 	if (ghost != nullptr  && !ghost->hasGodMode()) {

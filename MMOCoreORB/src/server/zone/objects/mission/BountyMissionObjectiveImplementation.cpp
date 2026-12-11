@@ -5,6 +5,7 @@
  *      Author: dannuic
  */
 
+#include "server/zone/objects/player/HolocronEffects.h"
 #include "server/zone/objects/mission/BountyMissionObjective.h"
 
 #include "server/zone/objects/waypoint/WaypointObject.h"
@@ -332,6 +333,12 @@ Vector3 BountyMissionObjectiveImplementation::getTargetPosition() {
 			ManagedReference<CreatureObject*> creature = zoneServer->getObject(targetId).castTo<CreatureObject*>();
 
 			if (creature != nullptr) {
+				// A holocron's False Trail shows hunters a decoy position instead.
+				Vector3 falsePos;
+
+				if (HolocronEffects::getFalseTrail(creature, falsePos))
+					return falsePos;
+
 				Vector3 targetPos = creature->getWorldPosition();
 				targetPos.setZ(0);
 				return targetPos;

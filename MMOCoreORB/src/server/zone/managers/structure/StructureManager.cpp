@@ -37,6 +37,8 @@
 #include "server/zone/objects/player/sui/callbacks/StructureAssignDroidSuiCallback.h"
 #include "server/zone/objects/player/sui/callbacks/NameStructureSuiCallback.h"
 #include "server/zone/objects/player/sui/callbacks/StructurePayMaintenanceSuiCallback.h"
+#include "server/zone/objects/player/sui/callbacks/StructurePayMaintenanceSourceSuiCallback.h"
+#include "server/zone/objects/player/sui/callbacks/StructurePayMaintenanceAmountSuiCallback.h"
 #include "server/zone/objects/player/sui/callbacks/StructureWithdrawMaintenanceSuiCallback.h"
 #include "server/zone/objects/player/sui/callbacks/StructureSelectSignSuiCallback.h"
 #include "server/zone/managers/stringid/StringIdManager.h"
@@ -1449,7 +1451,6 @@ void StructureManager::promptPayUncondemnMaintenance(CreatureObject* creature, S
 }
 
 void StructureManager::promptPayMaintenance(StructureObject* structure, CreatureObject* creature, SceneObject* terminal) {
-	// Maintenance is paid from the bank first, then from cash.
 	int availableCredits = creature->getBankCredits() + creature->getCashCredits();
 
 	if (availableCredits <= 0) {
@@ -1467,13 +1468,46 @@ void StructureManager::promptPayMaintenance(StructureObject* structure, Creature
 
 	int surplusMaintenance = (int)floor((float)structure->getSurplusMaintenance());
 
-	ManagedReference<SuiTransferBox*> sui = new SuiTransferBox(creature, SuiWindowType::STRUCTURE_MANAGE_MAINTENANCE);
-	sui->setCallback(new StructurePayMaintenanceSuiCallback(server));
-	sui->setPromptTitle("@player_structure:select_amount"); // Select Amount
+	ManagedReference<SuiListBox*> sui = new SuiListBox(creature, SuiWindowType::STRUCTURE_MANAGE_MAINTENANCE);
+	sui->setCallback(new StructurePayMaintenanceSourceSuiCallback(server));
+	sui->setPromptTitle("@player_structure:give_maintenance"); // Pay Maintenance
 	sui->setUsingObject(structure);
-	sui->setPromptText("@player_structure:select_maint_amount \n@player_structure:current_maint_pool " + String::valueOf(surplusMaintenance));
-	sui->addFrom("@player_structure:total_funds", String::valueOf(availableCredits), String::valueOf(availableCredits), "1");
-	sui->addTo("@player_structure:to_pay", "0", "0", "1");
+	sui->setCancelButton(true, "@cancel");
+	sui->setPromptText("@player_structure:select_maint_amount \n@player_structure:current_maint_pool " + String::valueOf(surplusMaintenance) + "\n\nCash: " + String::valueOf(creature->getCashCredits()) + "\nBank: " + String::valueOf(creature->getBankCredits()));
+	sui->addMenuItem("Cash");
+	sui->addMenuItem("Bank");
+
+	ghost->addSuiBox(sui);
+	creature->sendMessage(sui->generateMessage());
+}
+
+void StructureManager::promptPayMaintenanceAmount(StructureObject* structure, CreatureObject* creature, bool fromBank) {
+	if (structure == nullptr || creature == nullptr)
+		return;
+
+	int availableCredits = fromBank ? creature->getBankCredits() : creature->getCashCredits();
+
+	if (availableCredits <= 0) {
+		creature->sendSystemMessage("@player_structure:no_money"); // You do not have any money to pay maintenance.
+		return;
+	}
+
+	ManagedReference<PlayerObject*> ghost = creature->getPlayerObject();
+
+	if (ghost == nullptr)
+		return;
+
+	// Get the most up to date maintenance count.
+	structure->updateStructureStatus();
+
+	int surplusMaintenance = (int)floor((float)structure->getSurplusMaintenance());
+
+	ManagedReference<SuiInputBox*> sui = new SuiInputBox(creature, SuiWindowType::STRUCTURE_MANAGE_MAINTENANCE);
+	sui->setCallback(new StructurePayMaintenanceAmountSuiCallback(server, fromBank));
+	sui->setPromptTitle("@player_structure:give_maintenance"); // Pay Maintenance
+	sui->setUsingObject(structure);
+	sui->setMaxInputSize(10);
+	sui->setPromptText("@player_structure:select_maint_amount \n@player_structure:current_maint_pool " + String::valueOf(surplusMaintenance) + "\n\n" + (fromBank ? "Bank: " : "Cash: ") + String::valueOf(availableCredits));
 
 	ghost->addSuiBox(sui);
 	creature->sendMessage(sui->generateMessage());
@@ -1655,6 +1689,60 @@ void StructureManager::payMaintenance(StructureObject* structure, CreatureObject
 	} else {
 		structure->setMaintenanceReduced(false);
 	}
+}
+
+void StructureManager::payMaintenance(StructureObject* structure, CreatureObject* creature, int amount, bool fromBank) {
+	if (structure == nullptr || creature == nullptr || amount <= 0)
+		return;
+
+	int currentMaint = (int)floor((float)structure->getSurplusMaintenance());
+
+	int64 projectedMaint = (int64)currentMaint + (int64)amount;
+
+	if (projectedMaint > 100000000 || projectedMaint < currentMaint) {
+		creature->sendSystemMessage("The maximum maintenance a house can hold is 100.000.000");
+		return;
+	}
+
+	if (creature->getRootParent() != structure && !creature->isInRange(structure, 30.f)) {
+		creature->sendSystemMessage("@player_structure:pay_out_of_range"); // You have moved out of range of your original /payMaintenance target. Aborting...
+		return;
+	}
+
+	int availableCredits = fromBank ? creature->getBankCredits() : creature->getCashCredits();
+
+	if (amount > availableCredits) {
+		creature->sendSystemMessage("@player_structure:insufficient_funds"); // You have insufficient funds to make this deposit.
+		return;
+	}
+
+	StringIdChatParameter params("base_player", "prose_pay_success"); // You successfully make a payment of %DI credits to %TT.
+	params.setTT(structure->getDisplayedName());
+	params.setDI(amount);
+
+	creature->sendSystemMessage(params);
+
+	{
+		TransactionLog trx(creature, structure, TrxCode::STRUCTUREMAINTANENCE, amount, !fromBank);
+
+		if (fromBank)
+			creature->subtractBankCredits(amount);
+		else
+			creature->subtractCashCredits(amount);
+
+		structure->addMaintenance(amount);
+	}
+
+	if (!ConfigManager::instance()->getBool("Core3.StructureMaintenanceTask.AllowBankPayments", true)) {
+		creature->sendSystemMessage("Maintenance will not be pulled from your bank if it runs out.");
+	}
+
+	PlayerObject* ghost = creature->getPlayerObject();
+
+	if (ghost != nullptr && ghost->hasAbility("maintenance_fees_1"))
+		structure->setMaintenanceReduced(true);
+	else
+		structure->setMaintenanceReduced(false);
 }
 
 void StructureManager::withdrawMaintenance(StructureObject* structure, CreatureObject* creature, int amount) {
