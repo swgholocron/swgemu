@@ -6,6 +6,7 @@
  */
 
 #include "server/zone/objects/player/sessions/EntertainingSession.h"
+#include "server/zone/managers/skill/SkillModManager.h"
 #include "server/zone/managers/skill/SkillManager.h"
 #include "server/zone/managers/skill/Performance.h"
 #include "server/zone/managers/skill/PerformanceManager.h"
@@ -720,6 +721,9 @@ void EntertainingSessionImplementation::addEntertainerBuffStrength(CreatureObjec
 
 	if (maxBuffStrength > 125.0f)
 		maxBuffStrength = 125.0f;	//cap at 125% power
+
+	// Entertainment District (a city specialization, also given in the Hydian Crossroads station) raises the cap.
+	maxBuffStrength += entertainer->getSkillModOfType("private_spec_entertainer", SkillModManager::CITY);
 
 	float factionPerkStrength = entertainer->getSkillMod("private_faction_buff_mind");
 

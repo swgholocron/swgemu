@@ -1,4 +1,4 @@
--- Crafting Guild NPCs in the Dathomir village plaza. All appearances are vanilla client templates.
+-- Crafting Guild NPCs on the Hydian Crossroads station. All appearances are vanilla client templates.
 -- Spawned from screenplays/village/village_spawn_table.lua (phase 0, all phases).
 
 local function guildNpc(customName, templates, conversationTemplate)

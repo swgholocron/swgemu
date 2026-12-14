@@ -37,6 +37,10 @@
 #include "server/zone/managers/creature/PetManager.h"
 #include "server/zone/managers/planet/PlanetManager.h"
 #include "server/zone/managers/player/PlayerManager.h"
+#include "server/zone/managers/vendor/VendorManager.h"
+#include "server/zone/objects/tangible/tool/CraftingStation.h"
+#include "server/zone/objects/tangible/components/vendor/VendorDataComponent.h"
+#include "server/zone/objects/building/BuildingObject.h"
 #include "server/zone/managers/player/creation/PlayerCreationManager.h"
 #include "server/zone/managers/reaction/ReactionManager.h"
 #include "server/ServerCore.h"
@@ -536,6 +540,10 @@ void DirectorManager::initializeLuaEngine(Lua* luaEngine) {
 	luaEngine->registerFunction("logLua", logLua);
 	luaEngine->registerFunction("logLuaEvent", logLuaEvent);
 	luaEngine->registerFunction("getPlayerByName", getPlayerByName);
+	luaEngine->registerFunction("getBuildingVendors", getBuildingVendors);
+	luaEngine->registerFunction("packVendorForOwner", packVendorForOwner);
+	luaEngine->registerFunction("deliverHeldVendor", deliverHeldVendor);
+	luaEngine->registerFunction("setCraftingStationEffectiveness", setCraftingStationEffectiveness);
 	luaEngine->registerFunction("sendMail", sendMail);
 	luaEngine->registerFunction("sendMailToOnlinePlayers", sendMailToOnlinePlayers);
 	luaEngine->registerFunction("spawnTheaterObject", spawnTheaterObject);
@@ -4749,6 +4757,138 @@ int DirectorManager::getPlayerByName(lua_State* L) {
 	}
 
 	return 1;
+}
+
+// getBuildingVendors(buildingID): every vendor standing in the building, as a list of
+// { vendorID, ownerID, vendorName, ownerName, initialized }.
+int DirectorManager::getBuildingVendors(lua_State* L) {
+	if (checkArgumentCount(L, 1) == 1) {
+		String err = "incorrect number of arguments passed to DirectorManager::getBuildingVendors";
+		printTraceError(L, err);
+		ERROR_CODE = INCORRECT_ARGUMENTS;
+		return 0;
+	}
+
+	uint64 buildingID = lua_tointeger(L, -1);
+	ZoneServer* zoneServer = ServerCore::getZoneServer();
+	ManagedReference<BuildingObject*> building = zoneServer->getObject(buildingID).castTo<BuildingObject*>();
+
+	lua_newtable(L);
+
+	if (building == nullptr)
+		return 1;
+
+	ManagedReference<PlayerManager*> playerManager = zoneServer->getPlayerManager();
+	int row = 0;
+
+	for (int i = 1; i <= building->getTotalCellNumber(); ++i) {
+		ManagedReference<CellObject*> cell = building->getCell(i);
+
+		if (cell == nullptr)
+			continue;
+
+		for (int j = 0; j < cell->getContainerObjectsSize(); ++j) {
+			ManagedReference<SceneObject*> child = cell->getContainerObject(j);
+
+			if (child == nullptr || !child->isVendor())
+				continue;
+
+			DataObjectComponentReference* data = child->getDataObjectComponent();
+
+			if (data == nullptr || data->get() == nullptr || !data->get()->isVendorData())
+				continue;
+
+			VendorDataComponent* vendorData = cast<VendorDataComponent*>(data->get());
+
+			if (vendorData == nullptr)
+				continue;
+
+			lua_newtable(L);
+			lua_pushinteger(L, child->getObjectID());
+			lua_rawseti(L, -2, 1);
+			lua_pushinteger(L, vendorData->getOwnerId());
+			lua_rawseti(L, -2, 2);
+			lua_pushstring(L, child->getDisplayedName().toCharArray());
+			lua_rawseti(L, -2, 3);
+			lua_pushstring(L, playerManager->getPlayerName(vendorData->getOwnerId()).toCharArray());
+			lua_rawseti(L, -2, 4);
+			lua_pushboolean(L, vendorData->isInitialized());
+			lua_rawseti(L, -2, 5);
+			lua_rawseti(L, -2, ++row);
+		}
+	}
+
+	return 1;
+}
+
+// packVendorForOwner(vendorID): packs the vendor with its items and sends it to its owner.
+// Returns 1 delivered to their inventory, 2 held until deliverHeldVendor, 0 failed.
+int DirectorManager::packVendorForOwner(lua_State* L) {
+	if (checkArgumentCount(L, 1) == 1) {
+		String err = "incorrect number of arguments passed to DirectorManager::packVendorForOwner";
+		printTraceError(L, err);
+		ERROR_CODE = INCORRECT_ARGUMENTS;
+		return 0;
+	}
+
+	uint64 vendorID = lua_tointeger(L, -1);
+	ManagedReference<TangibleObject*> vendor = ServerCore::getZoneServer()->getObject(vendorID).castTo<TangibleObject*>();
+	int result = 0;
+
+	if (vendor != nullptr && vendor->isVendor()) {
+		Locker locker(vendor);
+		result = VendorManager::instance()->packVendorForOwner(vendor);
+	}
+
+	lua_pushinteger(L, result);
+
+	return 1;
+}
+
+// deliverHeldVendor(pPlayer, vendorID): puts a vendor held by packVendorForOwner into its owner's inventory.
+int DirectorManager::deliverHeldVendor(lua_State* L) {
+	if (checkArgumentCount(L, 2) == 1) {
+		String err = "incorrect number of arguments passed to DirectorManager::deliverHeldVendor";
+		printTraceError(L, err);
+		ERROR_CODE = INCORRECT_ARGUMENTS;
+		return 0;
+	}
+
+	uint64 vendorID = lua_tointeger(L, -1);
+	CreatureObject* player = (CreatureObject*)lua_touserdata(L, -2);
+	ManagedReference<TangibleObject*> vendor = ServerCore::getZoneServer()->getObject(vendorID).castTo<TangibleObject*>();
+	bool result = false;
+
+	if (player != nullptr && vendor != nullptr && vendor->isVendor()) {
+		Locker locker(player);
+		result = VendorManager::instance()->deliverHeldVendor(player, vendor);
+	}
+
+	lua_pushboolean(L, result);
+
+	return 1;
+}
+
+// setCraftingStationEffectiveness(pStation, value): the station modifier a crafted station gets from experimentation.
+int DirectorManager::setCraftingStationEffectiveness(lua_State* L) {
+	if (checkArgumentCount(L, 2) == 1) {
+		String err = "incorrect number of arguments passed to DirectorManager::setCraftingStationEffectiveness";
+		printTraceError(L, err);
+		ERROR_CODE = INCORRECT_ARGUMENTS;
+		return 0;
+	}
+
+	float value = lua_tonumber(L, -1);
+	SceneObject* object = (SceneObject*)lua_touserdata(L, -2);
+
+	if (object != nullptr && object->isCraftingStation()) {
+		CraftingStation* station = cast<CraftingStation*>(object);
+
+		Locker locker(station);
+		station->setEffectiveness(value);
+	}
+
+	return 0;
 }
 
 int DirectorManager::sendMail(lua_State* L) {

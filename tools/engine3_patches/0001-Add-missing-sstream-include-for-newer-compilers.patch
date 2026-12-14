@@ -1,0 +1,25 @@
+From 5d1700399b55fd06bb11188d7127eddebe97e4db Mon Sep 17 00:00:00 2001
+From: swgholocron <swgholocron@proton.me>
+Date: Sat, 19 Sep 2026 21:48:02 -0400
+Subject: [PATCH 1/2] Add missing sstream include for newer compilers
+
+---
+ MMOEngine/src/system/lang/String.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/MMOEngine/src/system/lang/String.cpp b/MMOEngine/src/system/lang/String.cpp
+index ba03559..fc9c64e 100755
+--- a/MMOEngine/src/system/lang/String.cpp
++++ b/MMOEngine/src/system/lang/String.cpp
+@@ -5,7 +5,7 @@
+ 
+ #include "String.h"
+ #include "StringBuffer.h"
+-
++#include <sstream>
+ #include "Long.h"
+ 
+ #include <regex>
+-- 
+2.56.1
+

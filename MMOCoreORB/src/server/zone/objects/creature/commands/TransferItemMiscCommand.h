@@ -17,6 +17,7 @@
 #include "QueueCommand.h"
 #include "server/zone/objects/tangible/attachment/Attachment.h"
 #include "server/zone/objects/tangible/weapon/WeaponObject.h"
+#include "server/zone/objects/building/MarketStation.h"
 
 class TransferItemMiscCommand : public QueueCommand {
 public:
@@ -174,7 +175,7 @@ public:
 			return GENERALERROR;
 		}
 
-		if (objectToTransfer->isVendor() && !objectsParent->checkContainerPermission(creature, ContainerPermissions::MOVEVENDOR)) {
+		if (objectToTransfer->isVendor() && !MarketStation::checkMoveVendor(creature, objectsParent, objectToTransfer)) {
 			trx.abort() << "Not allowed to move vendor from parent";
 			return GENERALERROR;
 		}
@@ -359,7 +360,7 @@ public:
 			return GENERALERROR;
 		}
 
-		if (objectToTransfer->isVendor() && !destinationObject->checkContainerPermission(creature, ContainerPermissions::MOVEVENDOR)) {
+		if (objectToTransfer->isVendor() && !MarketStation::checkMoveVendor(creature, destinationObject, objectToTransfer)) {
 			trx.abort() << "Not allowed to move vendor to destinationObject";
 			return GENERALERROR;
 		}

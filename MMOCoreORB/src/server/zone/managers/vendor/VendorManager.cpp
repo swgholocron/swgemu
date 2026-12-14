@@ -456,6 +456,75 @@ void VendorManager::unpackVendor(CreatureObject* player, TangibleObject* vendor)
 		player->sendSystemMessage("@player_structure:vendor_initialized");
 }
 
+int VendorManager::packVendorForOwner(TangibleObject* vendor) {
+	if (vendor == nullptr || vendor->getZone() == nullptr)
+		return 0;
+
+	DataObjectComponentReference* data = vendor->getDataObjectComponent();
+
+	if (data == nullptr || data->get() == nullptr || !data->get()->isVendorData())
+		return 0;
+
+	VendorDataComponent* vendorData = cast<VendorDataComponent*>(data->get());
+
+	if (vendorData == nullptr || vendorData->isPacked())
+		return 0;
+
+	// A vendor that was never set up has no listings to take down.
+	if (vendorData->isInitialized() && !suspendVendor(vendor))
+		return 0;
+
+	vendor->destroyObjectFromWorld(true);
+	vendor->updateToDatabase();
+
+	ManagedReference<CreatureObject*> owner = server->getZoneServer()->getObject(vendorData->getOwnerId()).castTo<CreatureObject*>();
+
+	if (owner == nullptr || !owner->isOnline())
+		return 2;
+
+	Locker ownerLocker(owner, vendor);
+
+	ManagedReference<SceneObject*> inventory = owner->getInventory();
+
+	if (inventory == nullptr || inventory->isContainerFullRecursive() || !inventory->transferObject(vendor, -1, false))
+		return 2;
+
+	inventory->broadcastObject(vendor, true);
+	vendor->updateToDatabase();
+
+	return 1;
+}
+
+bool VendorManager::deliverHeldVendor(CreatureObject* player, TangibleObject* vendor) {
+	if (player == nullptr || vendor == nullptr || vendor->getParent().get() != nullptr || vendor->getZone() != nullptr)
+		return false;
+
+	DataObjectComponentReference* data = vendor->getDataObjectComponent();
+
+	if (data == nullptr || data->get() == nullptr || !data->get()->isVendorData())
+		return false;
+
+	VendorDataComponent* vendorData = cast<VendorDataComponent*>(data->get());
+
+	if (vendorData == nullptr || vendorData->getOwnerId() != player->getObjectID())
+		return false;
+
+	ManagedReference<SceneObject*> inventory = player->getInventory();
+
+	if (inventory == nullptr || inventory->isContainerFullRecursive())
+		return false;
+
+	Locker vendorLocker(vendor, player);
+
+	if (!inventory->transferObject(vendor, -1, false))
+		return false;
+
+	inventory->broadcastObject(vendor, true);
+	vendor->updateToDatabase();
+
+	return true;
+}
+
 void VendorManager::destroyVendor(TangibleObject* vendor, const String& reason) {
 	DataObjectComponentReference* data = vendor->getDataObjectComponent();
 	if (data == nullptr || data->get() == nullptr || !data->get()->isVendorData()) {

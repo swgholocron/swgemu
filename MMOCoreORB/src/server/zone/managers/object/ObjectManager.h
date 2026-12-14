@@ -43,6 +43,7 @@ namespace zone {
 		 * Loads the highest object id without the highest 16 bits that specify the table.
 		 */
 		void loadLastUsedObjectID();
+		void skipSnapshotObjectIDs();
 
 		void registerObjectTypes();
 		SceneObject* loadObjectFromTemplate(uint32 objectCRC);

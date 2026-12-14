@@ -1,0 +1,40 @@
+-- The Hydian Crossroads auctioneer (custom_scripts/screenplays/hydian_crossroads/auction.lua): a Devaronian fence who
+-- runs the rare-goods auctions. Stands still, can't be attacked, and opens the auction window from any radial choice.
+hydian_auctioneer = Creature:new {
+	objectName = "",
+	customName = "Vorsk Talar (Black Market Smuggler)",
+	mobType = MOB_NPC,
+	socialGroup = "townsperson",
+	faction = "townsperson",
+	level = 4,
+	chanceHit = 0.24,
+	damageMin = 40,
+	damageMax = 45,
+	baseXp = 0,
+	baseHAM = 113,
+	baseHAMmax = 138,
+	armor = 0,
+	resists = {0,0,0,0,0,0,0,-1,-1},
+	meatType = "",
+	meatAmount = 0,
+	hideType = "",
+	hideAmount = 0,
+	boneType = "",
+	boneAmount = 0,
+	milk = 0,
+	tamingChance = 0,
+	ferocity = 0,
+	pvpBitmask = NONE,
+	creatureBitmask = NONE,
+	optionsBitmask = INVULNERABLE + CONVERSABLE,
+	diet = HERBIVORE,
+	templates = {"object/mobile/dressed_commoner_tatooine_devaronian_male_03.iff"},
+	lootGroups = {},
+	primaryWeapon = "unarmed",
+	secondaryWeapon = "none",
+	conversationTemplate = "",
+	primaryAttacks = {},
+	secondaryAttacks = { }
+}
+
+CreatureTemplates:addCreatureTemplate(hydian_auctioneer, "hydian_auctioneer")

@@ -210,6 +210,10 @@ namespace GreyJedi {
 		Vector<String> schematicGroups;
 		const SkillList* skillList = creature->getSkillList();
 
+		// The client is sent the active ability list, which can differ from the saved one hasAbility() checks, so an
+		// ability is only treated as known when the client list has it.
+		const AbilityList* clientAbilities = ghost->getAbilityList();
+
 		for (int i = 0; i < skillList->size(); ++i) {
 			Skill* skill = skillList->get(i);
 
@@ -234,7 +238,7 @@ namespace GreyJedi {
 
 				granted.put(name.toLowerCase());
 
-				if (greySkill && !ghost->hasAbility(name))
+				if (greySkill && !clientAbilities->contains(name) && !toAdd.contains(name))
 					toAdd.add(name);
 			}
 		}
@@ -245,7 +249,7 @@ namespace GreyJedi {
 		const char* starterAbilities[] = { "cert_onehandlightsaber_training", "saber1hHit1" };
 
 		for (int i = 0; i < 2; ++i) {
-			if (!ghost->hasAbility(starterAbilities[i]) && !toAdd.contains(starterAbilities[i]))
+			if (!clientAbilities->contains(starterAbilities[i]) && !toAdd.contains(starterAbilities[i]))
 				toAdd.add(starterAbilities[i]);
 		}
 
@@ -264,15 +268,31 @@ namespace GreyJedi {
 				toRemove.add(ability->getAbilityName());
 		}
 
-		if (toAdd.size() > 0)
-			skillManager->addAbilities(ghost, toAdd, true);
+		// One at a time: addAbility/removeAbility keep the saved and the client lists in step even when they differ, where
+		// the batch versions skip anything the saved list already has (or lacks).
+		for (int i = 0; i < toAdd.size(); ++i)
+			skillManager->addAbility(ghost, toAdd.get(i), true);
 
-		if (toRemove.size() > 0)
-			skillManager->removeAbilities(ghost, toRemove, true);
+		for (int i = 0; i < toRemove.size(); ++i)
+			skillManager->removeAbility(ghost, toRemove.get(i), true);
 
 		// Already known schematics are skipped and nothing is sent when there is nothing new.
 		if (schematicGroups.size() > 0)
 			SchematicMap::instance()->addSchematics(ghost, schematicGroups, true);
+	}
+
+	// A Grey Jedi is Force Sensitive: Jedi state 1 and the Force Sensitive skill, the same two things the Village Elder
+	// step of the village intro gives. A character let into the village by account-wide access can train Grey Jedi
+	// without ever doing that step, and without them its Jedi commands never worked in the client.
+	inline void ensureForceSensitive(CreatureObject* creature, PlayerObject* ghost) {
+		if (creature == nullptr || ghost == nullptr || !creature->isPlayerCreature() || !hasGreyJediSkill(creature))
+			return;
+
+		if (ghost->getJediState() < 1)
+			ghost->setJediState(1);
+
+		if (!creature->hasSkill("force_title_jedi_novice"))
+			SkillManager::instance()->awardSkill("force_title_jedi_novice", creature, true, false, true);
 	}
 
 	// Gives a Grey Jedi the starter schematics and the Grey Jedi robes their skills earn: the starter robe with the
@@ -280,6 +300,8 @@ namespace GreyJedi {
 	inline void giveStarterKit(CreatureObject* creature, PlayerObject* ghost) {
 		if (creature == nullptr || ghost == nullptr || !creature->isPlayerCreature())
 			return;
+
+		ensureForceSensitive(creature, ghost);
 
 		Vector<String> groups;
 		groups.add("craftSaberTraining");

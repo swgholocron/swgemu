@@ -7,6 +7,7 @@
 
 #include "server/zone/objects/structure/PackingStructures.h"
 #include "server/zone/objects/building/BuildingObject.h"
+#include "server/zone/objects/building/MarketStation.h"
 #include "server/zone/Zone.h"
 #include "server/zone/ZoneProcessServer.h"
 #include "server/zone/ZoneClientSession.h"
@@ -84,6 +85,17 @@ void BuildingObjectImplementation::createContainerComponent() {
 
 void BuildingObjectImplementation::notifyInsertToZone(Zone* zone) {
 	StructureObjectImplementation::notifyInsertToZone(zone);
+
+	// World snapshot buildings have no owner to change their privacy, so it always follows the template. The value is
+	// saved with the building, and without this a template fix (such as making the Hydian Crossroads station public)
+	// would never reach a building already in clientobjects.db.
+	if (isClientObject()) {
+		auto buildingTemplate = dynamic_cast<SharedBuildingObjectTemplate*>(getObjectTemplate());
+
+		if (buildingTemplate != nullptr)
+			publicStructure = buildingTemplate->isPublicStructure();
+
+	}
 
 	Locker locker(zone);
 
@@ -295,10 +307,13 @@ Vector3 BuildingObjectImplementation::getEjectionPoint() {
 }
 
 void BuildingObjectImplementation::notifyRemoveFromZone() {
-	// A house packed into a deed keeps everything that is in it.
+	// A house packed into a deed keeps everything that is in it. So does every building while the server shuts down:
+	// clearing the zones removes each building from the world, and that must not destroy the vendors and items inside.
 	const bool packing = PackingStructures::isPacking(getObjectID());
+	auto zoneServer = getZoneServer();
+	const bool shuttingDown = zoneServer != nullptr && zoneServer->isServerShuttingDown();
 
-	for (int i = 0; !packing && i < cells.size(); ++i) {
+	for (int i = 0; !packing && !shuttingDown && i < cells.size(); ++i) {
 		auto& cell = cells.get(i);
 
 		//cell->resetCurrentNumerOfPlayerItems();
@@ -392,6 +407,10 @@ bool BuildingObjectImplementation::isAllowedEntry(CreatureObject* player) {
 	if (player == nullptr) {
 		return false;
 	}
+
+	// The Hydian Crossroads market station is open to everyone, whatever privacy its saved building carries.
+	if (MarketStation::isStation(asBuildingObject()))
+		return true;
 
 	GCWBaseContainerComponent* conComp = containerComponent.castTo<GCWBaseContainerComponent*>();
 
@@ -880,6 +899,10 @@ void BuildingObjectImplementation::broadcastCellPermissions(uint64 objectid) {
 void BuildingObjectImplementation::updateCellPermissionsTo(CreatureObject* creature) {
 	bool allowEntry = isAllowedEntry(creature);
 
+	if (!allowEntry && creature->isPlayerCreature())
+		info(true) << creature->getFirstName() << " is not allowed into building " << getObjectID() << " (public: "
+			<< (isPublicStructure() ? "yes" : "no") << ", inside: " << (creature->getRootParent() == asBuildingObject() ? "yes" : "no") << ")";
+
 	//If they are inside, and aren't allowed to be, then kick them out!
 	if (!allowEntry && creature->getRootParent() == asBuildingObject()) {
 		ejectObject(creature);
@@ -921,6 +944,9 @@ void BuildingObjectImplementation::onEnter(CreatureObject* player) {
 		return;
 
 	addTemplateSkillMods(player);
+
+	if (MarketStation::isStation(asBuildingObject()))
+		MarketStation::addCityBonuses(player);
 
 	Locker accessLock(&paidAccessListMutex);
 
@@ -1062,6 +1088,9 @@ void BuildingObjectImplementation::onExit(CreatureObject* player, uint64 parenti
 		return;
 
 	removeTemplateSkillMods(player);
+
+	if (MarketStation::isStation(asBuildingObject()))
+		MarketStation::removeCityBonuses(player);
 
 	unregisterProfessional(player);
 

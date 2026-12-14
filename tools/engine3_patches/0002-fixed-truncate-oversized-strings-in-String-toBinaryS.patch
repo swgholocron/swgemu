@@ -1,0 +1,48 @@
+From 3f97a4e40275192dd155a181024a0fc05d7a76ee Mon Sep 17 00:00:00 2001
+From: swgholocron <swgholocron@proton.me>
+Date: Mon, 28 Sep 2026 15:14:35 -0400
+Subject: [PATCH 2/2] [fixed] truncate oversized strings in
+ String::toBinaryStream instead of aborting
+
+A string over 65535 chars previously hit an assert and aborted the
+whole process. Truncate and log instead so a malformed/oversized
+value degrades gracefully rather than crashing the server.
+
+Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
+---
+ MMOEngine/src/system/lang/String.cpp | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/MMOEngine/src/system/lang/String.cpp b/MMOEngine/src/system/lang/String.cpp
+index fc9c64e..5040242 100755
+--- a/MMOEngine/src/system/lang/String.cpp
++++ b/MMOEngine/src/system/lang/String.cpp
+@@ -890,10 +890,22 @@ char String::charAt(int index) const {
+ }
+ 
+ bool String::toBinaryStream(ObjectOutputStream* stream) {
+-	E3_ASSERT(count <= UINT16_MAX && "String length exceeded 65k in toBinaryStream");
++	// A string this long is always a bug (accidental accumulation, memory
++	// corruption, etc.) rather than legitimate content. Truncate instead of
++	// asserting/aborting the whole process -- the length written and the
++	// bytes written must match exactly, or every field after this one in
++	// the stream would be misread.
++	int writeCount = count;
++
++	if (writeCount > UINT16_MAX) {
++		System::err << "ERROR: String::toBinaryStream -- string length " << count
++			<< " exceeds 65535, truncating to avoid corrupting the object stream" << endl;
++
++		writeCount = UINT16_MAX;
++	}
+ 
+-	stream->writeShort(count);
+-	stream->writeStream(begin(), count);
++	stream->writeShort(writeCount);
++	stream->writeStream(begin(), writeCount);
+ 
+ 	return true;
+ }
+-- 
+2.56.1
+

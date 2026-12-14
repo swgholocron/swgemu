@@ -24,3 +24,12 @@ includeFile("../custom_scripts/screenplays/village_account_access.lua")
 
 -- Elite DNA creatures: one spawn each, random 15 min - 2 hour respawn
 includeFile("../custom_scripts/screenplays/elite_dna_spawns.lua")
+
+-- Hydian Crossroads: market hub station in dungeon2 (shuttle pilots in every starport; list built by tools/hydian_starports.py)
+includeFile("../custom_scripts/screenplays/hydian_crossroads/starports.lua")
+includeFile("../custom_scripts/screenplays/hydian_crossroads/hydian_crossroads.lua")
+-- Hydian Crossroads rare-goods auction (pool built by tools/hydian_auction_pool.py)
+includeFile("../custom_scripts/screenplays/hydian_crossroads/auction_pool.lua")
+includeFile("../custom_scripts/screenplays/hydian_crossroads/auction.lua")
+-- Hydian Crossroads merchant registry: who may place vendors on the station, sponsorship votes, staff controls
+includeFile("../custom_scripts/screenplays/hydian_crossroads/merchants.lua")

@@ -48,6 +48,7 @@
 #include "server/zone/objects/group/GroupObject.h"
 #include "server/zone/objects/building/BuildingObject.h"
 #include "templates/building/CloningBuildingObjectTemplate.h"
+#include "server/zone/objects/building/MarketStation.h"
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/objects/tangible/wearables/ArmorObject.h"
 #include "server/zone/objects/tangible/weapon/WeaponObject.h"
@@ -1628,11 +1629,16 @@ void PlayerManagerImplementation::sendActivateCloneRequest(CreatureObject* playe
 	ManagedReference<SceneObject*> preDesignatedFacility = server->getObject(preDesignatedFacilityOid);
 	String predesignatedName = "None";
 
+	// A clone bound at the Hydian Crossroads market station can be used from any ground planet.
+	bool stationClone = preDesignatedFacility != nullptr && preDesignatedFacility->getZone() != nullptr && MarketStation::isStation(preDesignatedFacility);
+
 	//Get the name of the pre-designated facility
 	if (preDesignatedFacility != nullptr) {
 		ManagedReference<CityRegion*> cityRegion = preDesignatedFacility->getCityRegion().get();
 
-		if (preDesignatedFacility->getZone() != zone) {
+		if (stationClone) {
+			predesignatedName = String(MarketStation::STATION_NAME) + " (space station)";
+		} else if (preDesignatedFacility->getZone() != zone) {
 			predesignatedName = "off-planet (unavailable)";
 		} else if (cityRegion != nullptr) {
 			predesignatedName = cityRegion->getRegionDisplayedName();
@@ -1691,7 +1697,7 @@ void PlayerManagerImplementation::sendActivateCloneRequest(CreatureObject* playe
 	if (closestCloning != nullptr)
 		cloneMenu->addMenuItem("@base_player:revive_closest", closestCloning->getObjectID());
 
-	if (preDesignatedFacility != nullptr && preDesignatedFacility->getZone() == zone)
+	if (preDesignatedFacility != nullptr && (preDesignatedFacility->getZone() == zone || stationClone))
 		cloneMenu->addMenuItem("@base_player:revive_bind", preDesignatedFacility->getObjectID());
 
 	for (int i = 0; i < locations.size(); i++) {
@@ -1818,6 +1824,10 @@ void PlayerManagerImplementation::sendPlayerToCloner(CreatureObject* player, uin
 			return;
 		}
 	}
+
+	// The market station's cloning bay takes clones from every planet.
+	if (MarketStation::isStation(cloner) && cloner->getZone() != nullptr)
+		zone = cloner->getZone();
 
 	ghost->setCloning(true);
 

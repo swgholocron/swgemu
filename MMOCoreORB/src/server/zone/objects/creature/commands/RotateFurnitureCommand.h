@@ -7,6 +7,7 @@
 
 #include "server/zone/objects/scene/SceneObject.h"
 #include "server/zone/objects/tangible/components/EventPerkDataComponent.h"
+#include "server/zone/objects/building/MarketStation.h"
 
 class RotateFurnitureCommand : public QueueCommand {
 public:
@@ -188,7 +189,12 @@ public:
 			}
 
 			onAdmin = buildingObject->isOnAdminList(player);
-			onVendor = buildingObject->isOnPermissionList("VENDOR", player);
+
+			// In the market station a merchant may turn their own vendors.
+			if (MarketStation::isStation(buildingObject))
+				onVendor = object->isVendor() && MarketStation::canHandleVendor(player, object);
+			else
+				onVendor = buildingObject->isOnPermissionList("VENDOR", player);
 		}
 
 		if (object->isVendor()) {

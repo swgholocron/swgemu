@@ -1,0 +1,13 @@
+diff --git a/MMOEngine/src/engine/service/proto/BaseClient.h b/MMOEngine/src/engine/service/proto/BaseClient.h
+index 100b8c8..8682249 100755
+--- a/MMOEngine/src/engine/service/proto/BaseClient.h
++++ b/MMOEngine/src/engine/service/proto/BaseClient.h
+@@ -100,7 +100,7 @@ namespace engine {
+ 		Time creationTime;
+ 
+ 	public:
+-		static const int NETSTATUSCHECKUP_TIMEOUT = 50000;
++		static const int NETSTATUSCHECKUP_TIMEOUT = 180000; // Holocron Test: 50000 upstream, raised to see whether slow zone loads finish
+ 		static const int NETSTATUSREQUEST_TIME = 5000;
+ 
+ 	public:

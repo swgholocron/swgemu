@@ -81,7 +81,10 @@ craftingGuildRecruiterConvoHandler = conv_handler:new {}
 function craftingGuildRecruiterConvoHandler:getInitialScreen(pPlayer, pNpc, pConvTemplate)
 	local convoTemplate = LuaConversationTemplate(pConvTemplate)
 
-	if (CraftersGuild:isRecruited(pPlayer)) then
+	-- A Grey Jedi took the other road for the Force-sensitive the Order passed over; the Guild won't take them.
+	if (CreatureObject(pPlayer):hasSkill(CraftersGuild.greyJediSkill)) then
+		return convoTemplate:getScreen("grey_path")
+	elseif (CraftersGuild:isRecruited(pPlayer)) then
 		return convoTemplate:getScreen("recruited")
 	elseif (not CraftersGuild:isGlowing(pPlayer)) then
 		return convoTemplate:getScreen("not_ready")
@@ -96,7 +99,7 @@ function craftingGuildRecruiterConvoHandler:runScreenHandlers(pConvTemplate, pPl
 	-- Re-check in case the player sat on an old conversation window.
 	if (screenID == "accept" and CraftersGuild:isGlowing(pPlayer)) then
 		CraftersGuild:recruit(pPlayer)
-		CreatureObject(pPlayer):sendSystemMessage("Ossa Tarlen has vouched for you. Find the Crafting Guild Tradesmaster in the village plaza.")
+		CreatureObject(pPlayer):sendSystemMessage("Ossa Tarlen has vouched for you. Find the Crafting Guild Tradesmaster in the station hangar, by the supply crates.")
 	end
 
 	return pConvScreen

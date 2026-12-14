@@ -83,6 +83,22 @@ public:
 	 */
 	void unpackVendor(CreatureObject* player, TangibleObject* vendor);
 
+	/**
+	 * Packs a vendor on staff's say (the market station registrar) and sends it to its owner with its items: into the
+	 * owner's inventory when they are online with room, otherwise it is held out of the world until
+	 * deliverHeldVendor is called for them.
+	 * pre: vendor locked, vendor in the world
+	 * @return 1 delivered to the inventory, 2 held, 0 failed
+	 */
+	int packVendorForOwner(TangibleObject* vendor);
+
+	/**
+	 * Puts a vendor held by packVendorForOwner into its owner's inventory.
+	 * pre: player locked
+	 * @return false if it is not theirs, not held, or the inventory is full
+	 */
+	bool deliverHeldVendor(CreatureObject* player, TangibleObject* vendor);
+
 	void sendRegisterVendorTo(CreatureObject* player, TangibleObject* vendor);
 
 	void handleRegisterVendorCallback(CreatureObject* player, TangibleObject* vendor, const String& planetMapCategoryName);

@@ -4163,8 +4163,9 @@ bool AiAgentImplementation::sendConversationStartTo(SceneObject* player) {
 	setMovementState(AiAgent::CONVERSING);
 	clearPatrolPoints();
 
-	// Face player.
-	faceObject(player);
+	// Face player, unless seated (sitting, or posed in a chair by a "sitting" mood): a seated NPC stays facing its table.
+	if (!isSitting() && !getMoodString().contains("sitting"))
+		faceObject(player);
 
 	PatrolPoint current(coordinates.getPosition(), getParent().get().castTo<CellObject*>());
 

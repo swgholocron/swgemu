@@ -9,6 +9,7 @@
 #include "server/zone/objects/building/BuildingObject.h"
 #include "server/zone/objects/creature/CreatureObject.h"
 #include "server/zone/objects/player/sessions/vendor/CreateVendorSession.h"
+#include "server/zone/objects/building/MarketStation.h"
 
 class CreateVendorCommand : public QueueCommand {
 public:
@@ -44,13 +45,17 @@ public:
 
 		ManagedReference<BuildingObject*> building = cast<BuildingObject*>( parent.get());
 
-		if (!building->isOnAdminList(player) &&
+		// The market station has no permission lists: its merchant list decides.
+		if (MarketStation::isStation(building)) {
+			if (!MarketStation::canVend(player)) {
+				player->sendSystemMessage(MarketStation::NO_PERMISSION);
+				return GENERALERROR;
+			}
+		} else if (!building->isOnAdminList(player) &&
 				!building->isOnPermissionList("VENDOR", player)) {
 			player->sendSystemMessage("@player_structure:drop_npc_vendor_perm"); // You don't have vendor permissions
 			return GENERALERROR;
-		}
-
-		if (!building->isPublicStructure()) {
+		} else if (!building->isPublicStructure()) {
 			player->sendSystemMessage("@player_structure:vendor_public_only");
 			return GENERALERROR;
 		}

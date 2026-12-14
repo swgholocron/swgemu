@@ -369,3 +369,9 @@ includeFile("../custom_scripts/object/phoenix_bosses/serverobjects.lua")
 
 -- Echoes items (reuse the vanilla no-drop holocron appearance)
 includeFile("../custom_scripts/object/echoes/serverobjects.lua")
+
+-- Hydian Crossroads station building (custom_scripts/screenplays/hydian_crossroads/)
+includeFile("../custom_scripts/object/building/hydian_crossroads.lua")
+
+-- The rest of the dungeon2 snapshot buildings (heroic instances, Meatlump bunker, NPE stations, Kashyyyk walls)
+includeFile("../custom_scripts/object/building/dungeon2_snapshot.lua")

@@ -99,7 +99,8 @@
 float CreatureObjectImplementation::DEFAULTRUNSPEED = 5.376f;
 
 // The stock (non-custom) vehicles run at MovementSpeedScale::ORIGINAL_VEHICLE_RUN_SPEED (halfway between half a pod racer and a full one).
-// Custom vehicles live under object/mobile/vehicle_elite and keep their own speeds.
+// Every other vehicle (the custom ones, mostly under object/mobile/vehicle_elite) runs at least
+// MovementSpeedScale::CUSTOM_VEHICLE_RUN_SPEED, 20% faster than the stock ones.
 
 static bool isOriginalVehicleTemplate(uint32 crc) {
 	static const uint32 originals[] = {
@@ -121,6 +122,13 @@ static bool isOriginalVehicleTemplate(uint32 crc) {
 	return false;
 }
 
+static float getVehicleRunSpeed(uint32 crc, float templateSpeed) {
+	if (isOriginalVehicleTemplate(crc))
+		return MovementSpeedScale::ORIGINAL_VEHICLE_RUN_SPEED;
+
+	return Math::max(templateSpeed, MovementSpeedScale::CUSTOM_VEHICLE_RUN_SPEED);
+}
+
 void CreatureObjectImplementation::initializeTransientMembers() {
 	TangibleObjectImplementation::initializeTransientMembers();
 
@@ -137,13 +145,14 @@ void CreatureObjectImplementation::initializeTransientMembers() {
 	creditObject->setOwner(asCreatureObject());
 
 	// Vehicles loaded from the database keep a stored run speed; re-derive it from the template.
-	if (isVehicleObject() && isOriginalVehicleTemplate(getServerObjectCRC())) {
+	if (isVehicleObject()) {
 		const auto creoTemplate = dynamic_cast<SharedCreatureObjectTemplate*>(getObjectTemplate());
 
 		if (creoTemplate != nullptr && creoTemplate->getSpeed().size() > 0)
-			runSpeed = MovementSpeedScale::ORIGINAL_VEHICLE_RUN_SPEED;
+			runSpeed = getVehicleRunSpeed(getServerObjectCRC(), creoTemplate->getSpeed().get(0));
 
-		runAcceleration = MovementSpeedScale::ORIGINAL_VEHICLE_RUN_ACCELERATION;
+		if (isOriginalVehicleTemplate(getServerObjectCRC()))
+			runAcceleration = MovementSpeedScale::ORIGINAL_VEHICLE_RUN_ACCELERATION;
 	}
 
 	lastActionCounter = 0x40000000;
@@ -301,8 +310,8 @@ void CreatureObjectImplementation::loadTemplateData(SharedObjectTemplate* templa
 			walkSpeed *= MovementSpeedScale::PLAYER;
 		}
 
-		if (isVehicleObject() && isOriginalVehicleTemplate(getServerObjectCRC()))
-			runSpeed = MovementSpeedScale::ORIGINAL_VEHICLE_RUN_SPEED;
+		if (isVehicleObject())
+			runSpeed = getVehicleRunSpeed(getServerObjectCRC(), runSpeed);
 	} else {
 		runSpeed = 0;
 		walkSpeed = 0;

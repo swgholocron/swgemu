@@ -216,6 +216,10 @@ namespace server {
 		static int logLuaEvent(lua_State* L);
 		static int getSpawnPointInArea(lua_State* L);
 		static int getPlayerByName(lua_State* L);
+		static int getBuildingVendors(lua_State* L);
+		static int packVendorForOwner(lua_State* L);
+		static int deliverHeldVendor(lua_State* L);
+		static int setCraftingStationEffectiveness(lua_State* L);
 		static int sendMail(lua_State* L);
 		static int sendMailToOnlinePlayers(lua_State* L);
 		static int spawnTheaterObject(lua_State* L);

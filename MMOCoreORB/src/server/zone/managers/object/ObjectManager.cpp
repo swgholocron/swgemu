@@ -405,6 +405,8 @@ void ObjectManager::loadLastUsedObjectID() {
 	if (!ServerCore::truncateDatabases() && storedID != 0) {
 		nextObjectID = storedID + 1;
 
+		skipSnapshotObjectIDs();
+
 		info() << "done loading stored id as last used object id 0x" << hex << uppercase << nextObjectID;
 		return;
 	}
@@ -440,7 +442,24 @@ void ObjectManager::loadLastUsedObjectID() {
 	if (nextObjectID < maxObjectID + 1)
 		nextObjectID = maxObjectID + 1;
 
+	skipSnapshotObjectIDs();
+
 	info() << "done loading last used object id 0x" << hex << uppercase << nextObjectID;
+}
+
+// World snapshot objects keep the fixed ids they have in the .ws files, and new objects take ids from the same counter.
+// The stock planets' snapshots end below 15 million, but the custom Coruscant snapshot uses 37,000,000-37,000,759: once
+// the counter climbed there (on Test, after many restarts), new objects took those ids first and the snapshot buildings
+// failed to load as "already deployed". Keep the counter above every snapshot id; it never comes back down.
+void ObjectManager::skipSnapshotObjectIDs() {
+	static const uint64 SNAPSHOT_IDS_END = 37010000;
+
+	if (nextObjectID < SNAPSHOT_IDS_END) {
+		info(true) << "object id counter moved from 0x" << hex << uppercase << nextObjectID << " to 0x" << SNAPSHOT_IDS_END
+			<< ", above the world snapshot object ids";
+
+		nextObjectID = SNAPSHOT_IDS_END;
+	}
 }
 
 void ObjectManager::loadStaticObjects() {

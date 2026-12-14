@@ -1,6 +1,7 @@
 -- The Crafting Guild: Jack of All Trades, Outfitter and Master of All Trades.
--- Skills, strings and the skill table come from tools/crafters_guild.py (holocron3.tre). NPCs spawn in the Dathomir
--- village plaza (screenplays/village/village_spawn_table.lua).
+-- Skills, strings and the skill table come from tools/crafters_guild.py (holocron3.tre). NPCs spawn on the Hydian
+-- Crossroads station (custom_scripts/screenplays/hydian_crossroads/hydian_crossroads.lua); the directions in their
+-- dialogue name the station rooms they stand in.
 --
 -- Unlock:
 --   1. Ossa Tarlen recruits a character that is glowing (Force-sensitive). Recorded for the whole account.
@@ -28,8 +29,8 @@ CraftersGuild = ScreenPlay:new {
 
 	-- Shared answers from the Tradesmaster's unlock check.
 	gateText = {
-		not_recruited = "The Guild doesn't train strangers. If you've finished with this village, speak with Ossa Tarlen. She decides who walks our road.",
-		grey_jedi = "You've taken the Grey path. The Guild and the Grey Jedi ask for everything a person has; nobody gives both. I can't train you.",
+		not_recruited = "The Guild doesn't train strangers. If you've finished with the Aurilia village on Dathomir, speak with Ossa Tarlen; she keeps a table in the station cantina. She decides who walks our road.",
+		grey_jedi = "You've taken the Grey path. Ossa will have told you: when the Order passed us over, there were two roads. The Grey Jedi give everything to the Force; the Guild gives everything to the work. Nobody walks both, and you've chosen yours. I can't train you.",
 		need_merchant = "Ossa sent you, but the Guild starts with a merchant's ledger. Come back when you are a Master Merchant.",
 		verify = "A Master Merchant. Ossa said you'd come. Hear me well: the Guild teaches nothing to a crafter still clinging to old ways. Surrender all of your skills and prepare for advanced training to begin. Your Force training stays with you. When your slate is clean, come back and I will teach you everything.",
 	},
@@ -38,21 +39,21 @@ CraftersGuild = ScreenPlay:new {
 	trainerInfo = {
 		trainer_craftingguild_tradesmaster = {
 			lore = "Ossa and the rest of us kept the Service Corps' stores before the Purge. Now we keep its skills. The Guild teaches every trade to one pair of hands, so no crew ever has to go looking for a smith, a cook or a shipwright again.",
-			goodbye = "Mind the bench on your way out. Everything on it is sharp.",
+			goodbye = "Mind the bench on your way out. Everything on it is sharp. When I've taught you all I can, the Quartermaster is waiting in the armory.",
 		},
 		trainer_craftingguild_quartermaster = {
 			prereq = "crafting_guild_joat_master",
 			previous = "trainer_craftingguild_tradesmaster",
 			previousRank = "Adept of All Trades",
-			not_member = "You're not one of ours. Outfitters come from the Guild's own ranks: start with the Tradesmaster, over there by the bench. If the Guild hasn't heard of you yet, Ossa Tarlen is the one to see first.",
+			not_member = "You're not one of ours. Outfitters come from the Guild's own ranks: start with the Tradesmaster, down in the hangar by the supply crates where the shuttles land. If the Guild hasn't heard of you yet, Ossa Tarlen in the cantina is the one to see first.",
 			lore = "A quartermaster's work is simple: whatever the crew needs, have it ready before they ask. Armor, blasters, droids, hulls, rations, uniforms, a roof. An Outfitter can make all of it. I teach the first ranks of eight trades, and I teach them hard.",
-			goodbye = "Come back when the Tradesmaster's done with you. I'll have your kit waiting.",
+			goodbye = "Come back when the Tradesmaster's done with you. I'll have your kit waiting. And once you've mastered my trades, the Elders sit in the greenhouse on the top deck; take the lift up.",
 		},
 		trainer_craftingguild_elder = {
 			prereq = "crafting_guild_outfitter_master",
 			previous = "trainer_craftingguild_quartermaster",
 			previousRank = "Master Outfitter",
-			not_member = "I am an Elder of the Crafting Guild, and you are not yet a member of it. Speak with Ossa Tarlen, then the Tradesmaster. It is a long road. I will still be here at the end of it.",
+			not_member = "I am an Elder of the Crafting Guild, and you are not yet a member of it. Speak with Ossa Tarlen in the cantina, then the Tradesmaster down in the hangar. It is a long road. I will still be here at the end of it.",
 			lore = "The Elders sit at the end of the Guild's road. We teach the last ranks of every trade and the mastery of each: the starship hull, the finest armor, the city plan. When you leave this table, there will be nothing left in the galaxy you cannot make.",
 			goodbye = "Go well. The work will wait for you; it always has.",
 		},
@@ -179,7 +180,7 @@ function CraftersGuild:getProgressText(pPlayer, trainerType)
 	if (earlier.prereq ~= nil and not CreatureObject(pPlayer):hasSkill(earlier.prereq)) then
 		local have, total = self:getProgress(pPlayer, earlier.previous)
 
-		return "You're still at the Tradesmaster's bench: " .. have .. " of " .. total .. " lessons toward " .. earlier.previousRank .. ". After that comes the Quartermaster, and only then me."
+		return "You're still at the Tradesmaster's bench down in the hangar: " .. have .. " of " .. total .. " lessons toward " .. earlier.previousRank .. ". After that comes the Quartermaster in the armory, and only then me."
 	end
 
 	local have, total = self:getProgress(pPlayer, info.previous)
@@ -214,7 +215,7 @@ function CraftersGuild:getRequirementsText(pPlayer, trainerType)
 		if (self:isRecruited(pPlayer)) then
 			text = "Ossa Tarlen has already vouched for you. "
 		else
-			text = "First, Ossa Tarlen must vouch for you, and she only talks business with those who have finished this village. "
+			text = "First, Ossa Tarlen must vouch for you; you'll find her in the station cantina. She only talks business with those who have finished the Aurilia village on Dathomir. "
 		end
 
 		if (self:isVerified(pPlayer)) then
