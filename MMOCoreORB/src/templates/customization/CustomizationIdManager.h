@@ -40,8 +40,9 @@ public:
 		return paletteColumns.get(palette);
 	}
 
-	HairAssetData* getHairAssetData(const String& hairServerTemplate) {
-		return hairAssetSkillMods.get(hairServerTemplate);
+	// A hair is listed once per species that wears it (human, chiss, nightsister, ...), so the species is part of the key.
+	HairAssetData* getHairAssetData(const String& hairServerTemplate, const String& serverPlayerTemplate) {
+		return hairAssetSkillMods.get(hairServerTemplate + "|" + serverPlayerTemplate);
 	}
 
 	bool canBeBald(const int objectCRC) {

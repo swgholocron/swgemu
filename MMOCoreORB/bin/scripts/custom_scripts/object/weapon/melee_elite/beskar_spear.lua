@@ -90,11 +90,11 @@ object_weapon_melee_beskar_spear = object_weapon_melee_beskar_spear_shared:new {
 	maxRange = 5,
 	maxRangeAccuracy = 10,
 
-	minDamage = 20,
-	maxDamage = 380,
+	minDamage = 260,
+	maxDamage = 560,
 
-	attackSpeed = 4.64,
-	woundsRatio = 18,
+	attackSpeed = 4.2,
+	woundsRatio = 34,
 }
 
 ObjectTemplates:addTemplate(object_weapon_melee_beskar_spear, "object/weapon/melee/polearm/beskar_spear.iff")

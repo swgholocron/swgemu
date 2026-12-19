@@ -45,6 +45,9 @@ int SlicingSessionImplementation::initializeSession() {
 	baseSlice = false;
 	keypadSlice = false;
 
+	choosingBonus = false;
+	bonusChoice = -1;
+
 	return 0;
 }
 
@@ -94,6 +97,17 @@ void SlicingSessionImplementation::initalizeSlicingMenu(CreatureObject* pl, Tang
 		}
 	}
 
+	// Weapons and armor: the slicer picks the bonus before the puzzle (the skill needed is checked here).
+	choosingBonus = false;
+	bonusChoice = -1;
+
+	if (!isBaseSlice() && !isKeypadSlice()) {
+		int skill = getSlicingSkill(player);
+
+		if ((tangibleObject->isWeaponObject() && skill >= 2) || (tangibleObject->isArmorObject() && skill >= 3))
+			choosingBonus = true;
+	}
+
 	slicingSuiBox = new SuiListBox(player, SuiWindowType::SLICING_MENU, 2);
 	slicingSuiBox->setCallback(new SlicingSessionSuiCallback(player->getZoneServer()));
 
@@ -118,6 +132,11 @@ void SlicingSessionImplementation::generateSliceMenu(SuiListBox* suiBox) {
 
 	if (player == nullptr || tangibleObject == nullptr)
 		return;
+
+	if (choosingBonus) {
+		generateBonusMenu(suiBox);
+		return;
+	}
 
 	uint8 progress = getProgress();
 	suiBox->removeAllMenuItems();
@@ -155,6 +174,56 @@ void SlicingSessionImplementation::generateSliceMenu(SuiListBox* suiBox) {
 
 }
 
+void SlicingSessionImplementation::generateBonusMenu(SuiListBox* suiBox) {
+	ManagedReference<CreatureObject*> player = this->player.get();
+	ManagedReference<TangibleObject*> tangibleObject = this->tangibleObject.get();
+
+	if (player == nullptr || tangibleObject == nullptr)
+		return;
+
+	int skill = getSlicingSkill(player);
+
+	suiBox->removeAllMenuItems();
+
+	StringBuffer prompt;
+	prompt << "Choose what this slice will improve, then work the cables.\n\n";
+
+	if (tangibleObject->isWeaponObject()) {
+		WeaponObject* weap = cast<WeaponObject*>(tangibleObject.get());
+
+		prompt << "Damage: raises the weapon's damage.\n";
+		prompt << "Speed: makes the weapon attack faster.\n";
+
+		suiBox->addMenuItem("Damage", 0);
+		suiBox->addMenuItem("Speed", 1);
+
+		if (weap != nullptr && weap->getWoundsRatio(false) > 0) {
+			prompt << "Wounds: raises the weapon's wound chance.\n";
+			suiBox->addMenuItem("Wound chance", 2);
+		}
+
+		if (weap != nullptr && skill >= 4 && !weap->isJediWeapon() && weap->getMaxSockets() < WeaponObject::MAXSOCKETS) {
+			prompt << "Socket: opens one more attachment socket (Slicing IV).\n";
+			suiBox->addMenuItem("Attachment socket", 3);
+		}
+	} else {
+		prompt << "Effectiveness: raises the armor's protection.\n";
+		prompt << "Encumbrance: lowers the armor's encumbrance.\n";
+
+		suiBox->addMenuItem("Effectiveness", 0);
+		suiBox->addMenuItem("Encumbrance", 1);
+
+		if (skill >= 4) {
+			prompt << "Durability: raises the armor's maximum condition (Slicing IV).\n";
+			suiBox->addMenuItem("Durability", 2);
+		}
+	}
+
+	suiBox->setPromptText(prompt.toString());
+	player->getPlayerObject()->addSuiBox(suiBox);
+	player->sendMessage(suiBox->generateMessage());
+}
+
 void SlicingSessionImplementation::handleMenuSelect(CreatureObject* pl, byte menuID, SuiListBox* suiBox) {
 	ManagedReference<CreatureObject*> player = this->player.get();
 	ManagedReference<TangibleObject*> tangibleObject = this->tangibleObject.get();
@@ -171,6 +240,32 @@ void SlicingSessionImplementation::handleMenuSelect(CreatureObject* pl, byte men
 			player->sendSystemMessage("The object must be in your inventory in order to perform the slice.");
 			return;
 		}
+	}
+
+	if (choosingBonus) {
+		// The menu only offered the bonuses this slicer can use, so anything else is ignored.
+		bool valid = false;
+
+		if (tangibleObject->isWeaponObject()) {
+			WeaponObject* weap = cast<WeaponObject*>(tangibleObject.get());
+
+			if (menuID <= 1)
+				valid = true;
+			else if (menuID == 2)
+				valid = weap != nullptr && weap->getWoundsRatio(false) > 0;
+			else if (menuID == 3)
+				valid = weap != nullptr && getSlicingSkill(player) >= 4 && !weap->isJediWeapon() && weap->getMaxSockets() < WeaponObject::MAXSOCKETS;
+		} else {
+			valid = menuID <= 1 || (menuID == 2 && getSlicingSkill(player) >= 4);
+		}
+
+		if (valid) {
+			bonusChoice = menuID;
+			choosingBonus = false;
+		}
+
+		generateSliceMenu(suiBox);
+		return;
 	}
 
 	uint8 progress = getProgress();
@@ -535,16 +630,85 @@ void SlicingSessionImplementation::handleWeaponSlice() {
 
 	uint8 percentage = System::random(max - min) + min;
 
-	switch(System::random(1)) {
+	int choice = bonusChoice;
+
+	if (choice < 0)
+		choice = System::random(1);
+
+	switch(choice) {
 	case 0:
 		handleSliceDamage(percentage);
 		break;
 	case 1:
 		handleSliceSpeed(percentage);
 		break;
+	case 2:
+		handleSliceWounds(percentage);
+		break;
+	case 3:
+		handleSliceSocket();
+		return; // the chosen socket replaces the random socket chance
 	}
 
 	handleSliceSockets(player, tangibleObject);
+}
+
+void SlicingSessionImplementation::handleSliceWounds(uint8 percent) {
+	ManagedReference<CreatureObject*> player = this->player.get();
+	ManagedReference<TangibleObject*> tangibleObject = this->tangibleObject.get();
+
+	if (tangibleObject == nullptr || player == nullptr || !tangibleObject->isWeaponObject())
+		return;
+
+	WeaponObject* weap = cast<WeaponObject*>(tangibleObject.get());
+
+	Locker locker(weap);
+
+	float current = weap->getWoundsRatio(false);
+
+	weap->setWoundsRatio(current * (1.f + percent / 100.f));
+	weap->setSliced(true);
+
+	player->sendSystemMessage("Your slicing raises the weapon's wound chance by " + String::valueOf((int) percent) + "%.");
+}
+
+void SlicingSessionImplementation::handleSliceSocket() {
+	ManagedReference<CreatureObject*> player = this->player.get();
+	ManagedReference<TangibleObject*> tangibleObject = this->tangibleObject.get();
+
+	if (tangibleObject == nullptr || player == nullptr || !tangibleObject->isWeaponObject())
+		return;
+
+	WeaponObject* weap = cast<WeaponObject*>(tangibleObject.get());
+
+	Locker locker(weap);
+
+	int current = weap->getMaxSockets();
+
+	if (current >= WeaponObject::MAXSOCKETS)
+		return;
+
+	weap->setMaxSockets(current + 1);
+	weap->setSliced(true);
+
+	player->sendSystemMessage("Your slicing has opened up 1 additional attachment socket on the weapon.");
+}
+
+void SlicingSessionImplementation::handleSliceDurability(uint8 percent) {
+	ManagedReference<CreatureObject*> player = this->player.get();
+	ManagedReference<TangibleObject*> tangibleObject = this->tangibleObject.get();
+
+	if (tangibleObject == nullptr || player == nullptr || !tangibleObject->isArmorObject())
+		return;
+
+	Locker locker(tangibleObject);
+
+	int maxCondition = tangibleObject->getMaxCondition();
+
+	tangibleObject->setMaxCondition(maxCondition + (int) (maxCondition * percent / 100.f));
+	tangibleObject->setSliced(true);
+
+	player->sendSystemMessage("Your slicing raises the armor's maximum condition by " + String::valueOf((int) percent) + "%.");
 }
 
 // Chance (Core3.WeaponSockets.SliceChance percent, default 15) for a successful weapon slice to also grant
@@ -649,7 +813,7 @@ void SlicingSessionImplementation::handleArmorSlice() {
 	if (tangibleObject == nullptr || player == nullptr)
 		return;
 
-	uint8 sliceType = System::random(1);
+	uint8 sliceType = (bonusChoice >= 0) ? bonusChoice : System::random(1);
 	int sliceSkill = getSlicingSkill(player);
 	uint8 min = 0;
 	uint8 max = 0;
@@ -677,6 +841,9 @@ void SlicingSessionImplementation::handleArmorSlice() {
 		break;
 	case 1:
 		handleSliceEncumbrance(percent);
+		break;
+	case 2:
+		handleSliceDurability(percent);
 		break;
 	}
 }

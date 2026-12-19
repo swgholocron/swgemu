@@ -90,11 +90,11 @@ object_weapon_melee_baton_stun_legendary = object_weapon_melee_baton_stun_legend
 	maxRange = 4,
 	maxRangeAccuracy = -8,
 
-	minDamage = 200,
-	maxDamage = 390,
+	minDamage = 220,
+	maxDamage = 429,
 
-	attackSpeed = 3.6,
-	woundsRatio = 32,
+	attackSpeed = 3.4,
+	woundsRatio = 34,
 }
 
 ObjectTemplates:addTemplate(object_weapon_melee_baton_stun_legendary, "object/weapon/melee/baton_stun_legendary.iff")

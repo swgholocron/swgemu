@@ -38,6 +38,10 @@ class SlicingSession extends Facade {
 	protected boolean baseSlice;
 	protected boolean keypadSlice;
 
+	// Weapon and armor slices: the player picks the bonus first (choosingBonus), then runs the cable puzzle.
+	protected boolean choosingBonus;
+	protected byte bonusChoice;
+
 	public SlicingSession(CreatureObject parent) {
 		Logger.setLoggingName("SlicingSession");
 		Logger.setLogging(true);
@@ -130,6 +134,14 @@ class SlicingSession extends Facade {
 	private native void handleSliceDamage(byte percent);
 
 	private native void handleSliceSpeed(byte percent);
+
+	private native void handleSliceWounds(byte percent);
+
+	private native void handleSliceSocket();
+
+	private native void handleSliceDurability(byte percent);
+
+	private native void generateBonusMenu(SuiListBox suiBox);
 
 	private native void handleArmorSlice();
 

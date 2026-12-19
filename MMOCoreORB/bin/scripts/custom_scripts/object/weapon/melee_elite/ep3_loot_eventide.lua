@@ -90,11 +90,11 @@ object_weapon_melee_ep3_loot_eventide = object_weapon_melee_ep3_loot_eventide_sh
 	maxRange = 4,
 	maxRangeAccuracy = 10,
 
-	minDamage = 44,
-	maxDamage = 198,
+	minDamage = 220,
+	maxDamage = 429,
 
-	attackSpeed = 2.98,
-	woundsRatio = 19,
+	attackSpeed = 3.4,
+	woundsRatio = 34,
 }
 
 ObjectTemplates:addTemplate(object_weapon_melee_ep3_loot_eventide, "object/weapon/melee/ep3_loot_eventide.iff")

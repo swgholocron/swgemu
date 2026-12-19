@@ -27,13 +27,34 @@ public:
 		originalMask = creature->getPvpStatusBitmask();
 		faction = creature->getFaction();
 	}
-	void resetCreatureStatus() {
+	void releaseCreature() {
+		creature->removeObjectFlag(ObjectFlag::STATIONARY);
+		creature->setAITemplate();
+	}
+	// release = false keeps the creature standing still (used after a finished sample)
+	void resetCreatureStatus(bool release = true) {
 		creature->setFaction(faction);
 		creature->setPvpStatusBitmask(originalMask,true);
+		if (release)
+			releaseCreature();
 	}
 	void prepareCreatureForSampling() {
 		creature->setFaction(player->getFaction());
 		creature->setPvpStatusBitmask(ObjectFlag::NONE,true);
+		// the creature stands still for 10 seconds once it is being sampled
+		creature->clearPatrolPoints();
+		creature->addObjectFlag(ObjectFlag::STATIONARY);
+		creature->setAITemplate();
+		ManagedReference<Creature*> strongCreature = creature;
+		Core::getTaskManager()->scheduleTask([strongCreature] {
+			if (strongCreature == nullptr)
+				return;
+			Locker locker(strongCreature);
+			if (strongCreature->isInCombat() || strongCreature->isDead())
+				return;
+			strongCreature->removeObjectFlag(ObjectFlag::STATIONARY);
+			strongCreature->setAITemplate();
+		}, "SampleDnaReleaseCreatureLambda", 10000);
 	}
 	void run() {
 		Locker locker(creature);
@@ -85,7 +106,7 @@ public:
 				// We grab the original mask and faction in ctor
 				// Turn off attackable flag while sampling (publish 3)
 				// now rescheudle ourselves
-				player->addPendingTask("sampledna",this,1000);
+				player->addPendingTask("sampledna",this,500);
 				player->doAnimation("heal_other");
 			}
 			break;
@@ -95,11 +116,11 @@ public:
 			}else {
 				waitCount++;
 			}
-			player->addPendingTask("sampledna",this,1000);
+			player->addPendingTask("sampledna",this,500);
 			break;
 		case END:
-			// Re-Enable Mask and faction
-			resetCreatureStatus();
+			// Re-Enable Mask and faction, the creature stays put until the 10 seconds are over
+			resetCreatureStatus(false);
 			// We get stuck apparently sometimes
 			bool success = false;
 			bool critical = false;
@@ -192,6 +213,7 @@ public:
 				if (death) {
 					killCreature();
 				} else if (aggro) {
+					releaseCreature();
 					CombatManager::instance()->startCombat(creature,player,true);
 					if (player->hasState(CreatureState::MASKSCENT)) {
 						player->removeBuff(STRING_HASHCODE("skill_buff_mask_scent_self")) || player->removeBuff(STRING_HASHCODE("skill_buff_mask_scent"));
@@ -201,6 +223,7 @@ public:
 			} else {
 				player->sendSystemMessage("@bio_engineer:harvest_dna_failed");
 				if (aggro) {
+					releaseCreature();
 					CombatManager::instance()->startCombat(creature,player,true);
 					if (player->hasState(CreatureState::MASKSCENT)) {
 						player->removeBuff(STRING_HASHCODE("skill_buff_mask_scent_self")) || player->removeBuff(STRING_HASHCODE("skill_buff_mask_scent"));

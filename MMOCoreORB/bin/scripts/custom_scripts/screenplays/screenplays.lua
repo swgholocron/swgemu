@@ -30,6 +30,7 @@ includeFile("../custom_scripts/screenplays/hydian_crossroads/starports.lua")
 includeFile("../custom_scripts/screenplays/hydian_crossroads/hydian_crossroads.lua")
 -- Hydian Crossroads rare-goods auction (pool built by tools/hydian_auction_pool.py)
 includeFile("../custom_scripts/screenplays/hydian_crossroads/auction_pool.lua")
+includeFile("../custom_scripts/screenplays/hydian_crossroads/auction_stories.lua")
 includeFile("../custom_scripts/screenplays/hydian_crossroads/auction.lua")
 -- Hydian Crossroads merchant registry: who may place vendors on the station, sponsorship votes, staff controls
 includeFile("../custom_scripts/screenplays/hydian_crossroads/merchants.lua")

@@ -411,9 +411,157 @@ function HydianAuction:auctionChosen(pPlayer, pSui, eventIndex, args)
 		return
 	end
 
-	local minimum = self:minimumBid(lot)
-
 	writeStringData(playerId .. ":hydianAuctionLot", row)
+	self:examineLot(pPlayer, lot)
+end
+
+-- What the pool and the stories file know about an item: { group label, pool entry }.
+function HydianAuction:getDetails(template)
+	if (self.details == nil) then
+		self.details = {}
+
+		for g = 1, #HydianAuctionPool, 1 do
+			local group = HydianAuctionPool[g]
+
+			for i = 1, #group.items, 1 do
+				self.details[group.items[i][1]] = { label = group.label, item = group.items[i] }
+			end
+		end
+	end
+
+	return self.details[template]
+end
+
+-- The same story every time for the same item.
+function HydianAuction:storyFor(template, label, name)
+	local stories = HydianAuctionStories[label]
+
+	if (stories == nil or #stories.stories == 0) then
+		return nil
+	end
+
+	local sum = 0
+
+	for i = 1, #template, 1 do
+		sum = sum + string.byte(template, i)
+	end
+
+	-- The walker stories say "deed" themselves.
+	name = name:gsub(" deed$", "")
+
+	return string.format(stories.stories[(sum % #stories.stories) + 1], name)
+end
+
+-- Splits text into lines of at most width characters, breaking at spaces.
+function HydianAuction:wrap(text, width)
+	local lines = {}
+	local line = ""
+
+	for word in string.gmatch(text, "%S+") do
+		if (line ~= "" and #line + 1 + #word > width) then
+			table.insert(lines, line)
+			line = word
+		elseif (line == "") then
+			line = word
+		else
+			line = line .. " " .. word
+		end
+	end
+
+	if (line ~= "") then
+		table.insert(lines, line)
+	end
+
+	return lines
+end
+
+-- The examine window: description, how Vorsk came by the item, and its stats. Bid opens the bid window, Close just closes.
+-- The window is sized to its text: the width is fixed and the height follows the number of wrapped lines.
+function HydianAuction:examineLot(pPlayer, lot)
+	local details = self:getDetails(lot.template)
+	local width = 640
+	local wrapAt = 66
+	local lines = {}
+	local count = 0
+
+	local function add(text, plain)
+		table.insert(lines, text)
+		count = count + math.max(1, #self:wrap(plain or text, wrapAt))
+	end
+
+	local function heading(text)
+		add(" ", " ")
+		add("\\#ffd700" .. text .. "\\#.", text)
+	end
+
+	add("\\#ffd700" .. lot.name .. "\\#.", lot.name)
+	add((lot.bids == 0 and ("No bids, opens at " .. self:credits(self.startingBid)) or ("High bid " .. self:credits(lot.bid)
+		.. " (" .. lot.bids .. " bids)")) .. " - " .. self:timeLeft(lot))
+
+	if (details ~= nil) then
+		local item = details.item
+		local info = HydianAuctionStories[details.label]
+		local desc = item.desc
+
+		if ((desc == nil or desc == "") and info ~= nil) then
+			desc = info.desc
+		end
+
+		if (desc ~= nil and desc ~= "") then
+			heading("Description")
+			add(desc)
+		end
+
+		local story = self:storyFor(lot.template, details.label, item[2])
+
+		if (story ~= nil) then
+			heading("How " .. self.auctioneerName .. " came by it")
+			add(story)
+		end
+
+		if (item.stats ~= nil and #item.stats > 0) then
+			heading("Stats")
+
+			for i = 1, #item.stats, 1 do
+				add(" " .. item.stats[i])
+			end
+
+			add(" ", " ")
+			add("\\#999999" .. HydianAuctionStoryNote .. "\\#.", HydianAuctionStoryNote)
+		end
+	end
+
+	-- About 17 pixels a line, plus the title bar, the margins and the buttons.
+	local height = math.min(900, math.max(300, count * 17 + 120))
+	local size = width .. "," .. height
+
+	local sui = SuiMessageBox.new("HydianAuction", "lotExamined")
+	sui.setProperty("", "Size", size)
+	sui.setProperty("", "ScrollExtent", size)
+	sui.setProperty("", "MinimumSize", size)
+	sui.setTitle(lot.name)
+	sui.setPrompt(table.concat(lines, "\n"))
+	sui.setOkButtonText("Bid")
+	sui.setCancelButtonText("Close")
+	sui.sendTo(pPlayer)
+end
+
+-- Bid opens the bid window for the lot that was examined; Close does nothing.
+function HydianAuction:lotExamined(pPlayer, pSui, eventIndex, args)
+	if (pPlayer == nil or eventIndex == 1) then
+		return
+	end
+
+	local playerId = tostring(SceneObject(pPlayer):getObjectID())
+	local f = self:split(readStringData(playerId .. ":hydianAuctionLot") or "", ":")
+	local lot = self:getLot(tonumber(f[1]))
+
+	if (lot == nil or lot.id ~= tonumber(f[2]) or getTimestamp() >= lot.finish) then
+		CreatureObject(pPlayer):sendSystemMessage("That lot has closed.")
+		return
+	end
+
+	local minimum = self:minimumBid(lot)
 
 	local sui = SuiInputBox.new("HydianAuction", "bidEntered")
 	sui.setTitle(lot.name)

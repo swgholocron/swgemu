@@ -1060,8 +1060,8 @@ void EntertainingSessionImplementation::awardEntertainerExperience() {
 
 			int xpAmount = flourishXp + performance->getBaseXp();
 
-			int audienceSize = Math::min(getBandAudienceSize(), 50);
-			float audienceMod = audienceSize / 50.f;
+			// Low population server: every performance gets the full 50 person audience bonus.
+			float audienceMod = 1.f;
 			float applauseMod = applauseCount / 100.f;
 
 			float groupMod = groupBonusCount * 0.05;
@@ -1070,13 +1070,26 @@ void EntertainingSessionImplementation::awardEntertainerExperience() {
 
 			xpAmount = ceil(xpAmount * totalBonus);
 
-			if (playerManager != nullptr)
+			// Dancing and playing music both pay all three entertainer experience types.
+			if (playerManager != nullptr) {
 				playerManager->awardExperience(player, xptype, xpAmount, true);
+				playerManager->awardExperience(player, isDancing() ? "music" : "dance", xpAmount, true);
+				playerManager->awardExperience(player, "imagedesigner", xpAmount, true);
+			}
 
 			oldFlourishXp = flourishXp;
 			flourishXp = 0;
 		} else {
 			oldFlourishXp = 0;
+		}
+
+		// Flourishes pay entertainer healing experience once per pulse (10 seconds). Only as many flourishes as the
+		// flourish experience cap counts (1 for dance, 2 for music), so spamming flourishes adds nothing.
+		if (flourishCount > 0 && (isDancing() || isPlayingMusic())) {
+			int healCap = Math::max(1, (int) (10 / performance->getLoopDuration()));
+			int countedFlourishes = Math::min(flourishCount, healCap);
+
+			healingXp += (performance->getHealMindWound() + performance->getHealShockWound()) * countedFlourishes;
 		}
 
 		if (healingXp > 0) {

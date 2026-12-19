@@ -10,6 +10,7 @@
 #include "server/zone/packets/resource/ResourceContainerObjectDeltaMessage3.h"
 #include "server/zone/objects/player/sui/listbox/SuiListBox.h"
 #include "server/zone/objects/transaction/TransactionLog.h"
+#include "server/zone/objects/creature/ai/SamplerProtection.h"
 
 void ResourceManagerImplementation::initialize() {
 	if (!loadConfigData()) {
@@ -64,6 +65,9 @@ int ResourceManagerImplementation::notifyObserverEvent(uint32 eventType, Observa
 		if (task != nullptr) {
 
 			task->stopSampling();
+
+			// 60 seconds of sampler protection so they can get back to sampling
+			SamplerProtection::startGrace(creature->getObjectID());
 			//creature->removePendingTask("sample");
 
 			if(sampleResultsTask != nullptr) {

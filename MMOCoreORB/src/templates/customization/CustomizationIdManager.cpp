@@ -20,7 +20,7 @@ void CustomizationIdManager::loadHairAssetsSkillMods(IffStream* iffStream) {
 		HairAssetData* data = new HairAssetData();
 		data->readObject(dataTable.getRow(i));
 
-		hairAssetSkillMods.put(data->getServerTemplate(), data);
+		hairAssetSkillMods.put(data->getServerTemplate() + "|" + data->getServerPlayerTemplate(), data);
 
 		debug() << "adding " << data->getServerTemplate();
 	}

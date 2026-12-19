@@ -90,11 +90,11 @@ object_weapon_melee_mando_mytho_claw = object_weapon_melee_mando_mytho_claw_shar
 	maxRange = 4,
 	maxRangeAccuracy = -8,
 
-	minDamage = 200,
-	maxDamage = 390,
+	minDamage = 220,
+	maxDamage = 429,
 
-	attackSpeed = 3.6,
-	woundsRatio = 32,
+	attackSpeed = 3.4,
+	woundsRatio = 34,
 }
 
 ObjectTemplates:addTemplate(object_weapon_melee_mando_mytho_claw, "object/weapon/melee/special/mando_mytho_claw.iff")

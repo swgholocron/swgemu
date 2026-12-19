@@ -29,13 +29,18 @@
 #include <signal.h>
 #include <pthread.h>
 #include <unistd.h>
+#include <time.h>
 
 // Ctrl+C (SIGINT), SIGTERM and SIGHUP used to kill the server on the spot: no log line, no final save.
 // They are blocked in every thread and picked up here instead, and turn into the console "exit" command, which
-// does the normal clean shutdown with a final save. A second signal quits immediately, for a shutdown that hangs.
+// does the normal clean shutdown with a final save. Ctrl+C is also the copy shortcut in many programs, so a single
+// press only warns and a second one within 5 seconds stops the server. SIGTERM and SIGHUP stop it at once.
+// Five more signals during the shutdown quit without saving, for a shutdown that hangs.
 static void* terminationSignalWatcher(void* arg) {
 	sigset_t* signals = static_cast<sigset_t*>(arg);
-	int received = 0;
+	bool stopping = false;
+	int ignored = 0;
+	time_t lastCtrlC = 0;
 
 	while (true) {
 		int signalNumber = 0;
@@ -43,21 +48,34 @@ static void* terminationSignalWatcher(void* arg) {
 		if (sigwait(signals, &signalNumber) != 0)
 			continue;
 
-		++received;
-
 		ServerCore* core = ServerCore::getInstance();
 		int state = core != nullptr ? core->getRunState() : 0;
 
-		if (received > 1) {
-			Logger::console.error("termination signal received again, quitting immediately");
-			_exit(128 + signalNumber);
+		if (stopping || state == 2) {
+			if (++ignored >= 5) {
+				Logger::console.error("termination signal received 5 times during shutdown, quitting without saving");
+				_exit(128 + signalNumber);
+			}
+
+			Logger::console.info("shutting down, please wait for the final save", true);
+			continue;
+		}
+
+		if (signalNumber == SIGINT) {
+			struct timespec now;
+			clock_gettime(CLOCK_MONOTONIC, &now);
+
+			if (lastCtrlC == 0 || now.tv_sec - lastCtrlC > 5) {
+				lastCtrlC = now.tv_sec;
+				Logger::console.info("Ctrl+C ignored. Press it again within 5 seconds to stop the server.", true);
+				continue;
+			}
 		}
 
 		if (state == 1) {
-			Logger::console.info("termination signal (" + String::valueOf(signalNumber) + ", Ctrl+C) received: shutting down cleanly with a final save. Signal again to quit immediately.", true);
+			Logger::console.info("termination signal (" + String::valueOf(signalNumber) + ") received: shutting down cleanly with a final save.", true);
+			stopping = true;
 			core->queueConsoleCommand("exit");
-		} else if (state == 2) {
-			Logger::console.info("termination signal received while the server is already shutting down, waiting for the final save. Signal again to quit immediately.", true);
 		} else {
 			Logger::console.info("termination signal received while the server is still starting up, exiting", true);
 			_exit(128 + signalNumber);

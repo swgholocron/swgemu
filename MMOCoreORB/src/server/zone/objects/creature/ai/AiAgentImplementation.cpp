@@ -88,6 +88,7 @@
 #include "server/zone/objects/building/BuildingObject.h"
 #include "server/zone/objects/transaction/TransactionLog.h"
 #include "server/chat/ChatManager.h"
+#include "server/zone/objects/creature/ai/SamplerProtection.h"
 #include "server/zone/objects/intangible/tasks/PetControlDeviceStoreTask.h"
 
 // #define DEBUG
@@ -1658,7 +1659,7 @@ SceneObject* AiAgentImplementation::getTargetFromTargetsDefenders() {
 }
 
 // An Artisan kneeling to sample resources, and not in combat, is not seen by creatures and NPCs at all: they don't notice
-// them, target them or chase them, until the Artisan stands up (or the sample run ends) and is fair game again.
+// them, target them or chase them. After standing up, sitting or lying down they keep it for 60 seconds, then they are fair game again.
 static bool isSamplingArtisan(CreatureObject* creature) {
 	if (creature == nullptr || !creature->isPlayerCreature())
 		return false;
@@ -1667,10 +1668,15 @@ static bool isSamplingArtisan(CreatureObject* creature) {
 	if (creature->isInCombat())
 		return false;
 
-	if (creature->getPosture() != CreaturePosture::CROUCHED || creature->getPendingTask("sample") == nullptr)
+	if (!CraftersGuild::hasSkill(creature, "crafting_artisan_novice"))
 		return false;
 
-	return CraftersGuild::hasSkill(creature, "crafting_artisan_novice");
+	// Kneeling with a sample run going: protected. Otherwise a 60 second grace after a sample run was cancelled by a
+	// posture change (stood up, sat down) so they can get back to sampling.
+	if (creature->getPosture() == CreaturePosture::CROUCHED && creature->getPendingTask("sample") != nullptr)
+		return true;
+
+	return SamplerProtection::hasGrace(creature->getObjectID());
 }
 
 bool AiAgentImplementation::validateTarget() {

@@ -311,7 +311,10 @@ void ImageDesignSessionImplementation::updateImageDesign(CreatureObject* updater
 				xpGranted /= 2;
 			}
 
+			// Image designing pays all three entertainer experience types.
 			playerManager->awardExperience(strongReferenceDesigner, "imagedesigner", xpGranted, true);
+			playerManager->awardExperience(strongReferenceDesigner, "music", xpGranted, true);
+			playerManager->awardExperience(strongReferenceDesigner, "dance", xpGranted, true);
 		}
 
 		// End the session

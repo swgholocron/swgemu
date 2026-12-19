@@ -90,11 +90,11 @@ object_weapon_melee_baton_gaderiffi_elite = object_weapon_melee_baton_gaderiffi_
 	maxRange = 4,
 	maxRangeAccuracy = -8,
 
-	minDamage = 200,
-	maxDamage = 390,
+	minDamage = 220,
+	maxDamage = 429,
 
-	attackSpeed = 3.6,
-	woundsRatio = 32,
+	attackSpeed = 3.4,
+	woundsRatio = 34,
 }
 
 ObjectTemplates:addTemplate(object_weapon_melee_baton_gaderiffi_elite, "object/weapon/melee/baton_gaderiffi_elite.iff")

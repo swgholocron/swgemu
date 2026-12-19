@@ -90,11 +90,11 @@ object_weapon_melee_2h_sword_maul_legendary = object_weapon_melee_2h_sword_maul_
 	maxRange = 5,
 	maxRangeAccuracy = 5,
 
-	minDamage = 150,
-	maxDamage = 250,
+	minDamage = 320,
+	maxDamage = 600,
 
-	attackSpeed = 4.05,
-	woundsRatio = 22,
+	attackSpeed = 4.6,
+	woundsRatio = 34,
 }
 
 ObjectTemplates:addTemplate(object_weapon_melee_2h_sword_maul_legendary, "object/weapon/melee/2h_sword_maul_legendary.iff")

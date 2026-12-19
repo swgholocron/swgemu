@@ -846,8 +846,13 @@ void PlayerCreationManager::addProfessionStartingItems(CreatureObject* creature,
 
 void PlayerCreationManager::addHair(CreatureObject* creature,
 		const String& hairTemplate, const String& hairCustomization) const {
-	if (hairTemplate.isEmpty())
+	// The manager's own logging is switched off, so every way a hair can be dropped is reported here (info with force = true).
+	String who = creature->getObjectTemplate()->getFullTemplateString();
+
+	if (hairTemplate.isEmpty()) {
+		info("addHair: the client sent no hair for a " + who + ", the character will be bald", true);
 		return;
+	}
 
 	HairStyleInfo* hairInfo = hairStyleInfo.get(hairTemplate);
 
@@ -855,24 +860,21 @@ void PlayerCreationManager::addHair(CreatureObject* creature,
 		hairInfo = hairStyleInfo.get(0);
 
 	HairAssetData* hairAssetData =
-			CustomizationIdManager::instance()->getHairAssetData(hairTemplate);
+			CustomizationIdManager::instance()->getHairAssetData(hairTemplate, who);
 
 	if (hairAssetData == nullptr) {
-		error("no hair asset data detected for " + hairTemplate);
+		info("addHair: no hair asset data for " + hairTemplate + " (" + who + "), the character will be bald", true);
 		return;
 	}
 
 	if (hairAssetData->getServerPlayerTemplate()
 			!= creature->getObjectTemplate()->getFullTemplateString()) {
-		error(
-				"hair " + hairTemplate
-						+ " is not compatible with this creature player "
-						+ creature->getObjectTemplate()->getFullTemplateString());
+		info("addHair: " + hairTemplate + " is not for a " + who + ", the character will be bald", true);
 		return;
 	}
 
 	if (!hairAssetData->isAvailableAtCreation()) {
-		error("hair " + hairTemplate + " not available at creation");
+		info("addHair: " + hairTemplate + " is not available at creation, the character will be bald", true);
 		return;
 	}
 
@@ -881,12 +883,14 @@ void PlayerCreationManager::addHair(CreatureObject* creature,
 
 	//TODO: Validate hairCustomization
 	if (hair == nullptr) {
+		info("addHair: the server could not create " + hairTemplate + " (no such server template), the character will be bald", true);
 		return;
 	}
 
 	Locker locker(hair);
 
 	if (!hair->isTangibleObject()) {
+		info("addHair: " + hairTemplate + " is not a tangible object, the character will be bald", true);
 		hair->destroyObjectFromDatabase(true);
 		return;
 	}
@@ -904,10 +908,15 @@ void PlayerCreationManager::addHair(CreatureObject* creature,
 
 	data.parseFromClientString(hairCustomization);
 
-	if (ImageDesignManager::validateCustomizationString(&data, appearanceFilename))
+	bool customizationOk = ImageDesignManager::validateCustomizationString(&data, appearanceFilename);
+
+	if (customizationOk)
 		tanoHair->setCustomizationString(hairCustomization);
 
-	creature->transferObject(tanoHair, 4);
+	bool equipped = creature->transferObject(tanoHair, 4);
+
+	info("addHair: " + hairTemplate + " for a " + who + ", colors " + (customizationOk ? "accepted" : "REJECTED (hair has default colors)")
+			+ ", equipped " + (equipped ? "yes" : "NO (hair is not on the character)"), true);
 }
 
 void PlayerCreationManager::addCustomization(CreatureObject* creature,

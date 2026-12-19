@@ -95,6 +95,8 @@ void ResourceLabratory::setInitialCraftingValues(TangibleObject* prototype, Manu
 			// Based on the weighted sum, we can get the initial %
 			currentPercentage = getAssemblyPercentage(weightedSum) * modifier;
 			craftingValues->setCurrentPercentage(attribute, currentPercentage, maxPercentage);
+
+			info(true) << "[ExpLog] assembly " << attribute << " group=" << group << " weightedSum=" << weightedSum << " startPct=" << currentPercentage << " maxPct=" << maxPercentage;
 		}
 	}
 
@@ -150,6 +152,8 @@ void ResourceLabratory::experimentRow(CraftingValues* craftingValues, int rowEff
 		info(true) << "Experimenting on " << attribute << " with a modifier " << modifier << " and new calculated value of " << newValue << " and max percentage of " << maxPercent;
 #endif // DEBUG_RESOURCE_LAB
 		craftingValues->setCurrentPercentage(attribute, newValue);
+
+		info(true) << "[ExpLog] experiment " << attribute << " group=" << group << " result=" << experimentationResult << " points=" << pointsAttempted << " modifier=" << modifier << " oldPct=" << (newValue - modifier) << " maxPct=" << maxPercent << " newPct=" << newValue << " value=" << craftingValues->getCurrentValue(attribute);
 	}
 
 #ifdef DEBUG_RESOURCE_LAB

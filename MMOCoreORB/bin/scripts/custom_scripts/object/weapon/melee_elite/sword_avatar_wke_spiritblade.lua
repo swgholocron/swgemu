@@ -90,11 +90,11 @@ object_weapon_melee_sword_avatar_wke_spiritblade = object_weapon_melee_sword_ava
 	maxRange = 4,
 	maxRangeAccuracy = 10,
 
-	minDamage = 40,
-	maxDamage = 180,
+	minDamage = 220,
+	maxDamage = 429,
 
-	attackSpeed = 3.15,
-	woundsRatio = 18,
+	attackSpeed = 3.4,
+	woundsRatio = 34,
 }
 
 ObjectTemplates:addTemplate(object_weapon_melee_sword_avatar_wke_spiritblade, "object/weapon/melee/sword_avatar_wke_spiritblade.iff")
