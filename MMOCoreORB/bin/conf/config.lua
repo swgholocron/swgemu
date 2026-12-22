@@ -270,64 +270,64 @@ Core3 = {
 	-- 1  Hydian Living Market (not built yet): the Hydian merchants post rotating weekly "rumors" wanting elite DNA, named crystals and
 	--    quality crafts. Prices move with how much of each the galaxy supplies.
 	CustomHydianMarket = "false",
-	-- 2  Echoes World Changes (built, on for Test only): needs the Echoes unlock. Each echo site remembers its finders and grows: a Keeper
+	-- 2  Echoes World Changes (built, on): needs the Echoes unlock. Each echo site remembers its finders and grows: a Keeper
 	--    after 1, a camp fire and pilgrims after 5, a shrine after 15 (the Keeper heals those who rest and tells the echo's story). On
 	--    Dantooine a Warden hosts the Convergence: 3+ seekers each carrying a different echo sing them together for credits and loot.
-	CustomEchoesWorldChanges = IS_LIVE and "false" or "true",
-	-- 3  Dark Jedi Territory Claims (built, on for Test only): up to two dark_jedi camps claim a patch of a ground planet, with a galaxy
+	CustomEchoesWorldChanges = "true",
+	-- 3  Dark Jedi Territory Claims (built, on): up to two dark_jedi camps claim a patch of a ground planet, with a galaxy
 	--    announcement. Left alone they dig in every 20 minutes (three stages, the last with a leader) and leave after 3 hours. Clearing one
 	--    pays everyone who helped, pooled by points, scaled by how far it had grown.
-	CustomDarkJediClaims = IS_LIVE and "false" or "true",
-	-- 4  Elite Breeding Lineages (built, on for Test only): a Master Bio-Engineer can breed two elite pet deeds (radial menu "Breed"). Both
+	CustomDarkJediClaims = "true",
+	-- 4  Elite Breeding Lineages (built, on): a Master Bio-Engineer can breed two elite pet deeds (radial menu "Breed"). Both
 	--    are used up (500,000 credits); the deed used becomes the offspring: the better of each parent's stats, +3% per generation, a 15%
 	--    chance of a mutation (+10% more), up to generation 10, and it shows its lineage. Needs a server restart to toggle.
-	CustomEliteBreeding = IS_LIVE and "false" or "true",
-	-- 6  Lightsaber Attunement (built, on for Test only): the first kill with a crafted lightsaber bonds it to its wielder (no longer
+	CustomEliteBreeding = "true",
+	-- 6  Lightsaber Attunement (built, on): the first kill with a crafted lightsaber bonds it to its wielder (no longer
 	--    tradeable). Kills of level 50+ creatures build Edge (armored targets), Flow (fighting 3+ enemies) and Resolve (dark side foes)
 	--    points; 150/500/1200 points of a kind give tier I/II/III (+3/6/10%). A saber gets only three tier-ups in all.
-	CustomSaberAttunement = IS_LIVE and "false" or "true",
-	-- 7  Scout/Ranger Ambush Hunts (built, on for Test only): four wary beasts in the wilds that bolt from anyone who isn't a hidden
+	CustomSaberAttunement = "true",
+	-- 7  Scout/Ranger Ambush Hunts (built, on): four wary beasts in the wilds that bolt from anyone who isn't a hidden
 	--    (prone, Mask Scent on) Scout or Ranger. The first strike from hiding is an ambush with bonus damage and bonus loot on the kill;
 	--    Scouts who aren't hidden get tracks showing which way the nearest one lies.
-	CustomAmbushHunts = IS_LIVE and "false" or "true",
-	-- 8  Bounty Hunt Board (built, on for Test only): a rotating board of named targets with a tier, a location hint and a timer. Every kill in a
+	CustomAmbushHunts = "true",
+	-- 8  Bounty Hunt Board (built, on): a rotating board of named targets with a tier, a location hint and a timer. Every kill in a
 	--    streak raises the next target's tier and its drops.
-	CustomBountyBoard = IS_LIVE and "false" or "true",
+	CustomBountyBoard = "true",
 	-- 9  Boss Modifiers (built): every world boss spawn rolls one or two modifiers shown in its name: Regenerating, Reflective,
 	--    Summoner, Scorching, Enraged (custom_scripts/screenplays/boss_modifiers.lua).
 	CustomBossModifiers = "true",
 	-- 10 Gear Mastery (not built yet): elite weapons, rings and goggles earn kill counts against creature families; milestones add small
 	--    named bonuses so a veteran's gear differs from a fresh drop.
 	CustomGearMastery = "false",
-	-- 11 Dark Jedi Invasions (built, on for Test only): every 3 to 6 hours the Dark Jedi march on a town (2 minute galaxy warning, then three
+	-- 11 Dark Jedi Invasions (built, on): every 3 to 6 hours the Dark Jedi march on a town (2 minute galaxy warning, then three
 	--    waves with a leader in the last). Defenders have 25 minutes; if the town holds, everyone who helped is paid by contribution.
-	CustomDarkJediInvasions = IS_LIVE and "false" or "true",
-	-- 12 Challenge Trials (built, on for Test only): Trial Master Varek (Hydian hangar) sets restricted boss runs (Warren, Death Watch
+	CustomDarkJediInvasions = "true",
+	-- 12 Challenge Trials (built, on): Trial Master Varek (Hydian hangar) sets restricted boss runs (Warren, Death Watch
 	--    Overlord, Axkva Min, Ancient Krayt, Snoke). No healing items or stims while a trial runs; kill the boss for credits, loot and a
 	--    Trial Medal. Needs a server restart to toggle.
-	CustomChallengeTrials = IS_LIVE and "false" or "true",
-	-- 13 Group Synergy (built, on for Test only): each grouped player counts as one role (Healer, Jedi, Support, Vanguard or Gunner). A party
+	CustomChallengeTrials = "true",
+	-- 13 Group Synergy (built, on): each grouped player counts as one role (Healer, Jedi, Support, Vanguard or Gunner). A party
 	--    with 2/3/4/5 different roles within 80 m gets +2/4/6/8% damage dealt and the same less damage taken, against creatures only.
-	CustomGroupSynergy = IS_LIVE and "false" or "true",
-	-- 14 Galactic Season (built, on for Test only): every few weeks a galaxy-wide theme starts with an announcement. The seasons are Dark
+	CustomGroupSynergy = "true",
+	-- 14 Galactic Season (built, on): every few weeks a galaxy-wide theme starts with an announcement. The seasons are Dark
 	--    Side Surge (more dark_jedi claims, better pay), Hunting Season (faster bounty and ambush respawns, extra loot, better bounty pay),
 	--    Blood Moon (bosses roll more modifiers, bounties pay more) and The Long Calm (a week of nothing special). They change how the
 	--    other custom features behave while they run.
-	CustomGalacticSeason = IS_LIVE and "false" or "true",
+	CustomGalacticSeason = "true",
 	--    Days a season lasts (The Long Calm is half of this).
 	CustomSeasonDays = 14,
 	--    0 rotates through the seasons; 1 to 4 holds that season (1 Dark Side Surge, 2 Hunting Season, 3 Blood Moon, 4 The Long Calm).
 	CustomSeasonForce = 0,
-	-- 15 Echo Depths (built, on for Test only): the Warden at the Hydian hangar sends a party (up to 6, 100,000 credits each) down six floors at
+	-- 15 Echo Depths (built, on): the Warden at the Hydian hangar sends a party (up to 6, 100,000 credits each) down six floors at
 	--    random wild places: normal floors with affixes, a mid-boss on 3 and the final boss on 6 (with Boss Modifiers). After each floor
 	--    the leader chooses to descend or leave; rewards are banked and paid on leaving, lost if the party falls. Weekly rewards for
 	--    reaching floors 3, 5 and 6.
-	CustomEchoDepths = IS_LIVE and "false" or "true",
+	CustomEchoDepths = "true",
 
 	-- Life Day Festival (custom_scripts/screenplays/life_day_festival.lua): a seasonal event with a Gift Keeper at Hydian
 	--    Crossroads (Festive Tokens for gifts), presents hidden near starports, and the winter boss Frostfang in the Hoth
 	--    wampa cave. It starts on its own on StartMonth/StartDay and ends Days days later, then everything is removed.
-	CustomLifeDay = IS_LIVE and "false" or "true",
+	CustomLifeDay = "true",
 	CustomLifeDayStartMonth = 12,
 	CustomLifeDayStartDay = 22,
 	CustomLifeDayDays = 14,
