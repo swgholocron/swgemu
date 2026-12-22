@@ -9,7 +9,7 @@
 #    2:00  "... in 2 minutes"
 #    1:00  "... in 60 seconds"
 #    0:15  a broadcast every second, 15 down to 1; the "1" message says the server is shutting down now
-#    0:00  clean stop through systemd (SIGINT, final save), then:
+#    0:00  clean stop through systemd (SIGINT, plus a second SIGINT because core3 ignores the first; final save), then:
 #            --apply-tre      install TRE/*.tre.pending archives (holocron3 also into the client folder + manifest)
 #            --build          rebuild core3; if the build fails the server still restarts on the existing binary
 #            (default)        start core3.service again (crash watchdog) and wait for READY
@@ -69,6 +69,31 @@ broadcast() {
   fi
 }
 
+# core3 ignores the first SIGINT ("Ctrl+C ignored. Press it again within 5 seconds to stop the server."), and systemd sends
+# only one, so a plain `systemctl stop` leaves the server running. Start the stop, send a second SIGINT two seconds later,
+# and while the log shows no sign of the shutdown starting, send another pair every 30 seconds.
+stop_core3() {
+  local mark tries=0
+  mark=$(wc -l <"$CORE_LOG" 2>/dev/null || echo 0)
+  systemctl --user stop core3 &
+  local stop_pid=$!
+  sleep 2
+  systemctl --user kill -s INT --kill-whom=main core3 2>/dev/null
+  while kill -0 "$stop_pid" 2>/dev/null; do
+    sleep 5
+    if kill -0 "$stop_pid" 2>/dev/null && ! tail -n +"$((mark + 1))" "$CORE_LOG" 2>/dev/null | grep -q 'clearing zone\|Shutting down'; then
+      tries=$((tries + 1))
+      if [ $((tries % 6)) = 0 ] && [ "$tries" -le 30 ]; then
+        log "core3 has not started shutting down; sending another interrupt pair"
+        systemctl --user kill -s INT --kill-whom=main core3 2>/dev/null
+        sleep 2
+        systemctl --user kill -s INT --kill-whom=main core3 2>/dev/null
+      fi
+    fi
+  done
+  wait "$stop_pid" 2>/dev/null
+}
+
 # Sleep in one-second steps so a cancel takes effect within a second. Dry runs go 60x faster.
 wait_for() {
   local seconds=$1 step=1
@@ -111,7 +136,7 @@ if [ "$DRY" = 1 ]; then
   log "[dry-run] systemctl --user stop core3"
 else
   log "stopping core3 (clean save and exit)..."
-  systemctl --user stop core3
+  stop_core3
   log "core3 stopped: $(systemctl --user is-active core3)"
 fi
 
