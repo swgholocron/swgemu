@@ -5,7 +5,8 @@ worldbosscrate = {
 	minimumLevel = 0,
 	maximumLevel = 0,
 	lootItems = {
-		{itemTemplate = "world", weight = 10000000}
+		{itemTemplate = "world", weight = 8000000},
+		{itemTemplate = "resource_crate_10000", weight = 2000000}
 	}
 }
 

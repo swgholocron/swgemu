@@ -5,15 +5,14 @@ lootcollectiontierone  = {
 	minimumLevel = 0,
 	maximumLevel = 0,
 	lootItems = {
-		{groupTemplate = "junk", weight = 1000000},
-		{groupTemplate = "collectiontiertwo", weight = 1000000},
+		{groupTemplate = "junk", weight = 1800000},
+		{groupTemplate = "g_resource_crate_2500", weight = 200000},
+		{groupTemplate = "collectiontiertwo", weight = 2000000},
 		{groupTemplate = "skill_buffs", weight = 1000000},
 		{groupTemplate = "loot_kit_parts", weight = 1000000},
 		{groupTemplate = "tailor_components", weight = 1000000},
 		{groupTemplate = "color_crystals", weight = 1000000},
 		{groupTemplate = "custom_vehicle_common", weight = 1000000},
-		{groupTemplate = "collectiontiertwo", weight = 1000000},
-		{groupTemplate = "junk", weight = 1000000},
 		{groupTemplate = "janta_common", weight = 1000000},
 	}
 }

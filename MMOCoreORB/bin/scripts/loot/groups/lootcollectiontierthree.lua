@@ -6,13 +6,13 @@ lootcollectiontierthree  = {
 	maximumLevel = 0,
 	lootItems = {
 		--Fill to 25%
-		{groupTemplate = "junk", weight = 500000},
+		{groupTemplate = "junk", weight = 1000000},
 		{groupTemplate = "goggles_all", weight = 500000},
 		{groupTemplate = "bloodrazor_common", weight = 500000},
 		{groupTemplate = "enhanced_kwi", weight = 500000},
 		{groupTemplate = "acklay", weight = 500000},
 		{groupTemplate = "imppoints", weight = 500000},
-		{groupTemplate = "g_named_crystals", weight = 500000},	
+		{groupTemplate = "g_named_crystals", weight = 500000},
 		{groupTemplate = "rebpoints", weight = 500000},
 		
 		--Fill to 25%
@@ -24,7 +24,6 @@ lootcollectiontierthree  = {
 		{groupTemplate = "giant_dune_kimo_common", weight = 500000},
 		{groupTemplate = "gurk_king_common", weight = 500000},
 		--Fill to 25%
-		{groupTemplate = "junk", weight = 500000},
 		{groupTemplate = "vehicledeedsnormal", weight = 500000},
 		{groupTemplate = "rare_vehicles", weight = 500000},
 		{groupTemplate = "krayt_pearls", weight = 500000},

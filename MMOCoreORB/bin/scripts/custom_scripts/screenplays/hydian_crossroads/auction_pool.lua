@@ -110,4 +110,7 @@ HydianAuctionPool = {
 		{ "force_crystal_ulics_redemption", "Ulic's Redemption", desc = "", stats = { "A named Force crystal with fixed bonuses for a lightsaber", "Min damage bonus: 54 to 55", "Max damage bonus: 84 to 85", "Attack speed change: -1 to 1", "Wound chance bonus: 4 to 8", "Crystal hit points: 850 to 1700", "Force cost change: 0 to 4", "Health cost change: 0 to 5", "Action cost change: 0 to 5", "Mind cost change: 0 to 5" } },
 		{ "force_crystal_windus_guile", "Windu's Guile", desc = "", stats = { "A named Force crystal with fixed bonuses for a lightsaber", "Min damage bonus: 54 to 55", "Max damage bonus: 84 to 85", "Attack speed change: -1 to 1", "Wound chance bonus: 4 to 8", "Crystal hit points: 850 to 1700", "Force cost change: 0 to 4", "Health cost change: 0 to 5", "Action cost change: 0 to 5", "Mind cost change: 0 to 5" } },
 	} },
+	{ label = "Resource deed", items = {
+		{ "resource_crate_blackmarket", "A Deed of Black Market Resources", desc = "", stats = { "Use it to pick any resource currently spawned: you get 100,000 units of it" } },
+	} },
 }

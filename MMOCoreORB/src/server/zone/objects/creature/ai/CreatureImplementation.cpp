@@ -153,7 +153,10 @@ void CreatureImplementation::fillAttributeList(AttributeListMessage* alm, Creatu
 			skillname = "none";
 
 		StringBuffer skillMsg;
-		skillMsg << "@combat_effects:" << skillname;
+		if (skillname == "unknown_attack")
+			skillMsg << "Area Attack";
+		else
+			skillMsg << "@combat_effects:" << skillname;
 
 		alm->insertAttribute("pet_command_18", skillMsg.toString());
 	}
@@ -169,7 +172,10 @@ void CreatureImplementation::fillAttributeList(AttributeListMessage* alm, Creatu
 			skillname = "none";
 
 		StringBuffer skillMsg;
-		skillMsg << "@combat_effects:" << skillname;
+		if (skillname == "unknown_attack")
+			skillMsg << "Area Attack";
+		else
+			skillMsg << "@combat_effects:" << skillname;
 
 		alm->insertAttribute("pet_command_19", skillMsg.toString());
 	}

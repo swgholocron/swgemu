@@ -277,6 +277,18 @@ void GeneticComponentImplementation::updateCraftingValues(CraftingValues* values
 
 		if (eliteArmor > armorRating)
 			armorRating = eliteArmor > 3 ? 3 : eliteArmor;
+
+		// no elite pet is left unprotected or vulnerable: floor every resistance by its armor rating
+		float floor = EliteGenome::resistFloor(armorRating, eliteSlots);
+
+		if (kinResist < floor) kinResist = floor;
+		if (energyResist < floor) energyResist = floor;
+		if (blastResist < floor) blastResist = floor;
+		if (heatResist < floor) heatResist = floor;
+		if (coldResist < floor) coldResist = floor;
+		if (elecResist < floor) elecResist = floor;
+		if (acidResist < floor) acidResist = floor;
+		if (stunResist < floor) stunResist = floor;
 	}
 
 #ifdef DEBUG_GENETIC_LAB
@@ -297,7 +309,7 @@ String GeneticComponentImplementation::convertSpecialAttack(String &attackName) 
 	if (attackName == "defaultattack" || attackName == "")
 		return "@combat_effects:none";
 	else if (attackName == "creatureareaattack")
-		return "@combat_effects:unknown_attack";
+		return "Area Attack";
 	else
 		return "@combat_effects:" + attackName;
 }

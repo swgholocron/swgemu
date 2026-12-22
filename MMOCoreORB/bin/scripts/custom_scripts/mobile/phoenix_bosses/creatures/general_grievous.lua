@@ -32,6 +32,12 @@ general_grievous = Creature:new {
 	lootGroups = {
 		{
 			groups = {
+				{group = "worldbosscrate", chance = 10000000}
+			},
+			lootChance = 10000000
+		},
+		{
+			groups = {
 				{group = "eliteharvesterdeeds", chance = 10000000}
 			},
 			lootChance = 1000000

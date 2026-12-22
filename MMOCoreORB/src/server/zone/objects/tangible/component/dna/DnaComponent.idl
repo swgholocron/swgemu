@@ -339,6 +339,11 @@ class DnaComponent extends Component {
 	public unsigned int getQuality() {
 		return quality;
 	}
+
+	@dirty
+	public int getArmorRating() {
+		return armorRating;
+	}
 	/**
 	 * Initializes the transient members of SceneObject, must call the inherited object method first.
 	 * @pre {transient members are not initialized }

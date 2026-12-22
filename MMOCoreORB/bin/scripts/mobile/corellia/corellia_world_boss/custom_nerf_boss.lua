@@ -29,6 +29,12 @@ custom_nerf_boss = Creature:new {
 
 	templates = {"object/mobile/nerf.iff"},
   lootGroups = {
+		{
+			groups = {
+				{group = "worldbosscrate", chance = 10000000}
+			},
+			lootChance = 10000000
+		},
 	{
 			groups = {
         			{group = "potted_plants_small", chance = 2500000},

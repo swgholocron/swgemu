@@ -1,7 +1,7 @@
 dolac_dark_jedi_knight = Creature:new {
 	objectName = "@mob/creature_names:dark_jedi_knight",
 	socialGroup = "dark_jedi",
-	faction = "",
+	faction = "dark_jedi",
 	mobType = MOB_NPC,
 	level = 265,
 	chanceHit = 235,

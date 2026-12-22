@@ -218,6 +218,9 @@ void PetControlDeviceImplementation::callObject(CreatureObject* player, bool ini
 		return;
 	}
 
+	// The Frostfang Pup (Life Day festival) can be called by anyone: no creature handling skill or control level.
+	bool openPet = pet->getCreatureTemplate()->getTemplateName() == "frostfang_pup";
+
 	if (petType == PetManager::CREATUREPET) {
 		ManagedReference<Creature*> creaturePet = cast<Creature*>(pet.get());
 
@@ -231,7 +234,7 @@ void PetControlDeviceImplementation::callObject(CreatureObject* player, bool ini
 			maxLevelofPets = player->getSkillMod("tame_level");
 		}
 
-		if (elitePet) {
+		if (elitePet || openPet) {
 			level = 0;
 
 			if (maxPets < 1)
@@ -270,7 +273,7 @@ void PetControlDeviceImplementation::callObject(CreatureObject* player, bool ini
 				if (!EliteGenome::isElitePet(object))
 					spawnedLevel += object->getLevel();
 
-				if (!elitePet && (spawnedLevel + level) > maxLevelofPets) {
+				if (!elitePet && !openPet && (spawnedLevel + level) > maxLevelofPets) {
 					player->sendSystemMessage("@pet/pet_menu:control_exceeded"); // Calling this pet would exceed your Control Level ability.
 					return;
 				}
@@ -1321,6 +1324,16 @@ void PetControlDeviceImplementation::setTrainingCommand(unsigned int commandID) 
 			(commandID == PetManager::RECHARGEOTHER))
 				return;
 	}
+	else if (petType == PetManager::CREATUREPET && pet->getCreatureTemplate() != nullptr && pet->getCreatureTemplate()->getTemplateName() == "frostfang_pup") {
+		// The Frostfang Pup (Life Day festival) obeys its owner's basic commands whatever their skills; it can't be handed to
+		// anyone else or used to recharge, and it has no special or ranged attacks.
+		if ((commandID == PetManager::SPECIAL_ATTACK1 && !pet->hasSpecialAttack(1)) ||
+			(commandID == PetManager::SPECIAL_ATTACK2 && !pet->hasSpecialAttack(2)) ||
+			(commandID == PetManager::RANGED_ATTACK && !pet->hasRangedWeapon()) ||
+			(commandID == PetManager::TRANSFER) ||
+			(commandID == PetManager::RECHARGEOTHER))
+				return;
+	}
 	else if (petType == PetManager::CREATUREPET) {
 		if (((commandID == PetManager::ATTACK || commandID == PetManager::FOLLOW || commandID == PetManager::STORE) && !owner->hasSkill("outdoors_creaturehandler_novice") ) ||
 			(commandID == PetManager::STAY && !owner->hasSkill("outdoors_creaturehandler_training_01")) ||
@@ -1408,6 +1421,12 @@ bool PetControlDeviceImplementation::isValidPet(AiAgent* pet) {
 	PetDeed* deed = pet->getPetDeed();
 
 	if (deed != nullptr) {
+		// the Frostfang Pup (Life Day festival) is a ready-made level 60 pet, always valid
+		CreatureTemplate* deedTemplate = deed->getCreatureTemplate();
+
+		if (deedTemplate != nullptr && deedTemplate->getTemplateName() == "frostfang_pup")
+			return true;
+
 		// time to calculate!
 		int calculatedLevel =  deed->calculatePetLevel();
 

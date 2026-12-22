@@ -27,6 +27,7 @@ end
 -----------------------
 function worldboss_oneScreenplay:spawnMobiles()
 		local pBoss = spawnMobile("tatooine", "worldboss_1", -1, 6617.49, 21.3744, 4249.5, 326, 0)--Spawn World Boss
+		BossModifiers:apply(pBoss)--Roll this spawn's modifiers
 		local creature = CreatureObject(pBoss)
 		print("World Boss One Spawned")
 		createObserver(OBJECTDESTRUCTION, "worldboss_oneScreenplay", "bossDead", pBoss)--World Boss Has Died Trigger Respawn Function
@@ -52,6 +53,7 @@ end
 -----------------------
 function worldboss_oneScreenplay:KillSpawn()
 		local pBoss = spawnMobile("tatooine", "worldboss_1", -1, 6617.49, 21.3744, 4249.5, 326, 0)--Spawn WorldBoss After Death 3 Hour Timer
+		BossModifiers:apply(pBoss)--Roll this spawn's modifiers
 		local creature = CreatureObject(pBoss)
 		print("World Boss Spawned 1")
 		createObserver(OBJECTDESTRUCTION, "worldboss_oneScreenplay", "bossDead", pBoss)

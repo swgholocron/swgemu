@@ -74,6 +74,16 @@ object_tangible_wearables_misc_robe_s33_h1 = object_tangible_wearables_misc_robe
 	experimentalMax = {0, 0, 0, 1000},
 	experimentalPrecision = {0, 0, 0, 0},
 	experimentalCombineType = {0, 0, 4, 4},
+
+	-- Same stats as the hood-down cloak and the Jedi robes
+	skillMods = {
+		{"jedi_force_power_max", 250},
+		{"jedi_force_power_regen", 10}
+	},
+
+	objectMenuComponent = "RobeObjectMenuComponent",
+	certificationsRequired = { "combat_jedi_novice", "force_title_jedi_rank_02" },
+	attributeListComponent = "JediRobeAttributeListComponent",
 }
 
 ObjectTemplates:addTemplate(object_tangible_wearables_misc_robe_s33_h1, "object/tangible/wearables/robe/robe_s33_h1.iff")

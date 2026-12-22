@@ -31,6 +31,12 @@ custom_jawa_boss = Creature:new {
   lootGroups = {
 		{
 			groups = {
+				{group = "worldbosscrate", chance = 10000000}
+			},
+			lootChance = 10000000
+		},
+		{
+			groups = {
         			{group = "tierthree", chance = 5000000},
 				{group = "armor_attachments", chance = 2500000},
 				{group = "clothing_attachments", chance = 2500000}

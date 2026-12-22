@@ -928,6 +928,8 @@ AppearanceTemplate* TemplateManager::instantiateAppearanceTemplate(IffStream* if
 			break;
 		case 'LSAT':
 			break;
+		case 'SPRT': // 2D interface sprite (mission icons such as ui_destroy.spr): nothing for the server to load
+			break;
 		case 'APT ': {
 			AppearanceRedirect redirect;
 			redirect.readObject(iffStream);

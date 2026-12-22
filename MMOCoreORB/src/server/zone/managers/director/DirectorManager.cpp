@@ -554,6 +554,8 @@ void DirectorManager::initializeLuaEngine(Lua* luaEngine) {
 	luaEngine->registerFunction("broadcastToGalaxy", broadcastToGalaxy);
 	luaEngine->registerFunction("getWorldFloor", getWorldFloor);
 	luaEngine->registerFunction("useCovertOvert", useCovertOvert);
+	luaEngine->registerFunction("isCustomContentEnabled", isCustomContentEnabled);
+	luaEngine->registerFunction("getCustomConfigNumber", getCustomConfigNumber);
 	luaEngine->registerFunction("drawClientPath", drawClientPath);
 
 	// JTL
@@ -5156,6 +5158,37 @@ int DirectorManager::useCovertOvert(lua_State* L) {
 	bool result = ConfigManager::instance()->useCovertOvertSystem();
 
 	lua_pushboolean(L, result);
+
+	return 1;
+}
+
+// isCustomContentEnabled("BossModifiers"): true when the master switch Core3.CustomContentEnabled and the feature's own
+// switch Core3.CustomBossModifiers are both on (a missing feature switch counts as off, a missing master as on). See the Custom Content section of config.lua.
+int DirectorManager::isCustomContentEnabled(lua_State* L) {
+	String feature = lua_isstring(L, -1) ? lua_tostring(L, -1) : "";
+
+	auto config = ConfigManager::instance();
+
+	bool result = config->getBool("Core3.CustomContentEnabled", true);
+
+	if (result && !feature.isEmpty())
+		result = config->getBool("Core3.Custom" + feature, false);
+
+	lua_pushboolean(L, result);
+
+	return 1;
+}
+
+// getCustomConfigNumber("CustomSeasonDays", 14): a number from the Custom Content section of config.lua (Core3.<name>). Only names
+// starting with "Custom" can be read, so scripts can't poke at the rest of the configuration.
+int DirectorManager::getCustomConfigNumber(lua_State* L) {
+	int defaultValue = lua_isnumber(L, -1) ? (int) lua_tonumber(L, -1) : 0;
+	String name = lua_isstring(L, -2) ? lua_tostring(L, -2) : "";
+
+	if (name.beginsWith("Custom"))
+		defaultValue = ConfigManager::instance()->getInt("Core3." + name, defaultValue);
+
+	lua_pushinteger(L, defaultValue);
 
 	return 1;
 }

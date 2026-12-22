@@ -1,7 +1,7 @@
 worldboss_4 = Creature:new {
 	customName = "Carax Nightwraith",
-	socialGroup = "",
-	faction = "",
+	socialGroup = "dark_jedi",
+	faction = "dark_jedi",
 	level = 300,
 	chanceHit = 50.0,
 	damageMin = 3000,

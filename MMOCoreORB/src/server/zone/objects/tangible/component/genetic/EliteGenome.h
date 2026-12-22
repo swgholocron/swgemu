@@ -44,7 +44,8 @@ namespace EliteGenome {
 	const float ELITE_MIN_DAMAGE_PER_POWER = 1.35f;
 	const float ELITE_MAX_DAMAGE_PER_POWER = 4.5f;
 
-	const float PVP_DAMAGE_MULTIPLIER = 0.5f;
+	const float PVP_DAMAGE_MULTIPLIER = 0.1f;
+	const float PVP_MAX_HIT_FRACTION = 0.03f;
 	const int DEATH_VITALITY_MULTIPLIER = 2;
 
 	// Armor roll when the genetic component is made (per mille): base chance plus the crafter's luck.
@@ -54,6 +55,19 @@ namespace EliteGenome {
 	const int HEAVY_BASE = 30;
 	const int HEAVY_PER_LUCK_X100 = 30;
 	const int HEAVY_MAX = 80;
+
+	// Elite pets are made to fight level 300 creatures, so they are not held to the normal pet limits:
+	//  - armor: the rating comes from the best of the five DNA samples (or the lab roll, if higher), and no resistance
+	//    is left at zero or vulnerable: every resistance has a floor by armor rating, scaled by how many slots are elite
+	//  - accuracy: level 300 creatures hit with 19 - 30 (accuracy 1900 - 3000), a normal pet with about 0.9, so an elite
+	//    pet's chance to hit moves towards 5.0 (accuracy 500, which hits any defender) by the elite share
+	//  - poison and disease: always roll their chance, three times the potency and twice the strength when perfect
+	const int RESIST_FLOOR_LIGHT = 25;
+	const int RESIST_FLOOR_MEDIUM = 40;
+	const int RESIST_FLOOR_HEAVY = 55;
+	const float ELITE_HIT = 5.0f;
+	const float DOT_POTENCY_MULTIPLIER = 3.0f;
+	const float DOT_STRENGTH_MULTIPLIER = 2.0f;
 
 	inline int eliteSlots(TangibleObject* object) {
 		if (object == nullptr)
@@ -85,6 +99,32 @@ namespace EliteGenome {
 
 	inline bool isElitePet(AiAgent* pet) {
 		return petSlots(pet) > 0;
+	}
+
+	// The lowest value an elite pet's resistance can have (percent), by armor rating and elite slots.
+	inline int resistFloor(int armorRating, int slots) {
+		if (slots <= 0)
+			return 0;
+
+		int full = armorRating >= 3 ? RESIST_FLOOR_HEAVY : (armorRating == 2 ? RESIST_FLOOR_MEDIUM : RESIST_FLOOR_LIGHT);
+
+		return full * (slots > SLOTS ? SLOTS : slots) / SLOTS;
+	}
+
+	// An elite pet's chance to hit (the number the combat code multiplies by 100 for accuracy), given its crafted one.
+	inline float eliteHitChance(int slots, float base) {
+		if (slots <= 0 || base >= ELITE_HIT)
+			return base;
+
+		return base + (ELITE_HIT - base) * (slots > SLOTS ? SLOTS : slots) / float(SLOTS);
+	}
+
+	// 1.0 for a normal pet, up to the full multiplier for a perfect elite pet.
+	inline float eliteScale(int slots, float full) {
+		if (slots <= 0)
+			return 1.f;
+
+		return 1.f + (full - 1.f) * (slots > SLOTS ? SLOTS : slots) / float(SLOTS);
 	}
 
 	// Sampling an elite genome pet deed: a Master Bio-Engineer can sample one up to level 350, as with creatures.
@@ -125,6 +165,45 @@ namespace EliteGenome {
 			return 2;
 
 		return 1;
+	}
+
+	// ---- Elite breeding lineages (Core3.CustomEliteBreeding) ----
+	// A Master Bio-Engineer can breed two elite pet deeds: the deed it is used on becomes the offspring (that deed's species),
+	// the partner is used up. Each generation is 3% stronger than the better parent, with a chance of a mutation, and the
+	// deed keeps its lineage (generation, mutations, who bred it).
+	const int BREED_COST_CREDITS = 500000;
+	const int MAX_GENERATION = 10;
+	const int GENERATION_BONUS_PERCENT = 3;
+	const int MUTATION_CHANCE_PERCENT = 15;
+	const int MUTATION_BONUS_PERCENT = 10;
+
+	inline const char* generationKey() {
+		return "lineageGeneration";
+	}
+
+	inline const char* mutationsKey() {
+		return "lineageMutations";
+	}
+
+	inline const char* breederKey() {
+		return "lineageBreeder";
+	}
+
+	inline int numberData(TangibleObject* object, const char* name) {
+		if (object == nullptr)
+			return 0;
+
+		String value = object->getLuaStringData(name);
+
+		return value.isEmpty() ? 0 : Integer::valueOf(value);
+	}
+
+	inline int generation(TangibleObject* object) {
+		return numberData(object, generationKey());
+	}
+
+	inline bool canBreed(CreatureObject* player) {
+		return player != nullptr && player->hasSkill("outdoors_bio_engineer_master");
 	}
 }
 

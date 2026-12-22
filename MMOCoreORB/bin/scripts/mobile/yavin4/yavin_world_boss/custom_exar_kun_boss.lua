@@ -28,6 +28,12 @@ custom_exar_kun_boss = Creature:new {
 	scale = 1.5,
 	templates = {"object/mobile/costume_exar_kun_cultist.iff"},
 	lootGroups = {
+		{
+			groups = {
+				{group = "worldbosscrate", chance = 10000000}
+			},
+			lootChance = 10000000
+		},
 		 {
 			groups = {
 				{group = "exar_kun_ls_group", chance = 10000000}

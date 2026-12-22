@@ -1,12 +1,14 @@
 -- Ported from SWG Infinity for the Death Watch Bunker changes (client templates)
 
 object_draft_schematic_armor_shared_armor_segment_mandalorian = SharedDraftSchematicObjectTemplate:new {
-	clientTemplateFileName = "object/draft_schematic/armor/shared_armor_segment_mandalorian.iff"
+	-- Not in the client object CRC table (the item, schematic or mobile was invisible), so it uses a stock client template. Names and stats come from the server.
+	clientTemplateFileName = "object/draft_schematic/armor/shared_armor_segment_composite.iff"
 }
 ObjectTemplates:addClientTemplate(object_draft_schematic_armor_shared_armor_segment_mandalorian, "object/draft_schematic/armor/shared_armor_segment_mandalorian.iff")
 
 object_draft_schematic_clothing_shared_clothing_armor_mandalorian_shoes = SharedDraftSchematicObjectTemplate:new {
-	clientTemplateFileName = "object/draft_schematic/clothing/shared_clothing_armor_mandalorian_shoes.iff"
+	-- Not in the client object CRC table (the item, schematic or mobile was invisible), so it uses a stock client template. Names and stats come from the server.
+	clientTemplateFileName = "object/draft_schematic/clothing/shared_armor_mandalorian_imperial_boots.iff"
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "",
@@ -54,7 +56,8 @@ object_draft_schematic_clothing_shared_clothing_armor_mandalorian_shoes = Shared
 ObjectTemplates:addClientTemplate(object_draft_schematic_clothing_shared_clothing_armor_mandalorian_shoes, "object/draft_schematic/clothing/shared_clothing_armor_mandalorian_shoes.iff")
 
 object_draft_schematic_munition_shared_grenade_cortosis = SharedDraftSchematicObjectTemplate:new {
-	clientTemplateFileName = "object/draft_schematic/munition/shared_grenade_cortosis.iff"
+	-- Not in the client object CRC table (the item, schematic or mobile was invisible), so it uses a stock client template. Names and stats come from the server.
+	clientTemplateFileName = "object/draft_schematic/munition/shared_grenade_fragmentation_c_22.iff"
 }
 ObjectTemplates:addClientTemplate(object_draft_schematic_munition_shared_grenade_cortosis, "object/draft_schematic/munition/shared_grenade_cortosis.iff")
 
@@ -79,7 +82,8 @@ object_mobile_vehicle_shared_stap_speeder = SharedCreatureObjectTemplate:new {
 ObjectTemplates:addClientTemplate(object_mobile_vehicle_shared_stap_speeder, "object/mobile/vehicle/shared_stap_speeder.iff")
 
 object_tangible_component_armor_shared_armor_segment_mandalorian = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/component/armor/shared_armor_segment_mandalorian.iff"
+	-- Not in the client object CRC table (the item, schematic or mobile was invisible), so it uses a stock client template. Names and stats come from the server.
+	clientTemplateFileName = "object/tangible/component/armor/shared_armor_segment_composite.iff"
 }
 ObjectTemplates:addClientTemplate(object_tangible_component_armor_shared_armor_segment_mandalorian, "object/tangible/component/armor/shared_armor_segment_mandalorian.iff")
 
@@ -101,7 +105,8 @@ object_tangible_loot_loot_schematic_shared_grenade_cortosis_schematic = SharedTa
 ObjectTemplates:addClientTemplate(object_tangible_loot_loot_schematic_shared_grenade_cortosis_schematic, "object/tangible/loot/loot_schematic/shared_cortosis_grenade.iff")
 
 object_tangible_loot_loot_schematic_shared_death_watch_mandalorian_shoes_schematic = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/loot/loot_schematic/shared_death_watch_mandalorian_shoes_schematic.iff"
+	-- Not in the client object CRC table (the item, schematic or mobile was invisible), so it uses a stock client template. Names and stats come from the server.
+	clientTemplateFileName = "object/tangible/loot/loot_schematic/shared_generic_limited_use.iff"
 	--Data below here is deprecated and loaded from the tres, keeping for easy lookups
 --[[
 	appearanceFilename = "appearance/eqp_tool_handheld_viewscreen_s1.apt",
@@ -170,6 +175,7 @@ object_tangible_loot_loot_schematic_shared_stap_speeder_schematic = SharedTangib
 ObjectTemplates:addClientTemplate(object_tangible_loot_loot_schematic_shared_stap_speeder_schematic, "object/tangible/loot/loot_schematic/shared_stap_speeder_schematic.iff")
 
 object_weapon_ranged_grenade_shared_grenade_cortosis = SharedWeaponObjectTemplate:new {
-	clientTemplateFileName = "object/weapon/ranged/grenade/shared_grenade_cortosis.iff"
+	-- Not in the client object CRC table (the item, schematic or mobile was invisible), so it uses a stock client template. Names and stats come from the server.
+	clientTemplateFileName = "object/weapon/ranged/grenade/shared_grenade_fragmentation.iff"
 }
 ObjectTemplates:addClientTemplate(object_weapon_ranged_grenade_shared_grenade_cortosis, "object/weapon/ranged/grenade/shared_grenade_cortosis.iff")

@@ -130,6 +130,13 @@ class PetDeed extends Deed {
 		sampleCount += 1;
 	}
 
+	/**
+	 * Elite breeding (Core3.CustomEliteBreeding): lists the player's other elite deeds, and breeds with the chosen one.
+	 */
+	public native void sendBreedList(CreatureObject player);
+
+	public native boolean breedWith(CreatureObject player, PetDeed partner);
+
 	public native void initializeTransientMembers();
 
 	@read

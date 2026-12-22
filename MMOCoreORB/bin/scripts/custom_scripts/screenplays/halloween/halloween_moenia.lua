@@ -6,7 +6,7 @@ require("utils.helpers")
 -- his pet/executioner. Ported from Flurry (which shipped it disabled); the
 -- Outbreak-event creatures it also spawned are intentionally left out.
 -- Flip this to false to turn the event off.
-HALLOWEEN_EVENT_ENABLED = true
+HALLOWEEN_EVENT_ENABLED = false
 
 halloween_moenia = ScreenPlay:new {
 	numberOfActs = 1,

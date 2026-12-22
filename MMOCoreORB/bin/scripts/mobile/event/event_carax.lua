@@ -1,7 +1,7 @@
 event_carax = Creature:new {
 	customName = "Carax Nightwraith",
-	socialGroup = "mercenary",
-	faction = "",
+	socialGroup = "dark_jedi",
+	faction = "dark_jedi",
 	level = 300,
 	chanceHit = 50.0,
 	damageMin = 3000,

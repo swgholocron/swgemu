@@ -271,7 +271,8 @@ object_mobile_som_som_kenobi_serpent_dark_jedi = object_mobile_som_shared_som_ke
 ObjectTemplates:addTemplate(object_mobile_som_som_kenobi_serpent_dark_jedi, "object/mobile/som/som_kenobi_serpent_dark_jedi.iff")
 
 object_mobile_som_shared_som_trinity_assassin_ithorian_male = SharedCreatureObjectTemplate:new {
-	clientTemplateFileName = "object/mobile/som/shared_som_trinity_assassin_ithorian_male.iff"
+	-- Not in the client object CRC table (the item, schematic or mobile was invisible), so it uses a stock client template. Names and stats come from the server.
+	clientTemplateFileName = "object/mobile/som/shared_som_trinity_assassin_male.iff"
 }
 
 object_mobile_som_som_trinity_assassin_ithorian_male = object_mobile_som_shared_som_trinity_assassin_ithorian_male:new {
@@ -309,3 +310,16 @@ object_mobile_som_storm_lord = object_mobile_som_shared_storm_lord:new {
 }
 
 ObjectTemplates:addTemplate(object_mobile_som_storm_lord, "object/mobile/som/storm_lord.iff")
+
+
+-- Shadow of Exar Kun (custom_exar_kun_boss, event_exar): the server template was missing, so spawnMobile failed and the
+-- Possessed Cultist kill never produced the boss.
+object_mobile_shared_costume_exar_kun_cultist = SharedCreatureObjectTemplate:new {
+	clientTemplateFileName = "object/mobile/shared_costume_exar_kun_cultist.iff"
+}
+
+object_mobile_costume_exar_kun_cultist = object_mobile_shared_costume_exar_kun_cultist:new {
+
+}
+
+ObjectTemplates:addTemplate(object_mobile_costume_exar_kun_cultist, "object/mobile/costume_exar_kun_cultist.iff")

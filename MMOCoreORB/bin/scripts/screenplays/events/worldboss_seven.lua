@@ -30,6 +30,7 @@ function worldboss_seven:spawnMobiles()
 		spawnMobile("corellia", "meatlump_guard", 10800, -2158, 26, -4370, 0, 0)
 		spawnMobile("corellia", "meatlump_guard", 10800, -2149, 27, -4368, 0, 0)
 		local pBoss = spawnMobile("corellia", "worldboss_7", -1, -2157, 26, -4369, 0, 0)--Spawn MeatLumpKing
+		BossModifiers:apply(pBoss)--Roll this spawn's modifiers
 		local creature = CreatureObject(pBoss)
 		print("MeatLumpKing Spawned")
 		createObserver(OBJECTDESTRUCTION, "worldboss_seven", "bossDead", pBoss)--MeatLumpKing Has Died Trigger Respawn Function
@@ -55,6 +56,7 @@ end
 -----------------------
 function worldboss_seven:KillSpawn()
 		local pBoss = spawnMobile("corellia", "worldboss_7", -1, -2157, 26, -4369, 0, 0)--Spawn MeatLumpKing After Death 3 Hour Timer
+		BossModifiers:apply(pBoss)--Roll this spawn's modifiers
 		local creature = CreatureObject(pBoss)
 		print("MeatLumpKing Respawned")
 		createObserver(OBJECTDESTRUCTION, "worldboss_seven", "bossDead", pBoss)

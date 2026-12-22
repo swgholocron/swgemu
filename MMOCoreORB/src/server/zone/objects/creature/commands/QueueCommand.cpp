@@ -259,6 +259,12 @@ void QueueCommand::onComplete(uint32 actioncntr, CreatureObject* player, float c
 }
 
 int QueueCommand::doCommonMedicalCommandChecks(CreatureObject* creature) const {
+	// Challenge Trials: no healing items or stims while a trial is running (state set by the Trial Master's screenplay)
+	if ((creature->getScreenPlayState("ChallengeTrial") & 1)) {
+		creature->sendSystemMessage("Challenge Trial: healing items and stims are forbidden until you finish or abandon the trial.");
+		return GENERALERROR;
+	}
+
 	if (!checkStateMask(creature))
 		return INVALIDSTATE;
 

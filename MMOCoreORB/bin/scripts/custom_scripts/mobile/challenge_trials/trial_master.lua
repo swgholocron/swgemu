@@ -1,0 +1,40 @@
+-- The Trial Master of the Hydian Crossroads (see screenplays/challenge_trials.lua).
+
+hydian_trial_master = Creature:new {
+	objectName = "",
+	customName = "Trial Master Varek",
+	mobType = MOB_NPC,
+	socialGroup = "townsperson",
+	faction = "townsperson",
+	level = 4,
+	chanceHit = 0.24,
+	damageMin = 40,
+	damageMax = 45,
+	baseXp = 0,
+	baseHAM = 113,
+	baseHAMmax = 138,
+	armor = 0,
+	resists = {0,0,0,0,0,0,0,-1,-1},
+	meatType = "",
+	meatAmount = 0,
+	hideType = "",
+	hideAmount = 0,
+	boneType = "",
+	boneAmount = 0,
+	milk = 0,
+	tamingChance = 0,
+	ferocity = 0,
+	pvpBitmask = NONE,
+	creatureBitmask = NONE,
+	optionsBitmask = INVULNERABLE + CONVERSABLE,
+	diet = HERBIVORE,
+	templates = {"object/mobile/dressed_bountyhunter_trainer_01.iff"},
+	lootGroups = {},
+	primaryWeapon = "unarmed",
+	secondaryWeapon = "none",
+	conversationTemplate = "",
+	primaryAttacks = {},
+	secondaryAttacks = { }
+}
+
+CreatureTemplates:addCreatureTemplate(hydian_trial_master, "hydian_trial_master")

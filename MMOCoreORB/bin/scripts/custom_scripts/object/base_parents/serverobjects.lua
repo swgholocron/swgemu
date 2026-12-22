@@ -34,7 +34,8 @@ ObjectTemplates:addTemplate(object_mobile_skeleton_sher_kar, "object/mobile/skel
 
 -- Jedi cloak parent used by the cultist hoods
 object_tangible_wearables_base_shared_base_jedicloak = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/wearables/base/shared_base_jedicloak.iff"
+	-- Not in the client object CRC table; a parent only, so it uses the stock cloak parent.
+	clientTemplateFileName = "object/tangible/wearables/base/shared_base_cloak.iff"
 }
 
 ObjectTemplates:addClientTemplate(object_tangible_wearables_base_shared_base_jedicloak, "object/tangible/wearables/base/shared_base_jedicloak.iff")

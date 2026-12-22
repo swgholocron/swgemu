@@ -1932,6 +1932,11 @@ void CreatureObjectImplementation::updateSpeedAndAccelerationMods() {
 		mScale *= getSpeedModifier();
 	}
 
+	// Scouts and Rangers crawl at full speed (1.0) while prone with Mask Scent active
+	if (mScale != 0.f && posture == CreaturePosture::PRONE && hasState(CreatureState::MASKSCENT) && hasSkill("outdoors_scout_novice") && mScale < 1.f) {
+		mScale = 1.f;
+	}
+
 	/*
 	if (isPlayerCreature()) {
 		auto msg = info(true);

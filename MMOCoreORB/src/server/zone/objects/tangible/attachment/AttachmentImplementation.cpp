@@ -94,8 +94,16 @@ void AttachmentImplementation::generateSkillModsForLevel(float level, float bonu
 	}
 
 	for (int i = 0; i < modCount; ++i) {
-		// Every attachment mod rolls the max (+25), regardless of source creature level.
-		int mod = 25;
+		// Mod strength scales with the source level: +5 at level 1 up to the max +25 at level 300 (bosses, high crates).
+		float scaled = 5.f + 20.f * (level > 300.f ? 300.f : (level < 1.f ? 1.f : level)) / 300.f;
+		int mod = (int)scaled;
+
+		// below the cap each mod may come up to 3 short of the level's value
+		if (mod < 25)
+			mod -= System::random(3);
+
+		if (mod < 5)
+			mod = 5;
 
 		String modName = lootManager->getRandomLootableMod(gameObjectType);
 

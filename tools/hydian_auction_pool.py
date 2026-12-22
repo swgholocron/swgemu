@@ -27,6 +27,7 @@ GROUPS = [
     ("eliteWalkerDeeds", "Walker deed"),
     ("g_jedi_robes", "Jedi robe"),
     ("g_named_crystals", "Named crystal"),
+    ("g_resource_crate_blackmarket", "Resource deed"),
 ]
 
 # Left out of the pool: the ten standard Jedi and Dark Jedi rank robes (robe1-robe10) are not rare.
@@ -272,7 +273,10 @@ def item_details(template, name):
         stats.append("A rideable war walker (summoned from a vehicle control device)")
     if "noTrade = 1" in block.replace("\t", " "):
         stats.append("Not tradeable")
-    if not stats or stats == ["Not tradeable"]:
+    m = re.search(r"veteran_reward/resource_(\d+)\.iff", path)
+    if m:
+        stats = ["Use it to pick any resource currently spawned: you get %s units of it" % thousands(m.group(1))]
+    elif not stats or stats == ["Not tradeable"]:
         stats.insert(0, "No fixed combat stats")
 
     desc = ""

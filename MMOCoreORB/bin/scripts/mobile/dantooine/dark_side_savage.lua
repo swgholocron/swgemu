@@ -1,7 +1,7 @@
 dark_side_savage = Creature:new {
 	objectName = "@mob/creature_names:dark_side_savage",
 	socialGroup = "kun",
-	faction = "",
+	faction = "dark_jedi",
 	mobType = MOB_NPC,
 	level = 75,
 	chanceHit = 0.7,

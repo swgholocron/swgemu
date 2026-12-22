@@ -375,3 +375,7 @@ includeFile("../custom_scripts/object/building/hydian_crossroads.lua")
 
 -- The rest of the dungeon2 snapshot buildings (heroic instances, Meatlump bunker, NPE stations, Kashyyyk walls)
 includeFile("../custom_scripts/object/building/dungeon2_snapshot.lua")
+
+-- Resource crates (2,500 / 10,000 / 100,000 units)
+includeFile("../custom_scripts/object/tangible/veteran_reward/resource_crates.lua")
+includeFile("../custom_scripts/object/life_day/life_day_objects.lua")

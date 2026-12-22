@@ -1,0 +1,40 @@
+-- The Warden of the Echo Depths at the Hydian Crossroads (see screenplays/echo_depths.lua).
+
+echo_depths_warden = Creature:new {
+	objectName = "",
+	customName = "Warden of the Echo Depths",
+	mobType = MOB_NPC,
+	socialGroup = "townsperson",
+	faction = "townsperson",
+	level = 4,
+	chanceHit = 0.24,
+	damageMin = 40,
+	damageMax = 45,
+	baseXp = 0,
+	baseHAM = 113,
+	baseHAMmax = 138,
+	armor = 0,
+	resists = {0,0,0,0,0,0,0,-1,-1},
+	meatType = "",
+	meatAmount = 0,
+	hideType = "",
+	hideAmount = 0,
+	boneType = "",
+	boneAmount = 0,
+	milk = 0,
+	tamingChance = 0,
+	ferocity = 0,
+	pvpBitmask = NONE,
+	creatureBitmask = NONE,
+	optionsBitmask = INVULNERABLE + CONVERSABLE,
+	diet = HERBIVORE,
+	templates = {"object/mobile/dressed_jedi_trainer_twilek_female_01.iff"},
+	lootGroups = {},
+	primaryWeapon = "unarmed",
+	secondaryWeapon = "none",
+	conversationTemplate = "",
+	primaryAttacks = {},
+	secondaryAttacks = { }
+}
+
+CreatureTemplates:addCreatureTemplate(echo_depths_warden, "echo_depths_warden")

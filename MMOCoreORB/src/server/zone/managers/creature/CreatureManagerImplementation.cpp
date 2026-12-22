@@ -38,6 +38,7 @@
 #include "server/zone/objects/building/PoiBuilding.h"
 #include "server/zone/objects/intangible/TheaterObject.h"
 #include "server/zone/objects/transaction/TransactionLog.h"
+#include "server/zone/objects/tangible/weapon/LightsaberAttunement.h"
 
 Mutex CreatureManagerImplementation::loadMutex;
 
@@ -600,6 +601,10 @@ int CreatureManagerImplementation::notifyDestruction(TangibleObject* destructor,
 	threatMap->removeObservers();
 
 	auto destructorObjectID = destructor->getObjectID();
+
+	// Lightsaber attunement: the killing blow with a bonded (or about to bond) saber counts toward its traits
+	if (destructor != destructedObject && destructor->isCreatureObject())
+		LightsaberAttunement::recordKill(destructor->asCreatureObject(), destructedObject);
 
 	// lets unlock destructor so we dont get into complicated deadlocks
 	if (destructedObject != destructor)

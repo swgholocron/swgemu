@@ -4270,6 +4270,16 @@ bool AiAgentImplementation::isAggressive(TangibleObject* target) {
 	bool targetIsPlayer = targetCreo->isPlayerCreature();
 	bool targetIsAgent = targetCreo->isAiAgent();
 
+	// Two NPCs of the same social group are never aggressive to each other, whatever their factions (lets a boss of one
+	// faction be friendly with a named NPC of another, e.g. the Dantooine cave Overlord and Drakka Judarrl).
+	if (targetIsAgent) {
+		uint32 thisGroup = getSocialGroup().toLowerCase().hashCode();
+		uint32 targetGroup = targetCreo->asAiAgent()->getSocialGroup().toLowerCase().hashCode();
+
+		if (thisGroup != 0 && thisGroup != STRING_HASHCODE("self") && thisGroup == targetGroup)
+			return false;
+	}
+
 	if (targetIsPlayer && isSamplingArtisan(targetCreo))
 		return false;
 

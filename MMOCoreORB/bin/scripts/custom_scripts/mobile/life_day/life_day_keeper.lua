@@ -1,0 +1,40 @@
+-- The Gift Keeper of the Life Day Festival: a Wookiee elder who stands in the Hydian Crossroads hangar and trades Festive
+-- Tokens for gifts (custom_scripts/screenplays/life_day_festival.lua).
+life_day_gift_keeper = Creature:new {
+	objectName = "",
+	customName = "Chief Rorrwa (Life Day Gift Keeper)",
+	mobType = MOB_NPC,
+	socialGroup = "townsperson",
+	faction = "townsperson",
+	level = 4,
+	chanceHit = 0.24,
+	damageMin = 40,
+	damageMax = 45,
+	baseXp = 0,
+	baseHAM = 113,
+	baseHAMmax = 138,
+	armor = 0,
+	resists = {0,0,0,0,0,0,0,-1,-1},
+	meatType = "",
+	meatAmount = 0,
+	hideType = "",
+	hideAmount = 0,
+	boneType = "",
+	boneAmount = 0,
+	milk = 0,
+	tamingChance = 0,
+	ferocity = 0,
+	pvpBitmask = NONE,
+	creatureBitmask = NONE,
+	optionsBitmask = INVULNERABLE + CONVERSABLE,
+	diet = HERBIVORE,
+	templates = {"object/mobile/wookiee_lifeday_elder.iff"},
+	lootGroups = {},
+	primaryWeapon = "unarmed",
+	secondaryWeapon = "none",
+	conversationTemplate = "",
+	primaryAttacks = {},
+	secondaryAttacks = { }
+}
+
+CreatureTemplates:addCreatureTemplate(life_day_gift_keeper, "life_day_gift_keeper")

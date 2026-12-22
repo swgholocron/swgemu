@@ -18,7 +18,7 @@ String DnaComponentImplementation::convertSpecialAttack(String& attackName) {
 	if (attackName == "defaultattack")
 		return "@combat_effects:none";
 	else if (attackName == "creatureareaattack")
-		return "@combat_effects:unknown_attack";
+		return "Area Attack";
 	else if (attackName.length() > 0)
 		return "@combat_effects:" + attackName;
 	else

@@ -34,3 +34,29 @@ includeFile("../custom_scripts/screenplays/hydian_crossroads/auction_stories.lua
 includeFile("../custom_scripts/screenplays/hydian_crossroads/auction.lua")
 -- Hydian Crossroads merchant registry: who may place vendors on the station, sponsorship votes, staff controls
 includeFile("../custom_scripts/screenplays/hydian_crossroads/merchants.lua")
+
+-- Rotating boss modifiers (rolled every time a world boss spawns; hooked from screenplays/events/worldboss_*.lua)
+includeFile("../custom_scripts/screenplays/boss_modifiers.lua")
+
+-- Bounty Hunt Board (the Bounty Officer at Hydian Crossroads; needs the Hydian station, so it comes after it)
+includeFile("../custom_scripts/screenplays/bounty_board.lua")
+includeFile("../custom_scripts/screenplays/life_day_festival.lua")
+
+-- Scout and Ranger Ambush Hunts (wary beasts that only a hidden, prone Scout or Ranger can get close to)
+includeFile("../custom_scripts/screenplays/ambush_hunts.lua")
+
+-- Dark Jedi Territory Claims (growing dark_jedi camps with pooled clearing rewards)
+includeFile("../custom_scripts/screenplays/dark_jedi_claims.lua")
+
+-- Galactic Season (rotating galaxy-wide themes that tune the custom features; loaded before them is not required, they ask at run time)
+includeFile("../custom_scripts/screenplays/galactic_season.lua")
+
+-- Echoes World Changes (echo sites grow as seekers find them, plus the Convergence); after the Echoes screenplays
+includeFile("../custom_scripts/screenplays/echoes_world.lua")
+
+-- Dark Jedi Invasions (timed waves against a town) and Challenge Trials (restricted boss runs at the Hydian hangar)
+includeFile("../custom_scripts/screenplays/dark_jedi_invasions.lua")
+includeFile("../custom_scripts/screenplays/challenge_trials.lua")
+
+-- The Echo Depths (roguelike floors for a party, started at the Hydian hangar)
+includeFile("../custom_scripts/screenplays/echo_depths.lua")

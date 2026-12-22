@@ -357,6 +357,9 @@ void BuffImplementation::applyStates() {
 
 		creo->setState(states.get(i), true);
 	}
+
+	if (size > 0)
+		creo->updateSpeedAndAccelerationMods();
 }
 
 void BuffImplementation::removeAttributeModifiers() {
@@ -445,6 +448,9 @@ void BuffImplementation::removeStates() {
 	for (int i = 0; i < size; ++i) {
 		creo->clearState(states.get(i), true);
 	}
+
+	if (size > 0)
+		creo->updateSpeedAndAccelerationMods();
 }
 
 void BuffImplementation::clearBuffEvent() {

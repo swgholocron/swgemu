@@ -7,6 +7,12 @@ function PlayerTriggers:playerLoggedIn(pPlayer)
 	ServerEventAutomation:playerLoggedIn(pPlayer)
 	BestineElection:playerLoggedIn(pPlayer)
 	CampModules:playerLoggedIn(pPlayer)
+	if (GalacticSeason ~= nil) then
+		GalacticSeason:playerLoggedIn(pPlayer)
+	end
+	if (ChallengeTrials ~= nil) then
+		ChallengeTrials:playerLoggedIn(pPlayer)
+	end
 end
 
 function PlayerTriggers:playerLoggedOut(pPlayer)

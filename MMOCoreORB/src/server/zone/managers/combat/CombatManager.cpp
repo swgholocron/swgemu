@@ -7,6 +7,8 @@
 
 #include "CombatManager.h"
 #include "server/zone/objects/tangible/component/genetic/EliteGenome.h"
+#include "server/zone/objects/tangible/weapon/LightsaberAttunement.h"
+#include "server/zone/objects/group/GroupSynergy.h"
 #include "CreatureAttackData.h"
 #include "DefenderHitList.h"
 #include "server/features/Features.h"
@@ -1189,9 +1191,23 @@ float CombatManager::calculateDamage(CreatureObject* attacker, WeaponObject* wea
 			playerTarget = defenderOwner != nullptr && defenderOwner->isPlayerCreature();
 		}
 
-		if (playerTarget)
+		if (playerTarget) {
 			damage *= EliteGenome::PVP_DAMAGE_MULTIPLIER;
+
+			// and no single hit takes more than a small slice of the target's health
+			float cap = defender->getMaxHAM(CreatureAttribute::HEALTH) * EliteGenome::PVP_MAX_HIT_FRACTION;
+
+			if (cap >= 1 && damage > cap)
+				damage = cap;
+		}
 	}
+
+	// Lightsaber attunement traits (only for the saber's bonded owner, against creatures)
+	if (!data.isForceAttack() && weapon != nullptr)
+		damage *= LightsaberAttunement::damageMultiplier(attacker, weapon, defender);
+
+	// Group synergy: a party with different roles hits harder and takes less damage from creatures
+	damage *= GroupSynergy::damageMultiplier(attacker, defender);
 
 	if (damage < 1)
 		damage = 1;
@@ -1734,7 +1750,26 @@ void CombatManager::applyDots(CreatureObject* attacker, CreatureObject* defender
 	for (int i = 0; i < dotEffects->size(); i++) {
 		const DotEffect& effect = dotEffects->get(i);
 
-		if (defender->hasDotImmunity(effect.getDotType()) || effect.getDotDuration() == 0 || System::random(100) > effect.getDotChance())
+		// elite genome pets' poison and disease always get their roll
+		int attackerEliteSlots = 0;
+
+		if (attacker->isPet() && attacker->isAiAgent())
+			attackerEliteSlots = EliteGenome::petSlots(attacker->asAiAgent());
+
+		// against players (or their pets) elite poison and disease are plain: no guaranteed roll, no boost
+		if (attackerEliteSlots > 0) {
+			bool playerTarget = defender->isPlayerCreature();
+
+			if (!playerTarget && defender->isPet()) {
+				ManagedReference<CreatureObject*> dotOwner = defender->getLinkedCreature().get();
+				playerTarget = dotOwner != nullptr && dotOwner->isPlayerCreature();
+			}
+
+			if (playerTarget)
+				attackerEliteSlots = 0;
+		}
+
+		if (defender->hasDotImmunity(effect.getDotType()) || effect.getDotDuration() == 0 || (attackerEliteSlots == 0 && System::random(100) > effect.getDotChance()))
 			continue;
 
 		const Vector<String>& defenseMods = effect.getDefenderStateDefenseModifiers();
@@ -1758,6 +1793,9 @@ void CombatManager::applyDots(CreatureObject* attacker, CreatureObject* defender
 			potency = 150;
 		}
 
+		if (attackerEliteSlots > 0 && potency > 0)
+			potency = (int)(potency * EliteGenome::eliteScale(attackerEliteSlots, EliteGenome::DOT_POTENCY_MULTIPLIER));
+
 		uint8 pool = effect.getDotPool();
 
 		if (pool == CreatureAttribute::UNKNOWN) {
@@ -1767,8 +1805,10 @@ void CombatManager::applyDots(CreatureObject* attacker, CreatureObject* defender
 		debug() << "entering addDotState with dotType:" << dotType;
 
 		float damMod = attacker->isAiAgent() ? cast<AiAgent*>(attacker)->getSpecialDamageMult() : 1.f;
-		defender->addDotState(attacker, dotType, data.getCommand()->getNameCRC(), effect.isDotDamageofHit() ? damageToApply * effect.getPrimaryPercent() / 100.0f : effect.getDotStrength() * damMod, pool, effect.getDotDuration(), potency, resist,
-							  effect.isDotDamageofHit() ? damageToApply * effect.getSecondaryPercent() / 100.0f : effect.getDotStrength() * damMod);
+		float eliteStrength = EliteGenome::eliteScale(attackerEliteSlots, EliteGenome::DOT_STRENGTH_MULTIPLIER);
+
+		defender->addDotState(attacker, dotType, data.getCommand()->getNameCRC(), effect.isDotDamageofHit() ? damageToApply * effect.getPrimaryPercent() / 100.0f * eliteStrength : effect.getDotStrength() * damMod * eliteStrength, pool, effect.getDotDuration(), potency, resist,
+							  effect.isDotDamageofHit() ? damageToApply * effect.getSecondaryPercent() / 100.0f * eliteStrength : effect.getDotStrength() * damMod * eliteStrength);
 	}
 }
 
@@ -1967,7 +2007,14 @@ int CombatManager::calculateTargetPostureModifier(WeaponObject* weapon, Creature
 
 int CombatManager::getAttackerAccuracyModifier(TangibleObject* attacker, CreatureObject* defender, WeaponObject* weapon) const {
 	if (attacker->isAiAgent()) {
-		return cast<AiAgent*>(attacker)->getChanceHit() * 100;
+		AiAgent* attackerAgent = cast<AiAgent*>(attacker);
+		float chanceHit = attackerAgent->getChanceHit();
+
+		// elite genome pets are built for level 300 creatures and hit like them (see EliteGenome.h)
+		if (attackerAgent->isPet())
+			chanceHit = EliteGenome::eliteHitChance(EliteGenome::petSlots(attackerAgent), chanceHit);
+
+		return chanceHit * 100;
 	} else if (attacker->isInstallationObject()) {
 		return cast<InstallationObject*>(attacker)->getHitChance() * 100;
 	}
@@ -2868,6 +2915,12 @@ float CombatManager::calculateWeaponAttackSpeed(CreatureObject* attacker, Weapon
 
 	if (jediSpeed > 0)
 		attackSpeed = attackSpeed - (attackSpeed * jediSpeed);
+
+	// Lightsaber attunement: Flow
+	float flow = LightsaberAttunement::speedBonus(attacker, weapon);
+
+	if (flow > 0)
+		attackSpeed = attackSpeed - (attackSpeed * flow);
 
 	return Math::max(attackSpeed, 1.0f);
 }

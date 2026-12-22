@@ -57,11 +57,11 @@ end
 CollectionsilverMenuComponent = { }
 
 function CollectionsilverMenuComponent:fillObjectMenuResponse(pSceneObject, pMenuResponse, pPlayer)
-	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(20, 3, "Open Silver Crate")
+	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(16, 3, "Open Silver Crate")
 end
 
 function CollectionsilverMenuComponent:handleObjectMenuSelect(pSceneObject, pPlayer, selectedID)
-	if (selectedID ~= 20) then
+	if (selectedID ~= 16 and selectedID ~= 20) then
 		return 0
 	end
 
@@ -71,11 +71,11 @@ end
 CollectiongoldMenuComponent = { }
 
 function CollectiongoldMenuComponent:fillObjectMenuResponse(pSceneObject, pMenuResponse, pPlayer)
-	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(20, 3, "Open Gold Crate")
+	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(16, 3, "Open Gold Crate")
 end
 
 function CollectiongoldMenuComponent:handleObjectMenuSelect(pSceneObject, pPlayer, selectedID)
-	if (selectedID ~= 20) then
+	if (selectedID ~= 16 and selectedID ~= 20) then
 		return 0
 	end
 
@@ -85,11 +85,11 @@ end
 CollectionplatinumMenuComponent = { }
 
 function CollectionplatinumMenuComponent:fillObjectMenuResponse(pSceneObject, pMenuResponse, pPlayer)
-	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(20, 3, "Open Platinum Crate")
+	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(16, 3, "Open Platinum Crate")
 end
 
 function CollectionplatinumMenuComponent:handleObjectMenuSelect(pSceneObject, pPlayer, selectedID)
-	if (selectedID ~= 20) then
+	if (selectedID ~= 16 and selectedID ~= 20) then
 		return 0
 	end
 
@@ -99,11 +99,11 @@ end
 DiamondMenuComponent = { }
 
 function DiamondMenuComponent:fillObjectMenuResponse(pSceneObject, pMenuResponse, pPlayer)
-	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(20, 3, "Open Diamond Crate")
+	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(16, 3, "Open Diamond Crate")
 end
 
 function DiamondMenuComponent:handleObjectMenuSelect(pSceneObject, pPlayer, selectedID)
-	if (selectedID ~= 20) then
+	if (selectedID ~= 16 and selectedID ~= 20) then
 		return 0
 	end
 
@@ -115,11 +115,11 @@ end
 WorldMenuComponent = { }
 
 function WorldMenuComponent:fillObjectMenuResponse(pSceneObject, pMenuResponse, pPlayer)
-	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(20, 3, "Open World Boss Crate")
+	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(16, 3, "Open World Boss Crate")
 end
 
 function WorldMenuComponent:handleObjectMenuSelect(pSceneObject, pPlayer, selectedID)
-	if (selectedID ~= 20) then
+	if (selectedID ~= 16 and selectedID ~= 20) then
 		return 0
 	end
 

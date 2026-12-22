@@ -28,6 +28,12 @@
     templates = {"object/mobile/krayt_dragon.iff"},
     scale = 3.0;
   lootGroups = {
+		{
+			groups = {
+				{group = "worldbosscrate", chance = 10000000}
+			},
+			lootChance = 10000000
+		},
         {
             groups = {
                     {group = "krayt_pearls", chance = 5000000},

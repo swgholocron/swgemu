@@ -29,6 +29,9 @@
 #include "server/zone/managers/stringid/StringIdManager.h"
 #include "server/zone/managers/creature/DnaManager.h"
 #include "server/zone/objects/creature/events/SampleDeedTask.h"
+#include "conf/ConfigManager.h"
+#include "server/zone/objects/player/sui/listbox/SuiListBox.h"
+#include "server/zone/objects/player/sui/callbacks/BreedPetDeedSuiCallback.h"
 #include "server/zone/managers/crafting/labratories/Genetics.h"
 
 void PetDeedImplementation::loadTemplateData(SharedObjectTemplate* templateData) {
@@ -40,6 +43,41 @@ void PetDeedImplementation::loadTemplateData(SharedObjectTemplate* templateData)
 
 	controlDeviceObjectTemplate = deedData->getControlDeviceObjectTemplate();
 	mobileTemplate = deedData->getMobileTemplate();
+
+	// Frostfang Pup (Life Day festival): a ready-made level 60 pet. Its stats are the average for its level, so the game
+	// does not flag it as an invalid pet when it is called.
+	if (mobileTemplate == "frostfang_pup") {
+		const int petLevel = 60;
+
+		level = petLevel;
+
+		int ham = DnaManager::instance()->valueForLevel(DnaManager::HAM_LEVEL, petLevel);
+		health = ham;
+		action = ham;
+		mind = ham;
+
+		regen = DnaManager::instance()->valueForLevel(DnaManager::REG_LEVEL, petLevel);
+		float dps = DnaManager::instance()->valueForLevel(DnaManager::DPS_LEVEL, petLevel);
+
+		damageMin = round((dps * 2.0) * 0.5);
+		attackSpeed = 2.0;
+		damageMax = round((dps * 2.0) * 1.5);
+		chanceHit = DnaManager::instance()->valueForLevel(DnaManager::HIT_LEVEL, petLevel);
+
+		fortitude = DnaManager::instance()->valueForLevel(DnaManager::ARM_LEVEL, petLevel);
+		armor = fortitude / 500;
+
+		// A young ice wampa: thick fur turns away blows and cold, lighter against energy, heat and stun.
+		kinResist = 60;
+		coldResist = 80;
+		energyResist = 40;
+		blastResist = 40;
+		elecResist = 40;
+		acidResist = 30;
+		heatResist = 0;
+		stunResist = 20;
+		saberResist = 0;
+	}
 }
 
 void PetDeedImplementation::fillAttributeList(AttributeListMessage* alm, CreatureObject* object) {
@@ -47,10 +85,29 @@ void PetDeedImplementation::fillAttributeList(AttributeListMessage* alm, Creatur
 
 	alm->insertAttribute("challenge_level", level);
 
+	if (mobileTemplate == "frostfang_pup")
+		alm->insertAttribute("description", "Calls a Frostfang pup as your pet (Life Day festival reward)");
+
 	int eliteSlots = EliteGenome::eliteSlots(_this.getReferenceUnsafeStaticCast());
 
 	if (eliteSlots > 0)
 		alm->insertAttribute("Elite Genome", String::valueOf(eliteSlots) + " of " + String::valueOf(EliteGenome::SLOTS) + " (Master Creature Handler or Grey Jedi Grand Master)");
+	int lineageGeneration = EliteGenome::generation(_this.getReferenceUnsafeStaticCast());
+
+	if (lineageGeneration > 0) {
+		int mutations = EliteGenome::numberData(_this.getReferenceUnsafeStaticCast(), EliteGenome::mutationsKey());
+		String breeder = getLuaStringData(EliteGenome::breederKey());
+		String lineage = "Generation " + String::valueOf(lineageGeneration);
+
+		if (mutations > 0)
+			lineage += ", " + String::valueOf(mutations) + (mutations == 1 ? " mutation" : " mutations");
+
+		if (!breeder.isEmpty())
+			lineage += ", bred by " + breeder;
+
+		alm->insertAttribute("Lineage", lineage);
+	}
+
 	alm->insertAttribute("creature_health", health);
 	alm->insertAttribute("creature_action", action);
 	alm->insertAttribute("creature_mind", mind);
@@ -120,6 +177,14 @@ void PetDeedImplementation::fillAttributeList(AttributeListMessage* alm, Creatur
 	hitdisplayValue << Math::getPrecision(chanceHit, 2);
 	alm->insertAttribute("creature_attack", attdisplayValue);
 	alm->insertAttribute("creature_tohit", hitdisplayValue);
+
+	int eliteHitSlots = EliteGenome::eliteSlots(_this.getReferenceUnsafeStaticCast());
+
+	if (eliteHitSlots > 0) {
+		StringBuffer eliteHit;
+		eliteHit << Math::getPrecision(EliteGenome::eliteHitChance(eliteHitSlots, chanceHit), 2);
+		alm->insertAttribute("Elite Accuracy", eliteHit.toString());
+	}
 	alm->insertAttribute("creature_damage", String::valueOf(damageMin) + " - " + String::valueOf(damageMax));
 
 	if (special1 != "none" && special1 != "defaultattack") {
@@ -154,6 +219,22 @@ void PetDeedImplementation::initializeTransientMembers() {
 	DeedImplementation::initializeTransientMembers();
 	setupAttacks();
 	setLoggingName("PetDeed");
+
+	// Elite genome deeds crafted before the resistance floors existed get them when they load.
+	int eliteSlots = EliteGenome::eliteSlots(_this.getReferenceUnsafeStaticCast());
+
+	if (eliteSlots > 0 && !generated) {
+		float floor = EliteGenome::resistFloor(armor, eliteSlots);
+
+		if (kinResist < floor) kinResist = floor;
+		if (energyResist < floor) energyResist = floor;
+		if (blastResist < floor) blastResist = floor;
+		if (heatResist < floor) heatResist = floor;
+		if (coldResist < floor) coldResist = floor;
+		if (elecResist < floor) elecResist = floor;
+		if (acidResist < floor) acidResist = floor;
+		if (stunResist < floor) stunResist = floor;
+	}
 }
 
 void PetDeedImplementation::setupAttacks() {
@@ -401,9 +482,19 @@ void PetDeedImplementation::fillObjectMenuResponse(ObjectMenuResponse* menuRespo
 	// Bio engineers can sample a deed
 	if (player->hasSkill("outdoors_bio_engineer_novice") && isASubChildOf(player))
 		menuResponse->addRadialMenuItem(21, 3, "@sui:harvest_dna");
+
+	// Master Bio-Engineers can breed an elite deed with another one
+	if (!generated && EliteGenome::isElite(_this.getReferenceUnsafeStaticCast()) && EliteGenome::canBreed(player) && isASubChildOf(player)
+		&& ConfigManager::instance()->getBool("Core3.CustomEliteBreeding", false) && ConfigManager::instance()->getBool("Core3.CustomContentEnabled", true))
+		menuResponse->addRadialMenuItem(22, 3, "Breed");
 }
 
 int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte selectedID) {
+	if (selectedID == 22) {
+		sendBreedList(player);
+		return 0;
+	}
+
 	if (selectedID == 21) {
 		if (generated || !player->hasSkill("outdoors_bio_engineer_novice") || !isASubChildOf(player))
 			return 1;
@@ -490,11 +581,13 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 
 		int currentlySpawned = 0;
 		int spawnedLevel = 0;
-		int cLevel = elite ? 0 : level;
+		// The Frostfang Pup (Life Day festival) can be used by anyone: no creature handling skill or control level.
+		bool openPet = (mobileTemplate == "frostfang_pup");
+		int cLevel = (elite || openPet) ? 0 : level;
 		int maxPets = player->getSkillMod("keep_creature");
 		int maxLevelofPets = player->getSkillMod("tame_level");
 
-		if (maxPets < 1 && elite)
+		if (maxPets < 1 && (elite || openPet))
 			maxPets = 1;
 
 		for (int i = 0; i < ghost->getActivePetsSize(); ++i) {
@@ -509,7 +602,7 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 				if (!EliteGenome::isElitePet(object))
 					spawnedLevel += object->getLevel();
 
-				if (!elite && (spawnedLevel + cLevel) > maxLevelofPets) {
+				if (!elite && !openPet && (spawnedLevel + cLevel) > maxLevelofPets) {
 					player->sendSystemMessage("Taming this pet would exceed your control level ability.");
 					return 1;
 				}
@@ -533,7 +626,7 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 
 		bool isVicious = petTemplate->getPvpBitmask() & ObjectFlag::AGGRESSIVE;
 
-		if (!elite && (level > 10 || isVicious)) {
+		if (!elite && !openPet && (level > 10 || isVicious)) {
 			if (!player->hasSkill("outdoors_creaturehandler_novice") || (level > maxLevelofPets)) {
 				player->sendSystemMessage("@pet/pet_menu:sys_lack_skill"); // You lack the skill to be able to tame that creature.
 				return 1;
@@ -577,7 +670,9 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 
 		pet->setPetDeed(_this.getReferenceUnsafeStaticCast());
 		pet->loadTemplateData(petTemplate);
-		pet->setCustomObjectName(StringIdManager::instance()->getStringId(*pet->getObjectName()), true);
+		// a pet template with its own name (the Frostfang Pup) keeps it; the others are named from their creature string
+		if (petTemplate->getCustomName().isEmpty())
+			pet->setCustomObjectName(StringIdManager::instance()->getStringId(*pet->getObjectName()), true);
 		pet->createChildObjects();
 		pet->setBaby(false);
 
@@ -592,6 +687,11 @@ int PetDeedImplementation::handleObjectMenuSelect(CreatureObject* player, byte s
 		s.setStringId(pet->getObjectName()->getFullPath());
 		controlDevice->setControlledObject(pet);
 		controlDevice->setObjectName(s, false);
+
+		// a pet with its own name (the Frostfang Pup) names its control device too; the creature string it has none of
+		// would leave the datapad showing the template path
+		if (!petTemplate->getCustomName().isEmpty())
+			controlDevice->setCustomObjectName(UnicodeString(petTemplate->getCustomName()), false);
 		controlDevice->setPetType(PetManager::CREATUREPET);
 		controlDevice->setMaxVitality(100);
 		controlDevice->setVitality(100);
@@ -719,5 +819,168 @@ bool PetDeedImplementation::adjustPetStats(CreatureObject* player, CreatureObjec
 	pet->reloadTemplate();
 
 	player->sendSystemMessage("@bio_engineer:pet_sui_stats_fixed");
+	return true;
+}
+
+// ---- Elite breeding ----
+
+static bool breedingAllowed(CreatureObject* player, PetDeed* deed) {
+	auto config = ConfigManager::instance();
+
+	if (!config->getBool("Core3.CustomContentEnabled", true) || !config->getBool("Core3.CustomEliteBreeding", false))
+		return false;
+
+	if (player == nullptr || !EliteGenome::canBreed(player)) {
+		if (player != nullptr)
+			player->sendSystemMessage("Only a Master Bio-Engineer can breed elite pets.");
+
+		return false;
+	}
+
+	return deed != nullptr && EliteGenome::isElite(deed) && !deed->isGenerated() && deed->isASubChildOf(player);
+}
+
+static String deedLabel(PetDeed* deed) {
+	String label = deed->getDisplayedName() + " - level " + String::valueOf(deed->getLevel()) + ", "
+		+ String::valueOf(deed->getHealth()) + " health, " + String::valueOf(deed->getMinDamage()) + " to " + String::valueOf(deed->getMaxDamage()) + " damage";
+
+	int generation = EliteGenome::generation(deed);
+
+	if (generation > 0)
+		label += ", generation " + String::valueOf(generation);
+
+	return label;
+}
+
+void PetDeedImplementation::sendBreedList(CreatureObject* player) {
+	if (!breedingAllowed(player, _this.getReferenceUnsafeStaticCast()))
+		return;
+
+	ManagedReference<SceneObject*> inventory = player->getSlottedObject("inventory");
+	ManagedReference<PlayerObject*> ghost = player->getPlayerObject();
+	ZoneServer* server = player->getZoneServer();
+
+	if (inventory == nullptr || ghost == nullptr || server == nullptr)
+		return;
+
+	ManagedReference<SuiListBox*> box = new SuiListBox(player, 0);
+	box->setCallback(new BreedPetDeedSuiCallback(server));
+	box->setPromptTitle("Breed Elite Pets");
+	box->setPromptText("Choose the partner for " + deedLabel(_this.getReferenceUnsafeStaticCast()) + ".\n\n"
+		"BOTH deeds are used up. This deed becomes the offspring (its species), taking the better of each parent's stats plus "
+		+ String::valueOf(EliteGenome::GENERATION_BONUS_PERCENT) + "% for the new generation, with a "
+		+ String::valueOf(EliteGenome::MUTATION_CHANCE_PERCENT) + "% chance of a mutation (a further "
+		+ String::valueOf(EliteGenome::MUTATION_BONUS_PERCENT) + "%). It costs " + String::valueOf(EliteGenome::BREED_COST_CREDITS) + " credits.");
+	box->setUsingObject(_this.getReferenceUnsafeStaticCast());
+	box->setCancelButton(true, "@cancel");
+	box->setOkButton(true, "@ok");
+
+	int listed = 0;
+
+	for (int i = 0; i < inventory->getContainerObjectsSize(); ++i) {
+		ManagedReference<SceneObject*> object = inventory->getContainerObject(i);
+
+		if (object == nullptr || object == _this.getReferenceUnsafeStaticCast() || object->getGameObjectType() != SceneObjectType::PETDEED)
+			continue;
+
+		PetDeed* other = cast<PetDeed*>(object.get());
+
+		if (other == nullptr || other->isGenerated() || !EliteGenome::isElite(other))
+			continue;
+
+		box->addMenuItem(deedLabel(other), other->getObjectID());
+		listed++;
+	}
+
+	if (listed == 0) {
+		player->sendSystemMessage("You need another elite pet deed in your inventory to breed with.");
+		return;
+	}
+
+	ghost->addSuiBox(box);
+	player->sendMessage(box->generateMessage());
+}
+
+static int better(int a, int b) {
+	return a > b ? a : b;
+}
+
+static float betterFloat(float a, float b) {
+	return a > b ? a : b;
+}
+
+bool PetDeedImplementation::breedWith(CreatureObject* player, PetDeed* partner) {
+	PetDeed* self = _this.getReferenceUnsafeStaticCast();
+
+	if (partner == nullptr || partner == self || !breedingAllowed(player, self))
+		return false;
+
+	if (!partner->isASubChildOf(player) || partner->isGenerated() || !EliteGenome::isElite(partner)) {
+		player->sendSystemMessage("That deed can't be bred.");
+		return false;
+	}
+
+	if (player->getCashCredits() + player->getBankCredits() < EliteGenome::BREED_COST_CREDITS) {
+		player->sendSystemMessage("Breeding costs " + String::valueOf(EliteGenome::BREED_COST_CREDITS) + " credits (cash and bank together).");
+		return false;
+	}
+
+	Locker locker(self, player);
+	Locker crossLocker(partner, self);
+
+	int newGeneration = better(EliteGenome::generation(self), EliteGenome::generation(partner)) + 1;
+
+	if (newGeneration > EliteGenome::MAX_GENERATION) {
+		player->sendSystemMessage("These bloodlines can't be taken any further.");
+		return false;
+	}
+
+	// pay: cash first, the rest from the bank
+	int cost = EliteGenome::BREED_COST_CREDITS;
+	int cash = player->getCashCredits();
+
+	if (cash >= cost) {
+		player->subtractCashCredits(cost);
+	} else {
+		player->subtractCashCredits(cash);
+		player->subtractBankCredits(cost - cash);
+	}
+
+	bool mutation = System::random(99) < EliteGenome::MUTATION_CHANCE_PERCENT;
+	float scale = 1.0f + (EliteGenome::GENERATION_BONUS_PERCENT + (mutation ? EliteGenome::MUTATION_BONUS_PERCENT : 0)) / 100.0f;
+
+	level = better(level, partner->getLevel());
+	health = better(health, partner->getHealth()) * scale;
+	action = better(action, partner->getAction()) * scale;
+	mind = better(mind, partner->getMind()) * scale;
+	damageMin = better(damageMin, partner->getMinDamage()) * scale;
+	damageMax = better(damageMax, partner->getMaxDamage()) * scale;
+	armor = better(armor, partner->getArmor());
+	kinResist = betterFloat(kinResist, partner->getKinetic());
+	energyResist = betterFloat(energyResist, partner->getEnergy());
+	blastResist = betterFloat(blastResist, partner->getBlast());
+	coldResist = betterFloat(coldResist, partner->getCold());
+	heatResist = betterFloat(heatResist, partner->getHeat());
+	elecResist = betterFloat(elecResist, partner->getElectric());
+	acidResist = betterFloat(acidResist, partner->getAcid());
+	stunResist = betterFloat(stunResist, partner->getStun());
+
+	int slots = better(EliteGenome::eliteSlots(self), EliteGenome::eliteSlots(partner));
+	int mutations = better(EliteGenome::numberData(self, EliteGenome::mutationsKey()), EliteGenome::numberData(partner, EliteGenome::mutationsKey())) + (mutation ? 1 : 0);
+
+	setLuaStringData(EliteGenome::key(), String::valueOf(slots));
+	setLuaStringData(EliteGenome::generationKey(), String::valueOf(newGeneration));
+	setLuaStringData(EliteGenome::mutationsKey(), String::valueOf(mutations));
+	setLuaStringData(EliteGenome::breederKey(), player->getFirstName());
+
+	partner->destroyObjectFromWorld(true);
+	partner->destroyObjectFromDatabase(true);
+
+	player->sendSystemMessage(mutation ? "The offspring is a mutation, stronger than either parent! It is generation " + String::valueOf(newGeneration) + "."
+		: "The offspring is generation " + String::valueOf(newGeneration) + ".");
+
+	// refresh the deed's name/attributes for the client
+	sendAttributeListTo(player);
+
 	return true;
 }

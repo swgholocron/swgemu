@@ -88,17 +88,12 @@ function LizardCaveScreenPlay:spawnMobiles()
 	spawnMobile("dantooine", "voritor_lizard", 300, 129.005, -66.613, -129.858, 123.800, 8535545)
 	spawnMobile("dantooine", "horned_voritor_lizard", 300, 146.676, -66.095, -129.911, 69.327, 8535545)
 	spawnMobile("dantooine", "grassland_voritor_tracker", 300, 146.383, -67.245, -123.293, 63.859, 8535545)
-	spawnMobile("dantooine", "horned_voritor_lizard", 300, 152.210, -66.317, -125.843, -104.211, 8535545)
-	spawnMobile("dantooine", "slinking_voritor_hunter", 300, 151.361, -66.730, -119.473, 3.631, 8535545)
-	spawnMobile("dantooine", "voritor_dasher", 300, 150.572, -66.763, -118.364, 44.413, 8535545)
 	spawnMobile("dantooine", "voritor_lizard", 300, 141.453, -66.825, -89.447, 81.216, 8535545)
 	spawnMobile("dantooine", "horned_voritor_lizard", 300, 136.516, -67.087, -90.002, -108.724, 8535545)
 	spawnMobile("dantooine", "slinking_voritor_hunter", 300, 130.807, -66.278, -98.276, -144.906, 8535545)
 	spawnMobile("dantooine", "grassland_voritor_tracker", 300, 135.646, -66.596, -99.549, 79.716, 8535545)
 	
 	-- Cell 8535546 (Final Alcove)
-	spawnMobile("dantooine", "slinking_voritor_hunter", 300, 186.706, -65.422, -93.972, -105.512, 8535546)
-	spawnMobile("dantooine", "vexed_voritor_lizard", 300, 193.557, -66.871, -101.828, -105.995, 8535546)
 
 	-- Cell 8535547
 	spawnMobile("dantooine", "voritor_lizard", 300, 47.770, -51.878, -87.259, 5.884, 8535547)

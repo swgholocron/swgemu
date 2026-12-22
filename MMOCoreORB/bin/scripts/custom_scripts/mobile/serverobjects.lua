@@ -32,3 +32,15 @@ includeFile("dungeon/death_watch_bunker/mandalorian_ruusalor.lua")
 includeFile("dungeon/death_watch_bunker/mandalorian_aloruus.lua")
 -- mandalorian_aliitalor and booba_fett come from the Phoenix boss pack above; loading the stock files again failed
 -- with "overwriting mobile" and stopped this file.
+
+-- Bounty Hunt Board: the Bounty Officer and the five tiers of bounty target
+includeFile("../custom_scripts/mobile/bounty_board/bounty_mobiles.lua")
+
+-- Scout and Ranger Ambush Hunts: the three tiers of wary quarry
+includeFile("../custom_scripts/mobile/ambush_hunts/ambush_mobiles.lua")
+includeFile("../custom_scripts/mobile/echoes_world/echoes_world_mobiles.lua")
+includeFile("../custom_scripts/mobile/challenge_trials/trial_master.lua")
+includeFile("../custom_scripts/mobile/echo_depths/warden.lua")
+includeFile("../custom_scripts/mobile/life_day/frostfang.lua")
+includeFile("../custom_scripts/mobile/life_day/life_day_keeper.lua")
+includeFile("../custom_scripts/mobile/life_day/frostfang_pets.lua")

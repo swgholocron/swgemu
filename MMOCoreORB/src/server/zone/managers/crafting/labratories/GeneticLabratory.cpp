@@ -286,7 +286,16 @@ void GeneticLabratory::setInitialCraftingValues(TangibleObject* prototype, Manuf
 
 	if (eliteSlots > 0) {
 		genetic->setLuaStringData(EliteGenome::key(), String::valueOf(eliteSlots));
-		genetic->setLuaStringData(EliteGenome::armorKey(), String::valueOf(EliteGenome::rollArmor(manufactureSchematic->getCrafter().get(), eliteSlots)));
+
+		// the armor is the lab roll or the best armor among the five samples, whichever is higher
+		int eliteArmor = EliteGenome::rollArmor(manufactureSchematic->getCrafter().get(), eliteSlots);
+
+		for (auto dna : dnaSlots) {
+			if (dna->getArmorRating() > eliteArmor)
+				eliteArmor = dna->getArmorRating();
+		}
+
+		genetic->setLuaStringData(EliteGenome::armorKey(), String::valueOf(eliteArmor > 3 ? 3 : eliteArmor));
 	} else {
 		genetic->deleteLuaStringData(EliteGenome::key());
 		genetic->deleteLuaStringData(EliteGenome::armorKey());
@@ -450,7 +459,8 @@ void GeneticLabratory::setInitialCraftingValues(TangibleObject* prototype, Manuf
 	info(true) << "===== END Special Protections =====";
 #endif
 
-	bool armorReset = (fortitude > 500.f);
+	// an elite genome keeps its resistances however high the fortitude goes
+	bool armorReset = (fortitude > 500.f) && eliteSlots == 0;
 	float blast = 0.f, kinetic = 0.f, energy = 0.f, heat = 0.f, cold = 0.f, electric = 0.f, acid = 0.f, stun = 0.f;
 
 	// Calculate Resistances

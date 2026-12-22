@@ -9,10 +9,32 @@
 #define RESOURCEDEEDSUICALLBACK_H_
 
 #include "server/zone/objects/player/sui/SuiCallback.h"
+#include "templates/SharedObjectTemplate.h"
+#include "server/zone/objects/tangible/deed/resource/ResourceDeed.h"
+#include "server/zone/managers/resource/ResourceManager.h"
 
 
 class ResourceDeedSuiCallback : public SuiCallback {
 	String nodeName;
+
+	// The stock deed gives RESOURCE_DEED_QUANTITY; the crate variants carry their amount in the template name
+	// (object/tangible/veteran_reward/resource_<amount>.iff).
+	static int deedQuantity(ResourceDeed* deed) {
+		SharedObjectTemplate* tmpl = deed->getObjectTemplate();
+
+		if (tmpl == nullptr)
+			return ResourceManager::RESOURCE_DEED_QUANTITY;
+
+		const String path = tmpl->getFullTemplateString();
+		const String prefix = "object/tangible/veteran_reward/resource_";
+
+		if (!path.beginsWith(prefix))
+			return ResourceManager::RESOURCE_DEED_QUANTITY;
+
+		int amount = Integer::valueOf(path.subString(prefix.length(), path.indexOf(".iff")));
+
+		return amount > 0 ? amount : ResourceManager::RESOURCE_DEED_QUANTITY;
+	}
 
 public:
 	ResourceDeedSuiCallback(ZoneServer* serv, const String& name) : SuiCallback(serv) {
@@ -79,11 +101,13 @@ public:
 
 			//They chose the resource, eat the deed and give them what they want...fuck it.
 			if (spawn != nullptr) {
+				int quantity = deedQuantity(deed);
+
 				Locker clocker(deed, creature);
 				deed->destroyDeed();
 				clocker.release();
 
-				resourceManager->givePlayerResource(creature, nodeName, ResourceManager::RESOURCE_DEED_QUANTITY);
+				resourceManager->givePlayerResource(creature, nodeName, quantity);
 
 				return;
 			}

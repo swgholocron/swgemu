@@ -230,6 +230,8 @@ namespace server {
 		static int broadcastToGalaxy(lua_State* L);
 		static int getWorldFloor(lua_State* L);
 		static int useCovertOvert(lua_State* L);
+		static int isCustomContentEnabled(lua_State* L);
+		static int getCustomConfigNumber(lua_State* L);
 		static int drawClientPath(lua_State* L);
 
 		// JTL

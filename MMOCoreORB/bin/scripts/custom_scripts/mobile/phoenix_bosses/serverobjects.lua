@@ -57,6 +57,7 @@ includeFile("../custom_scripts/mobile/phoenix_bosses/creatures/som_dark_jedi_bos
 includeFile("../custom_scripts/mobile/phoenix_bosses/creatures/som_dark_jedi_minion_3.lua")
 includeFile("../custom_scripts/mobile/phoenix_bosses/creatures/som_dark_jedi_minion_4.lua")
 includeFile("../custom_scripts/mobile/phoenix_bosses/creatures/som_dark_jedi_minion_7.lua")
+includeFile("../custom_scripts/mobile/phoenix_bosses/creatures/som_dark_jedi_overlord_rebel.lua")
 includeFile("../custom_scripts/mobile/phoenix_bosses/creatures/som_dark_jedi_minion_8.lua")
 includeFile("../custom_scripts/mobile/phoenix_bosses/creatures/som_kenobi_historian_dark_jedi.lua")
 includeFile("../custom_scripts/mobile/phoenix_bosses/creatures/som_kenobi_reunite_dark_jedi.lua")

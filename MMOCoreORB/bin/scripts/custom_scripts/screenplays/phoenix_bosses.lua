@@ -19,7 +19,13 @@ function phoenix_bosses:start()
 		if (isZoneEnabled(planet)) then
 			for i = 1, #spawns, 1 do
 				local s = spawns[i]
-				spawnMobile(planet, s[1], s[2], s[3], s[4], s[5], s[6], s[7])
+				local pMobile = spawnMobile(planet, s[1], s[2], s[3], s[4], s[5], s[6], s[7])
+
+				if (pMobile ~= nil and self.meditators[s[1]] ~= nil) then
+					writeStringData("phoenix_bosses:meditator:" .. s[1] .. ":" .. i, tostring(SceneObject(pMobile):getObjectID()))
+					self:meditate(pMobile)
+					createEvent(self.meditateCheckMs, "phoenix_bosses", "keepMeditating", nil, s[1] .. ":" .. i)
+				end
 			end
 		end
 	end
@@ -30,13 +36,54 @@ function phoenix_bosses:start()
 	end
 end
 
+-- Bosses that sit in force meditation until something attacks them. While one sits, the player force-meditate effects
+-- replay every 5 seconds (as ForceMeditateTask does for players), so the swirl stops as soon as it stands up. A respawn
+-- resets the boss to standing, so the same timer sits it down again whenever it is idle and upright.
+phoenix_bosses.meditators = { luke_elder = true }
+phoenix_bosses.meditateCheckMs = 5 * 1000
+
+function phoenix_bosses:meditate(pMobile)
+	if (pMobile == nil) then
+		return
+	end
+
+	local creature = CreatureObject(pMobile)
+
+	if (creature:isDead() or creature:isInCombat()) then
+		return
+	end
+
+	if (creature:getPosture() ~= POSTURESITTING) then
+		creature:setMoodString("meditating")
+		creature:setPosture(POSTURESITTING)
+	end
+
+	SceneObject(pMobile):playEffect("clienteffect/pl_force_meditate_self.cef", "")
+	SceneObject(pMobile):playEffect("clienteffect/death_trooper_anti_virus.cef", "")
+	SceneObject(pMobile):playEffect("clienteffect/medic_cure_affliction.cef", "")
+end
+
+function phoenix_bosses:keepMeditating(pNil, key)
+	local id = tonumber(readStringData("phoenix_bosses:meditator:" .. key))
+
+	if (id ~= nil) then
+		local pMobile = getSceneObject(id)
+
+		if (pMobile ~= nil) then
+			self:meditate(pMobile)
+		end
+	end
+
+	createEvent(self.meditateCheckMs, "phoenix_bosses", "keepMeditating", nil, key)
+end
+
 -- { template, respawn, x, z, y, heading, cell }
 phoenix_bosses.spawns = {
 	dantooine = {
-		{"som_dark_jedi_minion_7", 2700, 180.911, -66.0965, -97.5385, -97, 8535546},
+		{"som_dark_jedi_overlord_rebel", 2700, 84.077, -45.545, -142.772, -97, 8535548},
 		{"cinderclaw", 2700, 193.557, -66.871, -101.828, -105.995, 8535546},
 		{"janta_chieftain", 1800, -90.7565, -100.897, -99.4075, -178, 529333},
-		{"som_dark_jedi_minion_3", 900, 4190.67, 14.7383, 5193.06, 21, 0},
+		{"som_dark_jedi_minion_3", 900, 4250, 8, 5165, 21, 0},
 		{"som_dark_jedi_minion_4", 900, 4245.93, 8, 5178.97, -83, 0},
 		{"som_dark_jedi_minion_8", 900, 4260.79, 8, 5208.05, 21, 0},
 	},
@@ -75,8 +122,8 @@ phoenix_bosses.spawns = {
 		{"sher_kar", 3600, -127.2, -34, -189.0, -93, 1627815},
 		{"acklay_elder", 300, 98.0, -34.1, -334.4, -53, 1627823},
 		{"acklay_elder", 300, 120.2, -33.9, -330.6, -33, 1627823},
-		{"luke_elder", 300, -5575.59, 87.861, 4903.66, -179, 0},
-		{"darthvader_elder", 300, 5080.18, 79.4253, 306.668, 90, 0},
+		{"luke_elder", 300, -6464, 83, 7353, 180, 0},
+		{"darthvader_elder", 300, -3110, 127, -2948, 90, 0},
 		{"general_grievous", 3600, -0.302274, 55, -13.3869, 0, 3465362},
 	},
 }

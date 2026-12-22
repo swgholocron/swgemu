@@ -1,8 +1,8 @@
 som_dark_jedi_minion_7 = Creature:new {
 	customName = "Dark Jedi Overlord",
-	socialGroup = "darkside",
+	socialGroup = "dark_jedi",
 	pvpFaction = "",
-	faction = "",
+	faction = "dark_jedi",
 	level = 300,
 	chanceHit = 30,
 	damageMin = 1645,
