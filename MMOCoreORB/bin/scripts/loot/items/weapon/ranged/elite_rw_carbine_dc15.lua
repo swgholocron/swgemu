@@ -6,6 +6,12 @@ elite_rw_carbine_dc15 = {
 	customObjectName = "carbine dc15",
 	directObjectTemplate = "object/weapon/ranged/carbine/carbine_dc15.iff",
 	craftingValues = {
+		{"mindamage",45,45,0},
+		{"maxdamage",125,125,0},
+		{"attackspeed",3.5,3.5,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

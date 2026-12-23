@@ -6,6 +6,12 @@ elite_mw_mando_mytho_claw = {
 	customObjectName = "mando mytho claw",
 	directObjectTemplate = "object/weapon/melee/special/mando_mytho_claw.iff",
 	craftingValues = {
+		{"mindamage",220,220,0},
+		{"maxdamage",429,429,0},
+		{"attackspeed",3.4,3.4,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

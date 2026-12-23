@@ -6,6 +6,12 @@ pistol_de10 = {
 	customObjectName = "",
 	directObjectTemplate = "object/weapon/ranged/pistol/pistol_de_10.iff",
 	craftingValues = {
+		{"mindamage",18,18,0},
+		{"maxdamage",88,88,0},
+		{"attackspeed",4,4,2},
+		{"attackhealthcost",18,18,0},
+		{"attackactioncost",43,43,0},
+		{"attackmindcost",17,17,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

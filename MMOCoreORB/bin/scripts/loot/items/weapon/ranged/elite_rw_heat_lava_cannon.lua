@@ -6,6 +6,12 @@ elite_rw_heat_lava_cannon = {
 	customObjectName = "heat lava cannon",
 	directObjectTemplate = "object/weapon/ranged/heavy/heat_lava_cannon.iff",
 	craftingValues = {
+		{"mindamage",180,180,0},
+		{"maxdamage",480,480,0},
+		{"attackspeed",8.5,8.5,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

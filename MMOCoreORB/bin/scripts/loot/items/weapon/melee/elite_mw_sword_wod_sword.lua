@@ -6,6 +6,12 @@ elite_mw_sword_wod_sword = {
 	customObjectName = "sword wod sword",
 	directObjectTemplate = "object/weapon/melee/sword_wod_sword.iff",
 	craftingValues = {
+		{"mindamage",26,26,0},
+		{"maxdamage",117,117,0},
+		{"attackspeed",3.5,3.5,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

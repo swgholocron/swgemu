@@ -6,6 +6,12 @@ elite_mw_som_lance_obsidian = {
 	customObjectName = "som lance obsidian",
 	directObjectTemplate = "object/weapon/melee/som_lance_obsidian.iff",
 	craftingValues = {
+		{"mindamage",15,15,0},
+		{"maxdamage",285,285,0},
+		{"attackspeed",5.15,5.15,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

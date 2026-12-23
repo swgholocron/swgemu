@@ -6,6 +6,12 @@ elite_mw_2h_sword_sith_wod = {
 	customObjectName = "2h sword sith wod",
 	directObjectTemplate = "object/weapon/melee/2h_sword_sith_wod.iff",
 	craftingValues = {
+		{"mindamage",98,98,0},
+		{"maxdamage",162,162,0},
+		{"attackspeed",4.5,4.5,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

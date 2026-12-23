@@ -6,6 +6,12 @@ elite_mw_2h_sword_maul_legendary = {
 	customObjectName = "2h sword maul legendary",
 	directObjectTemplate = "object/weapon/melee/2h_sword_maul_legendary.iff",
 	craftingValues = {
+		{"mindamage",320,320,0},
+		{"maxdamage",600,600,0},
+		{"attackspeed",4.6,4.6,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

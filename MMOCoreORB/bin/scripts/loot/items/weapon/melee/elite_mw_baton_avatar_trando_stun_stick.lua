@@ -6,6 +6,12 @@ elite_mw_baton_avatar_trando_stun_stick = {
 	customObjectName = "baton avatar trando stun stick",
 	directObjectTemplate = "object/weapon/melee/baton_avatar_trando_stun_stick.iff",
 	craftingValues = {
+		{"mindamage",130,130,0},
+		{"maxdamage",254,254,0},
+		{"attackspeed",4,4,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

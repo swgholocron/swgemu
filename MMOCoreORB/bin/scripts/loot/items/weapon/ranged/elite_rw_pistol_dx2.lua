@@ -6,6 +6,12 @@ elite_rw_pistol_dx2 = {
 	customObjectName = "pistol dx2",
 	directObjectTemplate = "object/weapon/ranged/pistol/pistol_dx2_elite.iff",
 	craftingValues = {
+		{"mindamage",40,40,0},
+		{"maxdamage",110,110,0},
+		{"attackspeed",3.2,3.2,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

@@ -6,6 +6,12 @@ elite_mw_beskar_spear = {
 	customObjectName = "beskar spear",
 	directObjectTemplate = "object/weapon/melee/polearm/beskar_spear.iff",
 	craftingValues = {
+		{"mindamage",260,260,0},
+		{"maxdamage",560,560,0},
+		{"attackspeed",4.2,4.2,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

@@ -6,6 +6,12 @@ elite_mw_ep3_loot_ripper_wod = {
 	customObjectName = "ep3 loot ripper wod",
 	directObjectTemplate = "object/weapon/melee/ep3_loot_ripper_wod.iff",
 	craftingValues = {
+		{"mindamage",220,220,0},
+		{"maxdamage",429,429,0},
+		{"attackspeed",3.4,3.4,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}

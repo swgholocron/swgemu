@@ -6,6 +6,12 @@ elite_rw_rifle_tusken_berserker = {
 	customObjectName = "rifle tusken berserker",
 	directObjectTemplate = "object/weapon/ranged/rifle/rifle_tusken_berserker.iff",
 	craftingValues = {
+		{"mindamage",160,160,0},
+		{"maxdamage",452,452,0},
+		{"attackspeed",8,8,2},
+		{"attackhealthcost",0,0,0},
+		{"attackactioncost",0,0,0},
+		{"attackmindcost",0,0,0},
 	},
 	customizationStringNames = {},
 	customizationValues = {}
