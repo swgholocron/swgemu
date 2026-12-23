@@ -1,8 +1,8 @@
 -- Life Day Festival objects (custom_scripts/screenplays/life_day_festival.lua). Both reuse client models that already
--- exist, so no client files are needed: the present looks like the collection reward chest, the Life Day Crate like the
+-- exist, so no client files are needed: the present looks like the Life Day presents pile (the stock event perk), the Life Day Crate like the
 -- Life Day orb. The paths below are server-only names; the client is sent the model named in clientTemplateFileName.
 object_tangible_item_loot_crates_shared_life_day_present = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/collection/reward/shared_treasure_chest_reward.iff"
+	clientTemplateFileName = "object/tangible/event_perk/shared_life_day_presents.iff"
 }
 ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_life_day_present, "object/tangible/item/loot_crates/shared_life_day_present.iff")
 
