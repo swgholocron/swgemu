@@ -94,7 +94,7 @@ function wampa_caveScreenplay:spawnMobiles()
 		spawnMobile("hoth", "wampa", 300, 129.5, -66.3, -114.0, 55, 6452982)
 		-- The deepest room of the first wampa cave (cell 11). Flurry's cell 14200878 is not on Hoth here: on this server it
 		-- is a room of the dungeon2 market station, so the boss used to appear there instead.
-		local pBoss = spawnMobile("hoth", "wampa_boss", -1, -87.8, -103.4, -122.7, 0, 6452973)--Spawn WampaKing
+		local pBoss = spawnMobile("hoth", "wampa_boss", -1, -48.4, -69.7, -100.0, 0, 6452971)--Spawn WampaKing
 		local creature = CreatureObject(pBoss)
 		print("WampaKing Spawned")
 		createObserver(OBJECTDESTRUCTION, "wampa_caveScreenplay", "bossDead", pBoss)--WampaKing Has Died Trigger Respawn Function
@@ -119,7 +119,7 @@ end
 --Respawn WampaKing Boss
 -----------------------
 function wampa_caveScreenplay:KillSpawn()
-		local pBoss = spawnMobile("hoth", "wampa_boss", -1, -87.8, -103.4, -122.7, 0, 6452973)--Spawn WampaKing After Death 3 Hour Timer
+		local pBoss = spawnMobile("hoth", "wampa_boss", -1, -48.4, -69.7, -100.0, 0, 6452971)--Spawn WampaKing After Death 3 Hour Timer
 		local creature = CreatureObject(pBoss)
 		print("WampaKing Respawned")
 		createObserver(OBJECTDESTRUCTION, "wampa_caveScreenplay", "bossDead", pBoss)
