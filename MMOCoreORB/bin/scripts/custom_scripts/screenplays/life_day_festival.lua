@@ -2,8 +2,9 @@
 --
 --   * The Gift Keeper (Chief Rorrwa) stands in the Hydian Crossroads hangar. Festive Tokens, earned from presents and from
 --     Frostfang, buy gifts from him: Life Day Crates, a snowspeeder deed, snow backpacks, paintings and more.
---   * Presents lie hidden near the starport towns of the ground planets. Opening one pays two tokens, credits and now and
---     then a gift. There is no daily limit, and a present comes back somewhere new a while after it is opened.
+--   * A hundred presents lie at the starports of the ground planets (one outside by the landing pad, one in the ticket hall of
+--     each) and in the rooms of Hydian Crossroads. Opening one pays two tokens, credits and now and then a gift. There is no
+--     daily limit, and a present comes back somewhere new a while after it is opened. Every spot is written to the log.
 --   * Frostfang, a giant white wampa, prowls the deepest part of the Hoth wampa cave. Everyone who hurt him gets fifteen
 --     tokens, and he always drops a Life Day Crate besides the usual world boss rewards. He returns half an hour after he falls.
 --   * When the event ends everything it put in the world is removed. Tokens a player still holds just sit unused until next year.
@@ -33,25 +34,28 @@ LifeDayFestival = ScreenPlay:new {
 	presentMinCredits = 5000,
 	presentMaxCredits = 25000,
 	presentGiftChance = 10,
-	presentsPerTown = 5,
+	presentTotal = 100,
 	presentRespawnMs = 20 * 60 * 1000,
 	presentGlowMs = 6 * 1000,
 	presentGlowEffect = "clienteffect/level_granted.cef",
 
 	checkMs = 5 * 60 * 1000,
 
-	-- where presents lie: the area around a town. A planet that is not loaded is skipped.
-	presentPlaces = {
-		{ zone = "tatooine", label = "Mos Eisley", x = 3528, y = -4804 },
-		{ zone = "tatooine", label = "Bestine", x = -1290, y = -3590 },
-		{ zone = "tatooine", label = "Anchorhead", x = 40, y = -5350 },
-		{ zone = "naboo", label = "Theed", x = -4856, y = 4160 },
-		{ zone = "naboo", label = "Moenia", x = 4800, y = -4900 },
-		{ zone = "corellia", label = "Coronet", x = -66, y = -4711 },
-		{ zone = "corellia", label = "Tyrena", x = -5140, y = -2350 },
-		{ zone = "corellia", label = "Kor Vella", x = -3420, y = 3146 },
-		{ zone = "dantooine", label = "the Dantooine Mining Outpost", x = -630, y = 2480 },
-		{ zone = "lok", label = "Nym's Stronghold", x = 530, y = 4980 },
+	-- where presents lie, built by buildPresentPlaces: one outside and one inside at every starport in
+	-- hydian_crossroads/starports.lua, the rest in the Hydian Crossroads rooms below
+	presentPlaces = {},
+
+	-- Hydian Crossroads rooms (open floor, next to things already placed there): { cell, x, z, y, radius, label }
+	presentStationSpots = {
+		{ 8, 44.0, 0.8, -37.0, 8, "the hangar" },
+		{ 8, 47.0, 0.8, -27.0, 6, "the hangar" },
+		{ 1, -5.4, 0.0, -21.5, 2, "the cantina" },
+		{ 14, -14.0, 0.8, -43.2, 3, "the cloning bay" },
+		{ 11, -47.6, 0.8, 24.9, 4, "the armory" },
+		{ 28, -7.9, 29.5, -4.8, 4, "the greenhouse" },
+		{ 27, 38.6, 29.7, 0.7, 1.5, "the elevator lobby, top deck" },
+		{ 27, 38.6, -0.4, 0.7, 1.5, "the elevator lobby, middle deck" },
+		{ 27, 38.6, -30.3, 0.7, 1.5, "the elevator lobby, bottom deck" },
 	},
 
 	-- what the keeper sells
@@ -86,20 +90,6 @@ LifeDayFestival = ScreenPlay:new {
 }
 
 registerScreenPlay("LifeDayFestival", true)
-
--- Every town gets presentsPerTown presents: the list above holds one entry per town, so repeat each entry.
-do
-	local towns = LifeDayFestival.presentPlaces
-	local all = {}
-
-	for _, town in ipairs(towns) do
-		for _ = 1, LifeDayFestival.presentsPerTown do
-			all[#all + 1] = town
-		end
-	end
-
-	LifeDayFestival.presentPlaces = all
-end
 
 -----------------------------------------------------------------------------------------------
 -- dates
@@ -137,6 +127,32 @@ function LifeDayFestival:isRunning()
 	return self:runningUntil() ~= nil
 end
 
+-- Builds the list of present spots: two at every starport (outside by the landing pad, inside the ticket hall), then the
+-- rest of presentTotal spread over the Hydian Crossroads rooms.
+function LifeDayFestival:buildPresentPlaces()
+	local places = {}
+
+	if (HydianStarports ~= nil) then
+		for i = 1, #HydianStarports do
+			local sp = HydianStarports[i]
+			-- sp: label, planet, name, landing x, z, y, ticket hall cell id, hall x, z, y, heading
+			places[#places + 1] = { zone = sp[2], label = sp[3] .. " (outside)", x = sp[4], z = sp[5] + 0.3, y = sp[6], rMin = 8, rMax = 22 }
+			places[#places + 1] = { zone = sp[2], label = sp[3] .. " (ticket hall)", cell = sp[7], x = sp[8], z = sp[9], y = sp[10], rMin = 0, rMax = 2 }
+		end
+	end
+
+	local spots = self.presentStationSpots
+	local n = 0
+
+	while (#places < self.presentTotal) do
+		local sp = spots[(n % #spots) + 1]
+		places[#places + 1] = { zone = HydianCrossroads.planet, label = "Hydian Crossroads, " .. sp[6], stationCell = sp[1], x = sp[2], z = sp[3], y = sp[4], rMin = 0, rMax = sp[5] }
+		n = n + 1
+	end
+
+	self.presentPlaces = places
+end
+
 -----------------------------------------------------------------------------------------------
 -- start and stop
 -----------------------------------------------------------------------------------------------
@@ -154,6 +170,7 @@ function LifeDayFestival:start()
 
 	self:spawnKeeper()
 	self:spawnFrostfang()
+	self:buildPresentPlaces()
 
 	for i = 1, #self.presentPlaces do
 		deleteData("LifeDayFestival:present:" .. i)
@@ -269,8 +286,8 @@ function LifeDayFestival:openKeeper(pNpc, pPlayer)
 	local sui = SuiListBox.new("LifeDayFestival", "keeperChosen")
 	sui.setProperty("", "Size", "640,520")
 	sui.setTitle("Life Day Gift Keeper")
-	sui.setPrompt("Happy Life Day! You have " .. self:getTokens(pPlayer) .. " Festive Tokens. Earn them by opening the presents hidden near "
-		.. "the starport towns (" .. self.presentTokens .. " tokens each, no daily limit) and by helping bring down Frostfang in the Hoth wampa cave ("
+	sui.setPrompt("Happy Life Day! You have " .. self:getTokens(pPlayer) .. " Festive Tokens. Earn them by opening the presents at "
+		.. "the starports and on Hydian Crossroads (" .. self.presentTokens .. " tokens each, no daily limit) and by helping bring down Frostfang in the Hoth wampa cave ("
 		.. self.frostfangTokens .. " tokens). The festival ends on " .. os.date("%B %d", untilAt) .. ". Pick a gift to buy it. "
 		.. "The winter vault (Vault entries) opens once you have earned " .. self.vaultUnlock .. " tokens in all; you have earned " .. self:getEarned(pPlayer) .. ".")
 
@@ -350,17 +367,39 @@ function LifeDayFestival:spawnPresent(index)
 		return
 	end
 
-	local point = getSpawnPoint(place.zone, place.x, place.y, 20, 120)
+	local parent = 0
 
-	if (point == nil) then
-		return
+	if (place.cell ~= nil) then
+		parent = place.cell
+	elseif (place.stationCell ~= nil) then
+		local pStation = getSceneObject(HydianCrossroads.stationId)
+		local pCell = nil
+
+		if (pStation ~= nil) then
+			pCell = BuildingObject(pStation):getCell(place.stationCell)
+		end
+
+		if (pCell == nil) then
+			printf("LifeDayFestival: no present at %s: the room is not loaded\n", place.label)
+			return
+		end
+
+		parent = SceneObject(pCell):getObjectID()
 	end
 
-	local pPresent = spawnSceneObject(place.zone, self.presentTemplate, point[1], point[2], point[3], 0, math.rad(getRandomNumber(0, 359)))
+	local angle = math.rad(getRandomNumber(0, 359))
+	local radius = place.rMin + (place.rMax - place.rMin) * getRandomNumber(0, 100) / 100
+	local px = place.x + math.cos(angle) * radius
+	local py = place.y + math.sin(angle) * radius
+
+	local pPresent = spawnSceneObject(place.zone, self.presentTemplate, px, place.z, py, parent, math.rad(getRandomNumber(0, 359)))
 
 	if (pPresent == nil) then
+		printf("LifeDayFestival: could not place a present at %s\n", place.label)
 		return
 	end
+
+	printf("LifeDayFestival: present %d at %s on %s: x %.1f z %.1f y %.1f%s\n", index, place.label, place.zone, px, place.z, py, parent ~= 0 and (" cell " .. parent) or "")
 
 	SceneObject(pPresent):setCustomObjectName("Life Day Present")
 	writeData("LifeDayFestival:present:" .. index, SceneObject(pPresent):getObjectID())
