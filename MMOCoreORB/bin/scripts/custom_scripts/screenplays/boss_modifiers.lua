@@ -344,7 +344,6 @@ end
 function BossModifiers:scorch(pBoss)
 	for _, pPlayer in ipairs(self:playersNear(pBoss, self.cfg.scorch.range)) do
 		self:burn(pBoss, pPlayer, self.cfg.scorch.percentOfMaxHealth)
-		SceneObject(pPlayer):showFlyText("combat_effects", "go_burn", 255, 120, 0)
 	end
 end
 
