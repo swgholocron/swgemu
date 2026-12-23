@@ -3,7 +3,7 @@
 --   * The Gift Keeper (Chief Rorrwa) stands in the Hydian Crossroads hangar. Festive Tokens, earned from presents and from
 --     Frostfang, buy gifts from him: Life Day Crates, a snowspeeder deed, snow backpacks, paintings and more.
 --   * Presents lie hidden near the starport towns of the ground planets. Opening one pays two tokens, credits and now and
---     then a gift. Each player can open three a day, and a present comes back somewhere new a while after it is opened.
+--     then a gift. There is no daily limit, and a present comes back somewhere new a while after it is opened.
 --   * Frostfang, a giant white wampa, prowls the deepest part of the Hoth wampa cave. Everyone who hurt him gets fifteen
 --     tokens, and he always drops a Life Day Crate besides the usual world boss rewards. He returns half an hour after he falls.
 --   * When the event ends everything it put in the world is removed. Tokens a player still holds just sit unused until next year.
@@ -33,7 +33,7 @@ LifeDayFestival = ScreenPlay:new {
 	presentMinCredits = 5000,
 	presentMaxCredits = 25000,
 	presentGiftChance = 10,
-	presentsPerDay = 3,
+	presentsPerTown = 5,
 	presentRespawnMs = 20 * 60 * 1000,
 
 	checkMs = 5 * 60 * 1000,
@@ -84,6 +84,20 @@ LifeDayFestival = ScreenPlay:new {
 }
 
 registerScreenPlay("LifeDayFestival", true)
+
+-- Every town gets presentsPerTown presents: the list above holds one entry per town, so repeat each entry.
+do
+	local towns = LifeDayFestival.presentPlaces
+	local all = {}
+
+	for _, town in ipairs(towns) do
+		for _ = 1, LifeDayFestival.presentsPerTown do
+			all[#all + 1] = town
+		end
+	end
+
+	LifeDayFestival.presentPlaces = all
+end
 
 -----------------------------------------------------------------------------------------------
 -- dates
@@ -254,7 +268,7 @@ function LifeDayFestival:openKeeper(pNpc, pPlayer)
 	sui.setProperty("", "Size", "640,520")
 	sui.setTitle("Life Day Gift Keeper")
 	sui.setPrompt("Happy Life Day! You have " .. self:getTokens(pPlayer) .. " Festive Tokens. Earn them by opening the presents hidden near "
-		.. "the starport towns (" .. self.presentsPerDay .. " a day, " .. self.presentTokens .. " tokens each) and by helping bring down Frostfang in the Hoth wampa cave ("
+		.. "the starport towns (" .. self.presentTokens .. " tokens each, no daily limit) and by helping bring down Frostfang in the Hoth wampa cave ("
 		.. self.frostfangTokens .. " tokens). The festival ends on " .. os.date("%B %d", untilAt) .. ". Pick a gift to buy it. "
 		.. "The winter vault (Vault entries) opens once you have earned " .. self.vaultUnlock .. " tokens in all; you have earned " .. self:getEarned(pPlayer) .. ".")
 
@@ -369,28 +383,12 @@ function LifeDayFestival:openPresent(pPresent, pPlayer)
 		return 0
 	end
 
-	local today = math.floor(getTimestamp() / 86400)
-	local day = tonumber(readScreenPlayData(pPlayer, "LifeDayFestival", "presentDay")) or 0
-	local count = tonumber(readScreenPlayData(pPlayer, "LifeDayFestival", "presentCount")) or 0
-
-	if (day ~= today) then
-		count = 0
-	end
-
-	if (count >= self.presentsPerDay) then
-		CreatureObject(pPlayer):sendSystemMessage("You have opened all " .. self.presentsPerDay .. " of your presents for today. More tomorrow.")
-		return 0
-	end
-
 	local pInventory = SceneObject(pPlayer):getSlottedObject("inventory")
 
 	if (pInventory == nil or SceneObject(pInventory):isContainerFullRecursive()) then
 		CreatureObject(pPlayer):sendSystemMessage("Your inventory is full. Make some room and try again.")
 		return 0
 	end
-
-	writeScreenPlayData(pPlayer, "LifeDayFestival", "presentDay", tostring(today))
-	writeScreenPlayData(pPlayer, "LifeDayFestival", "presentCount", tostring(count + 1))
 
 	local credits = getRandomNumber(self.presentMinCredits, self.presentMaxCredits)
 	CreatureObject(pPlayer):addCashCredits(credits, true)
