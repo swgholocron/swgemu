@@ -50,8 +50,8 @@ object_tangible_deed_generator_deed_generator_elite_fusion_deed = object_tangibl
 	experimentalWeights = {1, 1, 1, 1, 2, 1},
 	experimentalGroupTitles = {"null", "null", "null", "expStorage", "null"},
 	experimentalSubGroupTitles = {"null", "null", "extractrate", "hoppersize", "hitpoints"},
-	experimentalMin = {0, 0, 8, 150000, 1000},
-	experimentalMax = {0, 0, 14, 200000, 1000},
+	experimentalMin = {0, 0, 44, 150000, 1000},
+	experimentalMax = {0, 0, 44, 200000, 1000},
 	experimentalPrecision = {0, 0, 0, 0, 0},
 	experimentalCombineType = {0, 0, 1, 1, 4},
 }
