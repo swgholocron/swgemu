@@ -35,6 +35,8 @@ LifeDayFestival = ScreenPlay:new {
 	presentGiftChance = 10,
 	presentsPerTown = 5,
 	presentRespawnMs = 20 * 60 * 1000,
+	presentGlowMs = 6 * 1000,
+	presentGlowEffect = "clienteffect/level_granted.cef",
 
 	checkMs = 5 * 60 * 1000,
 
@@ -363,6 +365,25 @@ function LifeDayFestival:spawnPresent(index)
 	SceneObject(pPresent):setCustomObjectName("Life Day Present")
 	writeData("LifeDayFestival:present:" .. index, SceneObject(pPresent):getObjectID())
 	writeStringData("LifeDayFestival:presentSpot:" .. SceneObject(pPresent):getObjectID(), tostring(index))
+	createEvent(self.presentGlowMs, "LifeDayFestival", "glowPresent", nil, tostring(SceneObject(pPresent):getObjectID()))
+end
+
+-- a sparkle on every present every few seconds so it is easier to spot; it stops once the present is gone
+function LifeDayFestival:glowPresent(pNil, arg)
+	local id = tonumber(arg)
+
+	if (id == nil) then
+		return
+	end
+
+	local pPresent = getSceneObject(id)
+
+	if (pPresent == nil or not self:isRunning()) then
+		return
+	end
+
+	SceneObject(pPresent):playEffect(self.presentGlowEffect, "")
+	createEvent(self.presentGlowMs, "LifeDayFestival", "glowPresent", nil, arg)
 end
 
 function LifeDayFestival:respawnPresent(pNil, arg)
