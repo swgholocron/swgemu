@@ -29,7 +29,7 @@ BossModifiers = ScreenPlay:new {
 		secondModifierChance = 35,
 
 		regen = { percentPerTick = 1.0 },
-		reflect = { percent = 8, maxPerHit = 4000 },
+		reflect = { percent = 4, maxPerHit = 2000 },
 		scorch = { range = 14, percentOfMaxHealth = 2.5 },
 		enrage = { afterSeconds = 180, range = 45, startPercent = 3, stepPercent = 1, maxPercent = 12 },
 		summon = { thresholds = { 75, 50, 25 }, addsPerWave = 2, despawnAfterBossDeathMs = 120000 },
