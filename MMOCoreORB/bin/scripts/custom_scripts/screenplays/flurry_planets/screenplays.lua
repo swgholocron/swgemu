@@ -23,5 +23,6 @@ includeFile("../custom_scripts/screenplays/flurry_planets/kashyyyk/kashyyyktwole
 includeFile("../custom_scripts/screenplays/flurry_planets/kashyyyk/kashyyyktwolevelthreeteleporter.lua")
 includeFile("../custom_scripts/screenplays/flurry_planets/kashyyyk/kkorrwrot.lua")
 includeFile("../custom_scripts/screenplays/flurry_planets/hoth/hoth_starport.lua")
+includeFile("../custom_scripts/screenplays/flurry_planets/kashyyyk/kashyyyk_starport.lua")
 includeFile("../custom_scripts/screenplays/flurry_planets/hoth/wampa_cave.lua")
 includeFile("../custom_scripts/screenplays/flurry_planets/hoth/hoth_echoturrets.lua")

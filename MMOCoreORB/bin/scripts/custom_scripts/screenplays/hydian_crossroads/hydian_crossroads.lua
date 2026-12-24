@@ -232,7 +232,7 @@ function HydianCrossroads:spawnGroundShuttle(s)
 		return
 	end
 
-	if (getSceneObject(s[7]) == nil) then
+	if (s[7] ~= 0 and getSceneObject(s[7]) == nil) then
 		Logger:log("Hydian Crossroads: no shuttle pilot at " .. s[3] .. ", its starport cell " .. s[7] .. " is not loaded", LT_INFO)
 		return
 	end

@@ -271,6 +271,32 @@ function LifeDayFestival:addTokens(pPlayer, amount)
 	return total
 end
 
+-- /festiveTokens: the tokens are a stored count, not an inventory item, so players check them here.
+function LifeDayFestival:showTokens(pPlayer)
+	if (pPlayer == nil or not SceneObject(pPlayer):isPlayerCreature()) then
+		return
+	end
+
+	local earned = self:getEarned(pPlayer)
+	local message = "Festive Tokens: you hold " .. self:getTokens(pPlayer) .. " (" .. earned .. " earned in all)."
+
+	if (earned >= self.vaultUnlock) then
+		message = message .. " The winter vault is open."
+	else
+		message = message .. " " .. (self.vaultUnlock - earned) .. " more earned tokens open the winter vault."
+	end
+
+	local untilAt = self:runningUntil()
+
+	if (untilAt == nil) then
+		message = message .. " The festival is over; tokens keep until next year."
+	else
+		message = message .. " Spend them with the Gift Keeper on Hydian Crossroads. The festival ends on " .. os.date("%B %d", untilAt) .. "."
+	end
+
+	CreatureObject(pPlayer):sendSystemMessage(message)
+end
+
 function LifeDayFestival:openKeeper(pNpc, pPlayer)
 	if (pPlayer == nil or not SceneObject(pPlayer):isPlayerCreature()) then
 		return 0
@@ -288,8 +314,10 @@ function LifeDayFestival:openKeeper(pNpc, pPlayer)
 	sui.setTitle("Life Day Gift Keeper")
 	sui.setPrompt("Happy Life Day! You have " .. self:getTokens(pPlayer) .. " Festive Tokens. Earn them by opening the presents at "
 		.. "the starports and on Hydian Crossroads (" .. self.presentTokens .. " tokens each, no daily limit) and by helping bring down Frostfang in the Hoth wampa cave ("
-		.. self.frostfangTokens .. " tokens). The festival ends on " .. os.date("%B %d", untilAt) .. ". Pick a gift to buy it. "
+		.. self.frostfangTokens .. " tokens). The festival ends on " .. os.date("%B %d", untilAt) .. ". Pick Check my Festive Tokens to see your count, or a gift to buy it. "
 		.. "The winter vault (Vault entries) opens once you have earned " .. self.vaultUnlock .. " tokens in all; you have earned " .. self:getEarned(pPlayer) .. ".")
+
+	sui.add("Check my Festive Tokens", "")
 
 	for i = 1, #self.shop do
 		local item = self.shop[i]
@@ -307,7 +335,19 @@ function LifeDayFestival:keeperChosen(pPlayer, pSui, eventIndex, args)
 		return
 	end
 
-	local item = self.shop[tonumber(args) + 1]
+	local choice = tonumber(args)
+
+	if (choice == nil) then
+		return
+	end
+
+	-- entry 0 is "Check my Festive Tokens", the gifts follow it
+	if (choice == 0) then
+		self:showTokens(pPlayer)
+		return
+	end
+
+	local item = self.shop[choice]
 
 	if (item == nil) then
 		return

@@ -69,6 +69,20 @@ public:
 
 			alm->insertAttribute("cat_skill_mod_bonus.@stat_n:" + key, skills->elementAt(i).getValue());
 		}
+
+		// Mods from clothing attachments applied to the robe, and the sockets still free
+		const auto attached = robe->getWearableSkillMods();
+
+		for (int i = 0; i < attached->size(); ++i) {
+			int value = attached->elementAt(i).getValue();
+
+			if (value > 0)
+				alm->insertAttribute("cat_skill_mod_bonus.@stat_n:" + attached->elementAt(i).getKey(), value);
+		}
+
+		if (robe->getRemainingSockets() > 0) {
+			alm->insertAttribute("sockets", robe->getRemainingSockets());
+		}
 	}
 };
 

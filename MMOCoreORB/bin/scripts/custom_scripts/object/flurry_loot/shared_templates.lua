@@ -417,8 +417,10 @@ object_tangible_item_loot_crates_shared_diamond_crate = SharedTangibleObjectTemp
 ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_diamond_crate, "object/tangible/item/loot_crates/shared_diamond_crate.iff")
 
 object_tangible_item_loot_crates_shared_gold_crate = SharedTangibleObjectTemplate:new {
-	-- Own gold crate template: shared_heroic_token_box.iff is not in the client object CRC table, so the crate was invisible.
-	clientTemplateFileName = "object/tangible/item/loot_crates/shared_gold_crate.iff"
+	-- Stock Legendary Rare Loot Chest look. Our own shared_gold_crate.iff points at a shader whose texture
+	-- (con_gen_crate_m_gold_s4.dds) is in no client archive, and shared_heroic_token_box.iff is not in the client's
+	-- object CRC table, so the crate (and every Heroic Token Box) showed up invisible in the inventory.
+	clientTemplateFileName = "object/tangible/item/shared_rare_loot_chest_3.iff"
 }
 ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_gold_crate, "object/tangible/item/loot_crates/shared_gold_crate.iff")
 
@@ -1877,7 +1879,7 @@ ObjectTemplates:addClientTemplate(object_tangible_loot_loot_schematic_shared_rug
 
 -- Crate appearances: the loot crates use stock chest/box looks (their own textures were never in the TRE); register the looks' CRCs too
 ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_silver_crate, "object/tangible/item/shared_rare_loot_chest_1.iff")
-ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_gold_crate, "object/tangible/loot/misc/shared_heroic_token_box.iff")
+ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_gold_crate, "object/tangible/item/shared_rare_loot_chest_3.iff")
 ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_plat_crate, "object/tangible/theme_park/wod/shared_wod_rubina_chest.iff")
 ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_diamond_crate, "object/tangible/collection/reward/shared_treasure_chest_reward.iff")
 ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_base_crate_02, "object/tangible/tcg/series1/shared_consumable_mandalorian_strongbox.iff")

@@ -38,9 +38,14 @@ GEN4 = {
 
 # (archive path, class, generation)
 TARGETS = [
-    (WL % "lightsaber_one_hand_gen5", "1h", 5),
-    (WL % "lightsaber_two_hand_gen5", "2h", 5),
-    (WL % "lightsaber_polearm_gen5", "pole", 5),
+    # The crafted object is the plain _gen5 saber (the server has no *_s1_gen5 weapon templates, so a schematic that
+    # points there fails with "no test prototype for assembly found").
+    (WL % "lightsaber_one_hand_gen5", "1h", 5, WL % "lightsaber_one_hand_gen5",
+     "object/weapon/melee/sword/crafted_saber/shared_sword_lightsaber_one_handed_gen5.iff"),
+    (WL % "lightsaber_two_hand_gen5", "2h", 5, WL % "lightsaber_two_hand_gen5",
+     "object/weapon/melee/2h_sword/crafted_saber/shared_sword_lightsaber_two_handed_gen5.iff"),
+    (WL % "lightsaber_polearm_gen5", "pole", 5, WL % "lightsaber_polearm_gen5",
+     "object/weapon/melee/polearm/crafted_saber/shared_sword_lightsaber_polearm_gen5.iff"),
     (WL % "lightsaber_onehanded_gen5_exar_kun", "1h", 5),
     (WL % "lightsaber_onehanded_gen5_jinzu", "1h", 5),
     (WL % "lightsaber_polearm_gen5_exar_kun", "pole", 5),

@@ -6,7 +6,10 @@ janta_tribe_tier_1 = {
 	maximumLevel = -1,
 	lootItems = {
 		{groupTemplate = "janta_common", weight = 1160862},
-		{groupTemplate = "junk", weight = 4063018},
+		{groupTemplate = "junk", weight = 3163018},
+		{groupTemplate = "armor_attachments", weight = 300000},
+		{groupTemplate = "clothing_attachments", weight = 300000},
+		{groupTemplate = "weapon_attachments", weight = 300000},
 		{groupTemplate = "loot_kit_parts", weight = 2238806},
 		{groupTemplate = "resource_creature", weight = 746269},
 		{groupTemplate = "resource_water", weight = 746269},

@@ -72,6 +72,21 @@ FORCE_INCLUDE = {
     "object/weapon/melee/polearm/base/shared_crafted_lance_lightsaber_base.iff",
 }
 
+# Kashyyyk terrain: the server reads our staged copies (holocron.tre wins there), but the stock client archives hold an
+# older fractal Kashyyyk (mtg_patch_013). Without these the client draws different ground than the server uses, and the
+# world-snapshot buildings float. Ship every overlapping Kashyyyk terrain file.
+FORCE_PREFIXES = ("terrain/kashyyyk", "terrain/kash_", "terrain/environment/kashyyyk")
+# Same mismatch on the other planets whose staged terrain changes the ground: Hoth (mountain area), Taanab, Otoh Gunga,
+# the Hracca and Echo Base height maps and the Dungeon 2 platform.
+FORCE_INCLUDE |= {
+    "abstract/slot/arrangement/wearables/jedi_jumpsuit.iff", "abstract/slot/arrangement/wearables/jedi_robe.iff",
+    "terrain/hoth.trn", "terrain/taanab.trn", "terrain/otoh_gunga.trn", "terrain/hracca_ht.tga",
+    "terrain/echo_base.tga", "terrain/dungeon2.trn", "terrain/environment/dungeon2.iff",
+    "terrain/environment/taanab.iff", "terrain/colorramp/hoth_global.tga",
+    "terrain/colorramp/taanab_taanab_global0.tga", "terrain/taan_colorramp_grasslands.tga",
+    "terrain/taan_colorramp_mounds.tga", "terrain/taan_colorramp_vegg_hills.tga",
+}
+
 
 # ------------------------------------------------------------------ STF ----
 
@@ -235,7 +250,7 @@ def main():
         if not cands:
             include.append((arch_path, local))
             continue
-        if arch_path in FORCE_INCLUDE:
+        if arch_path in FORCE_INCLUDE or arch_path.startswith(FORCE_PREFIXES):
             include.append((arch_path, local))
             continue
         eff = max(cands, key=lambda t: prio[t])

@@ -18,6 +18,12 @@
 void WearableObjectImplementation::initializeTransientMembers() {
 	TangibleObjectImplementation::initializeTransientMembers();
 
+	// Every Jedi robe has 8 sockets for clothing attachments
+	if (isJediRobe() && socketCount < JEDI_ROBE_SOCKETS) {
+		socketCount = JEDI_ROBE_SOCKETS;
+		socketsGenerated = true;
+	}
+
 	// Wearable has too many attachments on it for the allowed socket count
 	while (usedSocketCount > socketCount && wearableSkillMods.size() > 0) {
 		wearableSkillMods.removeElementAt(wearableSkillMods.size() - 1);
@@ -120,7 +126,7 @@ void WearableObjectImplementation::applyAttachment(CreatureObject* player, Attac
 		return;
 	}
 
-	if (getRemainingSockets() < 1 || wearableSkillMods.size() > 5) {
+	if (getRemainingSockets() < 1 || wearableSkillMods.size() > 8) {
 		return;
 	}
 

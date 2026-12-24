@@ -1739,6 +1739,16 @@ void PlayerObjectImplementation::notifyOnline() {
 		return;
 	}
 
+	// Jedi robes no longer take the back slot (so a backpack can be worn with them), but a robe worn before that change
+	// was saved holding it. Release it, or the slot stays "occupied" and no backpack can be equipped.
+	{
+		ManagedReference<SceneObject*> inBack = playerCreature->getSlottedObject("back");
+
+		if (inBack != nullptr && inBack->isRobeObject()) {
+			playerCreature->dropSlottedObject("back");
+		}
+	}
+
 	miliSecsSession = 0;
 
 	resetSessionStats(true);

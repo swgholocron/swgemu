@@ -844,6 +844,7 @@
 #include "ForceCloakCommand.h"
 #include "RecalcForceCommand.h"
 #include "ResetOldManCommand.h"
+#include "FestiveTokensCommand.h"
 
 #endif /* COMMANDSNEW_H_ */
 
