@@ -8,6 +8,7 @@
 #include "server/zone/managers/player/PlayerManager.h"
 #include "server/zone/objects/tangible/DurabilityRules.h"
 #include "server/zone/objects/player/GreyJedi.h"
+#include "server/zone/objects/tangible/AccountBinding.h"
 #include "server/zone/objects/player/CraftersGuild.h"
 #include <utility>
 #include <mutex>
@@ -2861,7 +2862,10 @@ void PlayerManagerImplementation::handleAddItemToTradeWindow(CreatureObject* pla
 		return;
 	}
 
-	if (objectToTrade->isNoTrade()) {
+	// An account bound item can go to a character on the same account and to nobody else.
+	bool boundToReceiver = AccountBinding::isBoundTo(objectToTrade, receiver);
+
+	if ((objectToTrade->isNoTrade() && !boundToReceiver) || (AccountBinding::isBound(objectToTrade) && !boundToReceiver)) {
 		player->sendSystemMessage("@container_error_message:container26");
 		handleAbortTradeMessage(player);
 		return;
@@ -3020,7 +3024,7 @@ bool PlayerManagerImplementation::checkTradeItems(CreatureObject* player, Creatu
 	for (int i = 0; i < tradeContainer->getTradeSize(); ++i) {
 		ManagedReference<SceneObject*> scene = tradeContainer->getTradeItem(i);
 
-		if (scene->isNoTrade())
+		if (scene->isNoTrade() && !AccountBinding::isBoundTo(scene, receiver))
 			return false;
 
 		if (scene->isTangibleObject()) {
@@ -3090,7 +3094,7 @@ bool PlayerManagerImplementation::checkTradeItems(CreatureObject* player, Creatu
 	for (int i = 0; i < receiverContainer->getTradeSize(); ++i) {
 		ManagedReference<SceneObject*> scene = receiverContainer->getTradeItem(i);
 
-		if (scene->isNoTrade())
+		if (scene->isNoTrade() && !AccountBinding::isBoundTo(scene, player))
 			return false;
 
 		if (scene->isTangibleObject()) {

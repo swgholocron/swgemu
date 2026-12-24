@@ -628,6 +628,23 @@ function HydianAuction:bidEntered(pPlayer, pSui, eventIndex, args)
 	player:sendSystemMessage("You are the high bidder on " .. lot.name .. " at " .. self:credits(amount) .. " (" .. self:timeLeft(lot) .. ").")
 end
 
+-- Lightsabers won here are bound to the winner's account: every character on the account can use one (Jedi and Grey Jedi only),
+-- nobody on another account can. The C++ side (AccountBinding.h) reads this tag.
+HydianAuction.boundTemplates = { elite_ls_adeen = true, elite_ls_umakk = true }
+
+function HydianAuction:bindToAccount(pPlayer, lootID, template)
+	if (not self.boundTemplates[template]) then
+		return
+	end
+
+	local pItem = getSceneObject(lootID)
+	local pGhost = CreatureObject(pPlayer):getPlayerObject()
+
+	if (pItem ~= nil and pGhost ~= nil) then
+		TangibleObject(pItem):setLuaStringData("accountBound", tostring(PlayerObject(pGhost):getAccountID()))
+	end
+end
+
 function HydianAuction:collect(pPlayer, playerId)
 	local player = CreatureObject(pPlayer)
 	local refund = self:getNumber("refund:" .. playerId)
@@ -659,6 +676,7 @@ function HydianAuction:collect(pPlayer, playerId)
 			local lootID = createLoot(pInventory, wins[i].template, self.lootLevel, true)
 
 			if (lootID ~= nil and lootID ~= 0) then
+				self:bindToAccount(pPlayer, lootID, wins[i].template)
 				player:sendSystemMessage("You collect " .. wins[i].name .. ".")
 			else
 				table.insert(kept, wins[i])

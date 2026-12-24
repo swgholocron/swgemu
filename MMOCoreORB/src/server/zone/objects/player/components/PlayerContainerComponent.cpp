@@ -15,6 +15,7 @@
 #include "server/zone/ZoneServer.h"
 #include "server/zone/managers/visibility/VisibilityManager.h"
 #include "server/zone/objects/player/GreyJedi.h"
+#include "server/zone/objects/tangible/AccountBinding.h"
 
 int PlayerContainerComponent::canAddObject(SceneObject* sceneObject, SceneObject* object, int containmentType, String& errorDescription) const {
 	CreatureObject* creo = dynamic_cast<CreatureObject*>(sceneObject);
@@ -91,13 +92,28 @@ int PlayerContainerComponent::canAddObject(SceneObject* sceneObject, SceneObject
 			int bladeColor = weapon->getBladeColor();
 			PlayerObject* ghost = creo->getPlayerObject();
 
+			// An account bound weapon (Black Market lightsaber) is for any Jedi or Grey Jedi character on the winning account.
+			bool accountBound = AccountBinding::isBound(weapon);
+
+			if (accountBound && !ghost->isPrivileged()) {
+				if (!AccountBinding::isBoundTo(weapon, creo)) {
+					errorDescription = "This weapon is bound to another account.";
+					return TransferErrorCode::PLAYERUSEMASKERROR;
+				}
+
+				if (!ghost->isJedi() && !GreyJedi::hasGreyJediSkill(creo)) {
+					errorDescription = "Only a Jedi or Grey Jedi can wield this weapon.";
+					return TransferErrorCode::PLAYERUSEMASKERROR;
+				}
+			}
+
 			if (weapon->isJediWeapon()) {
 				if (bladeColor == 31) {
 					errorDescription = "@jedi_spam:lightsaber_no_color";
 					return TransferErrorCode::PLAYERUSEMASKERROR;
 				}
 
-				if (weapon->getCraftersID() != creo->getObjectID() && !ghost->isPrivileged()) {
+				if (!accountBound && weapon->getCraftersID() != creo->getObjectID() && !ghost->isPrivileged()) {
 					errorDescription = "@jedi_spam:not_your_lightsaber";
 					return TransferErrorCode::PLAYERUSEMASKERROR;
 				}

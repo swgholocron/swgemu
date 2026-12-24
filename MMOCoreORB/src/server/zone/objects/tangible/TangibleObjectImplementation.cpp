@@ -37,6 +37,7 @@
 #include "templates/faction/Factions.h"
 #include "server/zone/objects/player/FactionStatus.h"
 #include "server/chat/ChatManager.h"
+#include "server/zone/objects/tangible/HornCooldown.h"
 #include "server/zone/objects/tangible/wearables/WearableContainerObject.h"
 
 void TangibleObjectImplementation::initializeTransientMembers() {
@@ -906,6 +907,8 @@ void TangibleObjectImplementation::fillAttributeList(AttributeListMessage* alm, 
 			alm->insertAttribute( "lock_mechanism", "@obj_attr_n:broken" );
 		}
 	}
+
+	HornCooldown::fillAttributes(alm, asTangibleObject(), object);
 }
 
 void TangibleObjectImplementation::setCustomizationVariable(byte type, int16 value, bool notifyClient) {

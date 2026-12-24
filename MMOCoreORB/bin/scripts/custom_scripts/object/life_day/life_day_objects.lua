@@ -22,9 +22,10 @@ object_tangible_item_loot_crates_life_day_crate = object_tangible_item_loot_crat
 }
 ObjectTemplates:addTemplate(object_tangible_item_loot_crates_life_day_crate, "object/tangible/item/loot_crates/life_day_crate.iff")
 
--- Frostfang's horn: reuses the Life Day orb model.
+-- Frostfang's horn: the client template is ours (holocron3.tre, made by tools/frostfang_horn_templates.py): the bantha horn model
+-- with the name and description of the horn.
 object_tangible_item_loot_crates_shared_life_day_horn = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/loot/quest/shared_lifeday_orb.iff"
+	clientTemplateFileName = "object/tangible/item/loot_crates/shared_life_day_horn.iff"
 }
 ObjectTemplates:addClientTemplate(object_tangible_item_loot_crates_shared_life_day_horn, "object/tangible/item/loot_crates/shared_life_day_horn.iff")
 

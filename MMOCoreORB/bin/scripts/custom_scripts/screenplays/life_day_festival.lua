@@ -41,6 +41,54 @@ LifeDayFestival = ScreenPlay:new {
 
 	checkMs = 5 * 60 * 1000,
 
+	-- The reward display in the Hydian hangar (cell 8, floor x 22.6 to 108.4, y -88.3 to -8.4): the snowtrooper armor set is dropped on the
+	-- centre point (displayX, displayY, world 6066, -2058), every piece on the same spot so the set reads as worn (displayArmorGap spreads
+	-- them if wanted), and the other rewards are spread in a ring of displayRingRadius metres around it. The vehicles (the walkers and the
+	-- snowspeeder, the actual vehicles, not the deeds) are the exception: they stand in a straight line, see vehicleFrom below. Look only.
+	displayCell = 8,
+	displayX = 66.0,
+	displayZ = 0.8,
+	displayY = -58.0,
+	displayArmorGap = 0.0,
+	displayRingRadius = 7.0,
+	-- the vehicles stand in a straight line from vehicleFrom to vehicleTo (hangar coordinates, world 6065.6 -2039.3, the AT-ST, to 6091 -2055, the AT-PT), spaced evenly
+	-- with the first on vehicleFrom and the last on vehicleTo
+	vehicleFrom = { 65.625, -39.25 },
+	vehicleTo = { 91.0, -55.0 },
+	display = {
+		{ "AT-AT Walker", "object/mobile/vehicle_elite/walker_atat.iff", 1, { 80.0, -71.0 }, 0 },
+		{ "AT-ST Walker", "object/mobile/vehicle_elite/walker_atst.iff" },
+		{ "AT-PT Walker", "object/mobile/vehicle_elite/walker_atpt.iff", 1, { 91.0, -55.0 } },
+		{ "AT-RT Walker", "object/mobile/vehicle_elite/walker_atrt.iff", 1, { 86.0, -52.0 } },
+		{ "AT-XT Walker", "object/mobile/vehicle_elite/walker_atxt_h2.iff" },
+		{ "AT-RT Walker (Camo)", "object/mobile/vehicle_elite/walker_at_rt_camo.iff", 1, { 72.0, -43.0 } },
+		{ "AT-XT Walker (Legacy)", "object/mobile/vehicle_elite/walker_at_xt_legacy.iff", 1, { 76.0, -45.0 } },
+		{ "AT-PT Walker (TCG)", "object/mobile/vehicle_elite/walker_at_pt_tcg.iff", 1, { 81.0, -48.0 } },
+		{ "Snowtrooper Helmet", "object/tangible/wearables/elite_crafted/armor_snowtrooper_helmet.iff" },
+		{ "Snowtrooper Chest Plate", "object/tangible/wearables/elite_crafted/armor_snowtrooper_chest_plate.iff" },
+		{ "Snowtrooper Leggings", "object/tangible/wearables/elite_crafted/armor_snowtrooper_leggings.iff" },
+		{ "Snowtrooper Boots", "object/tangible/wearables/elite_crafted/armor_snowtrooper_boots.iff" },
+		{ "Snowtrooper Gloves", "object/tangible/wearables/elite_crafted/armor_snowtrooper_gloves.iff" },
+		{ "Snowtrooper Left Bicep", "object/tangible/wearables/elite_crafted/armor_snowtrooper_bicep_l.iff" },
+		{ "Snowtrooper Right Bicep", "object/tangible/wearables/elite_crafted/armor_snowtrooper_bicep_r.iff" },
+		{ "Snowtrooper Left Bracer", "object/tangible/wearables/elite_crafted/armor_snowtrooper_bracer_l.iff" },
+		{ "Snowtrooper Right Bracer", "object/tangible/wearables/elite_crafted/armor_snowtrooper_bracer_r.iff" },
+		{ "Snowtrooper Backpack", "object/tangible/wearables/elite_crafted/backpack_snowtrooper.iff" },
+		{ "Alliance Cold Weather Backpack", "object/tangible/wearables/elite_crafted/backpack_rebel_snow_soldier.iff" },
+		{ "Frostfang Pup Deed (pet)", "object/tangible/deed/pet_deed/frostfang_pup_deed.iff" },
+		-- the rest of the Gift Keeper's shop and the Frostfang vault pieces (second row)
+		{ "Life Day Orb", "object/tangible/loot/quest/lifeday_orb.iff", 2 },
+		{ "Life Day Tree Painting", "object/tangible/painting/painting_trees_s01.iff", 2 },
+		{ "Deed of 10000 Resources", "object/tangible/veteran_reward/resource_10000.iff", 2 },
+		{ "Snowtrooper Backpack (shop)", "object/tangible/wearables/backpack/backpack_snowtrooper.iff", 2 },
+		{ "Alliance Snow Backpack (shop)", "object/tangible/wearables/backpack/backpack_rebel_snow_soldier.iff", 2 },
+		{ "Wookiee Life Day Robe (Wookiee only)", "object/tangible/wearables/wookiee/wke_lifeday_robe.iff", 2 },
+		{ "Life Day Crate", "object/tangible/item/loot_crates/life_day_crate.iff", 2 },
+		{ "Snowspeeder", "object/mobile/vehicle/snowspeeder.iff", 2 },
+		{ "Frostfang's Horn", "object/tangible/item/loot_crates/life_day_horn.iff", 2, { 71.0, -61.0 }, nil, 1.0 },
+		{ "Frostfang Pelt Rug", "object/tangible/furniture/all/frn_all_rug_rectangle_large_style_05.iff", 2, { 74.0, -53.0 } },
+	},
+
 	-- where presents lie, built by buildPresentPlaces: one outside and one inside at every starport in
 	-- hydian_crossroads/starports.lua, the rest in the Hydian Crossroads rooms below
 	presentPlaces = {},
@@ -86,7 +134,11 @@ LifeDayFestival = ScreenPlay:new {
 	-- sounding per player every hornCooldownSeconds. It only works while the festival runs and only outdoors.
 	allySeconds = 60,
 	allyTickMs = 3000,
-	hornCooldownSeconds = 10 * 60,
+	hornCooldownSeconds = 30 * 60,
+	-- The horn also gives its owner a buff for buffSeconds: buffAmount on every attribute (health, action, mind and the rest).
+	-- (a buff of its own, so it stacks with Doctor buffs; the client lists it in the modifiers window as life_day_horn_buff)
+	buffSeconds = 15 * 60,
+	buffAmount = 1000,
 }
 
 registerScreenPlay("LifeDayFestival", true)
@@ -170,6 +222,7 @@ function LifeDayFestival:start()
 
 	self:spawnKeeper()
 	self:spawnFrostfang()
+	self:spawnDisplay()
 	self:buildPresentPlaces()
 
 	for i = 1, #self.presentPlaces do
@@ -210,9 +263,133 @@ function LifeDayFestival:shutdown()
 	self:removeById("LifeDayFestival:keeper")
 	self:removeById("LifeDayFestival:frostfang")
 
+	for i = 1, #self.display do
+		self:removeById("LifeDayFestival:display:" .. i)
+	end
+
 	for i = 1, #self.presentPlaces do
 		self:removeById("LifeDayFestival:present:" .. i)
 	end
+end
+
+-- The reward display (see the config above). Items are plain world objects with their names set; nothing about them is usable.
+function LifeDayFestival:spawnDisplay()
+	if (HydianCrossroads == nil) then
+		return
+	end
+
+	local pStation = getSceneObject(HydianCrossroads.stationId)
+	local pCell = nil
+
+	if (pStation ~= nil) then
+		pCell = BuildingObject(pStation):getCell(self.displayCell)
+	end
+
+	if (pCell == nil) then
+		printf("LifeDayFestival: the Hydian hangar is not loaded, no reward display\n")
+		return
+	end
+
+	local cellId = SceneObject(pCell):getObjectID()
+	local placed = 0
+	local armor, others = {}, {}
+
+	for i = 1, #self.display do
+		if (string.find(self.display[i][2], "armor_snowtrooper", 1, true)) then
+			armor[#armor + 1] = i
+		else
+			others[#others + 1] = i
+		end
+	end
+
+	for i = 1, #self.display do
+		local d = self.display[i]
+		local x, y
+
+		self:removeById("LifeDayFestival:display:" .. i)
+
+		local slot = 0
+
+		for k = 1, #armor do
+			if (armor[k] == i) then
+				slot = k
+			end
+		end
+
+		if (slot > 0) then
+			x = self.displayX + (((slot - 1) % 3) - 1) * self.displayArmorGap
+			y = self.displayY + (math.floor((slot - 1) / 3) - 1) * self.displayArmorGap
+		else
+			for k = 1, #others do
+				if (others[k] == i) then
+					slot = k
+				end
+			end
+
+			-- ring slot: counted over every non-armor item, so the ring keeps its places whether or not vehicles are in it
+			local angle = (slot - 1) * 2 * math.pi / #others
+
+			x = self.displayX + math.cos(angle) * self.displayRingRadius
+			y = self.displayY + math.sin(angle) * self.displayRingRadius
+
+			if (string.find(d[2], "object/mobile/", 1, true) and d[4] == nil) then
+				-- vehicles: a straight line from vehicleFrom to vehicleTo. The vehicles with a spot of their own (the AT-AT and the AT-PT,
+				-- which stands on vehicleTo) are not in the line: the rest are spaced evenly from vehicleFrom, the last one a slot short
+				-- of vehicleTo.
+				local v = 0
+				local count = 0
+
+				for k = 1, #self.display do
+					local e = self.display[k]
+
+					if (string.find(e[2], "object/mobile/", 1, true) and e[4] == nil) then
+						count = count + 1
+
+						if (k <= i) then
+							v = v + 1
+						end
+					end
+				end
+
+				local f = (v - 1) / count
+
+				x = self.vehicleFrom[1] + (self.vehicleTo[1] - self.vehicleFrom[1]) * f
+				y = self.vehicleFrom[2] + (self.vehicleTo[2] - self.vehicleFrom[2]) * f
+			end
+		end
+
+		-- everything faces 90 degrees; the vehicles face the opposite way, 270 (the AT-AT has its own heading)
+		local heading = math.rad(90)
+
+		if (string.find(d[2], "object/mobile/", 1, true)) then
+			heading = math.rad(270)
+		end
+
+		-- the Wookiee robe, the armor pieces, the backpacks and the pup deed face the way the AT-AT does (north)
+		for _, key in ipairs({ "wke_lifeday_robe", "armor_snowtrooper", "backpack", "frostfang_pup_deed" }) do
+			if (string.find(d[2], key, 1, true)) then
+				heading = 0
+			end
+		end
+
+		-- an item with a fourth field { x, y } stands on that spot instead (hangar coordinates); a fifth field is its heading in radians (0 faces north), a sixth its height (the hangar floor is 0.8; the building stands at world height 10, so world height = 10 + this)
+		if (d[4] ~= nil) then
+			x = d[4][1]
+			y = d[4][2]
+		end
+
+		local pItem = spawnSceneObject(HydianCrossroads.planet, d[2], x, d[6] or self.displayZ, y, cellId, d[5] or heading)
+
+		if (pItem == nil) then
+			printf("LifeDayFestival: could not place display item %s\n", d[2])
+		else
+			SceneObject(pItem):setCustomObjectName(d[1])
+			writeData("LifeDayFestival:display:" .. i, SceneObject(pItem):getObjectID())
+			placed = placed + 1
+		end
+	end
+
+	printf("LifeDayFestival: reward display, %d of %d items placed\n", placed, #self.display)
 end
 
 -----------------------------------------------------------------------------------------------
@@ -648,7 +825,7 @@ end
 LifeDayHornMenuComponent = { }
 
 function LifeDayHornMenuComponent:fillObjectMenuResponse(pSceneObject, pMenuResponse, pPlayer)
-	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(16, 3, "Sound the Horn")
+	LuaObjectMenuResponse(pMenuResponse):addRadialMenuItem(20, 3, "Sound the Horn")
 end
 
 function LifeDayHornMenuComponent:handleObjectMenuSelect(pSceneObject, pPlayer, selectedID)
@@ -717,7 +894,8 @@ function LifeDayFestival:soundHorn(pPlayer)
 
 	writeData("LifeDayFestival:ally:" .. playerId, allyId)
 	AiAgent(pAlly):setFollowObject(pPlayer)
-	CreatureObject(pPlayer):sendSystemMessage("The horn sounds, and Frostfang answers. He will fight beside you for " .. self.allySeconds .. " seconds.")
+	CreatureObject(pPlayer):addAttributeBuff("life_day_horn_buff", self.buffSeconds, self.buffAmount)
+	CreatureObject(pPlayer):sendSystemMessage("The horn sounds, and Frostfang answers. He will fight beside you for " .. self.allySeconds .. " seconds, and the horn's call strengthens you for " .. math.floor(self.buffSeconds / 60) .. " minutes. The horn can be sounded again in " .. math.floor(self.hornCooldownSeconds / 60) .. " minutes.")
 
 	createEvent(self.allyTickMs, "LifeDayFestival", "allyTick", nil, allyId .. ":" .. playerId .. ":" .. math.floor(self.allySeconds * 1000 / self.allyTickMs))
 

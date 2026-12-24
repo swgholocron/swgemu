@@ -4,6 +4,7 @@
 
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/objects/player/GreyJedi.h"
+#include "server/zone/objects/tangible/AccountBinding.h"
 #include "server/zone/objects/creature/MovementSpeedScale.h"
 
 #include "server/zone/managers/object/ObjectManager.h"
@@ -1999,6 +2000,9 @@ void PlayerObjectImplementation::notifyOnline() {
 		GreyJedi::giveStarterKit(playerCreature, asPlayerObject());
 		GreyJedi::syncAbilities(playerCreature, asPlayerObject());
 	}
+
+	// Black Market lightsabers collected before account binding existed are bound to the account on login.
+	AccountBinding::bindExisting(playerCreature);
 
 	// Force Run drains Force through a task that does not survive a logout or restart, so it ends on login.
 	playerCreature->removeBuff(BuffCRC::JEDI_FORCE_RUN_1);

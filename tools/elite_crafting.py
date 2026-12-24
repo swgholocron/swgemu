@@ -206,6 +206,12 @@ def main():
         if not found:
             raise SystemExit("no crafted template in client schematic " + shared_draft)
         crafted_client = found[0].decode()
+        # The client's snowtrooper bracer schematics point at the wrong wearable (left bracer -> left bicep, right bracer -> left
+        # bracer), so the left bracer looked like a second bicep. Use the matching stock snowtrooper wearable when there is one.
+        own = "object/tangible/wearables/armor/snowtrooper/shared_%s.iff" % base
+        if "armor_snowtrooper" in base and own in crc and crafted_client != own:
+            print("note: %s crafts %s in the client schematic, using %s" % (base, crafted_client, own))
+            crafted_client = own
         if crafted_client not in crc:
             raise SystemExit("crafted template not in the client CRC table: " + crafted_client)
         shared_var = registry.get(crafted_client)

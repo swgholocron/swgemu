@@ -4565,7 +4565,7 @@ object_tangible_wearables_elite_crafted_armor_snowtrooper_boots = object_tangibl
 ObjectTemplates:addTemplate(object_tangible_wearables_elite_crafted_armor_snowtrooper_boots, "object/tangible/wearables/elite_crafted/armor_snowtrooper_boots.iff")
 
 object_tangible_wearables_elite_crafted_shared_armor_snowtrooper_bracer_l = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/wearables/armor/snowtrooper/shared_armor_snowtrooper_bicep_l.iff"
+	clientTemplateFileName = "object/tangible/wearables/armor/snowtrooper/shared_armor_snowtrooper_bracer_l.iff"
 }
 ObjectTemplates:addClientTemplate(object_tangible_wearables_elite_crafted_shared_armor_snowtrooper_bracer_l, "object/tangible/wearables/elite_crafted/shared_armor_snowtrooper_bracer_l.iff")
 
@@ -4677,7 +4677,7 @@ object_tangible_wearables_elite_crafted_armor_snowtrooper_bracer_l = object_tang
 ObjectTemplates:addTemplate(object_tangible_wearables_elite_crafted_armor_snowtrooper_bracer_l, "object/tangible/wearables/elite_crafted/armor_snowtrooper_bracer_l.iff")
 
 object_tangible_wearables_elite_crafted_shared_armor_snowtrooper_bracer_r = SharedTangibleObjectTemplate:new {
-	clientTemplateFileName = "object/tangible/wearables/armor/snowtrooper/shared_armor_snowtrooper_bracer_l.iff"
+	clientTemplateFileName = "object/tangible/wearables/armor/snowtrooper/shared_armor_snowtrooper_bracer_r.iff"
 }
 ObjectTemplates:addClientTemplate(object_tangible_wearables_elite_crafted_shared_armor_snowtrooper_bracer_r, "object/tangible/wearables/elite_crafted/shared_armor_snowtrooper_bracer_r.iff")
 

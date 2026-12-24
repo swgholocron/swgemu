@@ -145,6 +145,7 @@ Luna<LuaCreatureObject>::RegType LuaCreatureObject::Register[] = {
 		{ "healDamage", &LuaCreatureObject::healDamage },
 		{ "getGroupID", &LuaCreatureObject::getGroupID },
 		{ "enhanceCharacter", &LuaCreatureObject::enhanceCharacter },
+		{ "addAttributeBuff", &LuaCreatureObject::addAttributeBuff },
 		{ "setWounds", &LuaCreatureObject::setWounds },
 		{ "setShockWounds", &LuaCreatureObject::setShockWounds },
 		{ "getForceSensitiveSkillCount", &LuaCreatureObject::getForceSensitiveSkillCount },
@@ -1083,6 +1084,32 @@ int LuaCreatureObject::enhanceCharacter(lua_State* L) {
 	playerManager->enhanceCharacter(realObject);
 
 	return 0;
+}
+
+// addAttributeBuff(name, durationSeconds, amount): a timed buff that raises all nine attributes by amount. Replaces a
+// running buff of the same name. Returns true when applied.
+int LuaCreatureObject::addAttributeBuff(lua_State* L) {
+	String name = lua_tostring(L, -3);
+	int duration = lua_tointeger(L, -2);
+	int amount = lua_tointeger(L, -1);
+
+	uint32 crc = name.hashCode();
+
+	if (realObject->hasBuff(crc))
+		realObject->removeBuff(crc);
+
+	ManagedReference<Buff*> buff = new Buff(realObject, crc, duration, BuffType::OTHER);
+
+	Locker locker(buff);
+
+	for (uint8 i = 0; i < 9; ++i)
+		buff->setAttributeModifier(i, amount);
+
+	realObject->addBuff(buff);
+
+	lua_pushboolean(L, true);
+
+	return 1;
 }
 
 int LuaCreatureObject::setWounds(lua_State* L) {

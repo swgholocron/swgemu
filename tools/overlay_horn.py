@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Adds Frostfang's Horn client files (made by frostfang_horn_templates.py) to an existing holocron3.tre without touching
+anything else in it: overlay_horn.py IN.tre OUT.tre. Used for both the Live-matching holocron3 and the local dev client one."""
+import os
+import shutil
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tre_tool as T
+import frostfang_horn_templates as H
+import frostfang_pup_templates as P
+
+src, dst = sys.argv[1], sys.argv[2]
+tmp = tempfile.mkdtemp(prefix="h3_")
+for r in T.open_tre(src):
+    out = os.path.join(tmp, r.name)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    T.extract(src, r, out)
+files = [H.NEW, H.MODIFIERS, "string/en/frostfang_n.stf", "string/en/frostfang_d.stf"]
+for f in files:
+    s = os.path.join(H.STAGE, f)
+    d = os.path.join(tmp, f)
+    os.makedirs(os.path.dirname(d), exist_ok=True)
+    shutil.copy(s, d)
+P.CRC_SRC = os.path.join(tmp, "misc", "object_template_crc_string_table.iff")
+P.STAGE = tmp
+P.add_crc_entries([H.NEW])
+T.build_tre(T.collect_from_dir(tmp), dst)
+print("built", dst)

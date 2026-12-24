@@ -6,6 +6,7 @@
  */
 
 #include "server/zone/objects/tangible/weapon/LightsaberAttunement.h"
+#include "server/zone/objects/tangible/AccountBinding.h"
 #include "server/zone/objects/tangible/weapon/WeaponObject.h"
 #include "server/zone/objects/player/GreyJedi.h"
 #include "server/zone/packets/tangible/WeaponObjectMessage3.h"
@@ -249,6 +250,7 @@ void WeaponObjectImplementation::fillAttributeList(AttributeListMessage* alm, Cr
 	TangibleObjectImplementation::fillAttributeList(alm, object);
 
 	LightsaberAttunement::fillAttributes(alm, _this.getReferenceUnsafeStaticCast());
+	AccountBinding::fillAttributes(alm, _this.getReferenceUnsafeStaticCast());
 
 	if (object != nullptr) {
 		bool res = isCertifiedFor(object);
