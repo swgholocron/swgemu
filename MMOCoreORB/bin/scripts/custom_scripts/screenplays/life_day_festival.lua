@@ -188,8 +188,8 @@ function LifeDayFestival:buildPresentPlaces()
 		for i = 1, #HydianStarports do
 			local sp = HydianStarports[i]
 			-- sp: label, planet, name, landing x, z, y, ticket hall cell id, hall x, z, y, heading
-			places[#places + 1] = { zone = sp[2], label = sp[3] .. " (outside)", x = sp[4], z = sp[5] + 0.3, y = sp[6], rMin = 8, rMax = 22 }
-			places[#places + 1] = { zone = sp[2], label = sp[3] .. " (ticket hall)", cell = sp[7], x = sp[8], z = sp[9], y = sp[10], rMin = 0, rMax = 2 }
+			places[#places + 1] = { zone = sp[2], label = sp[3] .. " (outside)", x = sp[4], z = sp[5] + 0.3, y = sp[6], rMin = 8, rMax = 14 }
+			places[#places + 1] = { zone = sp[2], label = sp[3] .. " (ticket hall)", cell = sp[7], x = sp[8], z = sp[9], y = sp[10], rMin = 0, rMax = 0.4 }
 		end
 	end
 
@@ -614,14 +614,29 @@ function LifeDayFestival:spawnPresent(index)
 	local px = place.x + math.cos(angle) * radius
 	local py = place.y + math.sin(angle) * radius
 
-	local pPresent = spawnSceneObject(place.zone, self.presentTemplate, px, place.z, py, parent, math.rad(getRandomNumber(0, 359)))
+	local pz = place.z
+
+	-- Outside a starport: take a spot on the planet's walkable ground (not inside a building or a wall; a planet without a
+	-- navigation mesh gives a random spot within the radius, as before). Inside, the spot is the one the shuttle
+	-- pilot stands on, which is always floor.
+	if (parent == 0 and place.rMax > 0) then
+		local spot = getSpawnPointInArea(place.zone, place.x, place.y, place.rMax)
+
+		if (spot ~= nil) then
+			px = spot[1]
+			pz = spot[2]
+			py = spot[3]
+		end
+	end
+
+	local pPresent = spawnSceneObject(place.zone, self.presentTemplate, px, pz, py, parent, math.rad(getRandomNumber(0, 359)))
 
 	if (pPresent == nil) then
 		printf("LifeDayFestival: could not place a present at %s\n", place.label)
 		return
 	end
 
-	printf("LifeDayFestival: present %d at %s on %s: x %.1f z %.1f y %.1f%s\n", index, place.label, place.zone, px, place.z, py, parent ~= 0 and (" cell " .. parent) or "")
+	printf("LifeDayFestival: present %d at %s on %s: x %.1f z %.1f y %.1f%s\n", index, place.label, place.zone, px, pz, py, parent ~= 0 and (" cell " .. parent) or "")
 
 	SceneObject(pPresent):setCustomObjectName("Life Day Present")
 	writeData("LifeDayFestival:present:" .. index, SceneObject(pPresent):getObjectID())
