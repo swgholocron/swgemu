@@ -119,7 +119,8 @@ LifeDayFestival = ScreenPlay:new {
 
 		-- Tier 2, the winter vault: a roll on the named loot group, the same quality Frostfang himself drops. A player
 		-- unlocks it by earning vaultUnlock tokens in all (spent tokens still count).
-		{ name = "Vault: Elite Weapon", cost = 60, group = "eliteWeaponsNamed", vault = true },
+		-- pick = the player chooses which elite weapon (one of weaponChoices), made at weaponLevel
+		{ name = "Vault: Elite Weapon (you choose which)", cost = 60, pick = true, vault = true },
 		{ name = "Vault: Elite Armor Schematic", cost = 75, group = "eliteArmorSchematics", vault = true },
 		{ name = "Vault: Frostfang Pelt Rug", cost = 80, group = "g_life_day_pelt", vault = true },
 		{ name = "Vault: Elite Vehicle Deed", cost = 90, group = "eliteVehicleDeeds", vault = true },
@@ -129,6 +130,57 @@ LifeDayFestival = ScreenPlay:new {
 		{ name = "Vault: Elite Walker Deed", cost = 150, group = "eliteWalkerDeeds", vault = true },
 	},
 	vaultUnlock = 50,
+	weaponLevel = 300,
+	weaponChoices = {
+		"elite_mw_2h_sword_avatar_wke_toothpick",
+		"elite_mw_2h_sword_avatar_wke_toothpick2",
+		"elite_mw_2h_sword_battleaxe",
+		"elite_mw_2h_sword_kashyyk_wod",
+		"elite_mw_2h_sword_kun_massassi",
+		"elite_mw_2h_sword_pvp_bf_01",
+		"elite_mw_2h_sword_sith_wod",
+		"elite_mw_2h_sword_wod_scyth",
+		"elite_mw_2h_sword_wod_sword",
+		"elite_mw_baton_avatar_trando_stun_stick",
+		"elite_mw_baton_stun",
+		"elite_mw_fan_metal",
+		"elite_mw_lance_gcw_gand_shockprod",
+		"elite_mw_lance_staff_magna_guard",
+		"elite_mw_lance_wod_twin_blade",
+		"elite_mw_mandoviol_smasher",
+		"elite_mw_polearm_heroic_sd",
+		"elite_mw_punch_dagger",
+		"elite_mw_pvp_bf_knuckler",
+		"elite_mw_quest_2h_sword_battleaxe",
+		"elite_mw_quest_2h_sword_maul",
+		"elite_mw_som_2h_sword_massassi",
+		"elite_mw_som_2h_sword_obsidian",
+		"elite_mw_som_2h_sword_tulrus",
+		"elite_mw_som_lance_obsidian",
+		"elite_mw_som_lance_xandank",
+		"elite_mw_som_sword_mustafar_bandit",
+		"elite_mw_som_sword_obsidian",
+		"elite_mw_sword_mandalorian",
+		"elite_mw_sword_pvp_bf_01",
+		"elite_mw_sword_rebel",
+		"elite_mw_sword_wod_scyth",
+		"elite_mw_sword_wod_sword",
+		"elite_mw_sword_wookiee",
+		"elite_mw_wod_war_fan",
+		"elite_mw_wookiee_knuckler_wod",
+		"elite_mw_xantha_smasher",
+		"elite_rw_carbine_dc15",
+		"elite_rw_carbine_wookiee_bowcaster",
+		"elite_rw_pistol_dx2",
+		"elite_rw_pistol_ion_stunner",
+		"elite_rw_pistol_trando_suppressor",
+		"elite_rw_pistol_wookiee",
+		"elite_rw_pistol_wookiee_bowcaster",
+		"elite_rw_pistol_flare",
+		"elite_rw_rifle_naktra_crystal",
+		"elite_rw_rifle_trando_hunter",
+		"elite_rw_rifle_trando_hunter_crafted",
+	},
 
 	-- Frostfang's horn: calls Frostfang (frostfang_ally) to fight beside the owner for allySeconds, then he goes. One horn
 	-- sounding per player every hornCooldownSeconds. It only works while the festival runs and only outdoors.
@@ -554,6 +606,11 @@ function LifeDayFestival:keeperChosen(pPlayer, pSui, eventIndex, args)
 		return
 	end
 
+	if (item.pick) then
+		self:openWeaponChoice(pPlayer)
+		return
+	end
+
 	local pItem = nil
 
 	if (item.group ~= nil) then
@@ -572,6 +629,87 @@ function LifeDayFestival:keeperChosen(pPlayer, pSui, eventIndex, args)
 	local left = self:addTokens(pPlayer, -item.cost)
 
 	CreatureObject(pPlayer):sendSystemMessage("You trade " .. item.cost .. " Festive Tokens for: " .. item.name .. ". You have " .. left .. " left.")
+end
+
+-- "elite_mw_2h_sword_wod_scyth" -> "Melee: 2h Sword Wod Scyth"
+function LifeDayFestival:weaponLabel(template)
+	local kind, rest = string.match(template, "^elite_(%a%a)_(.+)$")
+	local label = string.gsub(rest or template, "_", " ")
+
+	label = string.gsub(label, "(%a)([%w]*)", function(a, b) return string.upper(a) .. b end)
+
+	return ((kind == "rw") and "Ranged: " or "Melee: ") .. label
+end
+
+function LifeDayFestival:openWeaponChoice(pPlayer)
+	local sui = SuiListBox.new("LifeDayFestival", "weaponChosen")
+	sui.setProperty("", "Size", "560,520")
+	sui.setTitle("Vault: Elite Weapon")
+	sui.setPrompt("Pick the weapon you want. It is made at level " .. self.weaponLevel .. " and costs " .. self:weaponCost() .. " Festive Tokens.")
+
+	for i = 1, #self.weaponChoices do
+		sui.add(self:weaponLabel(self.weaponChoices[i]), "")
+	end
+
+	sui.sendTo(pPlayer)
+end
+
+function LifeDayFestival:weaponCost()
+	for i = 1, #self.shop do
+		if (self.shop[i].pick) then
+			return self.shop[i].cost
+		end
+	end
+
+	return 60
+end
+
+function LifeDayFestival:weaponChosen(pPlayer, pSui, eventIndex, args)
+	if (pPlayer == nil or eventIndex == 1) then
+		return
+	end
+
+	local template = self.weaponChoices[(tonumber(args) or -1) + 1]
+
+	if (template == nil) then
+		return
+	end
+
+	local cost = self:weaponCost()
+
+	if (not self:isRunning()) then
+		CreatureObject(pPlayer):sendSystemMessage("The Life Day festival is over.")
+		return
+	end
+
+	if (self:getEarned(pPlayer) < self.vaultUnlock) then
+		CreatureObject(pPlayer):sendSystemMessage("The winter vault opens once you have earned " .. self.vaultUnlock .. " Festive Tokens in all. You have earned " .. self:getEarned(pPlayer) .. ".")
+		return
+	end
+
+	local tokens = self:getTokens(pPlayer)
+
+	if (tokens < cost) then
+		CreatureObject(pPlayer):sendSystemMessage("That weapon costs " .. cost .. " Festive Tokens. You have " .. tokens .. ".")
+		return
+	end
+
+	local pInventory = SceneObject(pPlayer):getSlottedObject("inventory")
+
+	if (pInventory == nil or SceneObject(pInventory):isContainerFullRecursive()) then
+		CreatureObject(pPlayer):sendSystemMessage("Your inventory is full. Make some room and try again.")
+		return
+	end
+
+	-- the item template name goes straight to createLoot, which makes exactly that weapon
+	if (createLoot(pInventory, template, self.weaponLevel, true) == 0) then
+		CreatureObject(pPlayer):sendSystemMessage("The Gift Keeper could not find that weapon. No tokens were taken.")
+		return
+	end
+
+	local left = self:addTokens(pPlayer, -cost)
+
+	CreatureObject(pPlayer):sendSystemMessage("You trade " .. cost .. " Festive Tokens for: " .. self:weaponLabel(template) .. " (level " .. self.weaponLevel .. "). You have " .. left .. " left.")
 end
 
 -----------------------------------------------------------------------------------------------
