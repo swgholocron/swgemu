@@ -145,20 +145,7 @@ float PetManagerImplementation::getMountedRunSpeed(CreatureObject* mount) {
 	if (!mount->isMount())
 		return mount->getRunSpeed();
 
-	ManagedReference<PetControlDevice*> pcd = mount->getControlDevice().get().castTo<PetControlDevice*>();
-
-	if (pcd != nullptr) {
-		SharedObjectTemplate* objectTemplate = pcd->getObjectTemplate();
-
-		if (objectTemplate != nullptr) {
-			MountSpeedData* mountSpeedData = getMountSpeedData(objectTemplate->getAppearanceFilename());
-
-			if (mountSpeedData != nullptr)
-				return mountSpeedData->getRunSpeed() * MovementSpeedScale::MOUNT;
-		}
-	}
-
-	return mount->getRunSpeed() * MovementSpeedScale::MOUNT;
+	return MovementSpeedScale::MOUNT_RUN_SPEED;
 }
 
 void PetManagerImplementation::handleChat(CreatureObject* speaker, AiAgent* pet, const String& message) {
