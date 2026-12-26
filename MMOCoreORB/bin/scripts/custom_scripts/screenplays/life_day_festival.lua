@@ -119,67 +119,181 @@ LifeDayFestival = ScreenPlay:new {
 
 		-- Tier 2, the winter vault: a roll on the named loot group, the same quality Frostfang himself drops. A player
 		-- unlocks it by earning vaultUnlock tokens in all (spent tokens still count).
-		-- pick = the player chooses which elite weapon (one of weaponChoices), made at weaponLevel
-		{ name = "Vault: Elite Weapon (you choose which)", cost = 60, pick = true, vault = true },
-		{ name = "Vault: Elite Armor Schematic", cost = 75, group = "eliteArmorSchematics", vault = true },
+		-- pick = the player chooses which item of the group they get (the lists are in picks below)
+		{ name = "Vault: Elite Weapon (you choose which)", cost = 60, pick = "weapon", vault = true },
+		{ name = "Vault: Elite Armor Schematic (you choose which)", cost = 75, pick = "armor", vault = true },
 		{ name = "Vault: Frostfang Pelt Rug", cost = 80, group = "g_life_day_pelt", vault = true },
-		{ name = "Vault: Elite Vehicle Deed", cost = 90, group = "eliteVehicleDeeds", vault = true },
+		{ name = "Vault: Elite Vehicle Deed (you choose which)", cost = 90, pick = "vehicle", vault = true },
 		{ name = "Vault: Frostfang's Horn", cost = 100, group = "g_life_day_horn", vault = true },
-		{ name = "Vault: Elite Harvester Deed", cost = 100, group = "eliteharvesterdeeds", vault = true },
+		{ name = "Vault: Elite Harvester Deed (you choose which)", cost = 100, pick = "harvester", vault = true },
 		{ name = "Vault: Frostfang Pup Deed (pet)", cost = 120, group = "g_life_day_pup", vault = true },
-		{ name = "Vault: Elite Walker Deed", cost = 150, group = "eliteWalkerDeeds", vault = true },
+		{ name = "Vault: Elite Walker Deed (you choose which)", cost = 150, pick = "walker", vault = true },
 	},
 	vaultUnlock = 50,
-	weaponLevel = 300,
-	weaponChoices = {
-		"elite_mw_2h_sword_avatar_wke_toothpick",
-		"elite_mw_2h_sword_avatar_wke_toothpick2",
-		"elite_mw_2h_sword_battleaxe",
-		"elite_mw_2h_sword_kashyyk_wod",
-		"elite_mw_2h_sword_kun_massassi",
-		"elite_mw_2h_sword_pvp_bf_01",
-		"elite_mw_2h_sword_sith_wod",
-		"elite_mw_2h_sword_wod_scyth",
-		"elite_mw_2h_sword_wod_sword",
-		"elite_mw_baton_avatar_trando_stun_stick",
-		"elite_mw_baton_stun",
-		"elite_mw_fan_metal",
-		"elite_mw_lance_gcw_gand_shockprod",
-		"elite_mw_lance_staff_magna_guard",
-		"elite_mw_lance_wod_twin_blade",
-		"elite_mw_mandoviol_smasher",
-		"elite_mw_polearm_heroic_sd",
-		"elite_mw_punch_dagger",
-		"elite_mw_pvp_bf_knuckler",
-		"elite_mw_quest_2h_sword_battleaxe",
-		"elite_mw_quest_2h_sword_maul",
-		"elite_mw_som_2h_sword_massassi",
-		"elite_mw_som_2h_sword_obsidian",
-		"elite_mw_som_2h_sword_tulrus",
-		"elite_mw_som_lance_obsidian",
-		"elite_mw_som_lance_xandank",
-		"elite_mw_som_sword_mustafar_bandit",
-		"elite_mw_som_sword_obsidian",
-		"elite_mw_sword_mandalorian",
-		"elite_mw_sword_pvp_bf_01",
-		"elite_mw_sword_rebel",
-		"elite_mw_sword_wod_scyth",
-		"elite_mw_sword_wod_sword",
-		"elite_mw_sword_wookiee",
-		"elite_mw_wod_war_fan",
-		"elite_mw_wookiee_knuckler_wod",
-		"elite_mw_xantha_smasher",
-		"elite_rw_carbine_dc15",
-		"elite_rw_carbine_wookiee_bowcaster",
-		"elite_rw_pistol_dx2",
-		"elite_rw_pistol_ion_stunner",
-		"elite_rw_pistol_trando_suppressor",
-		"elite_rw_pistol_wookiee",
-		"elite_rw_pistol_wookiee_bowcaster",
-		"elite_rw_pistol_flare",
-		"elite_rw_rifle_naktra_crystal",
-		"elite_rw_rifle_trando_hunter",
-		"elite_rw_rifle_trando_hunter_crafted",
+	picks = {
+		weapon = { title = "Elite Weapon", level = 300, items = {
+			{ "elite_mw_2h_sword_avatar_wke_toothpick", "Melee: 2H Sword Avatar Wke Toothpick" },
+			{ "elite_mw_2h_sword_avatar_wke_toothpick2", "Melee: 2H Sword Avatar Wke Toothpick2" },
+			{ "elite_mw_2h_sword_battleaxe", "Melee: 2H Sword Battleaxe" },
+			{ "elite_mw_2h_sword_kashyyk_wod", "Melee: 2H Sword Kashyyk Wod" },
+			{ "elite_mw_2h_sword_kun_massassi", "Melee: 2H Sword Kun Massassi" },
+			{ "elite_mw_2h_sword_pvp_bf_01", "Melee: 2H Sword Pvp Bf 01" },
+			{ "elite_mw_2h_sword_sith_wod", "Melee: 2H Sword Sith Wod" },
+			{ "elite_mw_2h_sword_wod_scyth", "Melee: 2H Sword Wod Scyth" },
+			{ "elite_mw_2h_sword_wod_sword", "Melee: 2H Sword Wod Sword" },
+			{ "elite_mw_baton_avatar_trando_stun_stick", "Melee: Baton Avatar Trando Stun Stick" },
+			{ "elite_mw_baton_stun", "Melee: Baton Stun" },
+			{ "elite_mw_fan_metal", "Melee: Fan Metal" },
+			{ "elite_mw_lance_gcw_gand_shockprod", "Melee: Lance Gcw Gand Shockprod" },
+			{ "elite_mw_lance_staff_magna_guard", "Melee: Lance Staff Magna Guard" },
+			{ "elite_mw_lance_wod_twin_blade", "Melee: Lance Wod Twin Blade" },
+			{ "elite_mw_mandoviol_smasher", "Melee: Mandoviol Smasher" },
+			{ "elite_mw_polearm_heroic_sd", "Melee: Polearm Heroic Sd" },
+			{ "elite_mw_punch_dagger", "Melee: Punch Dagger" },
+			{ "elite_mw_pvp_bf_knuckler", "Melee: Pvp Bf Knuckler" },
+			{ "elite_mw_quest_2h_sword_battleaxe", "Melee: Quest 2H Sword Battleaxe" },
+			{ "elite_mw_quest_2h_sword_maul", "Melee: Quest 2H Sword Maul" },
+			{ "elite_mw_som_2h_sword_massassi", "Melee: Som 2H Sword Massassi" },
+			{ "elite_mw_som_2h_sword_obsidian", "Melee: Som 2H Sword Obsidian" },
+			{ "elite_mw_som_2h_sword_tulrus", "Melee: Som 2H Sword Tulrus" },
+			{ "elite_mw_som_lance_obsidian", "Melee: Som Lance Obsidian" },
+			{ "elite_mw_som_lance_xandank", "Melee: Som Lance Xandank" },
+			{ "elite_mw_som_sword_mustafar_bandit", "Melee: Som Sword Mustafar Bandit" },
+			{ "elite_mw_som_sword_obsidian", "Melee: Som Sword Obsidian" },
+			{ "elite_mw_sword_mandalorian", "Melee: Sword Mandalorian" },
+			{ "elite_mw_sword_pvp_bf_01", "Melee: Sword Pvp Bf 01" },
+			{ "elite_mw_sword_rebel", "Melee: Sword Rebel" },
+			{ "elite_mw_sword_wod_scyth", "Melee: Sword Wod Scyth" },
+			{ "elite_mw_sword_wod_sword", "Melee: Sword Wod Sword" },
+			{ "elite_mw_sword_wookiee", "Melee: Sword Wookiee" },
+			{ "elite_mw_wod_war_fan", "Melee: Wod War Fan" },
+			{ "elite_mw_wookiee_knuckler_wod", "Melee: Wookiee Knuckler Wod" },
+			{ "elite_mw_xantha_smasher", "Melee: Xantha Smasher" },
+			{ "elite_rw_carbine_dc15", "Ranged: Carbine Dc15" },
+			{ "elite_rw_carbine_wookiee_bowcaster", "Ranged: Carbine Wookiee Bowcaster" },
+			{ "elite_rw_pistol_dx2", "Ranged: Pistol Dx2" },
+			{ "elite_rw_pistol_flare", "Ranged: Pistol Flare" },
+			{ "elite_rw_pistol_ion_stunner", "Ranged: Pistol Ion Stunner" },
+			{ "elite_rw_pistol_trando_suppressor", "Ranged: Pistol Trando Suppressor" },
+			{ "elite_rw_pistol_wookiee", "Ranged: Pistol Wookiee" },
+			{ "elite_rw_pistol_wookiee_bowcaster", "Ranged: Pistol Wookiee Bowcaster" },
+			{ "elite_rw_rifle_naktra_crystal", "Ranged: Rifle Naktra Crystal" },
+			{ "elite_rw_rifle_trando_hunter", "Ranged: Rifle Trando Hunter" },
+			{ "elite_rw_rifle_trando_hunter_crafted", "Ranged: Rifle Trando Hunter Crafted" },
+		} },
+		armor = { title = "Elite Armor Schematic", level = 300, items = {
+			{ "elite_arm_clothing_armor_composite_helmet_invis", "Composite Armor Helmet Schematic" },
+			{ "elite_arm_armor_mandalorian_rebel_belt", "Crusader Mark II Belt Schematic" },
+			{ "elite_arm_armor_mandalorian_rebel_boots", "Crusader Mark II Boots Schematic" },
+			{ "elite_arm_armor_mandalorian_rebel_chest_plate", "Crusader Mark II Chest Plate Schematic" },
+			{ "elite_arm_armor_mandalorian_rebel_gloves", "Crusader Mark II Gloves Schematic" },
+			{ "elite_arm_armor_mandalorian_rebel_helmet", "Crusader Mark II Helmet Schematic" },
+			{ "elite_arm_armor_mandalorian_rebel_bicep_l", "Crusader Mark II Left Bicep Schematic" },
+			{ "elite_arm_armor_marauder_s02_bicep_l", "Crusader Mark II Left Bicep Schematic" },
+			{ "elite_arm_armor_mandalorian_rebel_bracer_l", "Crusader Mark II Left Bracer Schematic" },
+			{ "elite_arm_armor_mandalorian_rebel_leggings", "Crusader Mark II Leggings Schematic" },
+			{ "elite_arm_armor_mandalorian_rebel_bicep_r", "Crusader Mark II Right Bicep Schematic" },
+			{ "elite_arm_armor_marauder_s02_bicep_r", "Crusader Mark II Right Bicep Schematic" },
+			{ "elite_arm_armor_mandalorian_rebel_bracer_r", "Crusader Mark II Right Bracer Schematic" },
+			{ "elite_arm_armor_mandalorian_imperial_belt", "Crusader Mark III Belt Schematic" },
+			{ "elite_arm_armor_mandalorian_imperial_boots", "Crusader Mark III Boots Schematic" },
+			{ "elite_arm_armor_mandalorian_imperial_chest_plate", "Crusader Mark III Chest Plate Schematic" },
+			{ "elite_arm_armor_mandalorian_imperial_gloves", "Crusader Mark III Gloves Schematic" },
+			{ "elite_arm_armor_mandalorian_imperial_helmet", "Crusader Mark III Helmet Schematic" },
+			{ "elite_arm_armor_mandalorian_imperial_bicep_l", "Crusader Mark III Left Bicep Schematic" },
+			{ "elite_arm_armor_mandalorian_imperial_bracer_l", "Crusader Mark III Left Bracer Schematic" },
+			{ "elite_arm_armor_mandalorian_imperial_leggings", "Crusader Mark III Leggings Schematic" },
+			{ "elite_arm_armor_mandalorian_imperial_bicep_r", "Crusader Mark III Right Bicep Schematic" },
+			{ "elite_arm_armor_mandalorian_imperial_bracer_r", "Crusader Mark III Right Bracer Schematic" },
+			{ "elite_arm_clothing_armor_infiltrator_s01_belt", "Infiltrator Armor Belt Schematic" },
+			{ "elite_arm_clothing_armor_infiltrator_s01_boots", "Infiltrator Armor Boots Schematic" },
+			{ "elite_arm_clothing_armor_infiltrator_s01_chest_plate", "Infiltrator Armor Chest Plate Schematic" },
+			{ "elite_arm_clothing_armor_infiltrator_s01_gloves", "Infiltrator Armor Gloves Schematic" },
+			{ "elite_arm_clothing_armor_infiltrator_s01_helmet", "Infiltrator Armor Helmet Schematic" },
+			{ "elite_arm_clothing_armor_infiltrator_s01_bicep_l", "Infiltrator Armor Left Bicep Schematic" },
+			{ "elite_arm_clothing_armor_infiltrator_s01_bracer_l", "Infiltrator Armor Left Bracer Schematic" },
+			{ "elite_arm_clothing_armor_infiltrator_s01_leggings", "Infiltrator Armor Leggings Schematic" },
+			{ "elite_arm_clothing_armor_infiltrator_s01_bicep_r", "Infiltrator Armor Right Bicep Schematic" },
+			{ "elite_arm_clothing_armor_infiltrator_s01_bracer_r", "Infiltrator Armor Right Bracer Schematic" },
+			{ "elite_arm_clothing_armor_mandalorian_helmet_invis", "Mandalorian Armor Helmet Schematic" },
+			{ "elite_arm_armor_marauder_s02_boots", "Marauder Armor Boots Schematic" },
+			{ "elite_arm_armor_marauder_s02_chest_plate", "Marauder Armor Chest Plate Schematic" },
+			{ "elite_arm_armor_marauder_s02_gloves", "Marauder Armor Gloves Schematic" },
+			{ "elite_arm_armor_marauder_s02_helmet", "Marauder Armor Helmet Schematic" },
+			{ "elite_arm_armor_marauder_s02_bracer_l", "Marauder Armor Left Bracer Schematic" },
+			{ "elite_arm_armor_marauder_s02_leggings", "Marauder Armor Leggings Schematic" },
+			{ "elite_arm_armor_marauder_s02_bracer_r", "Marauder Armor Right Bracer Schematic" },
+			{ "elite_arm_armor_rebel_battle_boots", "Rebel Battle Armor Boots Schematic" },
+			{ "elite_arm_armor_rebel_battle_chest_plate", "Rebel Battle Armor Chest Plate Schematic" },
+			{ "elite_arm_armor_rebel_battle_gloves", "Rebel Battle Armor Gloves Schematic" },
+			{ "elite_arm_armor_rebel_battle_helmet", "Rebel Battle Armor Helmet Schematic" },
+			{ "elite_arm_armor_rebel_battle_bicep_l", "Rebel Battle Armor Left Bicep Schematic" },
+			{ "elite_arm_armor_rebel_battle_bracer_l", "Rebel Battle Armor Left Bracer Schematic" },
+			{ "elite_arm_armor_rebel_battle_leggings", "Rebel Battle Armor Leggings Schematic" },
+			{ "elite_arm_armor_rebel_battle_bicep_r", "Rebel Battle Armor Right Bicep Schematic" },
+			{ "elite_arm_armor_rebel_battle_bracer_r", "Rebel Battle Armor Right Bracer Schematic" },
+			{ "elite_arm_armor_rebel_battle_belt", "Rebel Battle Belt Schematic" },
+			{ "elite_arm_clothing_armor_rebel_spec_force_boots", "Rebel SpecForce Armor Boots Schematic" },
+			{ "elite_arm_clothing_armor_rebel_spec_force_chest_plate", "Rebel SpecForce Armor Chest Plate Schematic" },
+			{ "elite_arm_clothing_armor_rebel_spec_force_helmet", "Rebel SpecForce Armor Helmet Schematic" },
+			{ "elite_arm_clothing_armor_rebel_spec_force_bicep_l", "Rebel SpecForce Armor Left Bicep Schematic" },
+			{ "elite_arm_clothing_armor_rebel_spec_force_bracer_l", "Rebel SpecForce Armor Left Bracer Schematic" },
+			{ "elite_arm_clothing_armor_rebel_spec_force_leggings", "Rebel SpecForce Armor Leggings Schematic" },
+			{ "elite_arm_clothing_armor_rebel_spec_force_bicep_r", "Rebel SpecForce Armor Right Bicep Schematic" },
+			{ "elite_arm_clothing_armor_rebel_spec_force_bracer_r", "Rebel SpecForce Armor Right Bracer Schematic" },
+			{ "elite_arm_clothing_armor_rebel_spec_force_belt", "Rebel SpecForce Belt Schematic" },
+			{ "elite_arm_clothing_armor_rebel_spec_force_gloves", "Rebel SpecForce Gloves Schematic" },
+			{ "elite_arm_armor_snowtrooper_boots", "Snowtrooper Armor Boots Schematic" },
+			{ "elite_arm_armor_snowtrooper_chest_plate", "Snowtrooper Armor Chest Plate Schematic" },
+			{ "elite_arm_armor_snowtrooper_helmet", "Snowtrooper Armor Helmet Schematic" },
+			{ "elite_arm_armor_snowtrooper_bicep_l", "Snowtrooper Armor Left Bicep Schematic" },
+			{ "elite_arm_armor_snowtrooper_bracer_l", "Snowtrooper Armor Left Bicep Schematic" },
+			{ "elite_arm_armor_snowtrooper_bracer_r", "Snowtrooper Armor Left Bracer Schematic" },
+			{ "elite_arm_armor_snowtrooper_leggings", "Snowtrooper Armor Leggings Schematic" },
+			{ "elite_arm_armor_snowtrooper_bicep_r", "Snowtrooper Armor Right Bicep Schematic" },
+			{ "elite_arm_armor_snowtrooper_gloves", "Snowtrooper Gloves Schematic" },
+			{ "elite_arm_stormtrooper_pvp_officer_chest_plate", "Stormtrooper Pvp Officer Chest Plate Schematic" },
+		} },
+		vehicle = { title = "Elite Vehicle Deed", level = 300, items = {
+			{ "elite_veh_veh_grievous_wheel_bike_deed", "Grievous Wheel Bike deed" },
+			{ "elite_veh_veh_light_bending_barc_deed", "Light Bending Barc deed" },
+			{ "elite_veh_veh_military_transport_deed", "Military Transport deed" },
+			{ "elite_veh_veh_pod_racer_light_bending_deed", "Pod Racer Light Bending deed" },
+			{ "elite_veh_veh_tcg_merr_sonn_jt12_jetpack_deed", "Tcg Merr Sonn Jt12 Jetpack deed" },
+			{ "elite_veh_veh_temp_walker1_deed", "Temp Walker1 deed" },
+		} },
+		harvester = { title = "Elite Harvester Deed", level = 300, items = {
+			{ "elite_harvester_liquid", "Elite chemical harvester deed" },
+			{ "elite_harvester_liquid_medium", "Elite chemical harvester deed, improved" },
+			{ "elite_harvester_creature", "Elite creature farm deed" },
+			{ "elite_harvester_flora", "Elite flora farm deed" },
+			{ "elite_harvester_flora_medium", "Elite flora farm deed, improved" },
+			{ "elite_generator_fusion", "Elite fusion generator deed" },
+			{ "elite_harvester_gas", "Elite gas harvester deed" },
+			{ "elite_harvester_gas_medium", "Elite gas harvester deed, improved" },
+			{ "elite_harvester_liquid_heavy", "Elite heavy chemical harvester deed" },
+			{ "elite_harvester_flora_heavy", "Elite heavy flora farm deed" },
+			{ "elite_harvester_gas_heavy", "Elite heavy gas harvester deed" },
+			{ "elite_harvester_moisture_heavy", "Elite heavy moisture harvester deed" },
+			{ "elite_harvester_ore_heavy", "Elite heavy ore harvester deed" },
+			{ "elite_harvester_moisture", "Elite moisture harvester deed" },
+			{ "elite_harvester_moisture_medium", "Elite moisture harvester deed, improved" },
+			{ "elite_harvester_ore_s1", "Elite ore harvester deed" },
+			{ "elite_harvester_ore_s2", "Elite ore harvester deed, improved" },
+			{ "elite_generator_photo_bio", "Elite photo-bio generator deed" },
+			{ "elite_generator_solar", "Elite solar generator deed" },
+			{ "elite_generator_wind", "Elite wind generator deed" },
+		} },
+		walker = { title = "Elite Walker Deed", level = 300, items = {
+			{ "elite_veh_walker_atat", "AT-AT Walker deed" },
+			{ "elite_veh_walker_at_pt_tcg", "AT-PT Walker (TCG) deed" },
+			{ "elite_veh_walker_atpt", "AT-PT Walker deed" },
+			{ "elite_veh_walker_at_rt_camo", "AT-RT Walker (Camo) deed" },
+			{ "elite_veh_walker_atrt", "AT-RT Walker deed" },
+			{ "elite_veh_walker_atst", "AT-ST Walker deed" },
+			{ "elite_veh_walker_at_xt_legacy", "AT-XT Walker (Legacy) deed" },
+			{ "elite_veh_walker_atxt_h2", "AT-XT Walker deed" },
+		} },
 	},
 
 	-- Frostfang's horn: calls Frostfang (frostfang_ally) to fight beside the owner for allySeconds, then he goes. One horn
@@ -488,12 +602,12 @@ function LifeDayFestival:getEarned(pPlayer)
 	return tonumber(readScreenPlayData(pPlayer, "LifeDayFestival", "earned")) or 0
 end
 
-function LifeDayFestival:addTokens(pPlayer, amount)
+function LifeDayFestival:addTokens(pPlayer, amount, notEarned)
 	local total = self:getTokens(pPlayer) + amount
 
 	writeScreenPlayData(pPlayer, "LifeDayFestival", "tokens", tostring(total))
 
-	if (amount > 0) then
+	if (amount > 0 and not notEarned) then
 		writeScreenPlayData(pPlayer, "LifeDayFestival", "earned", tostring(self:getEarned(pPlayer) + amount))
 	end
 
@@ -607,7 +721,7 @@ function LifeDayFestival:keeperChosen(pPlayer, pSui, eventIndex, args)
 	end
 
 	if (item.pick) then
-		self:openWeaponChoice(pPlayer)
+		self:openPick(pPlayer, item)
 		return
 	end
 
@@ -631,51 +745,52 @@ function LifeDayFestival:keeperChosen(pPlayer, pSui, eventIndex, args)
 	CreatureObject(pPlayer):sendSystemMessage("You trade " .. item.cost .. " Festive Tokens for: " .. item.name .. ". You have " .. left .. " left.")
 end
 
--- "elite_mw_2h_sword_wod_scyth" -> "Melee: 2h Sword Wod Scyth"
-function LifeDayFestival:weaponLabel(template)
-	local kind, rest = string.match(template, "^elite_(%a%a)_(.+)$")
-	local label = string.gsub(rest or template, "_", " ")
+-- Vault entries with a pick: the player chooses which of the group's items they get (instead of a random roll)
+function LifeDayFestival:openPick(pPlayer, item)
+	local pick = self.picks[item.pick]
 
-	label = string.gsub(label, "(%a)([%w]*)", function(a, b) return string.upper(a) .. b end)
+	writeScreenPlayData(pPlayer, "LifeDayFestival", "pick", item.pick)
 
-	return ((kind == "rw") and "Ranged: " or "Melee: ") .. label
-end
+	local sui = SuiListBox.new("LifeDayFestival", "pickChosen")
+	sui.setProperty("", "Size", "620,540")
+	sui.setTitle("Vault: " .. pick.title)
+	sui.setPrompt("Pick the one you want. It costs " .. item.cost .. " Festive Tokens, and you have " .. self:getTokens(pPlayer) .. ". Weapons and armor are made at level " .. pick.level .. ".")
 
-function LifeDayFestival:openWeaponChoice(pPlayer)
-	local sui = SuiListBox.new("LifeDayFestival", "weaponChosen")
-	sui.setProperty("", "Size", "560,520")
-	sui.setTitle("Vault: Elite Weapon")
-	sui.setPrompt("Pick the weapon you want. It is made at level " .. self.weaponLevel .. " and costs " .. self:weaponCost() .. " Festive Tokens.")
-
-	for i = 1, #self.weaponChoices do
-		sui.add(self:weaponLabel(self.weaponChoices[i]), "")
+	for i = 1, #pick.items do
+		sui.add(pick.items[i][2], "")
 	end
 
 	sui.sendTo(pPlayer)
 end
 
-function LifeDayFestival:weaponCost()
+function LifeDayFestival:pickShopItem(key)
 	for i = 1, #self.shop do
-		if (self.shop[i].pick) then
-			return self.shop[i].cost
+		if (self.shop[i].pick == key) then
+			return self.shop[i]
 		end
 	end
 
-	return 60
+	return nil
 end
 
-function LifeDayFestival:weaponChosen(pPlayer, pSui, eventIndex, args)
+function LifeDayFestival:pickChosen(pPlayer, pSui, eventIndex, args)
 	if (pPlayer == nil or eventIndex == 1) then
 		return
 	end
 
-	local template = self.weaponChoices[(tonumber(args) or -1) + 1]
+	local key = readScreenPlayData(pPlayer, "LifeDayFestival", "pick")
+	local pick = self.picks[key]
+	local item = self:pickShopItem(key)
 
-	if (template == nil) then
+	if (pick == nil or item == nil) then
 		return
 	end
 
-	local cost = self:weaponCost()
+	local choice = pick.items[(tonumber(args) or -1) + 1]
+
+	if (choice == nil) then
+		return
+	end
 
 	if (not self:isRunning()) then
 		CreatureObject(pPlayer):sendSystemMessage("The Life Day festival is over.")
@@ -689,8 +804,8 @@ function LifeDayFestival:weaponChosen(pPlayer, pSui, eventIndex, args)
 
 	local tokens = self:getTokens(pPlayer)
 
-	if (tokens < cost) then
-		CreatureObject(pPlayer):sendSystemMessage("That weapon costs " .. cost .. " Festive Tokens. You have " .. tokens .. ".")
+	if (tokens < item.cost) then
+		CreatureObject(pPlayer):sendSystemMessage("That costs " .. item.cost .. " Festive Tokens. You have " .. tokens .. ".")
 		return
 	end
 
@@ -701,15 +816,27 @@ function LifeDayFestival:weaponChosen(pPlayer, pSui, eventIndex, args)
 		return
 	end
 
-	-- the item template name goes straight to createLoot, which makes exactly that weapon
-	if (createLoot(pInventory, template, self.weaponLevel, true) == 0) then
-		CreatureObject(pPlayer):sendSystemMessage("The Gift Keeper could not find that weapon. No tokens were taken.")
+	-- the item template name goes straight to createLoot, which makes exactly that item
+	if (createLoot(pInventory, choice[1], pick.level, true) == 0) then
+		CreatureObject(pPlayer):sendSystemMessage("The Gift Keeper could not find that item. No tokens were taken.")
 		return
 	end
 
-	local left = self:addTokens(pPlayer, -cost)
+	local left = self:addTokens(pPlayer, -item.cost)
 
-	CreatureObject(pPlayer):sendSystemMessage("You trade " .. cost .. " Festive Tokens for: " .. self:weaponLabel(template) .. " (level " .. self.weaponLevel .. "). You have " .. left .. " left.")
+	CreatureObject(pPlayer):sendSystemMessage("You trade " .. item.cost .. " Festive Tokens for: " .. choice[2] .. ". You have " .. left .. " left.")
+end
+
+-- /server tokens <name> <amount> (admin level 15): puts tokens back (or takes them) without counting them as earned
+function LifeDayFestival:adminGrant(pAdmin, pTarget, amount)
+	if (pAdmin == nil or pTarget == nil) then
+		return
+	end
+
+	local left = self:addTokens(pTarget, amount, true)
+
+	CreatureObject(pAdmin):sendSystemMessage("Gave " .. amount .. " Festive Tokens to " .. CreatureObject(pTarget):getFirstName() .. ". They now have " .. left .. ".")
+	CreatureObject(pTarget):sendSystemMessage("You were given " .. amount .. " Festive Tokens. You now have " .. left .. ".")
 end
 
 -----------------------------------------------------------------------------------------------
