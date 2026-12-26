@@ -136,11 +136,6 @@ HydianCrossroads = ScreenPlay:new {
 		{ "trainer_smuggler", "", 6, 65.0, 0.8, 33.2, 295, "" },
 		{ "trainer_bountyhunter", "", 6, 63.0, 0.8, 31.2, 305, "" },
 		{ "trainer_squadleader", "", 6, 70.0, 0.8, 38.7, 274, "" },
-		-- The quiet side room off the lower hall: the Grey Jedi trainers
-		{ "trainer_combatjedigray", "", 25, -35.8, -29.2, -26.3, 234, "" },
-		{ "trainer_combatjedigrayelder", "", 25, -43.8, -29.2, -30.8, 120, "" },
-		{ "trainer_combatjedigrayelderrank", "", 25, -37.3, -29.2, -31.3, 269, "" },
-		{ "trainer_combatjedigrayelderrankcouncil", "", 25, -41.3, -29.2, -32.3, 302, "" },
 		-- Cargo bay 1: junk dealers who buy general goods
 		{ "junk_dealer", "", 20, 50.4, -29.2, -35.2, 139, "" },
 		{ "junk_nado", "", 20, 53.4, -29.2, -37.2, 163, "" },
