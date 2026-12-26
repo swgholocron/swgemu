@@ -279,7 +279,25 @@ function BountyBoard:post(tier)
 	return false
 end
 
+-- Bounty search-area waypoints use special type 7200 + tier, so they can be found and removed again
+function BountyBoard:removeMarkers(tier)
+	for id in string.gmatch(self:getText(tier, "markers"), "[^,]+") do
+		local pMarked = getSceneObject(tonumber(id))
+
+		if (pMarked ~= nil) then
+			local pGhost = CreatureObject(pMarked):getPlayerObject()
+
+			if (pGhost ~= nil) then
+				PlayerObject(pGhost):removeWaypointBySpecialType(7200 + tier)
+			end
+		end
+	end
+
+	self:setText(tier, "markers", "")
+end
+
 function BountyBoard:clearSlot(tier)
+	self:removeMarkers(tier)
 	self:setNumber(tier, "targetId", 0)
 	self:setNumber(tier, "nextPost", getTimestamp() + math.floor(self.tiers[tier].repost * seasonEffect("bountyRepost", 1)))
 end
@@ -449,8 +467,14 @@ function BountyBoard:openBoard(pNpc, pPlayer)
 	local streak = self:getStreak(pPlayer)
 	local lines = {}
 	local rows = {}
+	local pGhost = CreatureObject(pPlayer):getPlayerObject()
 
 	for tier = 1, #self.tiers do
+		-- a search-area waypoint of a bounty that is gone (killed, expired, or left over from before a restart) goes with it
+		if (pGhost ~= nil and self:getNumber(tier, "targetId") == 0) then
+			PlayerObject(pGhost):removeWaypointBySpecialType(7200 + tier)
+		end
+
 		local line, row = self:describe(tier, streak)
 
 		lines[#lines + 1] = line
@@ -509,9 +533,10 @@ function BountyBoard:boardChosen(pPlayer, pSui, eventIndex, args)
 	local x = self:getNumber(tier, "x")
 	local y = self:getNumber(tier, "y")
 
-	if (PlayerObject(pGhost):getWaypointAt(x, y, zone) == nil) then
-		PlayerObject(pGhost):addWaypoint(zone, "Bounty: " .. name, "", x, 0, y, WAYPOINT_ORANGE, true, true, 0)
-	end
+	PlayerObject(pGhost):removeWaypointBySpecialType(7200 + tier)
+	PlayerObject(pGhost):addWaypoint(zone, "Bounty: " .. name, "", x, 0, y, WAYPOINT_ORANGE, true, true, 7200 + tier)
+
+	self:setText(tier, "markers", self:getText(tier, "markers") .. SceneObject(pPlayer):getObjectID() .. ",")
 
 	CreatureObject(pPlayer):sendSystemMessage("Marked the search area for " .. name .. " on your map. The target is within a few hundred metres of it.")
 end
