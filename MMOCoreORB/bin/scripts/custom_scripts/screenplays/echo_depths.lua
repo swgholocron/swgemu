@@ -277,8 +277,14 @@ function EchoDepths:give(pPlayer, credits, loot)
 		for _, entry in ipairs(loot) do
 			for _ = 1, entry[3] do
 				if (not SceneObject(pInventory):isContainerFullRecursive() and (entry[4] == nil or getRandomNumber(1, 100) <= entry[4])) then
-					createLoot(pInventory, entry[1], entry[2], false)
-					got = got + 1
+					local id = createLoot(pInventory, entry[1], entry[2], false)
+
+					-- count only items that were really made, so the reward message tells the truth
+					if (id ~= nil and id ~= 0) then
+						got = got + 1
+					else
+						printf("EchoDepths: no item made from %s at level %d for %s\n", entry[1], entry[2], CreatureObject(pPlayer):getFirstName())
+					end
 				end
 			end
 		end
