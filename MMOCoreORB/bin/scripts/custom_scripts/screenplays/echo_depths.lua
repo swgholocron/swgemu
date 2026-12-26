@@ -260,7 +260,9 @@ function EchoDepths:claimWeekly(pPlayer)
 	for _, entry in ipairs(list) do
 		self:setData(pPlayer, "claimed:" .. self:weekId() .. ":" .. entry.floor, "1")
 
-		local got = self:give(pPlayer, entry.credits, entry.loot)
+		local got, names = self:give(pPlayer, entry.credits, entry.loot)
+
+		self:showReward(pPlayer, "Weekly Reward: Floor " .. entry.floor, entry.credits, names)
 
 		CreatureObject(pPlayer):sendSystemMessage("Weekly reward for reaching floor " .. entry.floor .. ": " .. entry.credits .. " credits and " .. got .. " bonus item" .. (got == 1 and "" or "s") .. ".")
 	end
@@ -270,6 +272,7 @@ end
 function EchoDepths:give(pPlayer, credits, loot)
 	local pInventory = SceneObject(pPlayer):getSlottedObject("inventory")
 	local got = 0
+	local names = {}
 
 	CreatureObject(pPlayer):addCashCredits(credits, true)
 
@@ -282,6 +285,9 @@ function EchoDepths:give(pPlayer, credits, loot)
 					-- count only items that were really made, so the reward message tells the truth
 					if (id ~= nil and id ~= 0) then
 						got = got + 1
+
+						local pItem = getSceneObject(id)
+						names[#names + 1] = pItem ~= nil and SceneObject(pItem):getDisplayedName() or "Bonus item"
 					else
 						printf("EchoDepths: no item made from %s at level %d for %s\n", entry[1], entry[2], CreatureObject(pPlayer):getFirstName())
 					end
@@ -290,7 +296,31 @@ function EchoDepths:give(pPlayer, credits, loot)
 		end
 	end
 
-	return got
+	return got, names
+end
+
+-- A window listing what a run or a weekly claim paid
+function EchoDepths:showReward(pPlayer, title, credits, names)
+	local lines = { "Credits: " .. credits .. " (added to your cash)", "" }
+
+	if (#names == 0) then
+		lines[#lines + 1] = "Bonus items: none this time."
+	else
+		lines[#lines + 1] = "Bonus items (in your inventory):"
+
+		for _, name in ipairs(names) do
+			lines[#lines + 1] = "  - " .. name
+		end
+	end
+
+	local sui = SuiMessageBox.new("EchoDepths", "rewardClosed")
+	sui.setTitle(title)
+	sui.setPrompt(table.concat(lines, "\n"))
+	sui.setOkButtonText("Close")
+	sui.sendTo(pPlayer)
+end
+
+function EchoDepths:rewardClosed(pPlayer, pSui, eventIndex, args)
 end
 
 -----------------------------------------------------------------------------------------------
@@ -832,12 +862,20 @@ end
 
 function EchoDepths:payFloors(pPlayer, cleared)
 	local credits, items = 0, 0
+	local allNames = {}
 
 	for floor = 1, cleared do
 		credits = credits + self.floors[floor].credits
-		items = items + self:give(pPlayer, self.floors[floor].credits, self.floors[floor].loot)
+		local got, names = self:give(pPlayer, self.floors[floor].credits, self.floors[floor].loot)
+		items = items + got
+
+		for _, name in ipairs(names) do
+			allNames[#allNames + 1] = name
+		end
 	end
 
 	CreatureObject(pPlayer):sendSystemMessage("Echo Depths reward: " .. credits .. " credits and " .. items .. " bonus item" .. (items == 1 and "" or "s")
 		.. " for clearing " .. cleared .. " floor" .. (cleared == 1 and "" or "s") .. ".")
+
+	self:showReward(pPlayer, "Echo Depths Reward: " .. cleared .. " floor" .. (cleared == 1 and "" or "s"), credits, allNames)
 end
