@@ -91,6 +91,71 @@ HydianCrossroads = ScreenPlay:new {
 		-- The bartender takes a random name each time it spawns (the stock bartender template does that)
 		-- behind the round centre bar, between its bottle display and the customers' tables, facing out
 		{ "bartender", "", 1, -2.3, -0.5, 2.3, 315, "" },
+
+		-- Every profession trainer and every kind of junk dealer, each in the room that suits them. Spots are open floor at
+		-- least 2.3 m from the room's furniture (interiorlayout/chapter_8_space_station.ilf) and 2.5 m inside its walls,
+		-- facing the middle of the room; floors are those of the furniture in each room.
+		-- The armory: the weapon trainers, among the racks beside the Quartermaster
+		{ "trainer_1hsword", "", 11, -39.3, 0.8, 30.0, 306, "" },
+		{ "trainer_2hsword", "", 11, -38.3, 0.8, 27.5, 325, "" },
+		{ "trainer_polearm", "", 11, -41.8, 0.8, 31.0, 88, "" },
+		{ "trainer_unarmed", "", 11, -39.8, 0.8, 33.0, 206, "" },
+		{ "trainer_brawler", "", 11, -36.8, 0.8, 31.5, 263, "" },
+		{ "trainer_pistol", "", 11, -41.3, 0.8, 28.0, 10, "" },
+		{ "trainer_carbine", "", 11, -35.8, 0.8, 26.5, 313, "" },
+		{ "trainer_rifleman", "", 11, -40.3, 0.8, 25.5, 355, "" },
+		{ "trainer_marksman", "", 11, -44.8, 0.8, 31.0, 89, "" },
+		{ "trainer_commando", "", 11, -42.8, 0.8, 33.5, 140, "" },
+		-- The medical bay: the healing trainers
+		{ "trainer_medic", "", 12, -57.1, -1.0, 0.0, 271, "" },
+		{ "trainer_doctor", "", 12, -54.1, -1.0, 0.0, 270, "" },
+		{ "trainer_combatmedic", "", 12, -60.1, -1.0, 0.5, 111, "" },
+		{ "trainer_bioengineer", "", 12, -46.6, -1.0, 10.5, 229, "" },
+		-- The droid workshop: the trades that build things
+		{ "trainer_droidengineer", "", 15, -0.5, -30.0, -15.4, 11, "" },
+		{ "trainer_weaponsmith", "", 15, 15.5, -30.0, 0.6, 285, "" },
+		{ "trainer_armorsmith", "", 15, -14.0, -30.0, 5.1, 94, "" },
+		{ "trainer_architect", "", 15, -15.5, -30.0, 0.6, 80, "" },
+		-- The offices (Inaldra): the business and clothing trainers
+		{ "trainer_merchant", "", 10, -22.2, 0.8, 48.5, 104, "" },
+		{ "trainer_politician", "", 10, -21.7, 0.8, 45.5, 78, "" },
+		{ "trainer_tailor", "", 10, -14.2, 0.8, 41.5, 345, "" },
+		{ "trainer_artisan", "", 10, -13.7, 0.8, 44.5, 321, "" },
+		-- The cantina: the entertainers and the image designer
+		{ "trainer_dancer", "", 1, -13.2, 0.0, -4.5, 77, "" },
+		{ "trainer_musician", "", 1, -1.7, 0.0, -14.0, 359, "" },
+		{ "trainer_entertainer", "", 1, -14.2, 0.0, -1.0, 94, "" },
+		{ "trainer_imagedesigner", "", 1, -8.7, 0.0, -10.0, 40, "" },
+		-- The greenhouse: the outdoor and cooking trainers
+		{ "trainer_ranger", "", 28, 19.4, 29.5, 0.0, 269, "" },
+		{ "trainer_scout", "", 28, -11.6, 29.5, 21.5, 202, "" },
+		{ "trainer_creaturehandler", "", 28, 16.4, 29.5, 0.5, 268, "" },
+		{ "trainer_chef", "", 28, 13.4, 29.5, 0.5, 268, "" },
+		-- Hangar bay 1: the ship and frontier trainers
+		{ "trainer_shipwright", "", 6, 68.0, 0.8, 36.7, 280, "" },
+		{ "trainer_smuggler", "", 6, 65.0, 0.8, 33.2, 295, "" },
+		{ "trainer_bountyhunter", "", 6, 63.0, 0.8, 31.2, 305, "" },
+		{ "trainer_squadleader", "", 6, 70.0, 0.8, 38.7, 274, "" },
+		-- The quiet side room off the lower hall: the Grey Jedi trainers
+		{ "trainer_combatjedigray", "", 25, -35.8, -29.2, -26.3, 234, "" },
+		{ "trainer_combatjedigrayelder", "", 25, -43.8, -29.2, -30.8, 120, "" },
+		{ "trainer_combatjedigrayelderrank", "", 25, -37.3, -29.2, -31.3, 269, "" },
+		{ "trainer_combatjedigrayelderrankcouncil", "", 25, -41.3, -29.2, -32.3, 302, "" },
+		-- Cargo bay 1: junk dealers who buy general goods
+		{ "junk_dealer", "", 20, 50.4, -29.2, -35.2, 139, "" },
+		{ "junk_nado", "", 20, 53.4, -29.2, -37.2, 163, "" },
+		{ "junk_jawa", "", 20, 55.9, -29.2, -38.2, 236, "" },
+		{ "junk_nathan", "", 20, 47.9, -29.2, -34.2, 130, "" },
+		{ "junk_dender", "", 20, 58.9, -29.2, -37.7, 250, "" },
+		-- Cargo bay 2: junk dealers for finery, Corsec and Jedi relics
+		{ "junk_sheani", "", 21, 53.3, -29.2, 37.9, 289, "" },
+		{ "junk_malik", "", 21, 49.8, -29.2, 35.4, 316, "" },
+		{ "junk_quich", "", 21, 47.8, -29.2, 32.4, 339, "" },
+		-- The lower storeroom, out of the way: the weapon fences (arms)
+		{ "junk_lila", "", 24, -16.7, -29.2, 51.8, 161, "" },
+		{ "junk_ollobo", "", 24, -13.2, -29.2, 41.8, 340, "" },
+		{ "junk_reggi", "", 24, -17.7, -29.2, 49.3, 139, "" },
+		{ "junk_sneg", "", 24, -14.2, -29.2, 49.8, 186, "" },
 	},
 }
 
