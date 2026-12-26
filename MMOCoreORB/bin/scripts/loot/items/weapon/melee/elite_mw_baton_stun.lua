@@ -6,8 +6,8 @@ elite_mw_baton_stun = {
 	customObjectName = "baton stun",
 	directObjectTemplate = "object/weapon/melee/baton_stun.iff",
 	craftingValues = {
-		{"mindamage",130,130,0},
-		{"maxdamage",254,254,0},
+		{"mindamage",130,169,0},
+		{"maxdamage",254,330,0},
 		{"attackspeed",4,4,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

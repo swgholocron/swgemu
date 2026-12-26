@@ -6,8 +6,8 @@ elite_mw_sword_rebel = {
 	customObjectName = "sword rebel",
 	directObjectTemplate = "object/weapon/melee/sword_rebel.iff",
 	craftingValues = {
-		{"mindamage",26,26,0},
-		{"maxdamage",117,117,0},
+		{"mindamage",26,34,0},
+		{"maxdamage",117,152,0},
 		{"attackspeed",3.5,3.5,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

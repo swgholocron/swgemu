@@ -6,8 +6,8 @@ elite_rw_pistol_trando_suppressor = {
 	customObjectName = "pistol trando suppressor",
 	directObjectTemplate = "object/weapon/ranged/pistol/pistol_trando_suppressor.iff",
 	craftingValues = {
-		{"mindamage",18,18,0},
-		{"maxdamage",65,65,0},
+		{"mindamage",18,23,0},
+		{"maxdamage",65,84,0},
 		{"attackspeed",3,3,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

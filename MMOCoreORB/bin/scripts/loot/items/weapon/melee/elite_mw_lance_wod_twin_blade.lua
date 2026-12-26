@@ -6,8 +6,8 @@ elite_mw_lance_wod_twin_blade = {
 	customObjectName = "lance wod twin blade",
 	directObjectTemplate = "object/weapon/melee/lance_wod_twin_blade.iff",
 	craftingValues = {
-		{"mindamage",13,13,0},
-		{"maxdamage",247,247,0},
+		{"mindamage",13,17,0},
+		{"maxdamage",247,321,0},
 		{"attackspeed",5.15,5.15,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

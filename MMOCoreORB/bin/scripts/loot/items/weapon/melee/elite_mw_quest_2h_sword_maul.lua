@@ -6,8 +6,8 @@ elite_mw_quest_2h_sword_maul = {
 	customObjectName = "quest 2h sword maul",
 	directObjectTemplate = "object/weapon/melee/quest_2h_sword_maul.iff",
 	craftingValues = {
-		{"mindamage",98,98,0},
-		{"maxdamage",162,162,0},
+		{"mindamage",98,127,0},
+		{"maxdamage",162,211,0},
 		{"attackspeed",4.5,4.5,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

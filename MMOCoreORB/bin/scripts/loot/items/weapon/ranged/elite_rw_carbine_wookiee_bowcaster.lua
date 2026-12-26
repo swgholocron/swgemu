@@ -6,8 +6,8 @@ elite_rw_carbine_wookiee_bowcaster = {
 	customObjectName = "carbine wookiee bowcaster",
 	directObjectTemplate = "object/weapon/ranged/carbine/carbine_wookiee_bowcaster.iff",
 	craftingValues = {
-		{"mindamage",90,90,0},
-		{"maxdamage",160,160,0},
+		{"mindamage",90,117,0},
+		{"maxdamage",160,208,0},
 		{"attackspeed",5.5,5.5,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

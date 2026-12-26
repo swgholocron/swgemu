@@ -6,8 +6,8 @@ elite_mw_som_sword_mustafar_bandit = {
 	customObjectName = "som sword mustafar bandit",
 	directObjectTemplate = "object/weapon/melee/som_sword_mustafar_bandit.iff",
 	craftingValues = {
-		{"mindamage",30,30,0},
-		{"maxdamage",135,135,0},
+		{"mindamage",30,39,0},
+		{"maxdamage",135,176,0},
 		{"attackspeed",3.5,3.5,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

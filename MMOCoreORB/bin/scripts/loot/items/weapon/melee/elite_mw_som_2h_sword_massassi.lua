@@ -6,8 +6,8 @@ elite_mw_som_2h_sword_massassi = {
 	customObjectName = "som 2h sword massassi",
 	directObjectTemplate = "object/weapon/melee/som_2h_sword_massassi.iff",
 	craftingValues = {
-		{"mindamage",112,112,0},
-		{"maxdamage",188,188,0},
+		{"mindamage",112,146,0},
+		{"maxdamage",188,244,0},
 		{"attackspeed",4.5,4.5,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

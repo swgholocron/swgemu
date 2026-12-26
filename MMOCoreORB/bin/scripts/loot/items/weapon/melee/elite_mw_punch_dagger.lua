@@ -6,8 +6,8 @@ elite_mw_punch_dagger = {
 	customObjectName = "punch dagger",
 	directObjectTemplate = "object/weapon/melee/punch_dagger.iff",
 	craftingValues = {
-		{"mindamage",39,39,0},
-		{"maxdamage",169,169,0},
+		{"mindamage",39,51,0},
+		{"maxdamage",169,220,0},
 		{"attackspeed",2.3,2.3,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

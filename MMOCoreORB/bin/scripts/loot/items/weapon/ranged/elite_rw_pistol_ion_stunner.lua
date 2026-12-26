@@ -6,8 +6,8 @@ elite_rw_pistol_ion_stunner = {
 	customObjectName = "pistol ion stunner",
 	directObjectTemplate = "object/weapon/ranged/pistol/pistol_ion_stunner.iff",
 	craftingValues = {
-		{"mindamage",10,10,0},
-		{"maxdamage",35,35,0},
+		{"mindamage",10,13,0},
+		{"maxdamage",35,46,0},
 		{"attackspeed",3,3,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

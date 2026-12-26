@@ -6,8 +6,8 @@ elite_mw_som_lance_xandank = {
 	customObjectName = "som lance xandank",
 	directObjectTemplate = "object/weapon/melee/som_lance_xandank.iff",
 	craftingValues = {
-		{"mindamage",15,15,0},
-		{"maxdamage",285,285,0},
+		{"mindamage",15,20,0},
+		{"maxdamage",285,370,0},
 		{"attackspeed",5.15,5.15,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

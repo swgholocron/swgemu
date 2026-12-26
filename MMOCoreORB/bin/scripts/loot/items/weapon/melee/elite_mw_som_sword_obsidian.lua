@@ -6,8 +6,8 @@ elite_mw_som_sword_obsidian = {
 	customObjectName = "som sword obsidian",
 	directObjectTemplate = "object/weapon/melee/som_sword_obsidian.iff",
 	craftingValues = {
-		{"mindamage",30,30,0},
-		{"maxdamage",135,135,0},
+		{"mindamage",30,39,0},
+		{"maxdamage",135,176,0},
 		{"attackspeed",3.5,3.5,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

@@ -6,8 +6,8 @@ elite_rw_pistol_flare = {
 	customObjectName = "pistol flare",
 	directObjectTemplate = "object/weapon/ranged/pistol/pistol_flare.iff",
 	craftingValues = {
-		{"mindamage",8,8,0},
-		{"maxdamage",20,20,0},
+		{"mindamage",8,10,0},
+		{"maxdamage",20,26,0},
 		{"attackspeed",4,4,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

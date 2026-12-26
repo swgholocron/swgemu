@@ -6,8 +6,8 @@ elite_mw_sword_pvp_bf_01 = {
 	customObjectName = "sword pvp bf 01",
 	directObjectTemplate = "object/weapon/melee/sword_pvp_bf_01.iff",
 	craftingValues = {
-		{"mindamage",26,26,0},
-		{"maxdamage",117,117,0},
+		{"mindamage",26,34,0},
+		{"maxdamage",117,152,0},
 		{"attackspeed",3.5,3.5,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

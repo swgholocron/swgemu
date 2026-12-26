@@ -6,8 +6,8 @@ elite_rw_rifle_naktra_crystal = {
 	customObjectName = "rifle naktra crystal",
 	directObjectTemplate = "object/weapon/ranged/rifle/rifle_naktra_crystal.iff",
 	craftingValues = {
-		{"mindamage",50,50,0},
-		{"maxdamage",120,120,0},
+		{"mindamage",50,65,0},
+		{"maxdamage",120,156,0},
 		{"attackspeed",3.5,3.5,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

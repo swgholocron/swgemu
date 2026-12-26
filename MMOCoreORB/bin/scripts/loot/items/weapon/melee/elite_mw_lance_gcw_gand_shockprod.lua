@@ -6,8 +6,8 @@ elite_mw_lance_gcw_gand_shockprod = {
 	customObjectName = "lance gcw gand shockprod",
 	directObjectTemplate = "object/weapon/melee/lance_gcw_gand_shockprod.iff",
 	craftingValues = {
-		{"mindamage",13,13,0},
-		{"maxdamage",247,247,0},
+		{"mindamage",13,17,0},
+		{"maxdamage",247,321,0},
 		{"attackspeed",5.15,5.15,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

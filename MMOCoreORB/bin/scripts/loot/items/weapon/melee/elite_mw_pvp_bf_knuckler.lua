@@ -6,8 +6,8 @@ elite_mw_pvp_bf_knuckler = {
 	customObjectName = "pvp bf knuckler",
 	directObjectTemplate = "object/weapon/melee/pvp_bf_knuckler.iff",
 	craftingValues = {
-		{"mindamage",39,39,0},
-		{"maxdamage",169,169,0},
+		{"mindamage",39,51,0},
+		{"maxdamage",169,220,0},
 		{"attackspeed",2.3,2.3,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

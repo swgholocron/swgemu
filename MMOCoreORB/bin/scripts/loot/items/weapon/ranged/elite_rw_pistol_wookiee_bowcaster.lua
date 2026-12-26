@@ -6,8 +6,8 @@ elite_rw_pistol_wookiee_bowcaster = {
 	customObjectName = "pistol wookiee bowcaster",
 	directObjectTemplate = "object/weapon/ranged/pistol/pistol_wookiee_bowcaster.iff",
 	craftingValues = {
-		{"mindamage",50,50,0},
-		{"maxdamage",95,95,0},
+		{"mindamage",50,65,0},
+		{"maxdamage",95,124,0},
 		{"attackspeed",4.5,4.5,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},

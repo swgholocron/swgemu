@@ -6,8 +6,8 @@ elite_rw_rifle_trando_hunter_crafted = {
 	customObjectName = "rifle trando hunter crafted",
 	directObjectTemplate = "object/weapon/ranged/rifle/rifle_trando_hunter_crafted.iff",
 	craftingValues = {
-		{"mindamage",75,75,0},
-		{"maxdamage",175,175,0},
+		{"mindamage",75,98,0},
+		{"maxdamage",175,228,0},
 		{"attackspeed",4,4,2},
 		{"attackhealthcost",0,0,0},
 		{"attackactioncost",0,0,0},
