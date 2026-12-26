@@ -55,6 +55,8 @@ public:
 
 		if (command == "item") {
 			systemMessage << testItem(trx, creature, args);
+		} else if (command == "give") {
+			systemMessage << giveItem(trx, creature, args);
 		} else if (command == "group") {
 			systemMessage << testGroup(trx, creature, args);
 		} else if (command == "search") {
@@ -254,6 +256,28 @@ public:
 			}
 		} else {
 			container->destroyObjectFromDatabase(true);
+		}
+
+		return msg.toString();
+	}
+
+	// like item, but the items go straight into the inventory instead of a crate: /server loot give lootTemplate level count
+	static String giveItem(TransactionLog& trx, CreatureObject* creature, const String& args) {
+		StringBuffer msg;
+		StringTokenizer tokenizer(args.toLowerCase());
+
+		String lootTemplate = tokenizer.hasMoreTokens() ? tokenizer.getStringToken() : "";
+		int level = tokenizer.hasMoreTokens() ? tokenizer.getIntToken() : 0;
+		int count = tokenizer.hasMoreTokens() ? tokenizer.getIntToken() : 1;
+
+		ManagedReference<SceneObject*> inventory = creature->getSlottedObject("inventory");
+
+		if (inventory == nullptr) {
+			return "!inventory";
+		}
+
+		for (int i = 0; i < count; ++i) {
+			msg << createLoot(trx, creature, inventory, lootTemplate, level, 0.f);
 		}
 
 		return msg.toString();
@@ -908,6 +932,7 @@ public:
 		<< endl
 		<< "Command		Type 		Arguments" << endl
 		<< "--------------------------------" << endl
+		<< "give    -    Syntax:    /server loot give lootTemplate level count    (straight into the inventory, no crate)" << endl
 		<< "item    -    Syntax:    /server loot item lootTemplate level modifier count" << endl
 		<< endl
 		<< "Spawn specific loot items." << endl

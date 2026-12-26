@@ -45,7 +45,7 @@ object_weapon_melee_polearm_base_crafted_lance_lightsaber_base = object_weapon_m
 	weaponType = POLEARMJEDIWEAPON,
 
 	objectMenuComponent = "LightsaberObjectMenuComponent",
-	--gameObjectType = 131090,
+	--gameObjectType = 131080,
 	
 }
 

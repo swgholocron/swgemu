@@ -7,9 +7,9 @@ require("utils.helpers")
 
 VillageJediManagerTownship = ScreenPlay:new {
 	VILLAGE_TOTAL_NUMBER_OF_PHASES = 4,
-	-- phaseChangeTimeOfDay = { hour = 18, min = 0 }, -- stock: change at this server hour. Disabled: phases are 1 hour long, so a time of day makes no sense
+	-- phaseChangeTimeOfDay = { hour = 18, min = 0 }, -- stock: change at this server hour. Disabled: phases are 24 hours long, so a time of day makes no sense
 
-	VILLAGE_PHASE_DURATION = 60 * 60 * 1000 -- 1 hour (stock is 3 weeks)
+	VILLAGE_PHASE_DURATION = 24 * 60 * 60 * 1000 -- 24 hours (stock is 3 weeks)
 }
 
 -- Set the current Village Phase for the first time.
@@ -146,7 +146,7 @@ function VillageJediManagerTownship:switchToNextPhase(manualSwitch)
 
 	if (not isZoneEnabled("dathomir")) then
 		if (hasServerEvent("VillagePhaseChange")) then
-			rescheduleServerEvent("VillagePhaseChange", 60 * 60 * 1000)
+			rescheduleServerEvent("VillagePhaseChange", VillageJediManagerTownship.VILLAGE_PHASE_DURATION)
 		end
 
 		return

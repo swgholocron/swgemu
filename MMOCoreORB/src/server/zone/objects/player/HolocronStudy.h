@@ -9,7 +9,7 @@
  * attunement, Saber kata, Name the blade), Force powers (Refill Force, Force mastery charge, Expanded Force pool),
  * Progression (Branch insight) and Staying hidden (Shroud, False trail). Every choice uses up the holocron.
  * A Jedi Holocron gives the defense kata and a Sith Holocron the damage kata; a Grey Jedi is offered both.
- * Anyone else gets no effect (a use for them is still being decided).
+ * Anyone else can take Force-sensitive experience (same amount as Branch insight) or a study for their profession.
  */
 
 #ifndef HOLOCRONSTUDY_H_
@@ -75,7 +75,12 @@ namespace HolocronStudy {
 		PROF_SCOUT,
 		PROF_SQUAD_LEADER,
 		PROF_BIO_ENGINEER,
-		PROF_CREATURE_HANDLER
+		PROF_CREATURE_HANDLER,
+		// Force-sensitive experience, open to every profession (same amount as the Jedi's Branch insight)
+		PROF_FS_COMBAT,
+		PROF_FS_CRAFTING,
+		PROF_FS_SENSES,
+		PROF_FS_REFLEX
 	};
 
 	const int PROFESSION_SECONDS = 3600;
@@ -722,11 +727,16 @@ namespace HolocronStudy {
 	inline void openProfessionList(CreatureObject* player, SceneObject* holocron) {
 		ManagedReference<SuiListBox*> box = new SuiListBox(player, SuiWindowType::HOLOCRON_STUDY);
 		box->setPromptTitle("Profession study");
-		box->setPromptText("Only the professions you have are listed. This uses the holocron.");
+		box->setPromptText("Force-sensitive experience is open to every profession; the other studies are listed for the professions you have. This uses the holocron.");
 		box->setOkButton(true, "Study");
 		box->setCancelButton(true, "@cancel");
 
 		int options = 0;
+
+		box->addMenuItem("Force-sensitive Combat (" + String::valueOf(BRANCH_FS_XP) + " experience)", PROF_FS_COMBAT);
+		box->addMenuItem("Force-sensitive Crafting (" + String::valueOf(BRANCH_FS_XP) + " experience)", PROF_FS_CRAFTING);
+		box->addMenuItem("Force-sensitive Senses (" + String::valueOf(BRANCH_FS_XP) + " experience)", PROF_FS_SENSES);
+		box->addMenuItem("Force-sensitive Reflex (" + String::valueOf(BRANCH_FS_XP) + " experience)", PROF_FS_REFLEX);
 
 		if (hasAnySkill(player, "combat_bountyhunter_novice")) {
 			box->addMenuItem("Bounty Hunter: Jedi resonance", PROF_BOUNTY_HUNTER);
@@ -923,6 +933,18 @@ namespace HolocronStudy {
 		VectorMap<String, int> mods;
 
 		switch (choice) {
+		case PROF_FS_COMBAT:
+			branchInsight(player, holocron, 1);
+			break;
+		case PROF_FS_CRAFTING:
+			branchInsight(player, holocron, 2);
+			break;
+		case PROF_FS_SENSES:
+			branchInsight(player, holocron, 3);
+			break;
+		case PROF_FS_REFLEX:
+			branchInsight(player, holocron, 4);
+			break;
 		case PROF_BOUNTY_HUNTER:
 			if (hasAnySkill(player, "combat_bountyhunter_novice"))
 				jediResonance(player, holocron);
@@ -1066,7 +1088,7 @@ namespace HolocronStudy {
 			return;
 		}
 
-		if (stage == STAGE_MAIN && choice >= PROF_BOUNTY_HUNTER && choice <= PROF_CREATURE_HANDLER) {
+		if (stage == STAGE_MAIN && choice >= PROF_BOUNTY_HUNTER && choice <= PROF_FS_REFLEX) {
 			professionStudy(player, holocron, choice);
 			return;
 		}

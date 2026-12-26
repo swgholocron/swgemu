@@ -191,7 +191,7 @@ object_weapon_melee_polearm_crafted_saber_sword_lightsaber_polearm_gen5_exar_kun
 	defenderToughnessModifiers = { "lightsaber_toughness" },
 
 	-- The values below are the default values.  To be used for blue frog objects primarily
-	gameObjectType = 131090,
+	gameObjectType = 131080,
 
 	healthAttackCost = 60,
 	actionAttackCost = 95,

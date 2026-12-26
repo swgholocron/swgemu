@@ -6,6 +6,7 @@
 #include "GroundZoneComponent.h"
 #include "server/zone/objects/scene/SceneObject.h"
 #include "server/zone/objects/area/ActiveArea.h"
+#include "server/zone/objects/tangible/TangibleObject.h"
 #include "server/zone/objects/building/BuildingObject.h"
 #include "server/zone/Zone.h"
 #include "server/zone/packets/object/DataTransform.h"
@@ -357,6 +358,33 @@ void GroundZoneComponent::destroyObjectFromWorld(SceneObject* sceneObject, bool 
 		}
 
 		sceneObject->notifyObservers(ObserverEventType::OBJECTREMOVEDFROMZONE, sceneObject, 0);
+
+		// Taken out of the world from inside a building (the Hydian hangar, a cave): the zone's own removal, which lets go of
+		// the active areas, is not used for objects in a cell. Do the same here, or the areas and the no-combat flag stay set,
+		// and a player teleported out of a no-combat area (the Hydian Crossroads safe zone) can never be attacked by any
+		// creature or NPC until they walk out of the next building.
+		TangibleObject* tano = sceneObject->asTangibleObject();
+
+		if (tano != nullptr) {
+			SortedVector<ManagedReference<ActiveArea*> >* areas = tano->getActiveAreas();
+
+			while (areas != nullptr && areas->size() > 0) {
+				ManagedReference<ActiveArea*> area;
+
+				{
+					Locker alocker(sceneObject->getContainerLock());
+
+					area = areas->get(0);
+					areas->remove(0);
+				}
+
+				if (area != nullptr)
+					area->enqueueExitEvent(sceneObject);
+			}
+
+			if (tano->isInNoCombatArea())
+				tano->setInNoCombatArea(false);
+		}
 	} else if (zone != nullptr) {
 		zone->removeObject(sceneObject, nullptr, false);
 	}

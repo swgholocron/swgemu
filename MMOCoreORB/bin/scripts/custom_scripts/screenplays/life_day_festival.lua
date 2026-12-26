@@ -578,6 +578,11 @@ end
 -- presents
 -----------------------------------------------------------------------------------------------
 function LifeDayFestival:spawnPresent(index)
+	-- Events can run in a different script state than the one that started the festival, where the list of spots was never built
+	if (#self.presentPlaces == 0) then
+		self:buildPresentPlaces()
+	end
+
 	local place = self.presentPlaces[index]
 
 	if (place == nil or not isZoneEnabled(place.zone) or not self:isRunning()) then

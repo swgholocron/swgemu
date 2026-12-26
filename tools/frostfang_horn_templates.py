@@ -36,8 +36,14 @@ MODIFIERS = "datatables/modifiers/modifiers.iff"
 
 
 def find_latest(name):
-    # the highest priority copy: the client lets later patch archives win
-    for t in sorted(glob.glob(os.path.join(P.CLIENT, "*.tre")), reverse=True):
+    # our own archives win (holocron2, then holocron; holocron3 is the archive these files go into), then the stock patch
+    # archives, the highest named (newest patch) first
+    first = [os.path.join(P.CLIENT, n) for n in ("holocron2.tre", "holocron.tre")]
+    rest = sorted((p for p in glob.glob(os.path.join(P.CLIENT, "*.tre"))
+                   if os.path.basename(p) not in ("holocron.tre", "holocron2.tre", "holocron3.tre")), reverse=True)
+    for t in first + rest:
+        if not os.path.exists(t):
+            continue
         recs = {r.name: r for r in T.open_tre(t)}
         if name in recs:
             T.extract(t, recs[name], "/tmp/_fh.bin")
@@ -65,6 +71,13 @@ def make_template():
     print("wrote", NEW)
 
 
+def stf_parse_safe(path):
+    """stf_parse, but with the next free id past the highest id in use: some stock files list a next id below their highest
+    one, and new keys given those ids replace existing strings (the server then fails to load the file)."""
+    ver, nxt, ents, names, order, ent_order = B.stf_parse(path)
+    return ver, max(nxt, max(ents) + 1), ents, names, order, ent_order
+
+
 def make_stf():
     for f, entries in (("frostfang_n", [("wampa", "Wampa"), ("frostfang_horn", NAME), ("horn_buff", BUFF_NAME), ("horn_cooldown", "Cooldown"), ("account_bound", "Binding")]),
                        ("frostfang_d", [("frostfang_horn", DESC), ("horn_buff", BUFF_DESC)])):
@@ -74,6 +87,181 @@ def make_stf():
         path = os.path.join(STAGE, "string", "en", f + ".stf")
         open(path, "wb").write(B.stf_build(1, len(order) + 1, ents, names, order, order))
         print("wrote", path)
+
+
+BARC = "object/mobile/vehicle/shared_light_bending_barc.iff"
+
+
+def make_barc():
+    # the stock Light Bending BARC mobile points at a skeletal appearance (.sat) that has no model of its own, so the vehicle is
+    # invisible once called; the visible model is the .apt, which the zam speeders use the same way
+    root = P.S.parse(find_latest(BARC))
+    hit = []
+
+    def edit(n):
+        if n.tag == b"XXXX" and n.data.startswith(b"appearanceFilename\x00"):
+            n.data = b"appearanceFilename\x00\x01appearance/light_bending_barc_speeder.apt\x00"
+            hit.append(1)
+
+    P.walk(root, edit)
+    assert hit
+    out = os.path.join(STAGE, BARC)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "wb").write(P.S.dump(root))
+    print("wrote", BARC)
+
+
+ATAT_SKT = "appearance/skeleton/at_at.skt"
+
+
+def make_atat_skeleton():
+    # the AT-AT skeleton has no "player" joint, so a rider is drawn at the foot of the walker, standing in the open. Add one
+    # (last in the list, so no mesh binding changes) inside the body: the rider is then hidden by the hull.
+    d = find_latest(ATAT_SKT)
+    import struct
+
+    def parts(buf, pos, end):
+        out = []
+        while pos < end:
+            tag = buf[pos:pos + 4]
+            sz = struct.unpack(">I", buf[pos + 4:pos + 8])[0]
+            if tag == b"FORM":
+                out.append((b"FORM", buf[pos + 8:pos + 12], parts(buf, pos + 12, pos + 8 + sz)))
+            else:
+                out.append((tag, None, bytearray(buf[pos + 8:pos + 8 + sz])))
+            pos += 8 + sz
+        return out
+
+    def dump(items):
+        o = b""
+        for tag, sub, body in items:
+            if tag == b"FORM":
+                inner = sub + dump(body)
+                o += b"FORM" + struct.pack(">I", len(inner)) + inner
+            else:
+                o += tag + struct.pack(">I", len(body)) + bytes(body)
+        return o
+
+    root = parts(d, 0, len(d))
+    skel = root[0][2][0][2]  # FORM SKTM > FORM 0002 > chunks
+    ch = {tag: body for tag, _, body in skel}
+    n = struct.unpack("<i", ch[b"INFO"])[0]
+    ch[b"INFO"][:] = struct.pack("<i", n + 1)
+    ch[b"NAME"].extend(b"player\x00")
+    ch[b"PRNT"].extend(struct.pack("<i", 0))
+    ident = struct.pack("<4f", 1, 0, 0, 0)
+    ch[b"RPRE"].extend(ident)
+    ch[b"RPST"].extend(ident)
+    ch[b"BPTR"].extend(struct.pack("<3f", 0.0, 2.0, 0.0))
+    ch[b"BPRO"].extend(ident)
+    ch[b"JROR"].extend(struct.pack("<i", 0))
+    out = os.path.join(STAGE, ATAT_SKT)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "wb").write(dump(root))
+    print("wrote", ATAT_SKT, "joints", n, "->", n + 1)
+
+
+MISSING_JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "missing_strings.json")
+
+
+def missing_files():
+    import json
+    return ["string/en/%s.stf" % f for f in sorted(json.load(open(MISSING_JSON)))] if os.path.exists(MISSING_JSON) else []
+
+
+def pretty(key):
+    import re
+    k = re.sub(r"(_deed_name)$", "_deed", key)
+    k = re.sub(r"(_name|_n|_d)$", "", k)
+    words = [w.upper() if w in ("at", "atat", "atst", "atpt", "atxt", "xj6", "tcg", "hk", "dlt20", "pvp", "gmf", "npe", "ric")
+             else w.capitalize() for w in k.split("_") if w]
+    return " ".join(words) or key
+
+
+# lightsaber names (weapon and schematic) that the client has no string for
+SABER_LABELS = {"sword_lightsaber_polearm_6gen": "Double-Bladed Sixth Generation Lightsaber",
+                "sword_lightsaber_gen5_exar_kun": "Exar Kun's Lightsaber",
+                "sword_lightsaber_polearm_gen5_exar_kun": "Exar Kun's Double-Bladed Lightsaber",
+                "lightsaber_onehanded_gen5_exar_kun": "Exar Kun's Lightsaber",
+                "lightsaber_polearm_gen5_exar_kun": "Exar Kun's Double-Bladed Lightsaber"}
+
+
+def make_missing_strings():
+    # every key the custom templates refer to that the client has no string for (see audit_client_strings.py): a readable name
+    # made from the key, "A <name>." for descriptions; the names in MON_LABELS are written by hand
+    import json
+    for f, keys in json.load(open(MISSING_JSON)).items():
+        path = "string/en/%s.stf" % f
+        ver, nxt, ents, names, order, ent_order = stf_parse_safe(find_latest(path))
+        have = set(names.values())
+        detail = f.endswith("_detail") or f.endswith("_d") or f in ("deed_detail",)
+        for key in keys:
+            if key in have:
+                continue
+            text = pretty(key) if detail else (MON_LABELS.get(key) or SABER_LABELS.get(key) or pretty(key))
+            if detail:
+                base = MON_LABELS.get(key) or SABER_LABELS.get(key) or text.lower()
+                text = ("An " if base[:1].lower() in "aeiou" else "A ") + base + "."
+            ents[nxt] = [0xFFFFFFFF, text]
+            names[nxt] = key
+            order.append(nxt)
+            ent_order.append(nxt)
+            nxt += 1
+        out = os.path.join(STAGE, path)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "wb").write(B.stf_build(ver, nxt, ents, names, order, ent_order))
+        print("wrote", path, len(keys), "keys")
+
+
+MON_NAME = "string/en/monster_name.stf"
+# vehicle names the client has templates for but no name string (they show as "monster_name:[atat]")
+MON_LABELS = {"atat": "AT-AT Walker", "atpt": "AT-PT Walker", "atst": "AT-ST Walker", "atxt": "AT-XT Walker",
+              "temp_walker1_n": "AT-RT Walker", "swoopracer_black": "Black Swoop Racer", "swoopracer_blue": "Blue Swoop Racer",
+              "swoopracer_gold": "Gold Swoop Racer", "swoopracer_green": "Green Swoop Racer",
+              "swoopracer_purple": "Purple Swoop Racer", "swoopracer_red": "Red Swoop Racer",
+              "swoopracer_silver": "Silver Swoop Racer"}
+
+
+def make_monster_names():
+    ver, nxt, ents, names, order, ent_order = stf_parse_safe(find_latest(MON_NAME))
+    have = set(names.values())
+    for key, text in MON_LABELS.items():
+        if key in have:
+            continue
+        ents[nxt] = [0xFFFFFFFF, text]
+        names[nxt] = key
+        order.append(nxt)
+        ent_order.append(nxt)
+        nxt += 1
+    out = os.path.join(STAGE, MON_NAME)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "wb").write(B.stf_build(ver, nxt, ents, names, order, ent_order))
+    print("wrote", MON_NAME)
+
+
+OBJ_ATTR = "string/en/obj_attr_n.stf"
+# attribute names the server sends as plain text (attunement, elite genome...): the client looks a plain name up in obj_attr_n
+# under its lower case spelling and shows "obj_attr_n:[name]" when it is not there
+ATTR_LABELS = {"attunement": "Attunement", "attune edge": "Attune Edge", "attune flow": "Attune Flow",
+               "attune resolve": "Attune Resolve", "elite genome": "Elite Genome", "elite accuracy": "Elite Accuracy",
+               "lineage": "Lineage", "holocron-forged": "Holocron-Forged"}
+
+
+def make_obj_attr():
+    ver, nxt, ents, names, order, ent_order = stf_parse_safe(find_latest(OBJ_ATTR))
+    have = {v.lower() for v in names.values()}
+    for key, text in ATTR_LABELS.items():
+        if key in have:
+            continue
+        ents[nxt] = [0xFFFFFFFF, text]
+        names[nxt] = key
+        order.append(nxt)
+        ent_order.append(nxt)
+        nxt += 1
+    out = os.path.join(STAGE, OBJ_ATTR)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "wb").write(B.stf_build(ver, nxt, ents, names, order, ent_order))
+    print("wrote", OBJ_ATTR, len(ents), "entries")
 
 
 def make_modifiers():
@@ -101,6 +289,11 @@ def make_modifiers():
 
 
 if __name__ == "__main__":
+    make_obj_attr()
+    make_barc()
+    make_monster_names()
+    make_missing_strings()
+    make_atat_skeleton()
     make_modifiers()
     make_template()
     make_stf()

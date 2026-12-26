@@ -86,6 +86,12 @@ void ImageDesignSessionImplementation::startImageDesign(CreatureObject* designer
 		targetTentID = designer->getObjectID();
 	}
 
+	// Designing another player works anywhere too: no salon needed for the stat migration option (the 4 minute wait still applies)
+	if (designer != targetPlayer && designerTentID == 0) {
+		designerTentID = designer->getObjectID();
+		targetTentID = targetPlayer->getObjectID();
+	}
+
 	designer->addActiveSession(SessionFacadeType::IMAGEDESIGN, _this.getReferenceUnsafeStaticCast());
 
 	String holoemote;

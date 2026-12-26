@@ -341,6 +341,13 @@ bool GroundZoneContainerComponent::removeObject(SceneObject* sceneObject, SceneO
 
 				area->enqueueExitEvent(object);
 			}
+
+			// The areas above are removed straight from the list, which skips the reset of the no-combat flag. Left set, a
+			// player who left a no-combat area by changing planet (the Hydian Crossroads safe zone) could not be attacked by
+			// any creature or NPC anywhere afterwards, although they could still attack them.
+
+			if (tano->isInNoCombatArea())
+				tano->setInNoCombatArea(false);
 		} else if (object->isStaticObjectClass()) {
 			SortedVector<ManagedReference<NavArea*> > meshes;
 			oldZone->getInRangeNavMeshes(object->getPositionX(), object->getPositionY(), &meshes, true);

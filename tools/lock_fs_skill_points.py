@@ -68,6 +68,36 @@ def force_sensitive_points(d, patch=False):
     return out
 
 
+def halve_force_sensitive_xp(d):
+    """Halves XP_COST of every force_sensitive* row in the bytearray d (server owner rule: half the stock XP).
+    Runs only on an unhalved table (the stock first box costs 50000), so running it twice does nothing. Returns rows changed."""
+    cols, types, p, rows = _walk(d)
+    xi = cols.index("XP_COST")
+    spots = []
+    for _ in range(rows):
+        name = None
+        for ci, t in enumerate(types):
+            if t[0] in ("s", "c", "p", "z"):
+                e = d.index(b"\x00", p)
+                if ci == 0:
+                    name = d[p:e].decode("latin1")
+                p = e + 1
+            else:
+                if ci == xi and name.startswith("force_sensitive"):
+                    spots.append((name, p))
+                p += 4
+    first = [q for n, q in spots if n == "force_sensitive_combat_prowess_novice"]
+    if not first or struct.unpack("<i", d[first[0]:first[0] + 4])[0] != 50000:
+        return 0
+    n = 0
+    for _, q in spots:
+        v = struct.unpack("<i", d[q:q + 4])[0]
+        if v > 0:
+            d[q:q + 4] = struct.pack("<i", v // 2)
+            n += 1
+    return n
+
+
 def load_skills(path):
     if path.endswith(".tre"):
         recs = {r.name: r for r in T.open_tre(path)}
