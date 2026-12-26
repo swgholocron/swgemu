@@ -189,6 +189,9 @@ function DarkJediInvasions:warn(now)
 	broadcastToGalaxy(nil, "\\#ff6666 WARNING: the Dark Jedi are marching on " .. town.label .. " (" .. self:capitalise(town.zone) .. ")! "
 		.. self:capitalise(self.tiers[town.tier].title) .. " will attack in " .. math.floor(self.warningSeconds / 60) .. " minutes. Defend the town!")
 	printf("DarkJediInvasions: warning, %s on %s (tier %d)\n", town.label, town.zone, town.tier)
+
+	-- a temporary map marker for everyone, taken away when the invasion ends (held, overrun or called off)
+	setEventWaypoint(1, town.zone, "Dark Jedi invasion: " .. town.label, town.x, town.y)
 end
 
 function DarkJediInvasions:attack(now)
@@ -290,6 +293,8 @@ function DarkJediInvasions:tend(now)
 end
 
 function DarkJediInvasions:finish(now)
+	clearEventWaypoint(1)
+
 	for id in string.gmatch(self:getText("members"), "[^,]+") do
 		deleteData(self:memberKey(id, "weight"))
 		deleteData(self:memberKey(id, "dead"))

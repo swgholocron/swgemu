@@ -249,6 +249,9 @@ function DarkJediClaims:post(slot, now)
 					.. " (" .. self.tiers[tier].title .. "). Drive them out before they dig in.")
 				printf("DarkJediClaims: slot %d, tier %d claim up in %s (%s)\n", slot, tier, place.label, place.zone)
 
+				-- a temporary map marker for everyone, taken away when the claim ends (cleared, abandoned or after a restart)
+				setEventWaypoint(slot + 1, place.zone, "Dark Jedi claim: " .. place.label, math.floor(point[1]), math.floor(point[3]))
+
 				return true
 			end
 
@@ -379,6 +382,8 @@ function DarkJediClaims:finish(slot, now)
 		deleteData(self:memberKey(id, "dead"))
 		deleteStringData(self:memberKey(id, "dealers"))
 	end
+
+	clearEventWaypoint(slot + 1)
 
 	self:setNumber(slot, "active", 0)
 	self:setText(slot, "members", "")

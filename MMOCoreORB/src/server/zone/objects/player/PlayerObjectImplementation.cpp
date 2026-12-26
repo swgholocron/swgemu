@@ -1750,6 +1750,9 @@ void PlayerObjectImplementation::notifyOnline() {
 		}
 	}
 
+	// give a player who logs in during a galaxy event its map markers, and drop old ones from before a restart
+	DirectorManager::syncEventWaypoints(asPlayerObject());
+
 	miliSecsSession = 0;
 
 	resetSessionStats(true);

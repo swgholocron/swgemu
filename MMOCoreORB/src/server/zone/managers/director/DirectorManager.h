@@ -8,6 +8,7 @@
 #ifndef DIRECTORMANAGER_H_
 #define DIRECTORMANAGER_H_
 
+#include <vector>
 #include "DirectorSharedMemory.h"
 #include "server/zone/managers/director/QuestStatus.h"
 #include "server/zone/managers/director/ScreenPlayTask.h"
@@ -16,6 +17,16 @@
 #include "system/util/SynchronizedSortedVector.h"
 #include "system/util/SynchronizedHashTable.h"
 #include "system/util/SynchronizedVectorMap.h"
+
+namespace server {
+namespace zone {
+namespace objects {
+namespace player {
+class PlayerObject;
+}
+}
+}
+}
 
 namespace server {
 namespace zone {
@@ -74,6 +85,21 @@ namespace server {
 		static int ERROR_CODE;
 
 		const static int SPAWNPOINTSEARCHATTEMPTS = 5;
+
+		// Temporary map markers for galaxy events (Dark Jedi invasions and claims). A marker lives in a slot (1 to 9), is
+		// given to every player online and to anyone who logs in while it is up, and is taken away when the event clears
+		// it. Markers of these slots that are not in the list (left over from before a restart) are removed at login.
+		struct EventWaypoint {
+			int slot;
+			String planet;
+			String name;
+			float x;
+			float y;
+		};
+
+		static const int EVENT_WAYPOINT_BASE = 7100;
+		static std::vector<EventWaypoint> getEventWaypoints();
+		static void syncEventWaypoints(server::zone::objects::player::PlayerObject* ghost);
 
 	public:
 		DirectorManager();
@@ -228,6 +254,8 @@ namespace server {
 		static int getGalaxyName(lua_State* L);
 		static int getQuestTasks(lua_State* L);
 		static int broadcastToGalaxy(lua_State* L);
+		static int setEventWaypoint(lua_State* L);
+		static int clearEventWaypoint(lua_State* L);
 		static int getWorldFloor(lua_State* L);
 		static int useCovertOvert(lua_State* L);
 		static int isCustomContentEnabled(lua_State* L);

@@ -37,6 +37,7 @@
 #include "server/zone/managers/creature/PetManager.h"
 #include "server/zone/managers/planet/PlanetManager.h"
 #include "server/zone/managers/player/PlayerManager.h"
+#include "server/zone/objects/waypoint/WaypointObject.h"
 #include "server/zone/managers/vendor/VendorManager.h"
 #include "server/zone/objects/tangible/tool/CraftingStation.h"
 #include "server/zone/objects/tangible/components/vendor/VendorDataComponent.h"
@@ -552,6 +553,8 @@ void DirectorManager::initializeLuaEngine(Lua* luaEngine) {
 	luaEngine->registerFunction("getGalaxyName", getGalaxyName);
 	luaEngine->registerFunction("getQuestTasks", getQuestTasks);
 	luaEngine->registerFunction("broadcastToGalaxy", broadcastToGalaxy);
+	luaEngine->registerFunction("setEventWaypoint", setEventWaypoint);
+	luaEngine->registerFunction("clearEventWaypoint", clearEventWaypoint);
 	luaEngine->registerFunction("getWorldFloor", getWorldFloor);
 	luaEngine->registerFunction("useCovertOvert", useCovertOvert);
 	luaEngine->registerFunction("isCustomContentEnabled", isCustomContentEnabled);
@@ -5096,6 +5099,147 @@ int DirectorManager::getQuestTasks(lua_State* L) {
 		lua_pushnil(L);
 	}
 	return 1;
+}
+
+// ---- temporary event map markers (see DirectorManager.h) ----
+static Mutex eventWaypointMutex;
+static std::vector<DirectorManager::EventWaypoint> eventWaypointList;
+
+std::vector<DirectorManager::EventWaypoint> DirectorManager::getEventWaypoints() {
+	Locker locker(&eventWaypointMutex);
+
+	return eventWaypointList;
+}
+
+// Makes the waypoints of this player's ghost match the list: wrong or old ones go, missing ones are added.
+void DirectorManager::syncEventWaypoints(PlayerObject* ghost) {
+	if (ghost == nullptr)
+		return;
+
+	auto wanted = getEventWaypoints();
+
+	Locker glocker(ghost);
+
+	for (int slot = 1; slot <= 9; slot++) {
+		int special = EVENT_WAYPOINT_BASE + slot;
+		const EventWaypoint* want = nullptr;
+
+		for (size_t i = 0; i < wanted.size(); i++) {
+			if (wanted[i].slot == slot)
+				want = &wanted[i];
+		}
+
+		ManagedReference<WaypointObject*> have = ghost->getWaypointBySpecialType(special);
+
+		if (have != nullptr && want != nullptr && have->getPlanetCRC() == want->planet.hashCode() && have->getPositionX() == want->x && have->getPositionY() == want->y)
+			continue;
+
+		if (have != nullptr)
+			ghost->removeWaypointBySpecialType(special, true);
+
+		if (want == nullptr)
+			continue;
+
+		ManagedReference<WaypointObject*> waypoint = ghost->getZoneServer()->createObject(0xc456e788, 1).castTo<WaypointObject*>();
+
+		if (waypoint == nullptr)
+			continue;
+
+		Locker wlocker(waypoint);
+
+		waypoint->setPlanetCRC(want->planet.hashCode());
+		waypoint->setPosition(want->x, 0, want->y);
+		waypoint->setSpecialTypeID(special);
+		waypoint->setCustomObjectName(want->name, false);
+		waypoint->setColor(WaypointObject::COLOR_ORANGE);
+		waypoint->setActive(true);
+
+		ghost->addWaypoint(waypoint, false, true);
+	}
+}
+
+static void syncAllOnlinePlayers() {
+	ZoneServer* zoneServer = ServerCore::getZoneServer();
+
+	if (zoneServer == nullptr)
+		return;
+
+	PlayerManager* playerManager = zoneServer->getPlayerManager();
+
+	if (playerManager == nullptr)
+		return;
+
+	auto playerList = playerManager->getOnlinePlayerList();
+
+	for (int i = 0; i < playerList.size(); i++) {
+		ManagedReference<CreatureObject*> player = zoneServer->getObject(playerList.get(i)).castTo<CreatureObject*>();
+
+		if (player == nullptr)
+			continue;
+
+		ManagedReference<PlayerObject*> ghost = player->getPlayerObject();
+
+		if (ghost != nullptr)
+			DirectorManager::syncEventWaypoints(ghost);
+	}
+}
+
+// setEventWaypoint(slot, planet, name, x, y): put (or move) the marker of a slot, for everyone
+int DirectorManager::setEventWaypoint(lua_State* L) {
+	if (checkArgumentCount(L, 5) == 1) {
+		printTraceError(L, "incorrect number of arguments passed to DirectorManager::setEventWaypoint");
+		ERROR_CODE = INCORRECT_ARGUMENTS;
+		return 0;
+	}
+
+	EventWaypoint wp;
+	wp.slot = lua_tointeger(L, -5);
+	wp.planet = lua_tostring(L, -4);
+	wp.name = lua_tostring(L, -3);
+	wp.x = lua_tonumber(L, -2);
+	wp.y = lua_tonumber(L, -1);
+
+	if (wp.slot < 1 || wp.slot > 9)
+		return 0;
+
+	{
+		Locker locker(&eventWaypointMutex);
+
+		for (int i = (int)eventWaypointList.size() - 1; i >= 0; i--) {
+			if (eventWaypointList[i].slot == wp.slot)
+				eventWaypointList.erase(eventWaypointList.begin() + i);
+		}
+
+		eventWaypointList.push_back(wp);
+	}
+
+	syncAllOnlinePlayers();
+
+	return 0;
+}
+
+// clearEventWaypoint(slot): take the marker of a slot away from everyone
+int DirectorManager::clearEventWaypoint(lua_State* L) {
+	if (checkArgumentCount(L, 1) == 1) {
+		printTraceError(L, "incorrect number of arguments passed to DirectorManager::clearEventWaypoint");
+		ERROR_CODE = INCORRECT_ARGUMENTS;
+		return 0;
+	}
+
+	int slot = lua_tointeger(L, -1);
+
+	{
+		Locker locker(&eventWaypointMutex);
+
+		for (int i = (int)eventWaypointList.size() - 1; i >= 0; i--) {
+			if (eventWaypointList[i].slot == slot)
+				eventWaypointList.erase(eventWaypointList.begin() + i);
+		}
+	}
+
+	syncAllOnlinePlayers();
+
+	return 0;
 }
 
 int DirectorManager::broadcastToGalaxy(lua_State* L) {
