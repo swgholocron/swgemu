@@ -2,9 +2,9 @@
 -- in the Hoth wampa cave. Built like the other level 300 world bosses, plus a Life Day Crate that always drops.
 frostfang = Creature:new {
 	customName = "Frostfang",
-	socialGroup = "darkside",
+	socialGroup = "aakuans",
 	pvpFaction = "",
-	faction = "",
+	faction = "aakuans",
 	level = 300,
 	chanceHit = 100,
 	damageMin = 2570,
