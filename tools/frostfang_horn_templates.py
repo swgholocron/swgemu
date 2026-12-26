@@ -288,9 +288,59 @@ def make_modifiers():
     print("wrote", MODIFIERS, count + 1, "rows")
 
 
+def vehicle_files():
+    """The vehicle client templates make_vehicle_speeds staged (relative to STAGE)."""
+    d = os.path.join(STAGE, "object", "mobile", "vehicle")
+    return ["object/mobile/vehicle/" + f for f in sorted(os.listdir(d)) if f.startswith("shared_") and f.endswith(".iff")] if os.path.isdir(d) else []
+
+
+ORIGINAL_VEHICLES = ["speederbike", "speederbike_flash", "speederbike_swoop", "landspeeder_av21", "landspeeder_x31",
+                     "landspeeder_x34", "landspeeder_xp38", "jetpack"]
+
+
+def make_vehicle_speeds():
+    """The client moves a rider at the speed in the vehicle's own client template, not the one the server sends. The stock
+    vehicles are patched in holocron.tre (tools/vehicle_template_speeds.py); every other vehicle template (the looted
+    ones) gets at least CUSTOM_VEHICLE_RUN_SPEED here, 25% above the stock ones (keep in step with MovementSpeedScale.h),
+    and at least the stock run acceleration."""
+    import re
+    import vehicle_template_speeds as V
+    orig_speed = (76.0 * 0.5 + 76.0) * 0.5
+    run_speed = orig_speed * 1.25
+    run_accel = 8.0
+    names = set()
+    for t in glob.glob(os.path.join(P.CLIENT, "*.tre")):
+        if os.path.basename(t) == "holocron3.tre":
+            continue
+        for r in T.open_tre(t):
+            if re.fullmatch(r"object/mobile/vehicle/shared_[a-z0-9_]+\.iff", r.name):
+                names.add(r.name)
+    done = 0
+    for name in sorted(names):
+        if name[len("object/mobile/vehicle/shared_"):-4] in ORIGINAL_VEHICLES:
+            continue
+        staged = os.path.join(STAGE, name)
+        data = open(staged, "rb").read() if os.path.exists(staged) else find_latest(name)
+        try:
+            old_speed = V.patch_param(data, "speed", 0)[1]
+            new_speed = max(old_speed, run_speed)
+            data = V.patch_param(data, "speed", new_speed)[0]
+            old_accel = V.patch_param(data, "acceleration", 0)[1]
+            data = V.patch_param(data, "acceleration", max(old_accel, run_accel))[0]
+        except ValueError:
+            continue
+        out = os.path.join(STAGE, name)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "wb").write(data)
+        done += 1
+        print("%-60s speed %.1f -> %.1f  accel %.1f -> %.1f" % (name, old_speed, new_speed, old_accel, max(old_accel, run_accel)))
+    print("vehicle templates patched:", done)
+
+
 if __name__ == "__main__":
     make_obj_attr()
     make_barc()
+    make_vehicle_speeds()
     make_monster_names()
     make_missing_strings()
     make_atat_skeleton()

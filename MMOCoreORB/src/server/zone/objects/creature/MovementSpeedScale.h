@@ -19,9 +19,9 @@ namespace MovementSpeedScale {
 	// full pod racer (76), whatever their own template says.
 	static constexpr float ORIGINAL_VEHICLE_RUN_SPEED = (POD_RACER_RUN_SPEED * 0.5f + POD_RACER_RUN_SPEED) * 0.5f;
 
-	// Every custom (non-stock) vehicle runs about 20% faster than the stock ones, or at its own template speed if that is
+	// Every custom (non-stock) vehicle runs 25% faster than the stock ones, or at its own template speed if that is
 	// faster still (the pod racers and the other 76s).
-	static constexpr float CUSTOM_VEHICLE_RUN_SPEED = ORIGINAL_VEHICLE_RUN_SPEED * 1.2f;
+	static constexpr float CUSTOM_VEHICLE_RUN_SPEED = ORIGINAL_VEHICLE_RUN_SPEED * 1.25f;
 
 	// Run acceleration of the stock vehicles (pod racers use 11, the stock templates 7 to 10).
 	static constexpr float ORIGINAL_VEHICLE_RUN_ACCELERATION = 8.f;
