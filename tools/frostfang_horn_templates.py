@@ -288,6 +288,25 @@ def make_modifiers():
     print("wrote", MODIFIERS, count + 1, "rows")
 
 
+JEDI_SPAM = "string/en/jedi_spam.stf"
+
+
+def make_resist_bleeding_text():
+    """The Bloodfin-built holocron.tre relabels the Force Resist Bleeding buff "Fatigue: you are recovering from your last act
+    of healing". Here that buff is only the 1 hour self-buff of /forceResistBleeding, so write the stock text back."""
+    ver, nxt, ents, names, order, ent_order = stf_parse_safe(find_latest(JEDI_SPAM))
+    text = {"force_resist_bleeding_n": "Force Resist Bleeding",
+            "force_resist_bleeding_d": "Your body's natural protections against bleeding are bolstered by the Force."}
+    for i, key in names.items():
+        if key in text:
+            ents[i][1] = text.pop(key)
+    assert not text, "buff text keys not found"
+    out = os.path.join(STAGE, JEDI_SPAM)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "wb").write(B.stf_build(ver, nxt, ents, names, order, ent_order))
+    print("wrote", JEDI_SPAM)
+
+
 def vehicle_files():
     """The vehicle client templates make_vehicle_speeds staged (relative to STAGE)."""
     d = os.path.join(STAGE, "object", "mobile", "vehicle")
@@ -341,6 +360,7 @@ if __name__ == "__main__":
     make_obj_attr()
     make_barc()
     make_vehicle_speeds()
+    make_resist_bleeding_text()
     make_monster_names()
     make_missing_strings()
     make_atat_skeleton()
