@@ -13,11 +13,18 @@ include server.zone.objects.tangible.TangibleObject;
 class DestroyMissionLairObserver extends LairObserver {
 	public static final int BABY_SPAWN_CHANCE = 1000;
 
+	// Krayt nest missions: which health steps (75%, 50% and 25% health left) have already brought out another juvenile
+	protected int nestWaves;
+
 	public DestroyMissionLairObserver() {
 		super();
 
 		Logger.setLoggingName("DestroyMissionLairObserver");
+
+		nestWaves = 0;
 	}
+
+	public native void notifyDestruction(TangibleObject lair, TangibleObject attacker, int condition);
 
 	public native void checkForHeal(TangibleObject lair, TangibleObject attacker, boolean forceNewUpdate = false);
 

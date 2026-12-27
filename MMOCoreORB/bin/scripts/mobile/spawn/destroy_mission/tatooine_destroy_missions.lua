@@ -278,6 +278,14 @@ tatooine_destroy_missions = {
 			maxDifficulty = 32,
 			size = 25,
 		},
+		-- Krayt nest: 3 juvenile canyon Krayt dragons, one more at 75%, 50% and 25% nest health left, and a canyon Krayt dragon
+		-- when the nest is destroyed (see DestroyMissionLairObserverImplementation.cpp)
+		{
+			lairTemplateName = "tatooine_canyon_krayt_dragon_lair_neutral_large",
+			minDifficulty = 120,
+			maxDifficulty = 150,
+			size = 25,
+		},
 		{
 			lairTemplateName = "tatooine_mountain_squill_lair_neutral_medium",
 			minDifficulty = 32,

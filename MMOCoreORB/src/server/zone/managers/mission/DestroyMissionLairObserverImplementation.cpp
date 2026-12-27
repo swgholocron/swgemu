@@ -9,8 +9,20 @@
 #include "server/zone/objects/creature/ai/Creature.h"
 #include "server/zone/objects/tangible/LairObject.h"
 #include "server/zone/managers/creature/SpawnLairMobileTask.h"
+#include "server/zone/Zone.h"
+#include "server/zone/ZoneServer.h"
+#include "server/zone/objects/creature/CreatureObject.h"
 
 // #define DEBUG_MISSION_LAIRS
+
+namespace {
+	// The Krayt nest destroy mission: 3 juveniles at the start, one more at 75%, 50% and 25% nest health left, and a canyon
+	// Krayt dragon when the nest is destroyed. It reuses the canyon Krayt lair template (its client names already exist).
+	const String KRAYT_NEST_LAIR = "tatooine_canyon_krayt_dragon_lair_neutral_large";
+	const String KRAYT_NEST_JUVENILE = "juvenile_canyon_krayt_dragon";
+	const String KRAYT_NEST_DRAGON = "canyon_krayt_dragon";
+	const int KRAYT_NEST_START_JUVENILES = 3;
+}
 
 void DestroyMissionLairObserverImplementation::checkForHeal(TangibleObject* lair, TangibleObject* attacker, bool forceNewUpdate) {
 	if (getMobType() == LairTemplate::NPC) {
@@ -80,6 +92,47 @@ bool DestroyMissionLairObserverImplementation::checkForNewSpawns(TangibleObject*
 #ifdef DEBUG_MISSION_LAIRS
 	info(true) << "Mission Lair - " << lair->getDisplayedName() << " Checking for new spawns with spawnNumber = " << spawnNumber << " Spawn Limit = " << spawnLimit << " Total Spawned Creatures = " << spawnedCreatures.size();
 #endif // DEBUG_MISSION_LAIRS
+
+	if (lairTemplate->getName() == KRAYT_NEST_LAIR) {
+		int toSpawn = 0;
+		bool initialWave = false;
+
+		if (forceSpawn || spawnNumber == 0) {
+			// The opening wave, once. spawnNumber stays at 1 afterwards so the later waves are driven by nest health alone.
+			if (spawnNumber != 0) {
+				return false;
+			}
+
+			spawnNumber.increment();
+			initialWave = true;
+			toSpawn = KRAYT_NEST_START_JUVENILES;
+		} else {
+			int maxCondition = lair->getMaxCondition();
+			int conditionDamage = lair->getConditionDamage();
+
+			// Damage of 25%, 50% and 75% of the nest's health: 3/4, 1/2 and 1/4 of it left
+			for (int wave = 0; wave < 3; ++wave) {
+				int bit = 1 << wave;
+
+				if ((nestWaves & bit) == 0 && (conditionDamage * 4) >= (maxCondition * (wave + 1))) {
+					nestWaves = nestWaves | bit;
+					++toSpawn;
+				}
+			}
+		}
+
+		for (int j = 0; j < toSpawn; ++j) {
+			Reference<SpawnLairMobileTask*> spawnTask = new SpawnLairMobileTask(lairObject, spawnNumber, KRAYT_NEST_JUVENILE, true);
+
+			if (spawnTask == nullptr) {
+				continue;
+			}
+
+			spawnTask->schedule(initialWave ? (j + 1) * 200 : 1000 + (j * 500));
+		}
+
+		return toSpawn > 0;
+	}
 
 	if (forceSpawn) {
 		spawnNumber.increment();
@@ -304,4 +357,63 @@ void DestroyMissionLairObserverImplementation::spawnLairMobile(LairObject* lair,
 #endif // DEBUG_MISSION_LAIRS
 
 	lair->inflictDamage(lair, 0, newDamage, true, true, false);
+}
+
+void DestroyMissionLairObserverImplementation::notifyDestruction(TangibleObject* lair, TangibleObject* attacker, int condition) {
+	if (lair != nullptr && lairTemplate != nullptr && lairTemplate->getName() == KRAYT_NEST_LAIR && lair->getZone() != nullptr) {
+		Zone* zone = lair->getZone();
+		String zoneName = zone->getZoneName();
+		float x = lair->getPositionX();
+		float y = lair->getPositionY();
+
+		Reference<TangibleObject*> attackerRef = attacker;
+		Reference<ZoneServer*> zoneServer = lair->getZoneServer();
+
+		// The nest is gone: a canyon Krayt dragon bursts out of the ground where it stood
+		Core::getTaskManager()->scheduleTask([zoneServer, zoneName, x, y, attackerRef]() {
+			if (zoneServer == nullptr) {
+				return;
+			}
+
+			Zone* spawnZone = zoneServer->getZone(zoneName);
+
+			if (spawnZone == nullptr) {
+				return;
+			}
+
+			auto creatureManager = spawnZone->getCreatureManager();
+
+			if (creatureManager == nullptr) {
+				return;
+			}
+
+			float z = spawnZone->getHeight(x, y);
+
+			ManagedReference<CreatureObject*> dragon = creatureManager->spawnCreatureWithAi(KRAYT_NEST_DRAGON.hashCode(), x, z, y);
+
+			if (dragon == nullptr || !dragon->isAiAgent()) {
+				return;
+			}
+
+			auto agent = dragon->asAiAgent();
+
+			if (agent == nullptr) {
+				return;
+			}
+
+			Locker clocker(agent);
+
+			agent->setRespawnTimer(0);
+			agent->setHomeLocation(x, z, y);
+
+			if (attackerRef != nullptr && attackerRef->isCreatureObject()) {
+				Locker tarLock(attackerRef, agent);
+
+				agent->addDefender(attackerRef);
+				attackerRef->asCreatureObject()->sendSystemMessage("The nest collapses and a canyon Krayt dragon bursts out of the ground!");
+			}
+		}, "KraytNestDragonLambda", 1500, zoneName.toCharArray());
+	}
+
+	LairObserverImplementation::notifyDestruction(lair, attacker, condition);
 }
