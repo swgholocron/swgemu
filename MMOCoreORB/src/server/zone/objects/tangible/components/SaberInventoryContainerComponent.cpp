@@ -11,16 +11,7 @@
 
 int SaberInventoryContainerComponent::canAddObject(SceneObject* sceneObject, SceneObject* object, int containmentType, String& errorDescription) const {
 
-	ManagedReference<SceneObject*> p = sceneObject->getParent().get();
-
-	if (p != nullptr){
-		int containment = p->getContainmentType();
-
-		if (containment == 4) {
-			errorDescription = "@jedi_spam:saber_not_while_equpped";
-			return TransferErrorCode::INVALIDTYPE;
-		}
-	}
+	// crystals can be added and taken out while the saber is equipped
 
 	if (!object->isLightsaberCrystalObject()) {
 		errorDescription = "@jedi_spam:saber_not_crystal";
@@ -44,15 +35,6 @@ int SaberInventoryContainerComponent::canAddObject(SceneObject* sceneObject, Sce
 	if (crystal->isDestroyed()) {
 		errorDescription = "You cannot add a broken crystal to your lightsaber.";
 		return TransferErrorCode::INVALIDTYPE;
-	}
-
-	// Gen 5 sabers (and the Exar Kun sabers) hold six, Gen 6 sabers seven: one color crystal and the rest power crystals or pearls
-	if (p != nullptr && p->getObjectTemplate() != nullptr) {
-		String templateName = p->getObjectTemplate()->getFullTemplateString();
-		uint32 wanted = (templateName.contains("gen6") || templateName.contains("pvp_bf")) ? 7 : (templateName.contains("gen5") ? 6 : 0);
-
-		if (sceneObject->getContainerVolumeLimit() < wanted)
-			sceneObject->setContainerVolumeLimit(wanted);
 	}
 
 	if (sceneObject->getContainerObjectsSize() >= sceneObject->getContainerVolumeLimit()) {
@@ -159,17 +141,6 @@ bool SaberInventoryContainerComponent::checkContainerPermission(SceneObject* sce
 	if (saber == nullptr)
 		return false;
 
-
-	if (saber->isJediWeapon() && saber->isEquipped()) {
-		ManagedReference<CreatureObject*> player = saber->getParentRecursively(SceneObjectType::PLAYERCREATURE).castTo<CreatureObject*>();
-
-		if (player == nullptr)
-			return false;
-
-		player->sendSystemMessage("@jedi_spam:saber_not_while_equpped"); // You cannot modify the crystals in this lightsaber while it is equipped.
-
-		return false;
-	}
 
 	return ContainerComponent::checkContainerPermission(sceneObject, creature, permission);
 }

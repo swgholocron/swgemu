@@ -47,12 +47,6 @@ int LightsaberObjectMenuComponent::handleObjectMenuSelect(SceneObject* sceneObje
 	// Handle opening sabers
 	if (selectedID == 89) {
 
-		ManagedReference<SceneObject*> parent = weapon->getParent().get();
-		if (parent != nullptr && parent->isPlayerCreature()){
-			player->sendSystemMessage("@jedi_spam:saber_not_while_equpped");
-			return 0;
-		}
-
 		weapon->sendContainerTo(player);
 	}
 

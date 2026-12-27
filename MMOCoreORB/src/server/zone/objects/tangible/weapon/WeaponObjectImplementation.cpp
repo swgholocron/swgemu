@@ -141,13 +141,32 @@ void WeaponObjectImplementation::sendContainerTo(CreatureObject* player) {
 		if (saberInv == nullptr) {
 			player->sendSystemMessage("This lightsaber has no crystal container.");
 		} else {
-			// Gen 5 sabers (and the Exar Kun sabers) hold six, Gen 6 sabers seven: one color crystal and the rest power crystals or pearls
-			if (templateObject != nullptr) {
-				String templateName = templateObject->getFullTemplateString();
-				uint32 wanted = (templateName.contains("gen6") || templateName.contains("pvp_bf")) ? 7 : (templateName.contains("gen5") ? 6 : 0);
+			// A saber whose template now gives it a bigger crystal container (Gen 5: 6 slots, Gen 6: 7) still holds its old,
+			// smaller one. An empty one is swapped for the new one; one holding crystals must be emptied first.
+			if (templateObject != nullptr && templateObject->getChildObjectsSize() > 0) {
+				const ChildObject* wanted = templateObject->getChildObject(0);
 
-				if (saberInv->getContainerVolumeLimit() < wanted)
-					saberInv->setContainerVolumeLimit(wanted);
+				if (wanted != nullptr && saberInv->getServerObjectCRC() != wanted->getTemplateFile().hashCode()) {
+					if (saberInv->getContainerObjectsSize() > 0) {
+						player->sendSystemMessage("This lightsaber has a bigger crystal container available: take out its crystals and pearls, then open it again to upgrade it.");
+					} else {
+						Locker locker(_this.getReferenceUnsafeStaticCast());
+
+						saberInv->sendDestroyTo(player);
+						removeObject(saberInv, nullptr, false);
+						removeChildObject(saberInv);
+						saberInv->destroyObjectFromDatabase(true);
+
+						createChildObjects();
+
+						saberInv = getSlottedObject("saber_inv");
+
+						if (saberInv == nullptr) {
+							player->sendSystemMessage("This lightsaber has no crystal container.");
+							return;
+						}
+					}
+				}
 			}
 
 			saberInv->sendDestroyTo(player);

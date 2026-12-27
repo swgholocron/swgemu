@@ -330,6 +330,25 @@ def make_exar_polearm():
     print("wrote", EXAR_POLE)
 
 
+# Gen 5 sabers hold 6 crystals and Gen 6 sabers 7 (the stock lightsaber_inventory_4 holds 5). The client takes the capacity from the
+# container's own client template, so each size needs a client template of its own (copies of _4 with the limit changed).
+INV_SRC = "object/tangible/inventory/shared_lightsaber_inventory_4.iff"
+INVENTORIES = {"object/tangible/inventory/shared_lightsaber_inventory_5.iff": 6,
+               "object/tangible/inventory/shared_lightsaber_inventory_6.iff": 7}
+
+
+def make_saber_inventories():
+    data = find_latest(INV_SRC)
+    key = b"containerVolumeLimit\x00\x01\x20"
+    i = data.find(key)
+    assert i >= 0 and data[i + len(key)] == 5
+    for name, limit in INVENTORIES.items():
+        out = os.path.join(STAGE, name)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "wb").write(data[:i + len(key)] + bytes([limit]) + data[i + len(key) + 1:])
+        print("wrote", name, "capacity", limit)
+
+
 def vehicle_files():
     """The vehicle client templates make_vehicle_speeds staged (relative to STAGE)."""
     d = os.path.join(STAGE, "object", "mobile", "vehicle")
@@ -383,6 +402,7 @@ if __name__ == "__main__":
     make_obj_attr()
     make_barc()
     make_exar_polearm()
+    make_saber_inventories()
     make_vehicle_speeds()
     make_resist_bleeding_text()
     make_monster_names()
@@ -393,4 +413,4 @@ if __name__ == "__main__":
     make_stf()
     # the staged CRC table already holds the pup entries; add the horn to it
     P.CRC_SRC = os.path.join(STAGE, "misc", "object_template_crc_string_table.iff")
-    P.add_crc_entries([NEW])
+    P.add_crc_entries([NEW, *INVENTORIES])
