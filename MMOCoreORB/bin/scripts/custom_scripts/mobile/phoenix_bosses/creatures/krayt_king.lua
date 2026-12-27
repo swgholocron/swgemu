@@ -35,175 +35,64 @@
 			},
 			lootChance = 10000000
 		},
-		{
-			groups = {
-				{group = "eliteharvesterdeeds", chance = 10000000}
-			},
-			lootChance = 1000000
+        {
+            groups = {
+                    {group = "krayt_pearls", chance = 5000000},
+                    {group = "krayt_pearls", chance = 5000000}
+		},
+                lootChance = 10000000
+		},
+        {
+            groups = {
+                    {group = "krayt_pearls", chance = 5000000},
+                    {group = "krayt_pearls", chance = 5000000}
+		},
+                lootChance = 10000000
+		},
+        {
+            groups = {
+                    {group = "krayt_pearls", chance = 5000000},
+                    {group = "krayt_pearls", chance = 5000000}
+		},
+                lootChance = 10000000
 		},
 		{
-			groups = {
-				{group = "eliteLightsabers", chance = 10000000}
-			},
-			lootChance = 500000
+            groups = {
+                    {group = "krayt_pearls", chance = 5000000},
+                    {group = "krayt_pearls", chance = 5000000}
 		},
-		{
-			groups = {
-				{group = "eliteWeaponsLegendary", chance = 10000000}
-			},
-			lootChance = 500000
+                lootChance = 10000000
 		},
-		{
-			groups = {
-				{group = "eliteWeaponsNamed", chance = 10000000}
-			},
-			lootChance = 1500000
-		},
-		{
-			groups = {
-				{group = "eliteArmorSchematics", chance = 10000000}
-			},
-			lootChance = 800000
-		},
-		{
-			groups = {
-				{group = "eliteVehicleDeeds", chance = 10000000}
-			},
-			lootChance = 750000
-		},
-		{
-			groups = {
-				{group = "eliteWalkerDeeds", chance = 10000000}
-			},
-			lootChance = 200000
-		},
-		{
-			groups = {
-				{group = "eliteSwoopSchematics", chance = 10000000}
-			},
-			lootChance = 1000000
-		},
-		{
-			groups = {
-				{group = "goggles_all", chance = 10000000}
-			},
-			lootChance = 1000000
-		},
-		{
-			groups = {
-				{group = "nge_all", chance = 10000000}
-			},
-			lootChance = 10000000
-		},
-		{
-			groups = {
-				{group = "neck_crafter", chance = 10000000}
-			},
-			lootChance = 1000000
-		},
-		{
-			groups = {
-				{group = "non_jedi_ring_crafter_second", chance = 10000000}
-			},
-			lootChance = 1000000
-		},
-		{
-			groups = {
-				{group = "non_jedi_ring_crafter", chance = 10000000}
-			},
-			lootChance = 1000000
-		},
-		{
-			groups = {
-				{group = "non_jedi_rings_ranged", chance = 10000000}
-			},
-			lootChance = 1000000
-		},
-		{
-			groups = {
-				{group = "non_jedi_rings", chance = 10000000}
-			},
-			lootChance = 1000000
-		},
-		{
-			groups = {
-				{group = "tierone", chance = 1500000},
-				{group = "tiertwo", chance = 3500000},
-				{group = "tierthree", chance = 2500000},
-				{group = "tierdiamond", chance = 2500000}
-			},
-			lootChance = 10000000
-		},
-		{
-			groups = {
-				{group = "tierone", chance = 1500000},
-				{group = "tiertwo", chance = 3500000},
-				{group = "tierthree", chance = 2500000},
-				{group = "tierdiamond", chance = 2500000}
-			},
-			lootChance = 10000000
-		},
-		{
-			groups = {
-				{group = "tierdiamond", chance = 10000000}
-			},
-			lootChance = 10000000
-		},
-		{
-			groups = {
-				{group = "armor_attachments", chance = 10000000}
-			},
-			lootChance = 10000000
-		},
-		{
-			groups = {
-				{group = "clothing_attachments", chance = 10000000}
-			},
-			lootChance = 10000000
-		},
-		{
-			groups = {
-				{group = "weapon_attachments", chance = 10000000}
-			},
-			lootChance = 7500000
-		},
-		{
-			groups = {
-				{group = "weapons_all", chance = 10000000}
-			},
-			lootChance = 10000000
-		},
-		{
-			groups = {
-				{group = "g_named_crystals", chance = 10000000}
-			},
-			lootChance = 2500000
-		},
-		{
-			groups = {
-				{group = "power_crystals", chance = 10000000}
-			},
-			lootChance = 1000000
-		},
+        {
+            groups = {
+                {group = "krayt_tissue_rare", chance = 2500000},
+                    {group = "armor_attachments", chance = 2500000},
+                    {group = "clothing_attachments", chance = 5000000}
+        },
+            lootChance = 7000000
+        },
+        {
+            groups = {
+                {group = "krayt_tissue_rare", chance = 5000000},
+                    {group = "armor_attachments", chance = 2500000},
+                    {group = "clothing_attachments", chance = 2500000}
+        },
+            lootChance = 7000000
+        },
 		{
 			groups = {
 				{group = "g_jedi_robes", chance = 10000000}
 			},
-			lootChance = 500000
+			lootChance = 1000000
 		},
 		{
 			groups = {
-				{group = "krayt_pearls", chance = 10000000}
+				{group = "krayt_crystal_pack", chance = 10000000}
 			},
-			lootChance = 10000000
-		},
-		{
-			groups = {
-				{group = "krayt_tissue_rare", chance = 10000000}
-			},
-			lootChance = 5000000
+			lootChance = 1000000
 		}
-	},
+
+    },
 	weapons = {},
 	conversationTemplate = "",
 	attacks = {
