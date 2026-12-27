@@ -296,7 +296,8 @@ def make_resist_bleeding_text():
     of healing". Here that buff is only the 1 hour self-buff of /forceResistBleeding, so write the stock text back."""
     ver, nxt, ents, names, order, ent_order = stf_parse_safe(find_latest(JEDI_SPAM))
     text = {"force_resist_bleeding_n": "Force Resist Bleeding",
-            "force_resist_bleeding_d": "Your body's natural protections against bleeding are bolstered by the Force."}
+            "force_resist_bleeding_d": "Your body's natural protections against bleeding are bolstered by the Force.",
+            "saber_color_13": "White"}
     for i, key in names.items():
         if key in text:
             ents[i][1] = text.pop(key)
@@ -305,6 +306,24 @@ def make_resist_bleeding_text():
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "wb").write(B.stf_build(ver, nxt, ents, names, order, ent_order))
     print("wrote", JEDI_SPAM)
+
+
+WHITE_PALETTE = "palette/wp_lightsaber.pal"
+WHITE_SRC = "mtg_patch_019.tre"
+
+
+def make_white_blade():
+    """Blade color 13 (no crystal used it) becomes white, for Ahsoka's Dedication. The palette is the one of mtg_patch_019.tre, the
+    newest stock patch that holds it (48 entries); only entry 13 changes."""
+    src = os.path.join(P.CLIENT, WHITE_SRC)
+    rec = [r for r in T.open_tre(src) if r.name == WHITE_PALETTE][0]
+    T.extract(src, rec, "/tmp/_pal.bin")
+    d = bytearray(open("/tmp/_pal.bin", "rb").read())
+    d[24 + 4 * 13:24 + 4 * 13 + 3] = b"\xff\xff\xff"
+    out = os.path.join(STAGE, WHITE_PALETTE)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "wb").write(bytes(d))
+    print("wrote", WHITE_PALETTE)
 
 
 EXAR_POLE = "object/weapon/melee/polearm/crafted_saber/shared_sword_lightsaber_polearm_gen5_exar_kun.iff"
@@ -402,6 +421,7 @@ if __name__ == "__main__":
     make_obj_attr()
     make_barc()
     make_exar_polearm()
+    make_white_blade()
     make_saber_inventories()
     make_vehicle_speeds()
     make_resist_bleeding_text()

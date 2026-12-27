@@ -42,6 +42,29 @@ int SaberInventoryContainerComponent::canAddObject(SceneObject* sceneObject, Sce
 		return TransferErrorCode::CONTAINERFULL;
 	}
 
+	// One slot of every saber is kept for the color crystal: power crystals and pearls can fill all the others
+	if (crystal->getColor() == 31) {
+		int withoutColor = 0;
+		bool hasColor = false;
+
+		for (int i = 0; i < sceneObject->getContainerObjectsSize(); i++) {
+			Reference<LightsaberCrystalComponent*> inside = sceneObject->getContainerObject(i).castTo<LightsaberCrystalComponent*>();
+
+			if (inside == nullptr)
+				continue;
+
+			if (inside->getColor() == 31)
+				withoutColor++;
+			else
+				hasColor = true;
+		}
+
+		if (!hasColor && withoutColor >= (int)sceneObject->getContainerVolumeLimit() - 1) {
+			errorDescription = "One slot of the lightsaber is kept for its color crystal.";
+			return TransferErrorCode::CONTAINERFULL;
+		}
+	}
+
 	for (int i = 0; i < sceneObject->getContainerObjectsSize(); i++) {
 		Reference<LightsaberCrystalComponent*> crystalInside =  sceneObject->getContainerObject(i).castTo<LightsaberCrystalComponent*>();
 
