@@ -313,13 +313,13 @@ EXAR_POLE = "object/weapon/melee/polearm/crafted_saber/shared_sword_lightsaber_p
 def make_exar_polearm():
     # the Exar Kun double-bladed saber points at its own blade appearance, but the blade and hilt textures it needs
     # (lightsaberblade_*_exar.dds, wp_mle_sword_lightsaber_exar*.dds) are in no client archive: the hilt shows as a pale rod and the
-    # blades as flat white bars. Use the Bloodfin lance model instead, like the one-handed Exar Kun saber uses the Bloodfin sword.
+    # blades as flat white bars. Use the Gen 4 polearm model (the Bloodfin lance blade rendered as flat white bars).
     root = P.S.parse(find_latest(EXAR_POLE))
     hit = []
 
     def edit(n):
         if n.tag == b"XXXX" and n.data.startswith(b"appearanceFilename\x00"):
-            n.data = b"appearanceFilename\x00\x01appearance/wp_mle_lance_lightsaber_blade_pvp_bf.lsb\x00"
+            n.data = b"appearanceFilename\x00\x01appearance/wp_mle_lance_lightsaber_blade_s01.lsb\x00"
             hit.append(1)
 
     P.walk(root, edit)
