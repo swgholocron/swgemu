@@ -308,6 +308,8 @@ end
 -- Any radial choice on a pilot (Talk included) starts the flight.
 function HydianCrossroads:makePilot(pPilot, name, handler)
 	CreatureObject(pPilot):setOptionsBitmask(264)
+	-- no NPC (or anyone else) can pick the pilot as a target: the creature template is attackable, so take that away
+	CreatureObject(pPilot):clearPvpStatusBit(ATTACKABLE)
 	SceneObject(pPilot):setCustomObjectName(name)
 	createObserver(OBJECTRADIALUSED, "HydianCrossroads", handler, pPilot)
 end
