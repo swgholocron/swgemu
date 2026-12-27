@@ -51,6 +51,11 @@ int CraftingSessionImplementation::initializeSession(CraftingTool* tool, Craftin
 
 	crafterGhost = crafter->getPlayerObject();
 
+	// One-stop shop: the player's other stations' hoppers are emptied into this station's hopper before the window opens
+	if (station != nullptr) {
+		station->gatherFromOwnedStations(crafter);
+	}
+
 	craftingManager = crafter->getZoneServer()->getCraftingManager();
 
 	experimentationPointsTotal = 0;

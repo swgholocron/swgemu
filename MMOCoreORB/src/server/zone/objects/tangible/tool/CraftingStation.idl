@@ -64,6 +64,12 @@ class CraftingStation extends ToolTangibleObject {
 	@dirty
 	public native void sendInputHopper(CreatureObject player);
 
+	/**
+	 * Moves everything in the ingredient hoppers of the player's other crafting stations (in any house they own, on any
+	 * planet) into this station's hopper, as far as the hopper and the house item limit allow.
+	 */
+	public native void gatherFromOwnedStations(CreatureObject player);
+
 	@local
 	public native void updateCraftingValues(CraftingValues values, boolean firstUpdate);
 

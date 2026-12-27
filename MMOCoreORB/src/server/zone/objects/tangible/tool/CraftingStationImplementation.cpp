@@ -14,6 +14,9 @@
 #include "server/zone/objects/manufactureschematic/craftingvalues/CraftingValues.h"
 #include "server/zone/packets/scene/AttributeListMessage.h"
 #include "server/zone/objects/building/BuildingObject.h"
+#include "server/zone/objects/cell/CellObject.h"
+#include "server/zone/objects/player/PlayerObject.h"
+#include "server/zone/objects/scene/TransferErrorCode.h"
 
 void CraftingStationImplementation::loadTemplateData(SharedObjectTemplate* templateData) {
 	TangibleObjectImplementation::loadTemplateData(templateData);
@@ -143,6 +146,9 @@ void CraftingStationImplementation::sendInputHopper(CreatureObject* player) {
 		return;
 	}
 
+	// One-stop shop: everything the player keeps in their other stations' hoppers is here when it opens
+	gatherFromOwnedStations(player);
+
 	player->executeObjectControllerAction(STRING_HASHCODE("opencontainer"), ingredientHopper->getObjectID(), "");
 }
 
@@ -180,4 +186,108 @@ SceneObject* CraftingStationImplementation::findCraftingTool(CreatureObject* pla
 void CraftingStationImplementation::updateCraftingValues(CraftingValues* values, bool firstUpdate) {
 	// usemodifier is the effectiveness
 	effectiveness = values->getCurrentValue("usemodifier");
+}
+
+void CraftingStationImplementation::gatherFromOwnedStations(CreatureObject* player) {
+	if (player == nullptr) {
+		return;
+	}
+
+	ManagedReference<SceneObject*> myHopper = getSlottedObject("ingredient_hopper");
+	ManagedReference<PlayerObject*> ghost = player->getPlayerObject();
+	auto zoneServer = getZoneServer();
+
+	if (myHopper == nullptr || ghost == nullptr || zoneServer == nullptr) {
+		return;
+	}
+
+	// Only a station in a house the player is an admin of collects, like the hopper menu entry itself
+	ManagedReference<SceneObject*> myRoot = getRootParent();
+
+	if (myRoot == nullptr || !myRoot->isBuildingObject() || !myRoot->asBuildingObject()->isOnAdminList(player)) {
+		return;
+	}
+
+	Locker hopperLocker(myHopper);
+
+	int moved = 0;
+	bool full = false;
+
+	for (int s = 0; s < ghost->getTotalOwnedStructureCount() && !full; ++s) {
+		ManagedReference<SceneObject*> structure = zoneServer->getObject(ghost->getOwnedStructure(s));
+
+		if (structure == nullptr || !structure->isBuildingObject()) {
+			continue;
+		}
+
+		BuildingObject* building = structure->asBuildingObject();
+
+		for (uint32 c = 1; c <= (uint32)building->getTotalCellNumber() && !full; ++c) {
+			ManagedReference<CellObject*> cell = building->getCell(c);
+
+			if (cell == nullptr) {
+				continue;
+			}
+
+			for (int o = 0; o < cell->getContainerObjectsSize() && !full; ++o) {
+				ManagedReference<SceneObject*> other = cell->getContainerObject(o);
+
+				if (other == nullptr || other == _this.getReferenceUnsafeStaticCast() || !other->isCraftingStation()) {
+					continue;
+				}
+
+				if (other->getObjectID() == getObjectID()) {
+					continue;
+				}
+
+				ManagedReference<SceneObject*> otherHopper = other->getSlottedObject("ingredient_hopper");
+
+				if (otherHopper == nullptr || otherHopper->getContainerObjectsSize() == 0) {
+					continue;
+				}
+
+				Locker otherLocker(otherHopper, myHopper);
+
+				Vector<ManagedReference<SceneObject*> > items;
+
+				for (int i = 0; i < otherHopper->getContainerObjectsSize(); ++i) {
+					items.add(otherHopper->getContainerObject(i));
+				}
+
+				for (int i = 0; i < items.size(); ++i) {
+					ManagedReference<SceneObject*> item = items.get(i);
+
+					if (item == nullptr) {
+						continue;
+					}
+
+					String error;
+					int result = myHopper->canAddObject(item, -1, error);
+
+					if (result == TransferErrorCode::CONTAINERFULL || result == TransferErrorCode::TOOMANYITEMSINHOUSE) {
+						full = true;
+						break;
+					}
+
+					if (result != TransferErrorCode::SUCCESS) {
+						continue;
+					}
+
+					Locker itemLocker(item, otherHopper);
+
+					if (myHopper->transferObject(item, -1, true)) {
+						++moved;
+					}
+				}
+			}
+		}
+	}
+
+	if (moved > 0) {
+		player->sendSystemMessage("You gathered " + String::valueOf(moved) + " item(s) from your other crafting stations into this hopper.");
+	}
+
+	if (full) {
+		player->sendSystemMessage("This hopper (or the house item limit) is full, so some items stayed in your other crafting stations.");
+	}
 }

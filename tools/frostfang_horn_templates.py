@@ -362,6 +362,23 @@ def make_exar_polearm():
     print("wrote", EXAR_POLE)
 
 
+STATION_HOPPER = "object/tangible/hopper/shared_crafting_station_ingredient_hopper_1.iff"
+STATION_HOPPER_LIMIT = 1000
+
+
+def make_station_hopper():
+    # A crafting station's ingredient hopper held 100 items; it holds 1000 now (the house item limit still applies). The
+    # capacity is the template's containerVolumeLimit, a 4 byte integer; the client and the server both read it from here.
+    data = find_latest(STATION_HOPPER)
+    key = b"containerVolumeLimit\x00\x01\x20"
+    i = data.find(key)
+    assert i >= 0 and data[i + len(key):i + len(key) + 4] == (100).to_bytes(4, "little")
+    out = os.path.join(STAGE, STATION_HOPPER)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "wb").write(data[:i + len(key)] + STATION_HOPPER_LIMIT.to_bytes(4, "little") + data[i + len(key) + 4:])
+    print("wrote", STATION_HOPPER, "capacity", STATION_HOPPER_LIMIT)
+
+
 # Gen 5 sabers hold 6 crystals and Gen 6 sabers 7 (the stock lightsaber_inventory_4 holds 5). The client takes the capacity from the
 # container's own client template, so each size needs a client template of its own (copies of _4 with the limit changed).
 INV_SRC = "object/tangible/inventory/shared_lightsaber_inventory_4.iff"
@@ -434,6 +451,7 @@ if __name__ == "__main__":
     make_obj_attr()
     make_barc()
     make_exar_polearm()
+    make_station_hopper()
     make_white_blade()
     make_coruscant_map()
     make_saber_inventories()
