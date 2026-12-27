@@ -307,6 +307,29 @@ def make_resist_bleeding_text():
     print("wrote", JEDI_SPAM)
 
 
+EXAR_POLE = "object/weapon/melee/polearm/crafted_saber/shared_sword_lightsaber_polearm_gen5_exar_kun.iff"
+
+
+def make_exar_polearm():
+    # the Exar Kun double-bladed saber points at its own blade appearance, but the blade and hilt textures it needs
+    # (lightsaberblade_*_exar.dds, wp_mle_sword_lightsaber_exar*.dds) are in no client archive: the hilt shows as a pale rod and the
+    # blades as flat white bars. Use the Bloodfin lance model instead, like the one-handed Exar Kun saber uses the Bloodfin sword.
+    root = P.S.parse(find_latest(EXAR_POLE))
+    hit = []
+
+    def edit(n):
+        if n.tag == b"XXXX" and n.data.startswith(b"appearanceFilename\x00"):
+            n.data = b"appearanceFilename\x00\x01appearance/wp_mle_lance_lightsaber_blade_pvp_bf.lsb\x00"
+            hit.append(1)
+
+    P.walk(root, edit)
+    assert hit
+    out = os.path.join(STAGE, EXAR_POLE)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "wb").write(P.S.dump(root))
+    print("wrote", EXAR_POLE)
+
+
 def vehicle_files():
     """The vehicle client templates make_vehicle_speeds staged (relative to STAGE)."""
     d = os.path.join(STAGE, "object", "mobile", "vehicle")
@@ -359,6 +382,7 @@ def make_vehicle_speeds():
 if __name__ == "__main__":
     make_obj_attr()
     make_barc()
+    make_exar_polearm()
     make_vehicle_speeds()
     make_resist_bleeding_text()
     make_monster_names()
