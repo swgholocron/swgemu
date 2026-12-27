@@ -3010,7 +3010,13 @@ bool CombatManager::applySpecialAttackCost(CreatureObject* attacker, WeaponObjec
 	if (attacker->isAiAgent() || data.isForceAttack())
 		return true;
 
-	float force = weapon->getForceCost() * data.getForceCostMultiplier();
+	float weaponForceCost = weapon->getForceCost();
+
+	// No lightsaber can cost less than 8 Force per attack, whatever crystals it holds
+	if (weapon->isJediWeapon() && weaponForceCost < 8.f)
+		weaponForceCost = 8.f;
+
+	float force = weaponForceCost * data.getForceCostMultiplier();
 
 	if (force > 0) { // Need Force check first otherwise it can be spammed.
 		ManagedReference<PlayerObject*> playerObject = attacker->getPlayerObject();

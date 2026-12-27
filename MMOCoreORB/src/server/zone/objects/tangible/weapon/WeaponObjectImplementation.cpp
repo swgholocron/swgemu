@@ -429,7 +429,10 @@ void WeaponObjectImplementation::fillAttributeList(AttributeListMessage* alm, Cr
 	}
 
 	// Force Cost
-	if (getForceCost() > 0)
+	// Lightsabers never cost less than 8 Force per attack (see CombatManager::applySpecialAttackCost)
+	if (isJediWeapon())
+		alm->insertAttribute("forcecost", (int)Math::max(getForceCost(), 8.f));
+	else if (getForceCost() > 0)
 		alm->insertAttribute("forcecost", (int)getForceCost());
 
 	for (int i = 0; i < getNumberOfDots(); i++) {
