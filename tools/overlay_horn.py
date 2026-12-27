@@ -12,6 +12,7 @@ import frostfang_horn_templates as H
 import frostfang_pup_templates as P
 
 src, dst = sys.argv[1], sys.argv[2]
+TERRAIN = {"crafting_guild_joat_novice": 5, "crafting_guild_joat_master": 10}
 tmp = tempfile.mkdtemp(prefix="h3_")
 for r in T.open_tre(src):
     out = os.path.join(tmp, r.name)
@@ -28,6 +29,17 @@ import lock_fs_skill_points as L
 sk = os.path.join(tmp, L.SKILLS)
 data = bytearray(open(sk, "rb").read())
 print("halved force_sensitive XP on", L.halve_force_sensitive_xp(data), "rows")
+# Terrain negotiation (the slope_move skill mod): the Jack of All Trades novice box grants 5 and its master box 10
+import skills_table as ST
+table = ST.Table(bytes(data))
+mods = table.cols.index("SKILL_MODS")
+for row in table.rows:
+    want = TERRAIN.get(row[0])
+    if want is not None:
+        kept = [m for m in row[mods].split(",") if m and not m.startswith("slope_move=")]
+        row[mods] = ",".join(kept + ["slope_move=%d" % want])
+        print("terrain negotiation", row[0], "->", row[mods])
+data = table.serialize()
 open(sk, "wb").write(data)
 P.CRC_SRC = os.path.join(tmp, "misc", "object_template_crc_string_table.iff")
 P.STAGE = tmp
