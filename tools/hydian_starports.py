@@ -37,8 +37,8 @@ PILOT_SPOTS = {
     # Theed: the upper hall's terminals are at x -9.5 and 9.5, y -45.2, facing +y; the pilot is beside the west one.
     "shared_hangar_naboo_theed.iff": (5, -7.0, 7.97928, -45.24, 0),
     # Outpost starports have one terminal at x -3.1, y -17.6 facing west; the pilot stands beside it, facing the same way.
-    # Moved 1 m toward the terminal and 1 m forward (the way it faces) at the owner's request.
-    "shared_outpost_starport.iff": (1, -4.12, 0.146595, -16.6, 270),
+    # Moved 0.5 m toward the terminal and 0.5 m forward (the way it faces) at the owner's request.
+    "shared_outpost_starport.iff": (1, -3.62, 0.146595, -16.1, 270),
 }
 
 PLANET_NAMES = {
