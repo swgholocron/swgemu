@@ -4867,13 +4867,12 @@ float AiAgentImplementation::getReducedResist(float value) {
 		return newValue;
 	}
 
-	int totalHAM = 0;
-	int i = 0;
+	// Resists break as the fight wears down the creature's health. This used to compare against the health, action and mind pools
+	// added together, so with most damage landing on health the resists did not start to break until health was about 75% gone.
+	int totalHAM = getMaxHAM(CreatureAttribute::HEALTH);
 
-	// Get total of max HAM pools
-	while (i <= 6) {
-		totalHAM += getMaxHAM(i);
-		i += 3;
+	if (totalHAM <= 0) {
+		return value;
 	}
 
 	// Total damage that was not resisted by armor
