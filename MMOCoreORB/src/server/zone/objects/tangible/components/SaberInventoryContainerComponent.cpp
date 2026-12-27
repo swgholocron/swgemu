@@ -46,6 +46,10 @@ int SaberInventoryContainerComponent::canAddObject(SceneObject* sceneObject, Sce
 		return TransferErrorCode::INVALIDTYPE;
 	}
 
+	// Gen 5 sabers (and the Exar Kun sabers) hold a color crystal and five power crystals or pearls
+	if (p != nullptr && p->getObjectTemplate() != nullptr && p->getObjectTemplate()->getFullTemplateString().contains("gen5") && sceneObject->getContainerVolumeLimit() < 6)
+		sceneObject->setContainerVolumeLimit(6);
+
 	if (sceneObject->getContainerObjectsSize() >= sceneObject->getContainerVolumeLimit()) {
 		errorDescription = "@container_error_message:container03"; //This container is full.
 		return TransferErrorCode::CONTAINERFULL;

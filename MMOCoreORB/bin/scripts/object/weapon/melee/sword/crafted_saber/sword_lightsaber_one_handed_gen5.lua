@@ -118,9 +118,9 @@ object_weapon_melee_sword_crafted_saber_sword_lightsaber_one_handed_gen5 = objec
 
 	attackSpeed = 4.5,
 
-	maxDamage = 381,
+	maxDamage = 366,
 
-	minDamage = 281,
+	minDamage = 270,
 
 	woundsRatio = 37,
 

@@ -78,9 +78,9 @@ object_weapon_melee_sword_crafted_saber_sword_lightsaber_onehanded_gen5_exar_kun
 
 	woundsRatio = 37,
 
-	maxDamage = 381,
+	maxDamage = 366,
 
-	minDamage = 281,
+	minDamage = 270,
 
 	childObjects = {
 		{templateFile = "object/tangible/inventory/lightsaber_inventory_4.iff", x = 0, z = 0, y = 0, ox = 0, oy = 0, oz = 0, ow = 0, cellid = -1, containmentType = 4}
@@ -211,8 +211,8 @@ object_weapon_melee_polearm_crafted_saber_sword_lightsaber_polearm_gen5_exar_kun
 	maxRange = 5,
 	maxRangeAccuracy = 5,
 
-	minDamage = 281,
-	maxDamage = 381,
+	minDamage = 270,
+	maxDamage = 366,
 
 	attackSpeed = 4.5,
 

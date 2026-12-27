@@ -88,8 +88,8 @@ object_weapon_sword_lightsaber_adeen = object_weapon_sword_lightsaber_adeen_shar
 	maxRange = 5,
 	maxRangeAccuracy = 5,
 	attackSpeed = 4.5,
-	maxDamage = 381,
-	minDamage = 281,
+	maxDamage = 366,
+	minDamage = 270,
 	woundsRatio = 37,
 
 	-- Crystal/pearl container: same 4-slot saber inventory the stock gen4 sabers use.

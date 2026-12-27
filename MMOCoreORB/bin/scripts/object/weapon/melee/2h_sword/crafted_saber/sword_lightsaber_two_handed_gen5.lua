@@ -116,8 +116,8 @@ object_weapon_melee_2h_sword_crafted_saber_sword_lightsaber_two_handed_gen5 = ob
 	maxRange = 5,
 	maxRangeAccuracy = 5,
 
-	minDamage = 281,
-        maxDamage = 381,
+	minDamage = 270,
+        maxDamage = 366,
 
 	attackSpeed = 4.5,
 

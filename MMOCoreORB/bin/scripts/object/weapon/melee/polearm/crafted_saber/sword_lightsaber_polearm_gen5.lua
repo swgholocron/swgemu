@@ -116,8 +116,8 @@ object_weapon_melee_polearm_crafted_saber_sword_lightsaber_polearm_gen5 = object
 	maxRange = 5,
 	maxRangeAccuracy = 5,
 
-	minDamage = 281,
-	maxDamage = 381,
+	minDamage = 270,
+	maxDamage = 366,
 
 	attackSpeed = 4.5,
 

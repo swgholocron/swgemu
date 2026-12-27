@@ -141,6 +141,10 @@ void WeaponObjectImplementation::sendContainerTo(CreatureObject* player) {
 		if (saberInv == nullptr) {
 			player->sendSystemMessage("This lightsaber has no crystal container.");
 		} else {
+			// Gen 5 sabers (and the Exar Kun sabers) hold six: one color crystal and five power crystals or pearls
+			if (templateObject != nullptr && templateObject->getFullTemplateString().contains("gen5") && saberInv->getContainerVolumeLimit() < 6)
+				saberInv->setContainerVolumeLimit(6);
+
 			saberInv->sendDestroyTo(player);
 			//saberInv->closeContainerTo(player, true);
 
