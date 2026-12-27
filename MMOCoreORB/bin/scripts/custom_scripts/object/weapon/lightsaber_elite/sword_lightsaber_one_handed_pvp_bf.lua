@@ -88,8 +88,8 @@ object_weapon_sword_lightsaber_one_handed_pvp_bf = object_weapon_sword_lightsabe
 	maxRange = 5,
 	maxRangeAccuracy = 5,
 	attackSpeed = 4.5,
-	maxDamage = 476,
-	minDamage = 351,
+	maxDamage = 439,
+	minDamage = 324,
 	woundsRatio = 37,
 
 	-- Crystal/pearl container: same 4-slot saber inventory the stock gen4 sabers use.
