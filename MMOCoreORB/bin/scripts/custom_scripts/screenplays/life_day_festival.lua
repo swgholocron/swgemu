@@ -1201,6 +1201,14 @@ function LifeDayFestival:soundHorn(pPlayer)
 		return 0
 	end
 
+	-- the blessing is once per player: while it lasts no horn (the player may carry several) can sound again or renew it
+	local blessedUntil = tonumber(readScreenPlayData(pPlayer, "LifeDayFestival", "blessedUntil")) or 0
+
+	if (now < blessedUntil) then
+		CreatureObject(pPlayer):sendSystemMessage("Frostfang's Blessing is already upon you. It does not stack, and a horn can't renew it.")
+		return 0
+	end
+
 	local playerId = SceneObject(pPlayer):getObjectID()
 	local existing = readData("LifeDayFestival:ally:" .. playerId)
 
@@ -1220,6 +1228,7 @@ function LifeDayFestival:soundHorn(pPlayer)
 	end
 
 	writeScreenPlayData(pPlayer, "LifeDayFestival", "hornReady", tostring(now + self.hornCooldownSeconds))
+	writeScreenPlayData(pPlayer, "LifeDayFestival", "blessedUntil", tostring(now + self.buffSeconds))
 
 	local allyId = SceneObject(pAlly):getObjectID()
 
