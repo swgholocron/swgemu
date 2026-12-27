@@ -308,6 +308,19 @@ def make_resist_bleeding_text():
     print("wrote", JEDI_SPAM)
 
 
+CORUSCANT_MAP = "texture/ui_map_coruscant.dds"
+CORUSCANT_MAP_SRC = "texture/ui_map_imperial_center.dds"
+
+
+def make_coruscant_map():
+    """The client has no planet map image for Coruscant (the travel window tiles a fallback picture). The client does ship a
+    Coruscant city map under the name imperial_center; use it under the planet's own name."""
+    out = os.path.join(STAGE, CORUSCANT_MAP)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "wb").write(find_latest(CORUSCANT_MAP_SRC))
+    print("wrote", CORUSCANT_MAP)
+
+
 WHITE_PALETTE = "palette/wp_lightsaber.pal"
 WHITE_SRC = "mtg_patch_019.tre"
 
@@ -422,6 +435,7 @@ if __name__ == "__main__":
     make_barc()
     make_exar_polearm()
     make_white_blade()
+    make_coruscant_map()
     make_saber_inventories()
     make_vehicle_speeds()
     make_resist_bleeding_text()

@@ -17,7 +17,7 @@ for r in T.open_tre(src):
     out = os.path.join(tmp, r.name)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     T.extract(src, r, out)
-files = [H.NEW, H.MODIFIERS, H.OBJ_ATTR, H.BARC, H.MON_NAME, *H.missing_files(), H.ATAT_SKT, "string/en/frostfang_n.stf", "string/en/frostfang_d.stf", *H.vehicle_files(), H.JEDI_SPAM, H.EXAR_POLE, H.WHITE_PALETTE, *H.INVENTORIES]
+files = [H.NEW, H.MODIFIERS, H.OBJ_ATTR, H.BARC, H.MON_NAME, *H.missing_files(), H.ATAT_SKT, "string/en/frostfang_n.stf", "string/en/frostfang_d.stf", *H.vehicle_files(), H.JEDI_SPAM, H.EXAR_POLE, H.WHITE_PALETTE, H.CORUSCANT_MAP, *H.INVENTORIES]
 files = list(dict.fromkeys(files))
 for f in files:
     s = os.path.join(H.STAGE, f)
