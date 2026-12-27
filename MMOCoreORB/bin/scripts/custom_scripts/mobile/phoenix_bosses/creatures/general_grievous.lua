@@ -24,7 +24,7 @@ general_grievous = Creature:new {
 	ferocity = 0,
 	pvpBitmask = AGGRESSIVE + ATTACKABLE + ENEMY,
 	creatureBitmask = KILLER + STALKER,
-	optionsBitmask = AIENABLED + INTERESTING,
+	optionsBitmask = AIENABLED,
 	diet = HERBIVORE,
 	scale = 1.5,
 
