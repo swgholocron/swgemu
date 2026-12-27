@@ -101,6 +101,7 @@ void CraftingStationImplementation::fillObjectMenuResponse(ObjectMenuResponse* m
 				if (building != nullptr && !isASubChildOf(player)) {
 					if (building->isOnAdminList(player)) {
 						menuResponse->addRadialMenuItem(68, 3, "@ui_radial:craft_hopper_input"); // Input Hopper
+						menuResponse->addRadialMenuItem(69, 3, "Pull All Hoppers");
 					}
 				}
 			}
@@ -108,6 +109,16 @@ void CraftingStationImplementation::fillObjectMenuResponse(ObjectMenuResponse* m
 }
 
 int CraftingStationImplementation::handleObjectMenuSelect(CreatureObject* player, byte selectedID) {
+	if (selectedID == 69) {
+		if (getSlottedObject("ingredient_hopper") == nullptr && !getObjectNameStringIdName().contains("public")) {
+			createChildObjects();
+		}
+
+		gatherFromOwnedStations(player);
+
+		return 0;
+	}
+
 	if (selectedID == 68) {
 		if (getSlottedObject("ingredient_hopper") == nullptr && !getObjectNameStringIdName().contains("public")) {
 			createChildObjects();
