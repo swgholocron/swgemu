@@ -362,6 +362,31 @@ def make_exar_polearm():
     print("wrote", EXAR_POLE)
 
 
+VADER = "object/mobile/shared_darth_vader.iff"
+VADER_OLD = b"object/creature/npc/base/shared_base_npc_theme_park.iff\x00"
+VADER_NEW = b"object/mobile/skeleton/shared_humanoid.iff\x00"
+
+
+def make_vader():
+    # Darth Vader's client template derives from the theme park NPC base, and the target window shows no health, action or mind
+    # bars for a creature built on it (every other boss, built on a skeleton template, shows them). Derive from the humanoid
+    # skeleton template instead, like Mand'alor and General Grievous; the model, name and look-at text are unchanged.
+    root = P.S.parse(find_latest(VADER))
+    hit = []
+
+    def edit(n):
+        if n.tag == b"XXXX" and n.data == VADER_OLD:
+            n.data = VADER_NEW
+            hit.append(1)
+
+    P.walk(root, edit)
+    assert len(hit) == 3, len(hit)
+    out = os.path.join(STAGE, VADER)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "wb").write(P.S.dump(root))
+    print("wrote", VADER)
+
+
 # Gen 5 sabers hold 6 crystals and Gen 6 sabers 7 (the stock lightsaber_inventory_4 holds 5). The client takes the capacity from the
 # container's own client template, so each size needs a client template of its own (copies of _4 with the limit changed).
 INV_SRC = "object/tangible/inventory/shared_lightsaber_inventory_4.iff"
@@ -434,6 +459,7 @@ if __name__ == "__main__":
     make_obj_attr()
     make_barc()
     make_exar_polearm()
+    make_vader()
     make_white_blade()
     make_coruscant_map()
     make_saber_inventories()
