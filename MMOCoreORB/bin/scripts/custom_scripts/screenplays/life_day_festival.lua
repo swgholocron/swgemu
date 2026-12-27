@@ -354,7 +354,10 @@ function LifeDayFestival:buildPresentPlaces()
 		for i = 1, #HydianStarports do
 			local sp = HydianStarports[i]
 			-- sp: label, planet, name, landing x, z, y, ticket hall cell id, hall x, z, y, heading
-			places[#places + 1] = { zone = sp[2], label = sp[3] .. " (outside)", x = sp[4], z = sp[5] + 0.3, y = sp[6], rMin = 8, rMax = 14 }
+			-- Outposts: the presents there kept landing on roofs players cannot reach, so they lie on open ground 25 m from the centre
+			-- of the landing area (ring)
+			local ring = (sp[7] ~= 0 and sp[11] == 270) and 25 or nil
+			places[#places + 1] = { zone = sp[2], label = sp[3] .. " (outside)", x = sp[4], z = sp[5] + 0.3, y = sp[6], rMin = 8, rMax = 14, ring = ring }
 			if (sp[7] ~= 0 and sp[11] == 270) then
 				-- Outpost starports: the ticket hall is a corridor with the terminal at its east end (x -3.12, y -17.57). The present
 				-- lies 10 m away from the terminal, at the far (west) end of the corridor, whose floor runs to x -13.28 there.
@@ -890,7 +893,44 @@ function LifeDayFestival:spawnPresent(index)
 	-- Outside a starport: take a spot on the planet's walkable ground (not inside a building or a wall; a planet without a
 	-- navigation mesh gives a random spot within the radius, as before). Inside, the spot is the one the shuttle
 	-- pilot stands on, which is always floor.
-	if (parent == 0 and place.rMax > 0) then
+	if (parent == 0 and place.ring ~= nil) then
+		-- 25 m from the landing centre, at ground level: try spots around the circle until one is open ground (not a roof, which is
+		-- several metres above the landing point) and really about 25 m out
+		local found = false
+		local start = getRandomNumber(0, 359)
+
+		for step = 0, 11 do
+			local a = math.rad(start + step * 30)
+			local cx = place.x + math.cos(a) * place.ring
+			local cy = place.y + math.sin(a) * place.ring
+			local spot = getSpawnPointInArea(place.zone, cx, cy, 3)
+
+			if (spot ~= nil) then
+				local dx = spot[1] - place.x
+				local dy = spot[3] - place.y
+				local dist = math.sqrt(dx * dx + dy * dy)
+
+				if (dist >= place.ring - 3 and dist <= place.ring + 3 and spot[2] <= place.z + 5) then
+					px = spot[1]
+					pz = spot[2]
+					py = spot[3]
+					found = true
+					break
+				end
+			end
+		end
+
+		if (not found) then
+			printf("LifeDayFestival: no open ground %d m from the landing at %s, using a spot near it\n", place.ring, place.label)
+			local spot = getSpawnPointInArea(place.zone, place.x, place.y, place.rMax)
+
+			if (spot ~= nil) then
+				px = spot[1]
+				pz = spot[2]
+				py = spot[3]
+			end
+		end
+	elseif (parent == 0 and place.rMax > 0) then
 		local spot = getSpawnPointInArea(place.zone, place.x, place.y, place.rMax)
 
 		if (spot ~= nil) then
