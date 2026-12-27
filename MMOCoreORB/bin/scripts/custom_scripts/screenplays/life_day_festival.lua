@@ -355,7 +355,13 @@ function LifeDayFestival:buildPresentPlaces()
 			local sp = HydianStarports[i]
 			-- sp: label, planet, name, landing x, z, y, ticket hall cell id, hall x, z, y, heading
 			places[#places + 1] = { zone = sp[2], label = sp[3] .. " (outside)", x = sp[4], z = sp[5] + 0.3, y = sp[6], rMin = 8, rMax = 14 }
-			places[#places + 1] = { zone = sp[2], label = sp[3] .. " (ticket hall)", cell = sp[7], x = sp[8], z = sp[9], y = sp[10], rMin = 0, rMax = 0.4 }
+			if (sp[7] ~= 0 and sp[11] == 270) then
+				-- Outpost starports: the ticket hall is a corridor with the terminal at its east end (x -3.12, y -17.57). The present
+				-- lies 10 m away from the terminal, at the far (west) end of the corridor, whose floor runs to x -13.28 there.
+				places[#places + 1] = { zone = sp[2], label = sp[3] .. " (ticket hall)", cell = sp[7], x = -13.12, z = sp[9], y = -17.57, rMin = 0, rMax = 0 }
+			else
+				places[#places + 1] = { zone = sp[2], label = sp[3] .. " (ticket hall)", cell = sp[7], x = sp[8], z = sp[9], y = sp[10], rMin = 0, rMax = 0.4 }
+			end
 		end
 	end
 
