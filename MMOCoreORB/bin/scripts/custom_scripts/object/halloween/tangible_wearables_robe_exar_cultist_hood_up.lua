@@ -195,7 +195,9 @@ object_tangible_wearables_robe_exar_cultist_hood_up = object_tangible_wearables_
 
 				skillMods = {
 				    {"jedi_force_power_max", 250},
-				    {"jedi_force_power_regen", 10}
+				    {"jedi_force_power_regen", 10},
+				    {"jedi_toughness", 5},
+				    {"saber_block", 5}
 				},
 
 

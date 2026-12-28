@@ -188,7 +188,9 @@ object_tangible_wearables_robe_robe_jedi_grey_s01 = object_tangible_wearables_ro
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -388,7 +390,9 @@ object_tangible_wearables_robe_robe_jedi_grey_s02 = object_tangible_wearables_ro
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -588,7 +592,9 @@ object_tangible_wearables_robe_robe_jedi_grey_s03 = object_tangible_wearables_ro
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -788,7 +794,9 @@ object_tangible_wearables_robe_robe_jedi_grey_s04 = object_tangible_wearables_ro
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -988,7 +996,9 @@ object_tangible_wearables_robe_robe_jedi_grey_s05 = object_tangible_wearables_ro
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -1188,7 +1198,9 @@ object_tangible_wearables_robe_robe_jedi_grey2_s01 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -1388,7 +1400,9 @@ object_tangible_wearables_robe_robe_jedi_grey2_s02 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -1588,7 +1602,9 @@ object_tangible_wearables_robe_robe_jedi_grey2_s03 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -1788,7 +1804,9 @@ object_tangible_wearables_robe_robe_jedi_grey2_s04 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -1988,7 +2006,9 @@ object_tangible_wearables_robe_robe_jedi_grey2_s05 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -2188,7 +2208,9 @@ object_tangible_wearables_robe_robe_jedi_dark2_s01 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -2388,7 +2410,9 @@ object_tangible_wearables_robe_robe_jedi_dark2_s02 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -2588,7 +2612,9 @@ object_tangible_wearables_robe_robe_jedi_dark2_s03 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -2788,7 +2814,9 @@ object_tangible_wearables_robe_robe_jedi_dark2_s04 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -2988,7 +3016,9 @@ object_tangible_wearables_robe_robe_jedi_dark2_s05 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -3188,7 +3218,9 @@ object_tangible_wearables_robe_robe_jedi_light2_s01 = object_tangible_wearables_
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -3388,7 +3420,9 @@ object_tangible_wearables_robe_robe_jedi_light2_s02 = object_tangible_wearables_
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -3588,7 +3622,9 @@ object_tangible_wearables_robe_robe_jedi_light2_s03 = object_tangible_wearables_
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -3788,7 +3824,9 @@ object_tangible_wearables_robe_robe_jedi_light2_s04 = object_tangible_wearables_
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -3988,7 +4026,9 @@ object_tangible_wearables_robe_robe_jedi_light2_s05 = object_tangible_wearables_
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -4188,7 +4228,9 @@ object_tangible_wearables_robe_robe_jedi_sith_s01 = object_tangible_wearables_ro
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -4388,7 +4430,9 @@ object_tangible_wearables_robe_robe_jedi_sith_s02 = object_tangible_wearables_ro
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -4588,7 +4632,9 @@ object_tangible_wearables_robe_robe_jedi_sith_s03 = object_tangible_wearables_ro
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -4788,7 +4834,9 @@ object_tangible_wearables_robe_robe_jedi_sith_s04 = object_tangible_wearables_ro
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -4988,7 +5036,9 @@ object_tangible_wearables_robe_robe_jedi_sith_s05 = object_tangible_wearables_ro
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -5188,7 +5238,9 @@ object_tangible_wearables_robe_robe_jedi_sith2_s01 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -5388,7 +5440,9 @@ object_tangible_wearables_robe_robe_jedi_sith2_s02 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -5588,7 +5642,9 @@ object_tangible_wearables_robe_robe_jedi_sith2_s03 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -5788,7 +5844,9 @@ object_tangible_wearables_robe_robe_jedi_sith2_s04 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -5988,7 +6046,9 @@ object_tangible_wearables_robe_robe_jedi_sith2_s05 = object_tangible_wearables_r
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -6188,7 +6248,9 @@ object_tangible_wearables_robe_robe_revan = object_tangible_wearables_robe_share
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -6388,7 +6450,9 @@ object_tangible_wearables_robe_robe_atris = object_tangible_wearables_robe_share
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -6588,7 +6652,9 @@ object_tangible_wearables_robe_robe_starforge = object_tangible_wearables_robe_s
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,
@@ -6788,7 +6854,9 @@ object_tangible_wearables_robe_robe_swtor = object_tangible_wearables_robe_share
 
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	noTrade = 1,

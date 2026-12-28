@@ -78,7 +78,9 @@ object_tangible_wearables_misc_robe_s32_h1 = object_tangible_wearables_misc_robe
 	-- Same stats as the hood-down cloak and the Jedi robes
 	skillMods = {
 		{"jedi_force_power_max", 250},
-		{"jedi_force_power_regen", 10}
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5}
 	},
 
 	objectMenuComponent = "RobeObjectMenuComponent",
