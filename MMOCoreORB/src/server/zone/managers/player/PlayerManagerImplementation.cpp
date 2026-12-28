@@ -2711,7 +2711,7 @@ int PlayerManagerImplementation::awardExperience(CreatureObject* player, const S
 			player->sendSystemMessage(overflowMsg.toString());
 		}
 	// Force Sensitive characters convert experience that overflowed the cap of another type into Force Sensitive
-	// experience, split evenly between the four branches (2% of the overflow in total).
+	// experience, split evenly between the four branches (jediOverflowXpRate of the overflow in total).
 	} else if (requestedXp > 0 && xpType != "jedi_general" && xpType != "force_rank_xp" && !xpType.beginsWith("prestige_")
 			&& !xpType.beginsWith("fs_") && !isIdleXpType(xpType)
 			&& (playerObject->isJedi() || player->hasSkill("force_title_jedi_novice"))) {
