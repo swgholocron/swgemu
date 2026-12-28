@@ -80,7 +80,7 @@ ambush_quarry_2 = Creature:new {
 
 	templates = {"object/mobile/giant_dune_kimogila.iff"},
 	lootGroups = {
-		{ groups = { {group = "tierthree", chance = 10000000} }, lootChance = 10000000 },
+		{ groups = { {group = "tierdiamond", chance = 10000000} }, lootChance = 10000000 },
 		{ groups = { {group = "armor_attachments", chance = 4000000}, {group = "clothing_attachments", chance = 3000000}, {group = "weapon_attachments", chance = 3000000} }, lootChance = 7000000 },
 		{ groups = { {group = "eliteWeaponsNamed", chance = 10000000} }, lootChance = 300000 }
 	},
@@ -126,8 +126,8 @@ ambush_quarry_3 = Creature:new {
 
 	templates = {"object/mobile/krayt_dragon.iff"},
 	lootGroups = {
-		{ groups = { {group = "tierthree", chance = 10000000} }, lootChance = 10000000 },
-		{ groups = { {group = "tierdiamond", chance = 10000000} }, lootChance = 3000000 },
+		{ groups = { {group = "tierdiamond", chance = 10000000} }, lootChance = 10000000 },
+		{ groups = { {group = "tierthree", chance = 10000000} }, lootChance = 3000000 },
 		{ groups = { {group = "armor_attachments", chance = 4000000}, {group = "clothing_attachments", chance = 3000000}, {group = "weapon_attachments", chance = 3000000} }, lootChance = 10000000 },
 		{ groups = { {group = "eliteWeaponsNamed", chance = 10000000} }, lootChance = 1000000 },
 		{ groups = { {group = "eliteWearableMisc", chance = 10000000} }, lootChance = 800000 }

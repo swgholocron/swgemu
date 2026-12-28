@@ -41,8 +41,8 @@ elite_dna_sharnaff = Creature:new {
 			groups = {
 				{group = "tierone", chance = 1500000},
 				{group = "tiertwo", chance = 3500000},
-				{group = "tierthree", chance = 2500000},
-				{group = "tierdiamond", chance = 2500000}
+				{group = "tierdiamond", chance = 2500000},
+				{group = "tierthree", chance = 2500000}
 			},
 			lootChance = 10000000
 		},
@@ -50,8 +50,8 @@ elite_dna_sharnaff = Creature:new {
 			groups = {
 				{group = "tierone", chance = 1500000},
 				{group = "tiertwo", chance = 3500000},
-				{group = "tierthree", chance = 2500000},
-				{group = "tierdiamond", chance = 2500000}
+				{group = "tierdiamond", chance = 2500000},
+				{group = "tierthree", chance = 2500000}
 			},
 			lootChance = 10000000
 		},

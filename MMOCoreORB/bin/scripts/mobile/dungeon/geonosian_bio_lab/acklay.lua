@@ -88,8 +88,8 @@ acklay = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 2500000},
-				{group = "tierthree", chance = 2500000},
 				{group = "tierdiamond", chance = 2500000},
+				{group = "tierthree", chance = 2500000},
 			},
 			lootChance = 5000000
 		},
@@ -97,8 +97,8 @@ acklay = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 2500000},
-				{group = "tierthree", chance = 2500000},
 				{group = "tierdiamond", chance = 2500000},
+				{group = "tierthree", chance = 2500000},
 			},
 			lootChance = 5000000
 		},
@@ -106,8 +106,8 @@ acklay = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 2500000},
-				{group = "tierthree", chance = 2500000},
 				{group = "tierdiamond", chance = 2500000},
+				{group = "tierthree", chance = 2500000},
 			},
 			lootChance = 5000000
 		},

@@ -35,7 +35,7 @@ bh_mercenary_sentry = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 500000},
-				{group = "tierthree", chance = 500000},
+				{group = "tierdiamond", chance = 500000},
 				{group = "color_crystals", chance = 500000},
 				{group = "power_crystals", chance = 1000000},
 				{group = "nge_all", chance = 1000000},
@@ -50,10 +50,10 @@ bh_mercenary_sentry = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 500000},
-				{group = "tierthree", chance = 500000},
+				{group = "tierdiamond", chance = 500000},
 				{group = "color_crystals", chance = 500000},
 				{group = "power_crystals", chance = 1000000},
-				{group = "tierdiamond", chance = 1000000},
+				{group = "tierthree", chance = 1000000},
 				{group = "weapons_all", chance = 1000000},
 				{group = "armor_all", chance = 1000000},
 				{group = "clothing_attachments", chance = 1000000},
@@ -65,7 +65,7 @@ bh_mercenary_sentry = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 500000},
-				{group = "tierthree", chance = 500000},
+				{group = "tierdiamond", chance = 500000},
 				{group = "color_crystals", chance = 500000},
 				{group = "power_crystals", chance = 500000},
 				{group = "power_crystals", chance = 500000},

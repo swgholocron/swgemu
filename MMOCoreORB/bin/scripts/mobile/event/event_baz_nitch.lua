@@ -31,7 +31,7 @@ event_baz_nitch = Creature:new {
 	lootGroups = {
 		{
 			groups = {
-				{group = "tierdiamond", chance = 10000000}			
+				{group = "tierthree", chance = 10000000}			
 		},
 			lootChance = 10000
 		},
@@ -49,7 +49,7 @@ event_baz_nitch = Creature:new {
 		},
 		{
 			groups = {
-				{group = "tierthree", chance = 10000000}
+				{group = "tierdiamond", chance = 10000000}
 		},
 			lootChance = 10000
 		}

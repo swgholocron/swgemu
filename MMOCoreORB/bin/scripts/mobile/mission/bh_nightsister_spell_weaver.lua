@@ -34,7 +34,7 @@ bh_nightsister_spell_weaver = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 1000000},
-				{group = "tierthree", chance = 1000000},
+				{group = "tierdiamond", chance = 1000000},
 				{group = "non_jedi_rings_ranged", chance = 500000},
 				{group = "capes", chance = 500000},
 				{group = "power_crystals", chance = 500000},
@@ -49,7 +49,7 @@ bh_nightsister_spell_weaver = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 1000000},
-				{group = "tierthree", chance = 1000000},
+				{group = "tierdiamond", chance = 1000000},
 				{group = "non_jedi_rings", chance = 500000},
 				{group = "g_necklaces", chance = 500000},
 				{group = "color_crystals", chance = 500000},
@@ -64,7 +64,7 @@ bh_nightsister_spell_weaver = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 1000000},
-				{group = "tierthree", chance = 1000000},
+				{group = "tierdiamond", chance = 1000000},
 				{group = "vehicledeedsnormal", chance = 500000},
 				{group = "vehicledeedsrare", chance = 500000},
 				{group = "g_named_crystals", chance = 500000},

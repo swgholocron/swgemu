@@ -49,7 +49,7 @@ mauler = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2000000},
 				{group = "tiertwo", chance = 4666667},
-				{group = "tierthree", chance = 3333333},
+				{group = "tierdiamond", chance = 3333333},
 			},
 			lootChance = 2000000
 		},
@@ -57,7 +57,7 @@ mauler = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2000000},
 				{group = "tiertwo", chance = 4666667},
-				{group = "tierthree", chance = 3333333},
+				{group = "tierdiamond", chance = 3333333},
 			},
 			lootChance = 2000000
 		}

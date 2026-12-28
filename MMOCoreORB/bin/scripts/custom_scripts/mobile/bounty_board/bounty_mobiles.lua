@@ -170,7 +170,7 @@ bounty_target_3 = Creature:new {
 		"object/mobile/dressed_mercenary_commander_hum_m.iff"
 	},
 	lootGroups = {
-		{ groups = { {group = "tierthree", chance = 10000000} }, lootChance = 10000000 },
+		{ groups = { {group = "tierdiamond", chance = 10000000} }, lootChance = 10000000 },
 		{ groups = { {group = "armor_attachments", chance = 4000000}, {group = "clothing_attachments", chance = 3000000}, {group = "weapon_attachments", chance = 3000000} }, lootChance = 5000000 },
 		{ groups = { {group = "eliteWeaponsNamed", chance = 10000000} }, lootChance = 100000 }
 	},
@@ -218,8 +218,8 @@ bounty_target_4 = Creature:new {
 		"object/mobile/dressed_mercenary_warlord_nikto_m.iff"
 	},
 	lootGroups = {
-		{ groups = { {group = "tierthree", chance = 10000000} }, lootChance = 10000000 },
-		{ groups = { {group = "tierthree", chance = 10000000} }, lootChance = 6000000 },
+		{ groups = { {group = "tierdiamond", chance = 10000000} }, lootChance = 10000000 },
+		{ groups = { {group = "tierdiamond", chance = 10000000} }, lootChance = 6000000 },
 		{ groups = { {group = "armor_attachments", chance = 4000000}, {group = "clothing_attachments", chance = 3000000}, {group = "weapon_attachments", chance = 3000000} }, lootChance = 8000000 },
 		{ groups = { {group = "eliteWeaponsNamed", chance = 10000000} }, lootChance = 400000 },
 		{ groups = { {group = "eliteWearableMisc", chance = 10000000} }, lootChance = 300000 }
@@ -267,8 +267,8 @@ bounty_target_5 = Creature:new {
 		"object/mobile/dressed_death_watch_gold.iff"
 	},
 	lootGroups = {
-		{ groups = { {group = "tierthree", chance = 10000000} }, lootChance = 10000000 },
-		{ groups = { {group = "tierdiamond", chance = 10000000} }, lootChance = 3000000 },
+		{ groups = { {group = "tierdiamond", chance = 10000000} }, lootChance = 10000000 },
+		{ groups = { {group = "tierthree", chance = 10000000} }, lootChance = 3000000 },
 		{ groups = { {group = "armor_attachments", chance = 4000000}, {group = "clothing_attachments", chance = 3000000}, {group = "weapon_attachments", chance = 3000000} }, lootChance = 10000000 },
 		{ groups = { {group = "eliteWeaponsNamed", chance = 10000000} }, lootChance = 1200000 },
 		{ groups = { {group = "eliteWeaponsLegendary", chance = 10000000} }, lootChance = 300000 },

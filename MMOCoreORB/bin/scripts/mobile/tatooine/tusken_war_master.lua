@@ -50,8 +50,8 @@ tusken_war_master = Creature:new {
 			groups = {
 				{group = "tierone", chance = 1500000},
 				{group = "tiertwo", chance = 3500000},
-				{group = "tierthree", chance = 2500000},
 				{group = "tierdiamond", chance = 2500000},
+				{group = "tierthree", chance = 2500000},
 			},
 			lootChance = 3000000
 		},
@@ -59,8 +59,8 @@ tusken_war_master = Creature:new {
 			groups = {
 				{group = "tierone", chance = 1500000},
 				{group = "tiertwo", chance = 3500000},
-				{group = "tierthree", chance = 2500000},
 				{group = "tierdiamond", chance = 2500000},
+				{group = "tierthree", chance = 2500000},
 			},
 			lootChance = 3000000
 		}

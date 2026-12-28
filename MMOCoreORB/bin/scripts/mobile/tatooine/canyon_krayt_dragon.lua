@@ -50,8 +50,8 @@ canyon_krayt_dragon = Creature:new {
 			groups = {
 				{group = "tierone", chance = 6000000},
 				{group = "tiertwo", chance = 2000000},
-				{group = "tierthree", chance = 500000},
-				{group = "tierdiamond", chance = 1500000},
+				{group = "tierdiamond", chance = 500000},
+				{group = "tierthree", chance = 1500000},
 			},
 			lootChance = 10000000
 		},
@@ -59,8 +59,8 @@ canyon_krayt_dragon = Creature:new {
 			groups = {
 				{group = "tierone", chance = 6000000},
 				{group = "tiertwo", chance = 2000000},
-				{group = "tierthree", chance = 500000},
-				{group = "tierdiamond", chance = 1500000},
+				{group = "tierdiamond", chance = 500000},
+				{group = "tierthree", chance = 1500000},
 			},
 			lootChance = 2500000
 		},

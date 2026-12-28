@@ -37,7 +37,7 @@ custom_jawa_boss = Creature:new {
 		},
 		{
 			groups = {
-        			{group = "tierthree", chance = 5000000},
+        			{group = "tierdiamond", chance = 5000000},
 				{group = "armor_attachments", chance = 2500000},
 				{group = "clothing_attachments", chance = 2500000}
    },
@@ -45,7 +45,7 @@ custom_jawa_boss = Creature:new {
    },
    {
 			groups = {
-        			{group = "tierthree", chance = 5000000},
+        			{group = "tierdiamond", chance = 5000000},
         			{group = "armor_attachments", chance = 2500000},
         			{group = "clothing_attachments", chance = 2500000}
    },
@@ -76,7 +76,7 @@ custom_jawa_boss = Creature:new {
    },
    {
       			groups = {
-        			{group = "tierthree", chance = 7500000},
+        			{group = "tierdiamond", chance = 7500000},
         			{group = "lootcollectiontierdiamond", chance = 2500000}
    },
       			        lootChance = 10000000

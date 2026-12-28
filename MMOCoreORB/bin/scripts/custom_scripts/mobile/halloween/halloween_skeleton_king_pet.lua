@@ -45,13 +45,13 @@ halloween_skeleton_king_pet = Creature:new {
 		},
 		{
 			groups = {
-				{group = "tierthree", chance = 10000000},
+				{group = "tierdiamond", chance = 10000000},
 			},
 			lootChance = 10000000
 		},
 		{
 			groups = {
-				{group = "tierdiamond", chance = 10000000},
+				{group = "tierthree", chance = 10000000},
 			},
 			lootChance = 10000000
 		},

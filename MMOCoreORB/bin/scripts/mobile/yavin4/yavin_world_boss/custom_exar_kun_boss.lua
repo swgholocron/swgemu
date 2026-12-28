@@ -81,13 +81,13 @@ custom_exar_kun_boss = Creature:new {
 		},
 		{
 			groups = {
-				{group = "tierthree", chance = 10000000}
+				{group = "tierdiamond", chance = 10000000}
 		},
 			lootChance = 3500000
 		},
 		{
 			groups = {
-				{group = "tierthree", chance = 10000000}
+				{group = "tierdiamond", chance = 10000000}
 		},
 			lootChance = 1000000
 		},
@@ -99,19 +99,19 @@ custom_exar_kun_boss = Creature:new {
 		},
 		{
 			groups = {
-				{group = "tierthree", chance = 10000000}
+				{group = "tierdiamond", chance = 10000000}
 		},
 			lootChance = 1000000
 		},
 		{
 			groups = {
-				{group = "tierthree", chance = 10000000}
+				{group = "tierdiamond", chance = 10000000}
 		},
 			lootChance = 3500000
 		},
 		{
 			groups = {
-				{group = "tierthree", chance = 10000000}
+				{group = "tierdiamond", chance = 10000000}
 		},
 			lootChance = 1000000
 		},

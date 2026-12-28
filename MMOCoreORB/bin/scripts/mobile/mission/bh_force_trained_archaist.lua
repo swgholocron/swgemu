@@ -34,7 +34,7 @@ bh_force_trained_archaist = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 500000},
-				{group = "tierthree", chance = 500000},
+				{group = "tierdiamond", chance = 500000},
 				{group = "color_crystals", chance = 500000},
 				{group = "power_crystals", chance = 1000000},
 				{group = "wearables_all", chance = 1000000},
@@ -49,7 +49,7 @@ bh_force_trained_archaist = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 500000},
-				{group = "tierthree", chance = 500000},
+				{group = "tierdiamond", chance = 500000},
 				{group = "color_crystals", chance = 500000},
 				{group = "power_crystals", chance = 1000000},
 				{group = "wearables_all", chance = 1000000},
@@ -64,7 +64,7 @@ bh_force_trained_archaist = Creature:new {
 			groups = {
 				{group = "tierone", chance = 2500000},
 				{group = "tiertwo", chance = 500000},
-				{group = "tierthree", chance = 500000},
+				{group = "tierdiamond", chance = 500000},
 				{group = "color_crystals", chance = 500000},
 				{group = "power_crystals", chance = 500000},
 				{group = "power_crystals", chance = 500000},

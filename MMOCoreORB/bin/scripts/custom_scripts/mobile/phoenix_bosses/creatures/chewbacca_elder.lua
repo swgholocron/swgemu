@@ -56,13 +56,13 @@ chewbacca_elder = Creature:new {
 		},
 		{
 			groups = {
-				{group = "tierthree", chance = 10000000}
+				{group = "tierdiamond", chance = 10000000}
 			},
 			lootChance = 10000000
 		},
 		{
 			groups = {
-				{group = "tierthree", chance = 10000000}
+				{group = "tierdiamond", chance = 10000000}
 			},
 			lootChance = 10000000
 		},
