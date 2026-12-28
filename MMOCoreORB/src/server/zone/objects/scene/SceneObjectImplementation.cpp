@@ -67,6 +67,13 @@ void SceneObjectImplementation::initializeTransientMembers() {
 	templateObject = TemplateManager::instance()->getTemplate(serverObjectCRC);
 
 	if (templateObject != nullptr) {
+		// Objects saved with an old client template (one the client cannot create, so they show up invisible) take the
+		// template's current client look on load
+		unsigned int templateClientCRC = templateObject->getClientObjectCRC();
+
+		if (templateClientCRC != 0 && clientObjectCRC != templateClientCRC)
+			clientObjectCRC = templateClientCRC;
+
 		createContainerComponent();
 
 		String zoneComponentClassName = templateObject->getGroundZoneComponent();
