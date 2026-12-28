@@ -232,7 +232,7 @@ function DarkJediInvasions:spawnWave(wave, now)
 	local made = 0
 
 	for _, member in ipairs(list) do
-		local point = getSpawnPoint(zone, cx, cy, self.spawnMinRadius, self.spawnMaxRadius)
+		local point = getSpawnPoint(zone, cx, cy, self.spawnMinRadius, self.spawnMaxRadius, true)
 
 		if (point ~= nil) then
 			local pMember = spawnMobile(zone, member.template, 0, point[1], point[2], point[3], getRandomNumber(0, 359), 0)
