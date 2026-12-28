@@ -71,6 +71,16 @@ def make_template():
     print("wrote", NEW)
 
 
+# Holocron effects that run as timed buffs: server buff name, name and description for the modifiers (effects) window.
+HOLOCRON_BUFFS = [
+    ("holocron_kata_defense", "Defensive Saber Kata", "+15 saber block and +5 Jedi toughness."),
+    ("holocron_kata_damage", "Aggressive Saber Kata", "+100 melee damage and +10 melee speed."),
+    ("holocron_force_mastery", "Force Mastery Charge", "Your next Force attack or Force heal costs no Force and is twice as strong."),
+    ("holocron_shroud", "Shroud", "Bounty hunters cannot find you."),
+    ("holocron_false_trail", "False Trail", "Bounty hunters tracking you are led to a false trail."),
+]
+
+
 def stf_parse_safe(path):
     """stf_parse, but with the next free id past the highest id in use: some stock files list a next id below their highest
     one, and new keys given those ids replace existing strings (the server then fails to load the file)."""
@@ -80,7 +90,9 @@ def stf_parse_safe(path):
 
 def make_stf():
     for f, entries in (("frostfang_n", [("wampa", "Wampa"), ("frostfang_horn", NAME), ("horn_buff", BUFF_NAME), ("horn_cooldown", "Cooldown"), ("account_bound", "Binding")]),
-                       ("frostfang_d", [("frostfang_horn", DESC), ("horn_buff", BUFF_DESC)])):
+                       ("frostfang_d", [("frostfang_horn", DESC), ("horn_buff", BUFF_DESC)]),
+                       ("holocron_buff_n", [(k, n) for k, n, d in HOLOCRON_BUFFS]),
+                       ("holocron_buff_d", [(k, d) for k, n, d in HOLOCRON_BUFFS])):
         ents = {i + 1: [0xFFFFFFFF, text] for i, (key, text) in enumerate(entries)}
         names = {i + 1: key for i, (key, text) in enumerate(entries)}
         order = list(ents)
@@ -280,12 +292,15 @@ def make_modifiers():
     n = rows[0]
     count = int.from_bytes(n.data[:4], "little")
     assert (BUFF + "\0").encode() not in n.data, "row already there"
-    n.data = (count + 1).to_bytes(4, "little") + n.data[4:] + "\0".join(
-        [BUFF, "@frostfang_n:horn_buff", "@frostfang_d:horn_buff", "/Styles.Icon.buffs.healthBuff"]).encode() + b"\0"
+    new_rows = [[BUFF, "@frostfang_n:horn_buff", "@frostfang_d:horn_buff", "/Styles.Icon.buffs.healthBuff"]]
+    for key, _name, _desc in HOLOCRON_BUFFS:
+        assert (key + "\0").encode() not in n.data, "row already there: " + key
+        new_rows.append([key, "@holocron_buff_n:" + key, "@holocron_buff_d:" + key, "/Styles.Icon.buffs.healthBuff"])
+    n.data = (count + len(new_rows)).to_bytes(4, "little") + n.data[4:] + b"".join("\0".join(r).encode() + b"\0" for r in new_rows)
     out = os.path.join(STAGE, MODIFIERS)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "wb").write(S.dump(root))
-    print("wrote", MODIFIERS, count + 1, "rows")
+    print("wrote", MODIFIERS, count + len(new_rows), "rows")
 
 
 JEDI_SPAM = "string/en/jedi_spam.stf"
