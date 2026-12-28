@@ -362,6 +362,38 @@ def make_exar_polearm():
     print("wrote", EXAR_POLE)
 
 
+# Gen 5 and Gen 6 sabers whose client template points at a blade model other than the Gen 4 one: the blade drew flat white and
+# ignored the color crystal. Each gets the Gen 4 blade of its hilt type (polearm s01, one-handed anakin).
+GEN4_BLADES = {
+    "object/weapon/melee/polearm/crafted_saber/shared_sword_lightsaber_polearm_gen6.iff":
+        b"appearance/wp_mle_lance_lightsaber_blade_s01.lsb",
+    "object/weapon/melee/shared_sword_lightsaber_adeen.iff": b"appearance/wp_mle_sword_lightsaber_blade_anakin.lsb",
+    "object/weapon/melee/shared_sword_lightsaber_umakk.iff": b"appearance/wp_mle_sword_lightsaber_blade_anakin.lsb",
+    "object/weapon/melee/sword/crafted_saber/shared_sword_lightsaber_onehanded_gen5_exar_kun.iff":
+        b"appearance/wp_mle_sword_lightsaber_blade_anakin.lsb",
+    "object/weapon/melee/sword/crafted_saber/shared_sword_lightsaber_one_handed_pvp_bf.iff":
+        b"appearance/wp_mle_sword_lightsaber_blade_anakin.lsb",
+}
+
+
+def make_gen4_blades():
+    for name, blade in GEN4_BLADES.items():
+        root = P.S.parse(find_latest(name))
+        hit = []
+
+        def edit(n):
+            if n.tag == b"XXXX" and n.data.startswith(b"appearanceFilename\x00"):
+                n.data = b"appearanceFilename\x00\x01" + blade + b"\x00"
+                hit.append(1)
+
+        P.walk(root, edit)
+        assert hit, name
+        out = os.path.join(STAGE, name)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "wb").write(P.S.dump(root))
+        print("wrote", name, "->", blade.decode())
+
+
 STATION_HOPPER = "object/tangible/hopper/shared_crafting_station_ingredient_hopper_1.iff"
 STATION_HOPPER_LIMIT = 1000
 
@@ -451,6 +483,7 @@ if __name__ == "__main__":
     make_obj_attr()
     make_barc()
     make_exar_polearm()
+    make_gen4_blades()
     make_station_hopper()
     make_white_blade()
     make_coruscant_map()
