@@ -215,7 +215,7 @@ def make_missing_strings():
 
 MON_NAME = "string/en/monster_name.stf"
 # vehicle names the client has templates for but no name string (they show as "monster_name:[atat]")
-MON_LABELS = {"atat": "AT-AT Walker", "atpt": "AT-PT Walker", "atst": "AT-ST Walker", "atxt": "AT-XT Walker",
+MON_LABELS = {"lightsaber_resist": "Lightsaber Resistance", "atat": "AT-AT Walker", "atpt": "AT-PT Walker", "atst": "AT-ST Walker", "atxt": "AT-XT Walker",
               "temp_walker1_n": "AT-RT Walker", "swoopracer_black": "Black Swoop Racer", "swoopracer_blue": "Blue Swoop Racer",
               "swoopracer_gold": "Gold Swoop Racer", "swoopracer_green": "Green Swoop Racer",
               "swoopracer_purple": "Purple Swoop Racer", "swoopracer_red": "Red Swoop Racer",

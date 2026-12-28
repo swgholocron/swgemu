@@ -82,7 +82,8 @@ object_tangible_wearables_misc_robe_s33_h1 = object_tangible_wearables_misc_robe
 		{"jedi_force_power_max", 250},
 		{"jedi_force_power_regen", 10},
 		{"jedi_toughness", 5},
-		{"saber_block", 5}
+		{"saber_block", 5},
+		{"lightsaber_resist", 5}
 	},
 
 	objectMenuComponent = "RobeObjectMenuComponent",

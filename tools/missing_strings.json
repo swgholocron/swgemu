@@ -246,5 +246,8 @@
  "item_n": [
   "pistol_pvp_d",
   "pistol_pvp_n"
+ ],
+ "stat_n": [
+  "lightsaber_resist"
  ]
 }

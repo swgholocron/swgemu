@@ -2368,6 +2368,11 @@ float CombatManager::getDefenderToughnessModifier(CreatureObject* defender, int 
 	if (damType != SharedWeaponObjectTemplate::LIGHTSABER && jediToughness > 0)
 		damage *= 1.f - (jediToughness / 100.f);
 
+	// Lightsaber resistance: cuts lightsaber damage only (jedi_toughness above skips it)
+	int saberResist = Math::min(defender->getSkillMod("lightsaber_resist"), 80);
+	if (damType == SharedWeaponObjectTemplate::LIGHTSABER && saberResist > 0)
+		damage *= 1.f - (saberResist / 100.f);
+
 	return damage < 0 ? 0 : damage;
 }
 

@@ -3097,7 +3097,8 @@ object_tangible_wearables_robe_robe_jedi_black_01 = object_tangible_wearables_ro
 				    {"jedi_force_power_max", 250},
 				    {"jedi_force_power_regen", 10},
 				    {"jedi_toughness", 5},
-				    {"saber_block", 5}
+				    {"saber_block", 5},
+				    {"lightsaber_resist", 5}
 				},
 
 
@@ -3309,7 +3310,8 @@ object_tangible_wearables_robe_robe_jedi_black_02 = object_tangible_wearables_ro
 				    {"jedi_force_power_max", 250},
 				    {"jedi_force_power_regen", 10},
 				    {"jedi_toughness", 5},
-				    {"saber_block", 5}
+				    {"saber_block", 5},
+				    {"lightsaber_resist", 5}
 				},
 
 
@@ -3522,7 +3524,8 @@ object_tangible_wearables_robe_robe_jedi_gray_01 = object_tangible_wearables_rob
 				    {"jedi_force_power_max", 250},
 				    {"jedi_force_power_regen", 10},
 				    {"jedi_toughness", 5},
-				    {"saber_block", 5}
+				    {"saber_block", 5},
+				    {"lightsaber_resist", 5}
 				},
 
 	noTrade = 1,
@@ -3736,7 +3739,8 @@ object_tangible_wearables_robe_robe_jedi_gray_02 = object_tangible_wearables_rob
 				    {"jedi_force_power_max", 250},
 				    {"jedi_force_power_regen", 10},
 				    {"jedi_toughness", 5},
-				    {"saber_block", 5}
+				    {"saber_block", 5},
+				    {"lightsaber_resist", 5}
 				},
 
 
@@ -3948,7 +3952,8 @@ object_tangible_wearables_robe_robe_jedi_tan_01 = object_tangible_wearables_robe
 				    {"jedi_force_power_max", 250},
 				    {"jedi_force_power_regen", 10},
 				    {"jedi_toughness", 5},
-				    {"saber_block", 5}
+				    {"saber_block", 5},
+				    {"lightsaber_resist", 5}
 				},
 
 
@@ -4159,7 +4164,8 @@ object_tangible_wearables_robe_robe_jedi_tan_02 = object_tangible_wearables_robe
 				    {"jedi_force_power_max", 250},
 				    {"jedi_force_power_regen", 10},
 				    {"jedi_toughness", 5},
-				    {"saber_block", 5}
+				    {"saber_block", 5},
+				    {"lightsaber_resist", 5}
 				},
 
 
@@ -4370,7 +4376,8 @@ object_tangible_wearables_robe_robe_s32 = object_tangible_wearables_robe_shared_
 				    {"jedi_force_power_max", 250},
 				    {"jedi_force_power_regen", 10},
 				    {"jedi_toughness", 5},
-				    {"saber_block", 5}
+				    {"saber_block", 5},
+				    {"lightsaber_resist", 5}
 				},
 
 
@@ -4582,7 +4589,8 @@ object_tangible_wearables_robe_robe_s33 = object_tangible_wearables_robe_shared_
 				    {"jedi_force_power_max", 250},
 				    {"jedi_force_power_regen", 10},
 				    {"jedi_toughness", 5},
-				    {"saber_block", 5}
+				    {"saber_block", 5},
+				    {"lightsaber_resist", 5}
 				},
 
 
