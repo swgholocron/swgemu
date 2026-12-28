@@ -17,6 +17,7 @@
 #include "server/zone/objects/cell/CellObject.h"
 #include "server/zone/objects/player/PlayerObject.h"
 #include "server/zone/objects/scene/TransferErrorCode.h"
+#include "server/zone/objects/guild/GuildObject.h"
 
 void CraftingStationImplementation::loadTemplateData(SharedObjectTemplate* templateData) {
 	TangibleObjectImplementation::loadTemplateData(templateData);
@@ -88,6 +89,29 @@ void CraftingStationImplementation::createChildObjects() {
 	}
 }
 
+// A public station (one in a city or other building nobody owns) has no owner to answer to, so server staff may open its
+// hopper. A player's own station answers to the structure's admin list only (the owner and whoever they listed, or a listed
+// guild): staff do not get the hopper entries in other players' houses.
+static bool isPublicStation(const CraftingStation* station, BuildingObject* building) {
+	return station->getObjectNameStringIdName().contains("public") || building->getOwnerObjectID() == 0;
+}
+
+static bool canUseStationHopper(const CraftingStation* station, CreatureObject* player, BuildingObject* building) {
+	PlayerObject* ghost = player->getPlayerObject();
+
+	if (isPublicStation(station, building)) {
+		return ghost != nullptr && ghost->isPrivileged();
+	}
+
+	if (building->isOnAdminList(player->getObjectID())) {
+		return true;
+	}
+
+	ManagedReference<GuildObject*> guild = player->getGuildObject().get();
+
+	return guild != nullptr && building->isOnAdminList(guild->getObjectID());
+}
+
 void CraftingStationImplementation::fillObjectMenuResponse(ObjectMenuResponse* menuResponse, CreatureObject* player) {
 	TangibleObjectImplementation::fillObjectMenuResponse(menuResponse, player);
 	SceneObject* parent = getParent().get();
@@ -99,9 +123,12 @@ void CraftingStationImplementation::fillObjectMenuResponse(ObjectMenuResponse* m
 				ManagedReference<BuildingObject*> building = cast<BuildingObject*>(rootParent);
 
 				if (building != nullptr && !isASubChildOf(player)) {
-					if (building->isOnAdminList(player)) {
+					if (canUseStationHopper(_this.getReferenceUnsafeStaticCast(), player, building)) {
 						menuResponse->addRadialMenuItem(68, 3, "@ui_radial:craft_hopper_input"); // Input Hopper
-						menuResponse->addRadialMenuItem(69, 3, "Pull All Hoppers");
+
+						if (!isPublicStation(_this.getReferenceUnsafeStaticCast(), building)) {
+							menuResponse->addRadialMenuItem(69, 3, "Pull All Hoppers");
+						}
 					}
 				}
 			}
@@ -110,7 +137,15 @@ void CraftingStationImplementation::fillObjectMenuResponse(ObjectMenuResponse* m
 
 int CraftingStationImplementation::handleObjectMenuSelect(CreatureObject* player, byte selectedID) {
 	if (selectedID == 69) {
-		if (getSlottedObject("ingredient_hopper") == nullptr && !getObjectNameStringIdName().contains("public")) {
+		SceneObject* root = getRootParent();
+		BuildingObject* building = (root != nullptr && root->isBuildingObject()) ? root->asBuildingObject() : nullptr;
+
+		if (building == nullptr || isASubChildOf(player) || isPublicStation(_this.getReferenceUnsafeStaticCast(), building)
+				|| !canUseStationHopper(_this.getReferenceUnsafeStaticCast(), player, building)) {
+			return 0;
+		}
+
+		if (getSlottedObject("ingredient_hopper") == nullptr) {
 			createChildObjects();
 		}
 
@@ -120,10 +155,6 @@ int CraftingStationImplementation::handleObjectMenuSelect(CreatureObject* player
 	}
 
 	if (selectedID == 68) {
-		if (getSlottedObject("ingredient_hopper") == nullptr && !getObjectNameStringIdName().contains("public")) {
-			createChildObjects();
-		}
-
 		SceneObject* parent = getParent().get();
 
 		if (parent != nullptr && parent->isCellObject()) {
@@ -132,10 +163,13 @@ int CraftingStationImplementation::handleObjectMenuSelect(CreatureObject* player
 			if (rootParent != nullptr && rootParent->isBuildingObject()) {
 				ManagedReference<BuildingObject*> building = cast<BuildingObject*>(rootParent);
 
-				if (building != nullptr && !isASubChildOf(player)) {
-					if (building->isOnAdminList(player)) {
-						sendInputHopper(player);
+				if (building != nullptr && !isASubChildOf(player) && canUseStationHopper(_this.getReferenceUnsafeStaticCast(), player, building)) {
+					// Staff looking at a public station get its hopper made on the spot
+					if (getSlottedObject("ingredient_hopper") == nullptr && (!getObjectNameStringIdName().contains("public") || isPublicStation(_this.getReferenceUnsafeStaticCast(), building))) {
+						createChildObjects();
 					}
+
+					sendInputHopper(player);
 				}
 			}
 		}
@@ -215,7 +249,8 @@ void CraftingStationImplementation::gatherFromOwnedStations(CreatureObject* play
 	// Only a station in a house the player is an admin of collects, like the hopper menu entry itself
 	ManagedReference<SceneObject*> myRoot = getRootParent();
 
-	if (myRoot == nullptr || !myRoot->isBuildingObject() || !myRoot->asBuildingObject()->isOnAdminList(player)) {
+	if (myRoot == nullptr || !myRoot->isBuildingObject() || isPublicStation(_this.getReferenceUnsafeStaticCast(), myRoot->asBuildingObject())
+			|| !canUseStationHopper(_this.getReferenceUnsafeStaticCast(), player, myRoot->asBuildingObject())) {
 		return;
 	}
 
