@@ -797,7 +797,8 @@ WeaponObject* AiAgentImplementation::createWeapon(uint32 templateCRC, bool prima
 
 	int lightsaberColor = npcTemplate->getLightsaberColor();
 
-	if (newWeapon->isJediWeapon() && lightsaberColor > 0) {
+	// Without the blade color variable the client draws a saber with no blade, so every NPC saber gets one (0 is red)
+	if (newWeapon->isJediWeapon() && lightsaberColor >= 0) {
 		newWeapon->setBladeColor(lightsaberColor);
 		newWeapon->setCustomizationVariable("/private/index_color_blade", lightsaberColor, true);
 	}
