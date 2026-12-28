@@ -303,6 +303,14 @@ float ArmorObjectImplementation::getTypeValue(int type, float value) const {
 		}
 	}
 
+	// Crafted Mandalorian armor protects against lightsabers up to 45%
+	if (type == SharedWeaponObjectTemplate::LIGHTSABER && newValue > 45 && !(vulnerabilites & type)) {
+		const SharedObjectTemplate* tmpl = getObjectTemplate();
+
+		if (tmpl != nullptr && tmpl->getFullTemplateString().contains("elite_crafted/armor_mandalorian_"))
+			newValue = 45;
+	}
+
 	return newValue;
 }
 

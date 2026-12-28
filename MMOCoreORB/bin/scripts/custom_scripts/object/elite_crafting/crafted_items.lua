@@ -171,7 +171,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_imperial_bicep_l = obj
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -283,7 +282,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_imperial_bicep_r = obj
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -391,7 +389,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_imperial_boots = objec
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -503,7 +500,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_imperial_bracer_l = ob
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -615,7 +611,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_imperial_bracer_r = ob
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -727,7 +722,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_imperial_chest_plate =
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -835,7 +829,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_imperial_gloves = obje
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -940,7 +933,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_imperial_helmet = obje
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -1052,7 +1044,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_imperial_leggings = ob
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -1259,7 +1250,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_rebel_bicep_l = object
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -1371,7 +1361,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_rebel_bicep_r = object
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -1479,7 +1468,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_rebel_boots = object_t
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -1591,7 +1579,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_rebel_bracer_l = objec
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -1703,7 +1690,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_rebel_bracer_r = objec
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -1815,7 +1801,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_rebel_chest_plate = ob
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -1923,7 +1908,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_rebel_gloves = object_
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -2028,7 +2012,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_rebel_helmet = object_
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 
@@ -2140,7 +2123,6 @@ object_tangible_wearables_elite_crafted_armor_mandalorian_rebel_leggings = objec
 				"object/mobile/vendor/zabrak_male.iff" },
 
 	-- Damage types in WeaponObject
-	vulnerability = STUN + LIGHTSABER,
 
 	specialResists = ELECTRICITY,
 

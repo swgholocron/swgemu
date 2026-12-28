@@ -268,8 +268,12 @@ def main():
         write(os.path.join(DRAFT_DIR, base + ".lua"), "\n".join(recipe))
 
         # Crafted item: the elite look with the stock item's stats.
+        body = stock_items[item_name]
+        if "armor_mandalorian_" in base:
+            # Mandalorian armor resists stun and lightsabers like any other damage type (lightsaber capped at 45% in ArmorObjectImplementation).
+            body = re.sub(r'\n[ \t]*vulnerability = STUN \+ LIGHTSABER,', '', body)
         crafted.append("-- %s: stats from %s\n%s = %s:new {\n%s\n}\nObjectTemplates:addTemplate(%s, \"%s\")\n" % (
-            name, item_name, crafted_var, shared_var, stock_items[item_name], crafted_var, crafted_path))
+            name, item_name, crafted_var, shared_var, body, crafted_var, crafted_path))
 
         # Learnable schematic disk.
         disks.append("%s = object_tangible_loot_loot_schematic_elite_crafted_shared_disk:new {\n"
