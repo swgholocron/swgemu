@@ -3091,6 +3091,8 @@ object_tangible_wearables_robe_robe_jedi_black_01 = object_tangible_wearables_ro
 	experimentalCombineType = {0, 0, 0, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
 
 
+				jediRobe = true,
+
 				skillMods = {
 				    {"jedi_force_power_max", 250},
 				    {"jedi_force_power_regen", 10},
@@ -3300,6 +3302,8 @@ object_tangible_wearables_robe_robe_jedi_black_02 = object_tangible_wearables_ro
 	experimentalPrecision = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
 	experimentalCombineType = {0, 0, 0, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
 
+
+				jediRobe = true,
 
 				skillMods = {
 				    {"jedi_force_power_max", 250},
@@ -3938,6 +3942,8 @@ object_tangible_wearables_robe_robe_jedi_tan_01 = object_tangible_wearables_robe
 	experimentalCombineType = {0, 0, 0, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
 
 
+				jediRobe = true,
+
 				skillMods = {
 				    {"jedi_force_power_max", 250},
 				    {"jedi_force_power_regen", 10},
@@ -4146,6 +4152,8 @@ object_tangible_wearables_robe_robe_jedi_tan_02 = object_tangible_wearables_robe
 	experimentalPrecision = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
 	experimentalCombineType = {0, 0, 0, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
 
+
+				jediRobe = true,
 
 				skillMods = {
 				    {"jedi_force_power_max", 250},
@@ -4356,6 +4364,8 @@ object_tangible_wearables_robe_robe_s32 = object_tangible_wearables_robe_shared_
 	experimentalCombineType = {0, 0, 0, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
 
 
+				jediRobe = true,
+
 				skillMods = {
 				    {"jedi_force_power_max", 250},
 				    {"jedi_force_power_regen", 10},
@@ -4565,6 +4575,8 @@ object_tangible_wearables_robe_robe_s33 = object_tangible_wearables_robe_shared_
 	experimentalPrecision = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
 	experimentalCombineType = {0, 0, 0, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
 
+
+				jediRobe = true,
 
 				skillMods = {
 				    {"jedi_force_power_max", 250},

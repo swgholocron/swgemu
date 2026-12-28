@@ -76,6 +76,8 @@ object_tangible_wearables_misc_robe_s32_h1 = object_tangible_wearables_misc_robe
 	experimentalCombineType = {0, 0, 4, 4},
 
 	-- Same stats as the hood-down cloak and the Jedi robes
+	jediRobe = true,
+
 	skillMods = {
 		{"jedi_force_power_max", 250},
 		{"jedi_force_power_regen", 10},
