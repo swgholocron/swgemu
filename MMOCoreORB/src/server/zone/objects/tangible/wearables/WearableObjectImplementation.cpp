@@ -18,6 +18,14 @@
 void WearableObjectImplementation::initializeTransientMembers() {
 	TangibleObjectImplementation::initializeTransientMembers();
 
+	// The Jedi robe flag is saved with the object, so a robe made before its template got the flag still says no: the
+	// template decides
+	const SharedTangibleObjectTemplate* tanoData = dynamic_cast<const SharedTangibleObjectTemplate*>(templateObject.get());
+
+	if (tanoData != nullptr && tanoData->isJediRobe()) {
+		jediRobe = true;
+	}
+
 	// Every Jedi robe has 8 sockets for clothing attachments
 	if (isJediRobe() && socketCount < JEDI_ROBE_SOCKETS) {
 		socketCount = JEDI_ROBE_SOCKETS;
