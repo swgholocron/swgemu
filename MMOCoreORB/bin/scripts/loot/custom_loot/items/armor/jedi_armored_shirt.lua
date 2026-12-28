@@ -8,7 +8,7 @@ jedi_armored_shirt = {
 	},
 	customizationStringNames = {},
 	customizationValues = {},
-	skillMods = {{"jedi_toughness", 5}, {"saber_block", 5}, {"lightsaber_resist", 5}}
+	skillMods = {{"jedi_toughness", 5}, {"saber_block", 5}, {"lightsaber_resist", 15}}
 }
 
 addLootItemTemplate("jedi_armored_shirt", jedi_armored_shirt)

@@ -92,7 +92,7 @@ object_tangible_wearables_robe_robe_jedi_padawan = object_tangible_wearables_rob
 		{"jedi_force_power_regen", 10},
 		{"jedi_toughness", 5},
 		{"saber_block", 5},
-		{"lightsaber_resist", 5}
+		{"lightsaber_resist", 10}
 	},
 
 	noTrade = 1,

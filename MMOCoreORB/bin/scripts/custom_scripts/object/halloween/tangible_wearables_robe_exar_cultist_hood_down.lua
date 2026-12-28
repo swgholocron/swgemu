@@ -200,7 +200,7 @@ object_tangible_wearables_robe_exar_cultist_hood_down = object_tangible_wearable
 				    {"jedi_force_power_regen", 10},
 				    {"jedi_toughness", 5},
 				    {"saber_block", 5},
-				    {"lightsaber_resist", 5}
+				    {"lightsaber_resist", 10}
 				},
 
 
