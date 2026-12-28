@@ -154,7 +154,8 @@ function VillageJediManagerTownship:switchToNextPhase(manualSwitch)
 
 	local nextPhaseChange = VillageJediManagerTownship.getNextPhaseChangeTime(true)
 
-	if (manualSwitch) then
+	-- After downtime the schedule can be more than a whole phase behind; restart the clock instead of stepping through the missed phases one minute apart
+	if (manualSwitch or nextPhaseChange + (VillageJediManagerTownship.getVillagePhaseDuration() / 1000) <= os.time()) then
 		nextPhaseChange = os.time()
 	end
 

@@ -18,7 +18,9 @@ void PersistentEventImplementation::loadTransientTask() {
 
 	Time expireTime;
 	uint64 currentTime = expireTime.getMiliTime();
-	uint64 remTime = (miliDiff + curTime) - currentTime;
+	uint64 dueTime = miliDiff + curTime;
+	// an event that came due while the server was down has no time left (unsigned subtraction would wrap and never fire it)
+	uint64 remTime = dueTime > currentTime ? dueTime - currentTime : 0;
 
 	Reference<ScreenPlayTask*> task = new ScreenPlayTask(obj.get(), key, play, args);
 	task->setPersistentEvent(_this.getReferenceUnsafeStaticCast());

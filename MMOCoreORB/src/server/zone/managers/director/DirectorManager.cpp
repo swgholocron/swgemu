@@ -1949,7 +1949,7 @@ int DirectorManager::getServerEventTimeLeft(lua_State* L) {
 		uint64 currentTime = curTime.getMiliTime();
 		uint64 origTime = pEvent->getCurTime();
 		uint64 timeStamp = pEvent->getMiliDiff();
-		uint64 timeLeft = origTime + timeStamp - currentTime;
+		uint64 timeLeft = (origTime + timeStamp > currentTime) ? (origTime + timeStamp - currentTime) : 0;
 
 		lua_pushinteger(L, timeLeft);
 	}
