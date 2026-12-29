@@ -167,7 +167,8 @@ void VehicleControlDeviceImplementation::spawnObject(CreatureObject* player) {
 		decayTask->execute();
 	}
 
-	if (vehicle != nullptr && controlledObject->getServerObjectCRC() == 0x32F87A54) { // Jetpack
+	// Every jetpack, the stock one and the elite ones (HK-47, Merr-Sonn JT-12), hovers
+	if (vehicle != nullptr && controlledObject->getObjectTemplate() != nullptr && controlledObject->getObjectTemplate()->getFullTemplateString().contains("jetpack")) {
 		controlledObject->setCustomizationVariable("/private/index_hover_height", 40, true);				  // Illusion of flying.
 		player->executeObjectControllerAction(STRING_HASHCODE("mount"), controlledObject->getObjectID(), ""); // Auto mount.
 	}
