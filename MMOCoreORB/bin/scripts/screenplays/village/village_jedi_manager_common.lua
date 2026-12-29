@@ -59,6 +59,31 @@ function VillageJediManagerCommon.setJediProgressionScreenPlayState(pPlayer, sta
 	CreatureObject(pPlayer):setScreenPlayState(state, VILLAGE_JEDI_PROGRESSION_SCREEN_PLAY_STATE_STRING)
 end
 
+-- Village quests that ask for a profession (artisan, medic) also accept the Force-sensitive paths that have no
+-- profession boxes: Jedi Padawan, Grey Jedi Novice and Novice Jack of All Trades.
+VillageJediManagerCommon.professionAlternatives = { "force_title_jedi_rank_01", "combat_jedi_novice", "crafting_guild_joat_novice" }
+
+-- @param pPlayer pointer to the creature object of the player.
+-- @param skillName the profession skill the quest asks for.
+-- @return true if the player has that skill or one of the alternatives.
+function VillageJediManagerCommon.hasProfessionSkill(pPlayer, skillName)
+	if (pPlayer == nil) then
+		return false
+	end
+
+	if (CreatureObject(pPlayer):hasSkill(skillName)) then
+		return true
+	end
+
+	for i = 1, #VillageJediManagerCommon.professionAlternatives, 1 do
+		if (CreatureObject(pPlayer):hasSkill(VillageJediManagerCommon.professionAlternatives[i])) then
+			return true
+		end
+	end
+
+	return false
+end
+
 function VillageJediManagerCommon.isVillageEligible(pPlayer)
 	if (pPlayer == nil) then
 		return false

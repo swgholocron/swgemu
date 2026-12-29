@@ -29,7 +29,7 @@ function villageSivarraPhase1ConvoHandler:getInitialScreen(pPlayer, pNpc, pConvT
 		(QuestManager.hasActiveQuest(pPlayer, QuestManager.quests.FS_MEDIC_PUZZLE_QUEST_02) and curedCount < 3) or
 		(QuestManager.hasActiveQuest(pPlayer, QuestManager.quests.FS_MEDIC_PUZZLE_QUEST_01) and curedCount < 1)) then
 		return convoTemplate:getScreen("intro_in_progress")
-	elseif (not CreatureObject(pPlayer):hasSkill("science_medic_master")) then
+	elseif (not VillageJediManagerCommon.hasProfessionSkill(pPlayer, "science_medic_master")) then
 		return convoTemplate:getScreen("intro_not_master_medic")
 	elseif (not QuestManager.hasActiveQuest(pPlayer, QuestManager.quests.FS_MEDIC_PUZZLE_QUEST_03) and
 		QuestManager.hasCompletedQuest(pPlayer, QuestManager.quests.FS_MEDIC_PUZZLE_QUEST_02)) then
