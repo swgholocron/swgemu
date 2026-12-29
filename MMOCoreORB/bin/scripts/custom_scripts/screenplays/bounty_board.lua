@@ -19,7 +19,7 @@ BountyBoard = ScreenPlay:new {
 	numberOfActs = 1,
 	screenplayName = "BountyBoard",
 
-	-- The Bounty Officer stands in the hangar (cell 8) beside the registrar and the Galactic Exchange terminals.
+	-- The Bounty Officer stands in the hangar (cell 8) beside the registrar.
 	officer = { cell = 8, x = 47.0, z = 0.8, y = -27.0, heading = 225 },
 
 	checkMilliseconds = 60 * 1000,

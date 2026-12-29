@@ -1,5 +1,5 @@
 -- Hydian Crossroads: a trade station where the Hydian Way meets the Corellian Run, built as the galaxy's market hub
--- (Crafting Guild branch, bazaar and bank terminals, a cantina, crafting stations, a cloning lab, and player vendors run
+-- (Crafting Guild branch, bank terminals, a cantina, crafting stations, a cloning lab, and player vendors run
 -- through the merchant registry in merchants.lua). Inside, players get every service a player city can offer: cantina
 -- and hospital buffing and healing and all the city specialization bonuses (src/server/zone/objects/building/MarketStation.h).
 --
@@ -47,8 +47,6 @@ HydianCrossroads = ScreenPlay:new {
 
 	-- Terminals: { template, name, cell, x, z, y, heading }
 	terminals = {
-		{ "object/tangible/terminal/terminal_bazaar.iff", "Galactic Exchange", 8, 50.0, 0.8, -31.0, 225 },
-		{ "object/tangible/terminal/terminal_bazaar.iff", "Galactic Exchange", 8, 51.5, 0.8, -33.0, 225 },
 		{ "object/tangible/terminal/terminal_bank.iff", "Crossroads Bank", 8, 53.0, 0.8, -35.0, 225 },
 		{ "object/tangible/terminal/terminal_bank.iff", "Crossroads Bank", 1, 5.0, -0.8, 2.0, 250 },
 		-- The cloning bay (cell 14, middle deck): the station is a cloning facility (its building template), and a clone

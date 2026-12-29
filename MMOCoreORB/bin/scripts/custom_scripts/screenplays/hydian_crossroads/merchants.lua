@@ -1,4 +1,4 @@
--- Hydian Crossroads merchant registry, kept by the registrar in the hangar beside the Galactic Exchange terminals.
+-- Hydian Crossroads merchant registry, kept by the registrar in the hangar.
 --
 -- The station is a server building with no permission lists, so who may place vendors in it is decided here (the
 -- server side of the rules is src/server/zone/objects/building/MarketStation.h, which reads the same quest statuses):
@@ -17,7 +17,7 @@ HydianMerchants = ScreenPlay:new {
 	numberOfActs = 1,
 
 	registrarName = "Oddan Vesk",
-	-- The hangar (cell 8), next in line with the two Galactic Exchange terminals and the bank, facing the same way.
+	-- The hangar (cell 8), next in line with the bank, facing the same way.
 	registrar = { cell = 8, x = 48.5, z = 0.8, y = -29.0, heading = 225 },
 
 	joatSkill = "crafting_guild_joat_novice",
