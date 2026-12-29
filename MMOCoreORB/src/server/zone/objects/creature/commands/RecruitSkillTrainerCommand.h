@@ -78,6 +78,7 @@ public:
 		suiTrainerType->addMenuItem("@city/city:st_squadleader", 28);
 		suiTrainerType->addMenuItem("@city/city:st_2hsword", 29);
 		suiTrainerType->addMenuItem("@city/city:st_tailor", 30);
+		suiTrainerType->addMenuItem("Melee Bounty Hunter", 33);
 		suiTrainerType->addMenuItem("@city/city:st_unarmed", 31);
 		suiTrainerType->addMenuItem("@city/city:st_weaponsmith", 32);
 
