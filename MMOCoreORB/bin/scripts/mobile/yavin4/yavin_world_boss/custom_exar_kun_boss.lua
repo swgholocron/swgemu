@@ -123,6 +123,9 @@ custom_exar_kun_boss = Creature:new {
 		}
 },
 	weapons = {"dark_jedi_weapons_gen4"},
+	-- The server reads primaryWeapon and secondaryWeapon (the weapons list above is not read), so without these he fought unarmed
+	primaryWeapon = "dark_jedi_weapons_gen4",
+	secondaryWeapon = "unarmed",
 	conversationTemplate = "",
 	attacks = merge(forcepowermaster,tkamaster,lightsabermaster,brawlermaster,forcewielder)
 }

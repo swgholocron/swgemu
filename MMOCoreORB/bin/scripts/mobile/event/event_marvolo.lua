@@ -206,6 +206,9 @@ event_marvolo = Creature:new {
 		}
 	},
 	weapons = {"dark_jedi_weapons_gen4"},
+	-- The server reads primaryWeapon and secondaryWeapon (the weapons list above is not read), so without these he fought unarmed
+	primaryWeapon = "dark_jedi_weapons_gen4",
+	secondaryWeapon = "unarmed",
 	reactionStf = "@npc_reaction/slang",
 	attacks = merge(lightsabermaster,forcepowermaster)
 }
