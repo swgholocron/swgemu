@@ -393,6 +393,33 @@ def make_gen4_blades():
         open(out, "wb").write(P.S.dump(root))
         print("wrote", name, "->", blade.decode())
 
+JETPACK_HOVER = ["object/mobile/vehicle/shared_tcg_merr_sonn_jt12_jetpack.iff", "object/mobile/vehicle/shared_tcg_hk47_jetpack.iff"]
+
+
+def make_jetpack_hover():
+    # The elite jetpacks' client templates name an empty customization variable mapping, which hides the one the stock jetpack
+    # inherits from its base template. Without it the client ignores the hover height the server sets, and the rider stays in
+    # the ground. Marking the mapping as not overridden lets them inherit it, like the stock jetpack.
+    for name in JETPACK_HOVER:
+        root = P.S.parse(find_latest(name))
+        dropped = []
+
+        def clean(nodes):
+            for n in nodes:
+                if n.children:
+                    for c in n.children:
+                        if c.tag == b"XXXX" and c.data.startswith(b"customizationVariableMapping\x00"):
+                            c.data = b"customizationVariableMapping\x00\x00"   # not overridden: inherit from the base template
+                            dropped.append(1)
+                    clean(n.children)
+
+        clean(root)
+        assert dropped, name
+        out = os.path.join(STAGE, name)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "wb").write(P.S.dump(root))
+        print("wrote", name)
+
 
 STATION_HOPPER = "object/tangible/hopper/shared_crafting_station_ingredient_hopper_1.iff"
 STATION_HOPPER_LIMIT = 1000
@@ -484,6 +511,7 @@ if __name__ == "__main__":
     make_barc()
     make_exar_polearm()
     make_gen4_blades()
+    make_jetpack_hover()
     make_station_hopper()
     make_white_blade()
     make_coruscant_map()
