@@ -738,7 +738,7 @@ namespace HolocronStudy {
 		box->addMenuItem("Force-sensitive Senses (" + String::valueOf(BRANCH_FS_XP) + " experience)", PROF_FS_SENSES);
 		box->addMenuItem("Force-sensitive Reflex (" + String::valueOf(BRANCH_FS_XP) + " experience)", PROF_FS_REFLEX);
 
-		if (hasAnySkill(player, "combat_bountyhunter_novice")) {
+		if (hasAnySkill(player, "combat_bountyhunter_novice", "combat_meleebountyhunter_novice")) {
 			box->addMenuItem("Bounty Hunter: Jedi resonance", PROF_BOUNTY_HUNTER);
 			++options;
 		}
@@ -946,7 +946,7 @@ namespace HolocronStudy {
 			branchInsight(player, holocron, 4);
 			break;
 		case PROF_BOUNTY_HUNTER:
-			if (hasAnySkill(player, "combat_bountyhunter_novice"))
+			if (hasAnySkill(player, "combat_bountyhunter_novice", "combat_meleebountyhunter_novice"))
 				jediResonance(player, holocron);
 			break;
 		case PROF_MEDIC:

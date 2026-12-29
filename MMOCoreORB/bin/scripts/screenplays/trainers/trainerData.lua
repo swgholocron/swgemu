@@ -254,6 +254,27 @@ trainerSkills = {
 		"combat_bountyhunter_support_04"
 	},
 
+	trainer_meleebountyhunter = {
+		"combat_meleebountyhunter_novice",
+		"combat_meleebountyhunter_master",
+		"combat_meleebountyhunter_investigation_01",
+		"combat_meleebountyhunter_investigation_02",
+		"combat_meleebountyhunter_investigation_03",
+		"combat_meleebountyhunter_investigation_04",
+		"combat_meleebountyhunter_1hsword_01",
+		"combat_meleebountyhunter_1hsword_02",
+		"combat_meleebountyhunter_1hsword_03",
+		"combat_meleebountyhunter_1hsword_04",
+		"combat_meleebountyhunter_2hsword_01",
+		"combat_meleebountyhunter_2hsword_02",
+		"combat_meleebountyhunter_2hsword_03",
+		"combat_meleebountyhunter_2hsword_04",
+		"combat_meleebountyhunter_polearm_01",
+		"combat_meleebountyhunter_polearm_02",
+		"combat_meleebountyhunter_polearm_03",
+		"combat_meleebountyhunter_polearm_04"
+	},
+
 	trainer_carbine = {
 		"combat_carbine_novice",
 		"combat_carbine_master",

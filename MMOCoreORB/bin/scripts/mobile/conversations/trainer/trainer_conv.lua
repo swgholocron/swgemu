@@ -136,6 +136,7 @@ createTrainerConversationTemplate("architectTrainerConvoTemplate", "trainer_arch
 createTrainerConversationTemplate("armorsmithTrainerConvoTemplate", "trainer_armorsmith")
 createTrainerConversationTemplate("bioengineerTrainerConvoTemplate", "trainer_bioengineer")
 createTrainerConversationTemplate("bountyhunterTrainerConvoTemplate", "trainer_bountyhunter")
+createTrainerConversationTemplate("meleebountyhunterTrainerConvoTemplate", "trainer_meleebountyhunter")
 createTrainerConversationTemplate("carbineTrainerConvoTemplate", "trainer_carbine")
 createTrainerConversationTemplate("chefTrainerConvoTemplate", "trainer_chef")
 createTrainerConversationTemplate("combatmedicTrainerConvoTemplate", "trainer_combatmedic")

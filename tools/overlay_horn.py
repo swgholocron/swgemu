@@ -18,7 +18,7 @@ for r in T.open_tre(src):
     out = os.path.join(tmp, r.name)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     T.extract(src, r, out)
-files = [H.NEW, H.MODIFIERS, H.OBJ_ATTR, H.BARC, H.MON_NAME, *H.missing_files(), H.ATAT_SKT, "string/en/frostfang_n.stf", "string/en/frostfang_d.stf", *H.vehicle_files(), H.JEDI_SPAM, H.EXAR_POLE, *H.GEN4_BLADES, H.STATION_HOPPER, H.WHITE_PALETTE, H.CORUSCANT_MAP, *H.INVENTORIES]
+files = [H.NEW, H.MODIFIERS, H.OBJ_ATTR, H.BARC, H.MON_NAME, *H.missing_files(), H.ATAT_SKT, "string/en/frostfang_n.stf", "string/en/frostfang_d.stf", *H.vehicle_files(), H.JEDI_SPAM, H.EXAR_POLE, *H.GEN4_BLADES, *H.JETPACK_HOVER, H.STATION_HOPPER, H.WHITE_PALETTE, H.CORUSCANT_MAP, *H.INVENTORIES]
 files = list(dict.fromkeys(files))
 for f in files:
     s = os.path.join(H.STAGE, f)
@@ -39,8 +39,11 @@ for row in table.rows:
         kept = [m for m in row[mods].split(",") if m and not m.startswith("slope_move=")]
         row[mods] = ",".join(kept + ["slope_move=%d" % want])
         print("terrain negotiation", row[0], "->", row[mods])
+import melee_bounty_hunter as MBH
+print("melee bounty hunter rows", MBH.add_rows(table))
 data = table.serialize()
 open(sk, "wb").write(data)
+MBH.add_strings(tmp, os.path.expanduser("~/Games/SWGemu/SWGEmu"))
 P.CRC_SRC = os.path.join(tmp, "misc", "object_template_crc_string_table.iff")
 P.STAGE = tmp
 P.add_crc_entries([H.NEW, *H.INVENTORIES])

@@ -133,6 +133,7 @@ HydianCrossroads = ScreenPlay:new {
 		{ "trainer_shipwright", "", 6, 68.0, 0.8, 36.7, 280, "" },
 		{ "trainer_smuggler", "", 6, 65.0, 0.8, 33.2, 295, "" },
 		{ "trainer_bountyhunter", "", 6, 63.0, 0.8, 31.2, 305, "" },
+		{ "trainer_meleebountyhunter", "", 6, 61.0, 0.8, 29.2, 305, "" },
 		{ "trainer_squadleader", "", 6, 70.0, 0.8, 38.7, 274, "" },
 		-- Cargo bay 1: junk dealers who buy general goods
 		{ "junk_dealer", "", 20, 50.4, -29.2, -35.2, 139, "" },
