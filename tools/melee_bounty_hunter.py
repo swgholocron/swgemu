@@ -41,6 +41,9 @@ COMMANDS = {
 }
 
 
+NOVICE_CERTS = ["cert_baton_stun", "cert_sword_2h_maul", "cert_lance_vibrolance"]
+
+
 def melee_name(name):
     if name == RANGED or name.startswith(RANGED + "_"):
         rest = name[len(RANGED):]
@@ -101,6 +104,11 @@ def add_rows(table):
         if name == RANGED + "_novice":
             # the ranged novice's 1600 unlocks the heavy weapons; on the polearm that would be weapon level 17 for free
             row[c["SKILL_MODS"]] = row[c["SKILL_MODS"]].replace("private_polearm_combat_difficulty=1600", "private_polearm_combat_difficulty=100")
+        if name == RANGED + "_novice":
+            # the weapons the ranged novice certifies are Bounty Hunter ones; here it is the one-hand, two-hand and polearm novice weapons
+            row[c["COMMANDS"]] = ",".join(NOVICE_CERTS)
+        if name == RANGED + "_droidresponse_03":
+            row[c["COMMANDS"]] = "cert_sword_2h_scythe"   # the 2H sword line's own certification box
         new.append(row)
     table.rows += new
     return len(new)
