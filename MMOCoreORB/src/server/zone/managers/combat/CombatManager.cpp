@@ -724,7 +724,16 @@ void CombatManager::broadcastCombatAction(CreatureObject* attacker, WeaponObject
 			if (animationCRC > 0) {
 				uint64 weaponID = weapon->getObjectID();
 
-				auto combatAction = new CombatAction(attacker, targetDefenders, animationCRC, data.getTrails(), weaponID);
+				// The attack's swing trails are drawn red whatever the crystal color. Sabers on the list send none (Umakk's saber first,
+				// to see that the red is gone before the other Gen 5 and Gen 6 sabers follow)
+				uint8 trails = data.getTrails();
+				auto weaponTemplate = weapon->getObjectTemplate();
+
+				if (weaponTemplate != nullptr && weaponTemplate->getFullTemplateString().contains("lightsaber_umakk")) {
+					trails = NOTRAIL;
+				}
+
+				auto combatAction = new CombatAction(attacker, targetDefenders, animationCRC, trails, weaponID);
 
 				if (combatAction != nullptr) {
 					attacker->broadcastMessage(combatAction, true);
