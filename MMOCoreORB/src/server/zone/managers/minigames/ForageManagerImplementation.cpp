@@ -178,8 +178,10 @@ void ForageManagerImplementation::finishForaging(CreatureObject* player, int for
 		chance = (int)(15 + (skillMod * 0.6));
 		break;
 	default:
+		// Shellfish harvesting: the harvester has no skill to train, and a flat 27 meant about two attempts in three found nothing
+		// while each attempt costs 100 mind and 100 action. The roll below tops out at 80, so 100 never fails.
 		skillMod = 20;
-		chance = (int)(15 + (skillMod * 0.6));
+		chance = 100;
 		break;
 	}
 
