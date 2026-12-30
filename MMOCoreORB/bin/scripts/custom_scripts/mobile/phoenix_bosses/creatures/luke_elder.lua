@@ -99,9 +99,9 @@ luke_elder = Creature:new {
 			lootChance = 250000
 		}
 	},	
-	weapons = {"luke_skywalker_weapons"},
-	-- The server reads primaryWeapon and secondaryWeapon (the weapons list above is not read)
-	primaryWeapon = "luke_skywalker_weapons",
+	weapons = {"dark_jedi_weapons_gen4"},
+	-- The server reads primaryWeapon and secondaryWeapon (the weapons list above is not read). A crafted-type saber takes the blade color; the stock Luke saber ignores it
+	primaryWeapon = "dark_jedi_weapons_gen4",
 	secondaryWeapon = "unarmed",
 	lightsaberColor = 2, -- Light Green
 	reactionStf = "@npc_reaction/slang",
