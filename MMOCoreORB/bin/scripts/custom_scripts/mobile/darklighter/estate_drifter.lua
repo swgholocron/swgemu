@@ -33,15 +33,15 @@ estate_force_drifter = Creature:new {
 	diet = HERBIVORE,
 	templates = {"object/mobile/dressed_forsaken_force_drifter.iff"},
 	lootGroups = {
+		-- Every kill drops 2 to 5 items: two guaranteed junk rolls plus up to three more
+		{ groups = { {group = "junk", chance = 10000000} }, lootChance = 10000000 },
+		{ groups = { {group = "junk", chance = 10000000} }, lootChance = 10000000 },
+		-- Armor or weapon attachment: 20%
 		{ groups = { {group = "armor_attachments", chance = 5000000}, {group = "weapon_attachments", chance = 5000000} }, lootChance = 2000000 },
-		-- Jedi Reliquary: 20% chance of one roll
+		-- Jedi Reliquary: 20%
 		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 2000000 },
-		-- Silver crate: 15%
-		{ groups = { {group = "tierone", chance = 10000000} }, lootChance = 1500000 },
-		-- Gold crate: 8%
-		{ groups = { {group = "tiertwo", chance = 10000000} }, lootChance = 800000 },
-		-- Junk: 40%
-		{ groups = { {group = "junk", chance = 10000000} }, lootChance = 4000000 }
+		-- Silver crate (65%) or gold crate (35%): 23% to get a crate at all
+		{ groups = { {group = "tierone", chance = 6500000}, {group = "tiertwo", chance = 3500000} }, lootChance = 2300000 }
 	},
 	-- The server reads primaryWeapon and primaryAttacks (not weapons and attacks). A crafted-type saber, so the blade color applies.
 	primaryWeapon = "dark_jedi_weapons_gen4",
@@ -85,14 +85,14 @@ estate_force_drifter_leader = Creature:new {
 	diet = HERBIVORE,
 	templates = {"object/mobile/dressed_forsaken_force_drifter.iff"},
 	lootGroups = {
+		-- Every kill drops 2 to 5 items: a guaranteed junk roll and crate, plus up to three more
+		{ groups = { {group = "junk", chance = 10000000} }, lootChance = 10000000 },
+		-- Silver crate (60%) or platinum crate (40%): always
+		{ groups = { {group = "tierone", chance = 6000000}, {group = "tierthree", chance = 4000000} }, lootChance = 10000000 },
 		-- Jedi Reliquary, rolled twice: 50% for the first, 10% for the second
 		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 5000000 },
 		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 1000000 },
-		-- Silver crate: 40%
-		{ groups = { {group = "tierone", chance = 10000000} }, lootChance = 4000000 },
-		-- Platinum crate: 25%
-		{ groups = { {group = "tierthree", chance = 10000000} }, lootChance = 2500000 },
-		-- Junk: 60%
+		-- Extra junk: 60%
 		{ groups = { {group = "junk", chance = 10000000} }, lootChance = 6000000 }
 	},
 	-- The server reads primaryWeapon and primaryAttacks (not weapons and attacks). A crafted-type saber, so the blade color applies.
