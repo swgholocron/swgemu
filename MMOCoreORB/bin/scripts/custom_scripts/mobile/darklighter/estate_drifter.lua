@@ -38,6 +38,8 @@ estate_force_drifter = Creature:new {
 		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 2000000 },
 		-- Silver crate: 15%
 		{ groups = { {group = "tierone", chance = 10000000} }, lootChance = 1500000 },
+		-- Gold crate: 8%
+		{ groups = { {group = "tiertwo", chance = 10000000} }, lootChance = 800000 },
 		-- Junk: 40%
 		{ groups = { {group = "junk", chance = 10000000} }, lootChance = 4000000 }
 	},
@@ -88,6 +90,8 @@ estate_force_drifter_leader = Creature:new {
 		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 1000000 },
 		-- Silver crate: 40%
 		{ groups = { {group = "tierone", chance = 10000000} }, lootChance = 4000000 },
+		-- Platinum crate: 25%
+		{ groups = { {group = "tierthree", chance = 10000000} }, lootChance = 2500000 },
 		-- Junk: 60%
 		{ groups = { {group = "junk", chance = 10000000} }, lootChance = 6000000 }
 	},
