@@ -8660,6 +8660,19 @@ object_tangible_wearables_elite_crafted_robe_s32_h1 = object_tangible_wearables_
 	experimentalMax = {0, 0, 0, 1000},
 	experimentalPrecision = {0, 0, 0, 0},
 	experimentalCombineType = {0, 0, 4, 4},
+
+	-- A Jedi cloak: the same setup and stats as the Jedi robes
+	jediRobe = true,
+	skillMods = {
+		{"jedi_force_power_max", 250},
+		{"jedi_force_power_regen", 10},
+		{"jedi_toughness", 5},
+		{"saber_block", 5},
+		{"lightsaber_resist", 10}
+	},
+	objectMenuComponent = "RobeObjectMenuComponent",
+	certificationsRequired = { "combat_jedi_novice", "force_title_jedi_rank_02" },
+	attributeListComponent = "JediRobeAttributeListComponent",
 }
 ObjectTemplates:addTemplate(object_tangible_wearables_elite_crafted_robe_s32_h1, "object/tangible/wearables/elite_crafted/robe_s32_h1.iff")
 
