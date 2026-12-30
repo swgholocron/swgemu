@@ -126,11 +126,11 @@ function darklighter_estate:reset()
 	local corners = { { d, d }, { d, -d }, { -d, d }, { -d, -d } }
 
 	for _, c in ipairs(corners) do
-		self:spawnFighter("estate_force_drifter", self.guardLevel, self.chestX + c[1], self.chestY + c[2], "guardKilled")
+		self:spawnFighter("estate_force_drifter", self.guardLevel, self.chestX + c[1], self.chestY + c[2], "guardKilled", true)
 	end
 end
 
-function darklighter_estate:spawnFighter(template, baseLevel, x, y, onKill)
+function darklighter_estate:spawnFighter(template, baseLevel, x, y, onKill, faceChest)
 	local pFighter = spawnMobile(self.planet, template, 0, x, 0, y, getRandomNumber(0, 359), 0)
 
 	if (pFighter == nil) then
@@ -139,6 +139,14 @@ function darklighter_estate:spawnFighter(template, baseLevel, x, y, onKill)
 	end
 
 	SceneObject(pFighter):teleport(x, getTerrainHeight(pFighter, x, y), y, 0)
+
+	if (faceChest) then
+		local pChest = getSceneObject(readData(CHEST_KEY))
+
+		if (pChest ~= nil) then
+			SceneObject(pFighter):faceObject(pChest, true)
+		end
+	end
 
 	local id = SceneObject(pFighter):getObjectID()
 	writeData(id .. ":estate:level", baseLevel)
