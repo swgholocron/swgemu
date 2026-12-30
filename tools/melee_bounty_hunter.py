@@ -177,3 +177,38 @@ def add_strings(tmp, client_dir):
     data = stf_with(base, {"trainer_meleebountyhunter": text})
     open(p, "wb").write(data)
     print("skill_teacher +1 key")
+    rename_professions(tmp, client_dir)
+
+
+# The two Bounty Hunter professions are told apart by their weapons.
+MELEE_NAME = "Brawler Bounty Hunter"
+RANGED_NAME = "Marksman Bounty Hunter"
+RANGED_OVERRIDES = {
+    "skl_n": {"combat_bountyhunter": RANGED_NAME, "combat_bountyhunter_novice": "Novice " + RANGED_NAME,
+              "combat_bountyhunter_master": "Master " + RANGED_NAME},
+    "skl_t": {"combat_bountyhunter": RANGED_NAME, "combat_bountyhunter_novice": "Novice " + RANGED_NAME,
+              "combat_bountyhunter_master": "Master " + RANGED_NAME},
+    "city/city": {"st_bountyhunter": RANGED_NAME + " (Trainer)", "st_meleebountyhunter": MELEE_NAME + " (Trainer)"},
+    "mob/creature_names": {"trainer_bountyhunter": "a " + RANGED_NAME + " trainer",
+                           "trainer_meleebountyhunter": "a " + MELEE_NAME + " trainer"},
+}
+
+
+def rename_professions(tmp, client_dir):
+    """Melee profession text says Brawler Bounty Hunter; the ranged one becomes Marksman Bounty Hunter."""
+    for t in ("skl_n", "skl_t", "skl_d", "skill_teacher"):
+        p = os.path.join(tmp, "string/en/%s.stf" % t)
+        ver, nxt, ents, names, order, ent_order = B.stf_parse(open(p, "rb").read())
+        changed = {names[i]: ents[i][1].replace("Melee Bounty Hunter", MELEE_NAME) for i in order if "Melee Bounty Hunter" in ents[i][1]}
+        if changed:
+            data = stf_with(open(p, "rb").read(), changed)
+            open(p, "wb").write(data)
+            print("%s: %d melee names" % (t, len(changed)))
+    for t, ents in RANGED_OVERRIDES.items():
+        name = "string/en/%s.stf" % t
+        p = os.path.join(tmp, name)
+        base = open(p, "rb").read() if os.path.exists(p) else client_effective(client_dir, name)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        data = stf_with(base, ents)
+        open(p, "wb").write(data)
+        print("%s: %d names" % (t, len(ents)))

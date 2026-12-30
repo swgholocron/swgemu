@@ -1,6 +1,5 @@
 trainer_meleebountyhunter = Creature:new {
-	objectName = "",
-	customName = "a Melee Bounty Hunter Trainer",
+	objectName = "@mob/creature_names:trainer_meleebountyhunter",
 	mobType = MOB_NPC,
 	faction = "",
 	level = 100,
