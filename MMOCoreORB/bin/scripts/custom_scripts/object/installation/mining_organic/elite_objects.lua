@@ -57,3 +57,9 @@ object_installation_mining_organic_mining_organic_elite_flora_farm_medium_shared
 object_installation_mining_organic_mining_organic_elite_flora_farm_heavy_shared = SharedInstallationObjectTemplate:new {
 	clientTemplateFileName = "object/installation/mining_organic/shared_mining_organic_elite_flora_farm_heavy.iff"
 }
+
+-- Register each client template with the server (the placement command looks the client path up by CRC;
+-- without this, using the deed fails with 'unknown template key' and nothing happens).
+ObjectTemplates:addClientTemplate(object_installation_mining_organic_mining_organic_elite_flora_farm_shared, "object/installation/mining_organic/shared_mining_organic_elite_flora_farm.iff")
+ObjectTemplates:addClientTemplate(object_installation_mining_organic_mining_organic_elite_flora_farm_medium_shared, "object/installation/mining_organic/shared_mining_organic_elite_flora_farm_medium.iff")
+ObjectTemplates:addClientTemplate(object_installation_mining_organic_mining_organic_elite_flora_farm_heavy_shared, "object/installation/mining_organic/shared_mining_organic_elite_flora_farm_heavy.iff")

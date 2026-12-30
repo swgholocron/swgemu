@@ -61,3 +61,10 @@ object_installation_generators_power_generator_elite_solar_style_1_shared = Shar
 object_installation_generators_power_generator_elite_wind_style_1_shared = SharedInstallationObjectTemplate:new {
 	clientTemplateFileName = "object/installation/generators/shared_power_generator_elite_wind_style_1.iff"
 }
+
+-- Register each client template with the server (the placement command looks the client path up by CRC;
+-- without this, using the deed fails with 'unknown template key' and nothing happens).
+ObjectTemplates:addClientTemplate(object_installation_generators_power_generator_elite_fusion_style_1_shared, "object/installation/generators/shared_power_generator_elite_fusion_style_1.iff")
+ObjectTemplates:addClientTemplate(object_installation_generators_power_generator_elite_photo_bio_style_1_shared, "object/installation/generators/shared_power_generator_elite_photo_bio_style_1.iff")
+ObjectTemplates:addClientTemplate(object_installation_generators_power_generator_elite_solar_style_1_shared, "object/installation/generators/shared_power_generator_elite_solar_style_1.iff")
+ObjectTemplates:addClientTemplate(object_installation_generators_power_generator_elite_wind_style_1_shared, "object/installation/generators/shared_power_generator_elite_wind_style_1.iff")

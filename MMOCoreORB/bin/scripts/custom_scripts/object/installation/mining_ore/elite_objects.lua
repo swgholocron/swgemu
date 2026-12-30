@@ -57,3 +57,9 @@ object_installation_mining_ore_mining_ore_elite_harvester_style_2_shared = Share
 object_installation_mining_ore_mining_ore_elite_harvester_heavy_shared = SharedInstallationObjectTemplate:new {
 	clientTemplateFileName = "object/installation/mining_ore/shared_mining_ore_elite_harvester_heavy.iff"
 }
+
+-- Register each client template with the server (the placement command looks the client path up by CRC;
+-- without this, using the deed fails with 'unknown template key' and nothing happens).
+ObjectTemplates:addClientTemplate(object_installation_mining_ore_mining_ore_elite_harvester_style_1_shared, "object/installation/mining_ore/shared_mining_ore_elite_harvester_style_1.iff")
+ObjectTemplates:addClientTemplate(object_installation_mining_ore_mining_ore_elite_harvester_style_2_shared, "object/installation/mining_ore/shared_mining_ore_elite_harvester_style_2.iff")
+ObjectTemplates:addClientTemplate(object_installation_mining_ore_mining_ore_elite_harvester_heavy_shared, "object/installation/mining_ore/shared_mining_ore_elite_harvester_heavy.iff")

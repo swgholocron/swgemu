@@ -57,3 +57,9 @@ object_installation_mining_gas_mining_elite_gas_harvester_style_2_shared = Share
 object_installation_mining_gas_mining_elite_gas_harvester_style_3_shared = SharedInstallationObjectTemplate:new {
 	clientTemplateFileName = "object/installation/mining_gas/shared_mining_elite_gas_harvester_style_3.iff"
 }
+
+-- Register each client template with the server (the placement command looks the client path up by CRC;
+-- without this, using the deed fails with 'unknown template key' and nothing happens).
+ObjectTemplates:addClientTemplate(object_installation_mining_gas_mining_elite_gas_harvester_style_1_shared, "object/installation/mining_gas/shared_mining_elite_gas_harvester_style_1.iff")
+ObjectTemplates:addClientTemplate(object_installation_mining_gas_mining_elite_gas_harvester_style_2_shared, "object/installation/mining_gas/shared_mining_elite_gas_harvester_style_2.iff")
+ObjectTemplates:addClientTemplate(object_installation_mining_gas_mining_elite_gas_harvester_style_3_shared, "object/installation/mining_gas/shared_mining_elite_gas_harvester_style_3.iff")
