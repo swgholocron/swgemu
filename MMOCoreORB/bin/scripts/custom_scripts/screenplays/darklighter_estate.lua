@@ -28,11 +28,8 @@ function darklighter_estate:start()
 		local angle = math.rad(i * (360 / self.drifters))
 		local x = self.centerX + math.cos(angle) * self.ringRadius
 		local y = self.centerY + math.sin(angle) * self.ringRadius
-		local point = getSpawnPoint(self.planet, x, y, 0, 15)
-
-		if (point ~= nil) then
-			self:spawnDrifter(point[1], point[2], point[3])
-		end
+		-- placed directly: the estate is a no-spawn area, which getSpawnPoint refuses
+		self:spawnDrifter(x, 0, y)
 	end
 end
 
@@ -40,8 +37,12 @@ function darklighter_estate:spawnDrifter(x, z, y)
 	local pDrifter = spawnMobile(self.planet, "estate_force_drifter", 0, x, z, y, getRandomNumber(0, 359), 0)
 
 	if (pDrifter == nil) then
+		printf("darklighter_estate: could not spawn a drifter at %d %d\n", x, y)
 		return
 	end
+
+	SceneObject(pDrifter):teleport(x, getTerrainHeight(pDrifter, x, y), y, 0)
+	z = SceneObject(pDrifter):getPositionZ()
 
 	writeData(SceneObject(pDrifter):getObjectID() .. ":estate:x", x)
 	writeData(SceneObject(pDrifter):getObjectID() .. ":estate:z", z)
