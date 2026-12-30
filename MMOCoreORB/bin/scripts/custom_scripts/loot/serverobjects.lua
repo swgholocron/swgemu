@@ -761,3 +761,7 @@ includeFile("custom_loot/items/life_day_pelt.lua")
 includeFile("custom_loot/groups/g_life_day_horn.lua")
 includeFile("custom_loot/groups/g_life_day_pup.lua")
 includeFile("custom_loot/groups/g_life_day_pelt.lua")
+
+-- Kyber Crystal and the Jedi Reliquary group (links to the Jedi-only groups)
+includeFile("custom_loot/items/lightsabers/kyber_crystal.lua")
+includeFile("custom_loot/groups/g_jedi_reliquary.lua")
