@@ -7,8 +7,8 @@ elite_ls_umakk = {
 	directObjectTemplate = "object/weapon/melee/sword_lightsaber_umakk.iff",
 	-- Gen 5 one-handed: same ranges as the crafted Gen 5 one-handed saber (Gen 4 +25% damage).
 	craftingValues = {
-		{"mindamage",175,200,0},
-		{"maxdamage",288,338,0},
+		{"mindamage",281,294,0},
+		{"maxdamage",381,406,0},
 		{"attackspeed",4.5,4.2,1},
 		{"woundchance",25,50,0},
 		{"forcecost",55,48,1},

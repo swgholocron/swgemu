@@ -80,6 +80,31 @@ void WeaponObjectImplementation::notifyLoadFromDatabase() {
 		}
 	}
 
+	// Umakk's and Adeen's sabers were missed by the first reroll: same one time reroll into the Gen 5 ranges
+	if (!umakkRerolled) {
+		umakkRerolled = true;
+
+		SharedObjectTemplate* tmpl = getObjectTemplate();
+
+		if (tmpl != nullptr && isJediWeapon()) {
+			String path = tmpl->getFullTemplateString();
+
+			if (path.contains("lightsaber_umakk") || path.contains("lightsaber_adeen")) {
+				float crystalDamage = 0;
+
+				for (int i = 0; i < getContainerObjectsSize(); ++i) {
+					ManagedReference<LightsaberCrystalComponent*> crystal = getContainerObject(i).castTo<LightsaberCrystalComponent*>();
+
+					if (crystal != nullptr && crystal->getDamage() > 0)
+						crystalDamage += crystal->getDamage();
+				}
+
+				setMinDamage(281 + System::random(294 - 281) + crystalDamage);
+				setMaxDamage(381 + System::random(406 - 381) + crystalDamage);
+			}
+		}
+	}
+
 	if (isJediWeapon()) {
 		// A color crystal that rolled its tuning damage on load never reached the blade
 		for (int i = 0; i < getContainerObjectsSize(); ++i) {
@@ -103,6 +128,7 @@ void WeaponObjectImplementation::loadTemplateData(SharedObjectTemplate* template
 
 	// Newly made weapons already use the current stats; only weapons saved before get the one time Gen 5 reroll
 	gen5Rerolled = true;
+	umakkRerolled = true;
 
 	attackType = weaponTemplate->getAttackType();
 	weaponEffect =  weaponTemplate->getWeaponEffect();

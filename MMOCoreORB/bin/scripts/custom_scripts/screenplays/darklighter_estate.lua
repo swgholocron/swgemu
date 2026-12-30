@@ -19,7 +19,16 @@ darklighter_estate = ScreenPlay:new {
 	fightRange = 50,
 	-- health and damage are multiplied by 1 + stepPerPlayer * (players - 1), up to maxMultiplier
 	stepPerPlayer = 0.25,
-	maxMultiplier = 2.0
+	maxMultiplier = 2.0,
+	-- drifters walking around the grounds
+	centerX = -706,
+	centerY = -6714,
+	patrollerCount = 11,
+	patrolRingMin = 25,        -- they start between this and patrolRingMax from the center
+	patrolRingMax = 90,
+	patrolRadius = 15,         -- and wander this far from where they started
+	patrolEveryMs = 25000,
+	patrolRespawnMs = 10 * 60 * 1000
 }
 
 registerScreenPlay("darklighter_estate", true)
@@ -34,6 +43,58 @@ function darklighter_estate:start()
 	end
 
 	self:reset()
+
+	for i = 1, self.patrollerCount do
+		self:spawnPatroller(i)
+	end
+end
+
+-- a drifter that walks a small area around its post; it comes back 10 minutes after it dies
+function darklighter_estate:spawnPatroller(slot)
+	local angle = math.rad((slot - 1) * (360 / self.patrollerCount) + getRandomNumber(-10, 10))
+	local dist = getRandomNumber(self.patrolRingMin, self.patrolRingMax)
+	local x = self.centerX + math.cos(angle) * dist
+	local y = self.centerY + math.sin(angle) * dist
+
+	local pFighter = self:spawnFighter("estate_force_drifter", self.guardLevel, x, y, "patrollerKilled")
+
+	if (pFighter == nil) then
+		return
+	end
+
+	local id = SceneObject(pFighter):getObjectID()
+	writeData(id .. ":estate:slot", slot)
+	writeData(id .. ":estate:homeX", x)
+	writeData(id .. ":estate:homeY", y)
+
+	createEvent(getRandomNumber(2000, self.patrolEveryMs), "darklighter_estate", "patrolStep", pFighter, "")
+end
+
+function darklighter_estate:patrolStep(pFighter)
+	if (pFighter == nil or not SceneObject(pFighter):isCreatureObject() or CreatureObject(pFighter):isDead()) then
+		return
+	end
+
+	if (not CreatureObject(pFighter):isInCombat()) then
+		local id = SceneObject(pFighter):getObjectID()
+		local x = readData(id .. ":estate:homeX") + getRandomNumber(-self.patrolRadius, self.patrolRadius)
+		local y = readData(id .. ":estate:homeY") + getRandomNumber(-self.patrolRadius, self.patrolRadius)
+
+		AiAgent(pFighter):clearPatrolPoints()
+		AiAgent(pFighter):addPatrolPoint(x, getTerrainHeight(pFighter, x, y), y, 0)
+		AiAgent(pFighter):setMovementState(AI_PATROLLING)
+	end
+
+	createEvent(self.patrolEveryMs + getRandomNumber(0, 10000), "darklighter_estate", "patrolStep", pFighter, "")
+end
+
+function darklighter_estate:patrollerKilled(pFighter, pKiller)
+	createEvent(self.patrolRespawnMs, "darklighter_estate", "respawnPatroller", nil, tostring(readData(SceneObject(pFighter):getObjectID() .. ":estate:slot")))
+	return 1
+end
+
+function darklighter_estate:respawnPatroller(pNothing, args)
+	self:spawnPatroller(tonumber(args))
 end
 
 function darklighter_estate:reset()
