@@ -833,7 +833,19 @@ void SlicingSessionImplementation::handleArmorSlice() {
 		return;
 	}
 
+	// Master Smuggler never rolls under 20%
+	if (sliceSkill >= 5 && min < 20)
+		min = 20;
+
 	uint8 percent = System::random(max - min) + min;
+
+	// A sliced armor piece always gets every socket, on top of the slice bonus
+	if (tangibleObject->isArmorObject()) {
+		ArmorObject* armorPiece = cast<ArmorObject*>(tangibleObject.get());
+		Locker sockLocker(armorPiece);
+		armorPiece->setMaxSockets(WearableObject::MAXSOCKETS);
+		player->sendSystemMessage("Your slicing has opened every attachment socket on the armor.");
+	}
 
 	switch (sliceType) {
 	case 0:
