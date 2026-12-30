@@ -131,9 +131,14 @@ worldboss_7 = Creature:new {
 			lootChance = 1000000
 		}
         },
-	weapons = {"blood_razer_weapons"},
+	-- The server reads primaryWeapon/secondaryWeapon and primaryAttacks/secondaryAttacks (not weapons and attacks).
+	-- First weapon: a lightsaber with saber attacks. Second weapon: the ranged saber, used with force powers at range.
+	primaryWeapon = "dark_jedi_weapons_gen4",
+	secondaryWeapon = "dark_jedi_weapons_ranged",
+	lightsaberColor = 0,
 	conversationTemplate = "",
-	attacks = merge(pikemanmaster,riflemanmaster,pistoleermaster)
+	primaryAttacks = lightsabermaster,
+	secondaryAttacks = forcepowermaster
 }
 
 CreatureTemplates:addCreatureTemplate(worldboss_7, "worldboss_7")
