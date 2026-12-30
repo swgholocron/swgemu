@@ -43,7 +43,11 @@ void VehicleDeedImplementation::updateCraftingValues(CraftingValues* values, boo
 	 * hitpoints			varies, integrity of vehicle
 	 */
 
-	hitPoints = (int) values->getCurrentValue("hit_points");
+	// A schematic without a hit_points value returns -999999; keep the default then
+	int crafted = (int) values->getCurrentValue("hit_points");
+
+	if (crafted > 0)
+		hitPoints = crafted;
 }
 
 void VehicleDeedImplementation::fillObjectMenuResponse(ObjectMenuResponse* menuResponse, CreatureObject* player) {
@@ -109,7 +113,8 @@ int VehicleDeedImplementation::handleObjectMenuSelect(CreatureObject* player, by
 		Locker vlocker(vehicle, player);
 
 		vehicle->createChildObjects();
-		vehicle->setMaxCondition(hitPoints);
+		// Deeds crafted before the fix can hold a negative hit point value
+		vehicle->setMaxCondition(hitPoints > 0 ? hitPoints : 1500);
 		vehicle->setConditionDamage(0);
 		vehicleControlDevice->setControlledObject(vehicle);
 

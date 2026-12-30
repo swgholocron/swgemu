@@ -150,6 +150,14 @@ void VehicleControlDeviceImplementation::spawnObject(CreatureObject* player) {
 
 	Vector3 playerWorld = player->getWorldPosition();
 
+	// Vehicles made from a bad deed have a negative max condition and are born disabled: repair them
+	if (controlledObject->getMaxCondition() <= 0) {
+		Locker fixLocker(controlledObject, player);
+		controlledObject->setMaxCondition(1500);
+		controlledObject->setConditionDamage(0);
+		controlledObject->setDisabled(false);
+	}
+
 	controlledObject->initializePosition(playerWorld.getX(), playerWorld.getZ(), playerWorld.getY());
 	ManagedReference<CreatureObject*> vehicle = nullptr;
 
