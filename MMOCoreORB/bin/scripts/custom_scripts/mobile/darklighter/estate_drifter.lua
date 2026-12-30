@@ -1,0 +1,47 @@
+-- Darklighter estate force users. One drifter is a real fight for a fully templated player, two together are almost
+-- impossible, and a third means the player should run. They share no social group and do not call for help, so a pull
+-- brings only the ones that notice the player on their own; the screenplay spreads them out so the 2nd and 3rd join only
+-- when the player runs into their area.
+
+estate_force_drifter = Creature:new {
+	objectName = "",
+	customName = "a Forsaken Force Drifter",
+	socialGroup = "",
+	faction = "",
+	level = 200,
+	chanceHit = 16,
+	damageMin = 1100,
+	damageMax = 1800,
+	baseXp = 12000,
+	baseHAM = 150000,
+	baseHAMmax = 200000,
+	armor = 3,
+	resists = {55,55,60,50,50,30,90,30,-1},
+	meatType = "",
+	meatAmount = 0,
+	hideType = "",
+	hideAmount = 0,
+	boneType = "",
+	boneAmount = 0,
+	milk = 0,
+	tamingChance = 0,
+	ferocity = 0,
+	aggroRadius = 20,
+	pvpBitmask = AGGRESSIVE + ATTACKABLE + ENEMY,
+	creatureBitmask = KILLER,
+	optionsBitmask = AIENABLED,
+	diet = HERBIVORE,
+	templates = {"object/mobile/dressed_forsaken_force_drifter.iff"},
+	lootGroups = {
+		{ groups = { {group = "armor_attachments", chance = 5000000}, {group = "weapon_attachments", chance = 5000000} }, lootChance = 2000000 }
+	},
+	-- The server reads primaryWeapon and primaryAttacks (not weapons and attacks). A crafted-type saber, so the blade color applies.
+	primaryWeapon = "dark_jedi_weapons_gen4",
+	secondaryWeapon = "unarmed",
+	lightsaberColor = 0,
+	conversationTemplate = "",
+	primaryAttacks = merge(lightsabermaster,forcepowermaster),
+	secondaryAttacks = { }
+}
+
+CreatureTemplates:addCreatureTemplate(estate_force_drifter, "estate_force_drifter")

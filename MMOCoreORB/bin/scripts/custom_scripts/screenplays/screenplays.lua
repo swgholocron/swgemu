@@ -60,3 +60,4 @@ includeFile("../custom_scripts/screenplays/challenge_trials.lua")
 
 -- The Echo Depths (roguelike floors for a party, started at the Hydian hangar)
 includeFile("../custom_scripts/screenplays/echo_depths.lua")
+includeFile("../custom_scripts/screenplays/darklighter_estate.lua")
