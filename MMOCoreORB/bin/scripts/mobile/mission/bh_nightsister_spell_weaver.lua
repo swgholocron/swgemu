@@ -32,46 +32,46 @@ bh_nightsister_spell_weaver = Creature:new {
 	lootGroups = {
 		{
 			groups = {
-				{group = "tierone", chance = 2500000},
-				{group = "tiertwo", chance = 1000000},
-				{group = "tierdiamond", chance = 1000000},
-				{group = "non_jedi_rings_ranged", chance = 500000},
-				{group = "capes", chance = 500000},
-				{group = "power_crystals", chance = 500000},
-				{group = "nge_all", chance = 500000},
-				{group = "weapons_all", chance = 500000},
-				{group = "clothing_attachments", chance = 1000000},
-				{group = "armor_attachments", chance = 1000000}
+				{group = "tierone", chance = 2777776},
+				{group = "tiertwo", chance = 1111111},
+				{group = "tierdiamond", chance = 1111111},
+				{group = "non_jedi_rings_ranged", chance = 555556},
+				{group = "capes", chance = 555556},
+				{group = "power_crystals", chance = 555556},
+				{group = "nge_all", chance = 555556},
+				{group = "weapons_all", chance = 555556},
+				{group = "clothing_attachments", chance = 1111111},
+				{group = "armor_attachments", chance = 1111111}
 			},
 			lootChance = 10000000
 		},
 		{
 			groups = {
-				{group = "tierone", chance = 2500000},
-				{group = "tiertwo", chance = 1000000},
-				{group = "tierdiamond", chance = 1000000},
-				{group = "non_jedi_rings", chance = 500000},
-				{group = "g_necklaces", chance = 500000},
-				{group = "color_crystals", chance = 500000},
-				{group = "nge_all", chance = 500000},
-				{group = "weapons_all", chance = 500000},
-				{group = "clothing_attachments", chance = 1000000},
-				{group = "armor_attachments", chance = 1000000}
+				{group = "tierone", chance = 2777776},
+				{group = "tiertwo", chance = 1111111},
+				{group = "tierdiamond", chance = 1111111},
+				{group = "non_jedi_rings", chance = 555556},
+				{group = "g_necklaces", chance = 555556},
+				{group = "color_crystals", chance = 555556},
+				{group = "nge_all", chance = 555556},
+				{group = "weapons_all", chance = 555556},
+				{group = "clothing_attachments", chance = 1111111},
+				{group = "armor_attachments", chance = 1111111}
 			},
 			lootChance = 10000000
 		},
 		{
 			groups = {
-				{group = "tierone", chance = 2500000},
-				{group = "tiertwo", chance = 1000000},
-				{group = "tierdiamond", chance = 1000000},
-				{group = "vehicledeedsnormal", chance = 500000},
-				{group = "vehicledeedsrare", chance = 500000},
-				{group = "g_named_crystals", chance = 500000},
-				{group = "nge_all", chance = 500000},
-				{group = "weapons_all", chance = 500000},
-				{group = "clothing_attachments", chance = 1000000},
-				{group = "armor_attachments", chance = 1000000}
+				{group = "tierone", chance = 2777776},
+				{group = "tiertwo", chance = 1111111},
+				{group = "tierdiamond", chance = 1111111},
+				{group = "vehicledeedsnormal", chance = 555556},
+				{group = "vehicledeedsrare", chance = 555556},
+				{group = "g_named_crystals", chance = 555556},
+				{group = "nge_all", chance = 555556},
+				{group = "weapons_all", chance = 555556},
+				{group = "clothing_attachments", chance = 1111111},
+				{group = "armor_attachments", chance = 1111111}
 			},
 			lootChance = 10000000
 		}
