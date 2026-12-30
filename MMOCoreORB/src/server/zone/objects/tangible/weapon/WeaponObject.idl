@@ -85,6 +85,7 @@ class WeaponObject extends TangibleObject {
 
 	protected int socketCount;
 	protected boolean socketsGenerated;
+	protected boolean gen5Rerolled;
 	protected int usedSocketCount;
 
 	public static final int MAXSOCKETS = 4;

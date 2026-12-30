@@ -55,6 +55,31 @@ void WeaponObjectImplementation::notifyLoadFromDatabase() {
 
 	TangibleObjectImplementation::notifyLoadFromDatabase();
 
+	// One time reroll of every Gen 5 crafted saber into the Gen 5 damage ranges (crystal damage stays on top)
+	if (!gen5Rerolled) {
+		gen5Rerolled = true;
+
+		SharedObjectTemplate* tmpl = getObjectTemplate();
+
+		if (tmpl != nullptr && isJediWeapon()) {
+			String path = tmpl->getFullTemplateString();
+
+			if (path.contains("_gen5") || path.contains("pvp_bf")) {
+				float crystalDamage = 0;
+
+				for (int i = 0; i < getContainerObjectsSize(); ++i) {
+					ManagedReference<LightsaberCrystalComponent*> crystal = getContainerObject(i).castTo<LightsaberCrystalComponent*>();
+
+					if (crystal != nullptr && crystal->getDamage() > 0)
+						crystalDamage += crystal->getDamage();
+				}
+
+				setMinDamage(281 + System::random(294 - 281) + crystalDamage);
+				setMaxDamage(381 + System::random(406 - 381) + crystalDamage);
+			}
+		}
+	}
+
 	if (isJediWeapon()) {
 		// A color crystal that rolled its tuning damage on load never reached the blade
 		for (int i = 0; i < getContainerObjectsSize(); ++i) {
@@ -75,6 +100,9 @@ void WeaponObjectImplementation::loadTemplateData(SharedObjectTemplate* template
 	weaponTemplate = dynamic_cast<SharedWeaponObjectTemplate*>(templateData);
 
 	certified = false;
+
+	// Newly made weapons already use the current stats; only weapons saved before get the one time Gen 5 reroll
+	gen5Rerolled = true;
 
 	attackType = weaponTemplate->getAttackType();
 	weaponEffect =  weaponTemplate->getWeaponEffect();
