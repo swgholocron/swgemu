@@ -33,7 +33,9 @@ estate_force_drifter = Creature:new {
 	diet = HERBIVORE,
 	templates = {"object/mobile/dressed_forsaken_force_drifter.iff"},
 	lootGroups = {
-		{ groups = { {group = "armor_attachments", chance = 5000000}, {group = "weapon_attachments", chance = 5000000} }, lootChance = 2000000 }
+		{ groups = { {group = "armor_attachments", chance = 5000000}, {group = "weapon_attachments", chance = 5000000} }, lootChance = 2000000 },
+		-- Jedi Reliquary: 20% chance of one roll
+		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 2000000 }
 	},
 	-- The server reads primaryWeapon and primaryAttacks (not weapons and attacks). A crafted-type saber, so the blade color applies.
 	primaryWeapon = "dark_jedi_weapons_gen4",
@@ -46,7 +48,7 @@ estate_force_drifter = Creature:new {
 
 CreatureTemplates:addCreatureTemplate(estate_force_drifter, "estate_force_drifter")
 
--- The leader: 25% more level, health and damage than a regular drifter. Its loot is the chest it guards.
+-- The leader: 25% more level, health and damage than a regular drifter. Besides the chest it guards, it carries the Jedi Reliquary.
 estate_force_drifter_leader = Creature:new {
 	objectName = "",
 	customName = "a Forsaken Force Drifter Leader",
@@ -76,7 +78,11 @@ estate_force_drifter_leader = Creature:new {
 	optionsBitmask = AIENABLED,
 	diet = HERBIVORE,
 	templates = {"object/mobile/dressed_forsaken_force_drifter.iff"},
-	lootGroups = {},
+	lootGroups = {
+		-- Jedi Reliquary, rolled twice: 50% for the first, 10% for the second
+		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 5000000 },
+		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 1000000 }
+	},
 	-- The server reads primaryWeapon and primaryAttacks (not weapons and attacks). A crafted-type saber, so the blade color applies.
 	primaryWeapon = "dark_jedi_weapons_gen4",
 	secondaryWeapon = "unarmed",
