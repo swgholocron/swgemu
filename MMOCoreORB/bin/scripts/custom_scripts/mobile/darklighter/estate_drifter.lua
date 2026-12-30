@@ -6,7 +6,7 @@
 estate_force_drifter = Creature:new {
 	objectName = "",
 	customName = "a Forsaken Force Drifter",
-	socialGroup = "",
+	socialGroup = "darklighter", -- friendly to the estate NPCs (no PACK flag, so drifters never call each other in)
 	faction = "",
 	level = 200,
 	chanceHit = 16,
