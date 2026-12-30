@@ -69,3 +69,11 @@ object_weapon_sword_lightsaber_adeen_shared = SharedWeaponObjectTemplate:new {
 object_weapon_sword_lightsaber_umakk_shared = SharedWeaponObjectTemplate:new {
 	clientTemplateFileName = "object/weapon/melee/shared_sword_lightsaber_umakk.iff"
 }
+
+object_weapon_sword_lightsaber_umakk_crafted_shared = SharedWeaponObjectTemplate:new {
+	clientTemplateFileName = "object/weapon/melee/sword/crafted_saber/shared_sword_lightsaber_umakk_crafted.iff"
+}
+
+object_weapon_sword_lightsaber_adeen_crafted_shared = SharedWeaponObjectTemplate:new {
+	clientTemplateFileName = "object/weapon/melee/sword/crafted_saber/shared_sword_lightsaber_adeen_crafted.iff"
+}

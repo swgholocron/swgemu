@@ -61,3 +61,11 @@ object_draft_schematic_sword_lightsaber_one_handed_gen5_shared = SharedDraftSche
 object_draft_schematic_lightsaber_mandalorian_shared = SharedDraftSchematicObjectTemplate:new {
 	clientTemplateFileName = "object/draft_schematic/weapon/shared_lightsaber_mandalorian.iff"
 }
+
+object_draft_schematic_sword_lightsaber_umakk_shared = SharedDraftSchematicObjectTemplate:new {
+	clientTemplateFileName = "object/draft_schematic/weapon/lightsaber/shared_sword_lightsaber_umakk.iff"
+}
+
+object_draft_schematic_sword_lightsaber_adeen_shared = SharedDraftSchematicObjectTemplate:new {
+	clientTemplateFileName = "object/draft_schematic/weapon/lightsaber/shared_sword_lightsaber_adeen.iff"
+}

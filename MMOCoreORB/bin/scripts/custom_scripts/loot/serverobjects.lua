@@ -409,6 +409,8 @@ includeFile("items/weapon/lightsaber/elite_ls_schematic_polearm.lua")
 includeFile("items/weapon/lightsaber/elite_ls_schematic_two_handed.lua")
 includeFile("items/weapon/lightsaber/elite_ls_adeen.lua")
 includeFile("items/weapon/lightsaber/elite_ls_umakk.lua")
+includeFile("items/weapon/lightsaber/elite_ls_schematic_umakk.lua")
+includeFile("items/weapon/lightsaber/elite_ls_schematic_adeen.lua")
 includeFile("groups/eliteLightsabers.lua")
 
 -- Rare refined lightsaber crystal pack drop, added to Krayt Dragon loot (see mobile/tatooine/*krayt*.lua).

@@ -46,3 +46,5 @@ includeFile("../custom_scripts/object/weapon/lightsaber_elite/sword_lightsaber_p
 includeFile("../custom_scripts/object/weapon/lightsaber_elite/sword_lightsaber_one_handed_pvp_bf.lua")
 includeFile("../custom_scripts/object/weapon/lightsaber_elite/sword_lightsaber_adeen.lua")
 includeFile("../custom_scripts/object/weapon/lightsaber_elite/sword_lightsaber_umakk.lua")
+includeFile("../custom_scripts/object/weapon/lightsaber_elite/sword_lightsaber_umakk_crafted.lua")
+includeFile("../custom_scripts/object/weapon/lightsaber_elite/sword_lightsaber_adeen_crafted.lua")

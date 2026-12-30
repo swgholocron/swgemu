@@ -46,3 +46,5 @@ includeFile("../custom_scripts/object/draft_schematic/lightsaber_elite/lightsabe
 includeFile("../custom_scripts/object/draft_schematic/lightsaber_elite/lightsaber_reverse.lua")
 includeFile("../custom_scripts/object/draft_schematic/lightsaber_elite/sword_lightsaber_one_handed_gen5.lua")
 includeFile("../custom_scripts/object/draft_schematic/lightsaber_elite/lightsaber_mandalorian.lua")
+includeFile("../custom_scripts/object/draft_schematic/lightsaber_elite/sword_lightsaber_umakk.lua")
+includeFile("../custom_scripts/object/draft_schematic/lightsaber_elite/sword_lightsaber_adeen.lua")
