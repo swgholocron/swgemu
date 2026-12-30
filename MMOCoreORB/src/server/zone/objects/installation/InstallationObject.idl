@@ -103,6 +103,11 @@ class InstallationObject extends StructureObject {
 	@local
 	public native void loadTemplateData(SharedObjectTemplate templateData);
 
+	/**
+	 * Repairs harvesters and generators placed from deeds that carried no extraction rate or hopper size
+	 */
+	public native void notifyLoadFromDatabase();
+
 	@preLocked
 	public native void updateResourceContainerQuantity(ResourceContainer container, int newQuantity, boolean notifyClient = true);
 

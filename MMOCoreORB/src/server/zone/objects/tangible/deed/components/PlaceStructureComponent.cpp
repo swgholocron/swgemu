@@ -28,8 +28,20 @@ int PlaceStructureComponent::notifyStructurePlaced(StructureDeed* deed, Creature
 
 	if (structureObject->isInstallationObject()) {
 		InstallationObject* installationObject = cast<InstallationObject*>(structureObject);
-		installationObject->setExtractionRate(deed->getExtractionRate());
-		installationObject->setHopperSizeMax(deed->getHopperSize());
+		float rate = deed->getExtractionRate();
+		float hopper = deed->getHopperSize();
+
+		// A deed with no crafted values (rate -999999, or none) would make a harvester that cannot run: use the elite defaults
+		if (installationObject->isHarvesterObject() || installationObject->isGeneratorObject()) {
+			if (rate <= 0)
+				rate = 44;
+
+			if (hopper <= 0)
+				hopper = installationObject->isGeneratorObject() ? 175000 : 350000;
+		}
+
+		installationObject->setExtractionRate(rate);
+		installationObject->setHopperSizeMax(hopper);
 	}
 
 	return 0;

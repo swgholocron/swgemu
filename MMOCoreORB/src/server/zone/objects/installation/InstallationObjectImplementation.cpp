@@ -32,6 +32,20 @@
 #include "server/zone/objects/intangible/PetControlDevice.h"
 #include "server/zone/managers/creature/PetManager.h"
 
+void InstallationObjectImplementation::notifyLoadFromDatabase() {
+	StructureObjectImplementation::notifyLoadFromDatabase();
+
+	// A harvester or generator placed from a deed with no extraction rate or hopper size stored (the crafting values were
+	// "not found", -999999) cannot run. Give it the elite defaults.
+	if (isHarvesterObject() || isGeneratorObject()) {
+		if (extractionRate <= 0)
+			extractionRate = 44;
+
+		if (hopperSizeMax <= 0)
+			hopperSizeMax = isGeneratorObject() ? 175000 : 350000;
+	}
+}
+
 void InstallationObjectImplementation::loadTemplateData(SharedObjectTemplate* templateData) {
 	StructureObjectImplementation::loadTemplateData(templateData);
 
