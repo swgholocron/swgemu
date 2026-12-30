@@ -79,9 +79,11 @@ bounty_target_1 = Creature:new {
 	lootGroups = {
 		{ groups = { {group = "tierone", chance = 10000000} }, lootChance = 10000000 }
 	},
-	weapons = {"pirate_weapons_light"},
+	primaryWeapon = "pirate_weapons_light",
+	secondaryWeapon = "unarmed",
 	conversationTemplate = "",
-	attacks = merge(marksmanmaster,brawlermaster)
+	primaryAttacks = merge(marksmanmaster,brawlermaster),
+	secondaryAttacks = { }
 }
 
 CreatureTemplates:addCreatureTemplate(bounty_target_1, "bounty_target_1")
@@ -126,9 +128,11 @@ bounty_target_2 = Creature:new {
 		{ groups = { {group = "tiertwo", chance = 10000000} }, lootChance = 10000000 },
 		{ groups = { {group = "armor_attachments", chance = 5000000}, {group = "clothing_attachments", chance = 5000000} }, lootChance = 3000000 }
 	},
-	weapons = {"pirate_weapons_medium"},
+	primaryWeapon = "pirate_weapons_medium",
+	secondaryWeapon = "unarmed",
 	conversationTemplate = "",
-	attacks = merge(marksmanmaster,brawlermaster,pistoleermaster)
+	primaryAttacks = merge(marksmanmaster,brawlermaster,pistoleermaster),
+	secondaryAttacks = { }
 }
 
 CreatureTemplates:addCreatureTemplate(bounty_target_2, "bounty_target_2")
@@ -174,9 +178,11 @@ bounty_target_3 = Creature:new {
 		{ groups = { {group = "armor_attachments", chance = 4000000}, {group = "clothing_attachments", chance = 3000000}, {group = "weapon_attachments", chance = 3000000} }, lootChance = 5000000 },
 		{ groups = { {group = "eliteWeaponsNamed", chance = 10000000} }, lootChance = 100000 }
 	},
-	weapons = {"pirate_weapons_heavy"},
+	primaryWeapon = "pirate_weapons_heavy",
+	secondaryWeapon = "unarmed",
 	conversationTemplate = "",
-	attacks = merge(bountyhuntermaster,marksmanmaster,brawlermaster,pistoleermaster)
+	primaryAttacks = merge(bountyhuntermaster,marksmanmaster,brawlermaster,pistoleermaster),
+	secondaryAttacks = { }
 }
 
 CreatureTemplates:addCreatureTemplate(bounty_target_3, "bounty_target_3")
@@ -224,9 +230,11 @@ bounty_target_4 = Creature:new {
 		{ groups = { {group = "eliteWeaponsNamed", chance = 10000000} }, lootChance = 400000 },
 		{ groups = { {group = "eliteWearableMisc", chance = 10000000} }, lootChance = 300000 }
 	},
-	weapons = {"pirate_weapons_heavy"},
+	primaryWeapon = "pirate_weapons_heavy",
+	secondaryWeapon = "unarmed",
 	conversationTemplate = "",
-	attacks = merge(bountyhuntermaster,marksmanmaster,brawlermaster,pistoleermaster,commandomaster,carbineermaster)
+	primaryAttacks = merge(bountyhuntermaster,marksmanmaster,brawlermaster,pistoleermaster,commandomaster,carbineermaster),
+	secondaryAttacks = { }
 }
 
 CreatureTemplates:addCreatureTemplate(bounty_target_4, "bounty_target_4")
@@ -275,9 +283,11 @@ bounty_target_5 = Creature:new {
 		{ groups = { {group = "eliteWearableMisc", chance = 10000000} }, lootChance = 900000 },
 		{ groups = { {group = "eliteArmorSchematics", chance = 10000000} }, lootChance = 400000 }
 	},
-	weapons = {"death_watch_commander_weapons"},
+	primaryWeapon = "death_watch_commander_weapons",
+	secondaryWeapon = "unarmed",
 	conversationTemplate = "",
-	attacks = merge(bountyhuntermaster,marksmanmaster,brawlermaster,pistoleermaster,commandomaster,carbineermaster)
+	primaryAttacks = merge(bountyhuntermaster,marksmanmaster,brawlermaster,pistoleermaster,commandomaster,carbineermaster),
+	secondaryAttacks = { }
 }
 
 CreatureTemplates:addCreatureTemplate(bounty_target_5, "bounty_target_5")
