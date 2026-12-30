@@ -43,12 +43,12 @@ mandalorian_aloruus = Creature:new {
 			groups = {
         {group = "bounty_hunter_armor", chance = 4500000},
 				{group = "weapons_all", chance = 2500000},
-				{group = "g_sword_mandalorian", chance = 500000},
-				{group = "g_carbine_mandalorian", chance = 500000},
-				{group = "g_blasterfist", chance = 500000},
-				{group = "g_pistol_mandalorian", chance = 500000},
-				{group = "g_2h_sword_katana", chance = 500000},
-				{group = "g_rifle_mandalorian", chance = 500000},
+				{group = "elite_mw_sword_mandalorian", chance = 500000},
+				{group = "carbines", chance = 500000},
+				{group = "elite_mw_mando_mytho_claw", chance = 500000},
+				{group = "pistols", chance = 500000},
+				{group = "elite_mw_mandoviol_smasher", chance = 500000},
+				{group = "rifles", chance = 500000},
 			},
 			lootChance = 10000000
 	},

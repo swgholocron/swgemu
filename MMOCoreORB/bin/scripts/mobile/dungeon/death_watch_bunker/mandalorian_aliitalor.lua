@@ -31,7 +31,7 @@ mandalorian_aliitalor = Creature:new {
   lootGroups = {
 		{
 			groups = {
-				{group = "pearls_flawless", chance = 5000000},
+				{group = "krayt_pearls", chance = 5000000},
 				{group = "death_watch_bunker_ingredient_protective",  chance = 100000},
 				{group = "death_watch_bunker_ingredient_binary",  chance = 100000},
 				{group = "armor_attachments", chance = 2400000},
@@ -43,13 +43,13 @@ mandalorian_aliitalor = Creature:new {
 			groups = {
         {group = "bounty_hunter_armor", chance = 4500000},
 				{group = "weapons_all", chance = 2000000},
-				{group = "g_sword_mandalorian", chance = 500000},
-				{group = "g_carbine_mandalorian", chance = 500000},
-				{group = "g_2h_sword_katana", chance = 500000},
-				{group = "g_pistol_mandalorian", chance = 500000},
-				{group = "g_blasterfist", chance = 500000},
-				{group = "g_rifle_mandalorian", chance = 500000},
-				{group = "g_carbine_bounty_ee3", chance = 500000}
+				{group = "elite_mw_sword_mandalorian", chance = 500000},
+				{group = "carbines", chance = 500000},
+				{group = "elite_mw_mandoviol_smasher", chance = 500000},
+				{group = "pistols", chance = 500000},
+				{group = "elite_mw_mando_mytho_claw", chance = 500000},
+				{group = "rifles", chance = 500000},
+				{group = "carbine_ee3", chance = 500000}
 			},
 			lootChance = 10000000
 	},
