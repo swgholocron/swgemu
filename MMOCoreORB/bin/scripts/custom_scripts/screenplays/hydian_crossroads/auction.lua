@@ -54,9 +54,18 @@ function HydianAuction:getLot(slot)
 	end
 
 	local f = self:split(text, "|")
+	f[2] = self:currentTemplate(f[2])
 
 	return { id = tonumber(f[1]), template = f[2], name = self:displayName(f[2], f[3]), start = tonumber(f[4]), finish = tonumber(f[5]),
 		bid = tonumber(f[6]), bidderId = f[7], bidderName = f[8], bids = tonumber(f[9]) }
+end
+
+-- Umakk's and Adeen's lightsabers are now sold as schematics. Lots already running and prizes already won under the old
+-- saber templates are turned into the schematics, so the winner gets a schematic, never a finished saber.
+HydianAuction.replacedTemplates = { elite_ls_umakk = "elite_ls_schematic_umakk", elite_ls_adeen = "elite_ls_schematic_adeen" }
+
+function HydianAuction:currentTemplate(template)
+	return self.replacedTemplates[template] or template
 end
 
 -- The name shown for an item comes from the current pool, so regenerating the pool renames lots already running.
@@ -114,7 +123,13 @@ function HydianAuction:getWinnings(playerId)
 
 	for entry in string.gmatch(text, "([^;]+)") do
 		local f = self:split(entry, "|")
-		table.insert(wins, { template = f[1], name = f[2] })
+		local name = f[2]
+
+		if (self.replacedTemplates[f[1]] ~= nil) then
+			name = "Elite lightsaber schematic: " .. (f[1] == "elite_ls_umakk" and "Umakk" or "Adeen") .. "'s lightsaber schematic"
+		end
+
+		table.insert(wins, { template = self:currentTemplate(f[1]), name = name })
 	end
 
 	return wins
