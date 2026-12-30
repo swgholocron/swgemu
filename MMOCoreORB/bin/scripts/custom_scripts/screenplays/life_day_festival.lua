@@ -125,7 +125,7 @@ LifeDayFestival = ScreenPlay:new {
 		{ name = "Vault: Frostfang Pelt Rug", cost = 80, group = "g_life_day_pelt", vault = true },
 		{ name = "Vault: Elite Vehicle Deed (you choose which)", cost = 90, pick = "vehicle", vault = true },
 		{ name = "Vault: Frostfang's Horn", cost = 100, group = "g_life_day_horn", vault = true },
-		{ name = "Vault: Elite Harvester Deed (you choose which)", cost = 100, pick = "harvester", vault = true },
+		{ name = "Vault: Elite Harvester Deed (you choose which; Improved ones cost triple)", cost = 100, pick = "harvester", vault = true },
 		{ name = "Vault: Frostfang Pup Deed (pet)", cost = 120, group = "g_life_day_pup", vault = true },
 		{ name = "Vault: Elite Walker Deed (you choose which)", cost = 150, pick = "walker", vault = true },
 	},
@@ -263,23 +263,23 @@ LifeDayFestival = ScreenPlay:new {
 			{ "elite_veh_veh_temp_walker1_deed", "Temp Walker1 deed" },
 		} },
 		harvester = { title = "Elite Harvester Deed", level = 300, items = {
-			{ "elite_harvester_liquid", "Elite chemical harvester deed" },
-			{ "elite_harvester_liquid_medium", "Elite chemical harvester deed, improved" },
+			{ "elite_harvester_liquid", "Elite chemical harvester deed (Improved)", 3 },
+			{ "elite_harvester_liquid_medium", "Elite medium chemical harvester deed" },
 			{ "elite_harvester_creature", "Elite creature farm deed" },
-			{ "elite_harvester_flora", "Elite flora farm deed" },
-			{ "elite_harvester_flora_medium", "Elite flora farm deed, improved" },
+			{ "elite_harvester_flora", "Elite flora farm deed (Improved)", 3 },
+			{ "elite_harvester_flora_medium", "Elite medium flora farm deed" },
 			{ "elite_generator_fusion", "Elite fusion generator deed" },
-			{ "elite_harvester_gas", "Elite gas harvester deed" },
-			{ "elite_harvester_gas_medium", "Elite gas harvester deed, improved" },
+			{ "elite_harvester_gas", "Elite gas harvester deed (Improved)", 3 },
+			{ "elite_harvester_gas_medium", "Elite medium gas harvester deed" },
 			{ "elite_harvester_liquid_heavy", "Elite heavy chemical harvester deed" },
 			{ "elite_harvester_flora_heavy", "Elite heavy flora farm deed" },
 			{ "elite_harvester_gas_heavy", "Elite heavy gas harvester deed" },
 			{ "elite_harvester_moisture_heavy", "Elite heavy moisture harvester deed" },
 			{ "elite_harvester_ore_heavy", "Elite heavy ore harvester deed" },
-			{ "elite_harvester_moisture", "Elite moisture harvester deed" },
-			{ "elite_harvester_moisture_medium", "Elite moisture harvester deed, improved" },
-			{ "elite_harvester_ore_s1", "Elite ore harvester deed" },
-			{ "elite_harvester_ore_s2", "Elite ore harvester deed, improved" },
+			{ "elite_harvester_moisture", "Elite moisture harvester deed (Improved)", 3 },
+			{ "elite_harvester_moisture_medium", "Elite medium moisture harvester deed" },
+			{ "elite_harvester_ore_s1", "Elite ore harvester deed (Improved)", 3 },
+			{ "elite_harvester_ore_s2", "Elite medium ore harvester deed" },
 			{ "elite_generator_photo_bio", "Elite photo-bio generator deed" },
 			{ "elite_generator_solar", "Elite solar generator deed" },
 			{ "elite_generator_wind", "Elite wind generator deed" },
@@ -766,7 +766,13 @@ function LifeDayFestival:openPick(pPlayer, item)
 	sui.setPrompt("Pick the one you want. It costs " .. item.cost .. " Festive Tokens, and you have " .. self:getTokens(pPlayer) .. ". Weapons and armor are made at level " .. pick.level .. ".")
 
 	for i = 1, #pick.items do
-		sui.add(pick.items[i][2], "")
+		local price = item.cost * (pick.items[i][3] or 1)
+
+		if (price ~= item.cost) then
+			sui.add(pick.items[i][2] .. " - " .. price .. " tokens", "")
+		else
+			sui.add(pick.items[i][2], "")
+		end
 	end
 
 	sui.sendTo(pPlayer)
@@ -811,10 +817,12 @@ function LifeDayFestival:pickChosen(pPlayer, pSui, eventIndex, args)
 		return
 	end
 
+	-- a pick entry can carry a price multiplier as its third value
+	local cost = item.cost * (choice[3] or 1)
 	local tokens = self:getTokens(pPlayer)
 
-	if (tokens < item.cost) then
-		CreatureObject(pPlayer):sendSystemMessage("That costs " .. item.cost .. " Festive Tokens. You have " .. tokens .. ".")
+	if (tokens < cost) then
+		CreatureObject(pPlayer):sendSystemMessage("That costs " .. cost .. " Festive Tokens. You have " .. tokens .. ".")
 		return
 	end
 
@@ -831,9 +839,9 @@ function LifeDayFestival:pickChosen(pPlayer, pSui, eventIndex, args)
 		return
 	end
 
-	local left = self:addTokens(pPlayer, -item.cost)
+	local left = self:addTokens(pPlayer, -cost)
 
-	CreatureObject(pPlayer):sendSystemMessage("You trade " .. item.cost .. " Festive Tokens for: " .. choice[2] .. ". You have " .. left .. " left.")
+	CreatureObject(pPlayer):sendSystemMessage("You trade " .. cost .. " Festive Tokens for: " .. choice[2] .. ". You have " .. left .. " left.")
 end
 
 -- /server tokens <name> <amount> (admin level 15): puts tokens back (or takes them) without counting them as earned
