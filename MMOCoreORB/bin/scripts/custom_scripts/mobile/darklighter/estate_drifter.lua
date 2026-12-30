@@ -45,3 +45,45 @@ estate_force_drifter = Creature:new {
 }
 
 CreatureTemplates:addCreatureTemplate(estate_force_drifter, "estate_force_drifter")
+
+-- The leader: 25% more level, health and damage than a regular drifter. Its loot is the chest it guards.
+estate_force_drifter_leader = Creature:new {
+	objectName = "",
+	customName = "a Forsaken Force Drifter Leader",
+	socialGroup = "darklighter", -- friendly to the estate NPCs (no PACK flag, so drifters never call each other in)
+	faction = "",
+	level = 250,
+	chanceHit = 16,
+	damageMin = 1375,
+	damageMax = 2250,
+	baseXp = 24000,
+	baseHAM = 187500,
+	baseHAMmax = 250000,
+	armor = 3,
+	resists = {55,55,60,50,50,30,90,30,-1},
+	meatType = "",
+	meatAmount = 0,
+	hideType = "",
+	hideAmount = 0,
+	boneType = "",
+	boneAmount = 0,
+	milk = 0,
+	tamingChance = 0,
+	ferocity = 0,
+	aggroRadius = 20,
+	pvpBitmask = AGGRESSIVE + ATTACKABLE + ENEMY,
+	creatureBitmask = KILLER,
+	optionsBitmask = AIENABLED,
+	diet = HERBIVORE,
+	templates = {"object/mobile/dressed_forsaken_force_drifter.iff"},
+	lootGroups = {},
+	-- The server reads primaryWeapon and primaryAttacks (not weapons and attacks). A crafted-type saber, so the blade color applies.
+	primaryWeapon = "dark_jedi_weapons_gen4",
+	secondaryWeapon = "unarmed",
+	lightsaberColor = 0,
+	conversationTemplate = "",
+	primaryAttacks = merge(lightsabermaster,forcepowermaster),
+	secondaryAttacks = { }
+}
+
+CreatureTemplates:addCreatureTemplate(estate_force_drifter_leader, "estate_force_drifter_leader")
