@@ -35,7 +35,11 @@ estate_force_drifter = Creature:new {
 	lootGroups = {
 		{ groups = { {group = "armor_attachments", chance = 5000000}, {group = "weapon_attachments", chance = 5000000} }, lootChance = 2000000 },
 		-- Jedi Reliquary: 20% chance of one roll
-		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 2000000 }
+		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 2000000 },
+		-- Silver crate: 15%
+		{ groups = { {group = "tierone", chance = 10000000} }, lootChance = 1500000 },
+		-- Junk: 40%
+		{ groups = { {group = "junk", chance = 10000000} }, lootChance = 4000000 }
 	},
 	-- The server reads primaryWeapon and primaryAttacks (not weapons and attacks). A crafted-type saber, so the blade color applies.
 	primaryWeapon = "dark_jedi_weapons_gen4",
@@ -81,7 +85,11 @@ estate_force_drifter_leader = Creature:new {
 	lootGroups = {
 		-- Jedi Reliquary, rolled twice: 50% for the first, 10% for the second
 		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 5000000 },
-		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 1000000 }
+		{ groups = { {group = "jedi_reliquary", chance = 10000000} }, lootChance = 1000000 },
+		-- Silver crate: 40%
+		{ groups = { {group = "tierone", chance = 10000000} }, lootChance = 4000000 },
+		-- Junk: 60%
+		{ groups = { {group = "junk", chance = 10000000} }, lootChance = 6000000 }
 	},
 	-- The server reads primaryWeapon and primaryAttacks (not weapons and attacks). A crafted-type saber, so the blade color applies.
 	primaryWeapon = "dark_jedi_weapons_gen4",
