@@ -155,6 +155,9 @@ function darklighter_estate:openChest(pChest, pPlayer)
 		createLoot(pInventory, group, 300, false)
 	end
 
+	-- plus one guaranteed roll of the Jedi Reliquary
+	createLoot(pInventory, "jedi_reliquary", 300, false)
+
 	SceneObject(pChest):setCustomObjectName("Empty Chest")
 	CreatureObject(pPlayer):sendSystemMessage("You take the loot from the chest.")
 	CreatureObject(pPlayer):playEffect("clienteffect/level_granted.cef", "")
