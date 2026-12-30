@@ -2,8 +2,8 @@ local ObjectManager = require("managers.object.object_manager")
 local QuestManager = require("managers.quest.quest_manager")
 
 FsSad2 = ScreenPlay:new {
-	timePeriod = 24 * 60 * 60, -- 24 Hours
-	tasksPerPeriod = 3,
+	timePeriod = 12 * 60 * 60, -- 12 hours, one village phase
+	tasksPerPeriod = 8, -- all 8 tasks must fit in one 12 hour phase (stock: 3 a day)
 	theaterTable = { FsSad2Theater1, FsSad2Theater2, FsSad2Theater3, FsSad2Theater4, FsSad2Theater5, FsSad2Theater6, FsSad2Theater7, FsSad2Theater8 }
 }
 
