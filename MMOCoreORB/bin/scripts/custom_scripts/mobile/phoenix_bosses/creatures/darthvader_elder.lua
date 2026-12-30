@@ -222,7 +222,10 @@ darthvader_elder = Creature:new {
 			lootChance = 1000000
 		}
 	},	
-	weapons = {"dark_jedi_weapons_gen4"},
+	weapons = {"darth_vader_weapons"},
+	-- The server reads primaryWeapon and secondaryWeapon (the weapons list above is not read)
+	primaryWeapon = "darth_vader_weapons",
+	secondaryWeapon = "unarmed",
 	reactionStf = "@npc_reaction/slang",
 	attacks = merge(lightsabermaster,forcepowermaster)
 }

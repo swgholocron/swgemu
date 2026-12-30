@@ -99,7 +99,10 @@ luke_elder = Creature:new {
 			lootChance = 250000
 		}
 	},	
-	weapons = {"dark_jedi_weapons_gen4"},
+	weapons = {"luke_skywalker_weapons"},
+	-- The server reads primaryWeapon and secondaryWeapon (the weapons list above is not read)
+	primaryWeapon = "luke_skywalker_weapons",
+	secondaryWeapon = "unarmed",
 	reactionStf = "@npc_reaction/slang",
 	attacks = merge(lightsabermaster,forcepowermaster)
 }
