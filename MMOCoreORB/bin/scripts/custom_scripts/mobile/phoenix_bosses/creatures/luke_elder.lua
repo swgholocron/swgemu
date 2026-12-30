@@ -103,6 +103,7 @@ luke_elder = Creature:new {
 	-- The server reads primaryWeapon and secondaryWeapon (the weapons list above is not read)
 	primaryWeapon = "luke_skywalker_weapons",
 	secondaryWeapon = "unarmed",
+	lightsaberColor = 2, -- Light Green
 	reactionStf = "@npc_reaction/slang",
 	attacks = merge(lightsabermaster,forcepowermaster)
 }
