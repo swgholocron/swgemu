@@ -18,6 +18,7 @@ includeFile("../custom_scripts/screenplays/crafters_guild/crafters_guild.lua")
 
 -- Camp module schematics (granted with the camp kit that needs them)
 includeFile("../custom_scripts/screenplays/camp_modules.lua")
+includeFile("../custom_scripts/screenplays/creature_survey_tool.lua")
 
 -- Account-wide village entry (one character completing the Village Elder quest opens the village to the account)
 includeFile("../custom_scripts/screenplays/village_account_access.lua")

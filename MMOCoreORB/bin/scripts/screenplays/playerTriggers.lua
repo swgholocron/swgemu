@@ -7,6 +7,7 @@ function PlayerTriggers:playerLoggedIn(pPlayer)
 	ServerEventAutomation:playerLoggedIn(pPlayer)
 	BestineElection:playerLoggedIn(pPlayer)
 	CampModules:playerLoggedIn(pPlayer)
+	CreatureSurveyTool:playerLoggedIn(pPlayer)
 	if (GalacticSeason ~= nil) then
 		GalacticSeason:playerLoggedIn(pPlayer)
 	end
