@@ -232,6 +232,7 @@ schematics = {
 	{path="object/draft_schematic/item/item_survey_tool_mineral.iff"},
 	{path="object/draft_schematic/item/item_survey_tool_moisture.iff"},
 	{path="object/draft_schematic/item/item_survey_tool_flora.iff"},
+	{path="object/draft_schematic/item/item_survey_tool_creature.iff"},
 	{path="object/draft_schematic/item/item_survey_tool_solar.iff"},
 	{path="object/draft_schematic/item/item_survey_tool_wind.iff"},
 	{path="object/draft_schematic/item/item_food_tool.iff"},

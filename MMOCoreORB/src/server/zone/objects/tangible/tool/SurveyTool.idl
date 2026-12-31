@@ -33,6 +33,7 @@ class SurveyTool extends ToolTangibleObject {
 	public static final int WIND = 8;
 	public static final int FUSION = 9;
 	public static final int INORGANIC = 10;
+	public static final int CREATURE = 11; // the creature survey tool: creature resources (meat, hide, bone, milk and so on)
 
 	public static final int NOTYPE = -1;
 

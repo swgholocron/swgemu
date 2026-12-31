@@ -82,6 +82,7 @@ includeFile("../custom_scripts/object/weapon/melee_elite/elite_serverobjects.lua
 -- vanilla Composite (~75, top endgame tier) and the existing Marauder S02
 -- pieces (25/15/.../15, a lighter lower tier) -- not Bloodfin's real numbers.
 includeFile("../custom_scripts/object/draft_schematic/armor_elite/elite_serverobjects.lua")
+includeFile("../custom_scripts/object/draft_schematic/survey_elite/item_survey_tool_creature.lua")
 includeFile("../custom_scripts/object/tangible/wearables/armor_elite/elite_serverobjects.lua")
 includeFile("../custom_scripts/object/tangible/wearables/base_fannypack.lua")
 includeFile("../custom_scripts/object/tangible/wearables/misc_elite/elite_serverobjects.lua")
