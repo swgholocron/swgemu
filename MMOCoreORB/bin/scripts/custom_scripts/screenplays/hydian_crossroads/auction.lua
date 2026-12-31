@@ -31,7 +31,7 @@ HydianAuction = ScreenPlay:new {
 	-- Bids go up in steps of this many credits: a bid is a whole number of steps and beats the high bid by at least one.
 	bidStep = 10000,
 	lootLevel = 300,
-	checkMilliseconds = 60 * 1000,
+	checkMilliseconds = 5 * 1000, -- lots close within seconds of their end time
 
 	keyPrefix = "HydianAuction:",
 }
@@ -204,7 +204,7 @@ function HydianAuction:spawnAuctioneer()
 	createObserver(OBJECTRADIALUSED, "HydianAuction", "openAuction", pNpc)
 end
 
--- Runs every minute: closes finished lots and opens a new one when one is due and a slot is free.
+-- Runs every few seconds: closes finished lots and opens a new one when one is due and a slot is free.
 function HydianAuction:maintain()
 	local now = getTimestamp()
 	local active = 0
@@ -311,6 +311,10 @@ function HydianAuction:timeLeft(lot)
 
 	if (seconds <= 0) then
 		return "closing"
+	end
+
+	if (seconds < 60) then
+		return seconds .. "s left"
 	end
 
 	local hours = math.floor(seconds / 3600)
