@@ -125,8 +125,8 @@ class ZoneServer extends ManagedService implements Logger {
 	public static final int SHUTTINGDOWN = 4;
 
 	// The range of objects kept within closeObjects vectors.
-	// Changing this will have a large impact on performance.
-	public static final float CLOSEOBJECTRANGE = 192;
+	// Changing this will have a large impact on performance. Doubled from the stock 192 to 384.
+	public static final float CLOSEOBJECTRANGE = 384;
 	public static final float SPACECLOSEOBJECTRANGE = 2048;
 	public static final float CAPITALSHIPRANGE = 8192;
 	public static final float SPACESTATIONRANGE = 32768;
