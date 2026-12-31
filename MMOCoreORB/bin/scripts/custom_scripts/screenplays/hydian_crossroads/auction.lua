@@ -18,7 +18,16 @@ HydianAuction = ScreenPlay:new {
 	maxLots = 10,
 	lotSeconds = 48 * 60 * 60,
 	addEverySeconds = 4 * 60 * 60,
-	startingBid = 500000,
+	-- What a lot opens at, by the pool category it comes from (the label in auction_pool.lua).
+	startingBids = {
+		["Legendary weapon"] = 250000,
+		["Elite lightsaber schematic"] = 500000,
+		["Walker deed"] = 100000,
+		["Jedi robe"] = 100000,
+		["Named crystal"] = 50000,
+		["Resource deed"] = 1000000,
+	},
+	startingBid = 500000, -- for anything whose category is not listed above
 	-- Bids go up in steps of this many credits: a bid is a whole number of steps and beats the high bid by at least one.
 	bidStep = 10000,
 	lootLevel = 300,
@@ -310,9 +319,26 @@ function HydianAuction:timeLeft(lot)
 	return hours .. "h " .. minutes .. "m left"
 end
 
+-- The opening bid for a lot comes from the category of its item in the pool.
+function HydianAuction:openingBid(lot)
+	if (self.categories == nil) then
+		self.categories = {}
+
+		for g = 1, #HydianAuctionPool, 1 do
+			local group = HydianAuctionPool[g]
+
+			for i = 1, #group.items, 1 do
+				self.categories[group.items[i][1]] = group.label
+			end
+		end
+	end
+
+	return self.startingBids[self.categories[lot.template] or ""] or self.startingBid
+end
+
 function HydianAuction:minimumBid(lot)
 	if (lot.bids == 0) then
-		return self.startingBid
+		return self:openingBid(lot)
 	end
 
 	return lot.bid + self.bidStep
@@ -352,7 +378,7 @@ function HydianAuction:openAuction(pNpc, pPlayer)
 			local status
 
 			if (lot.bids == 0) then
-				status = "no bids, opens at " .. self:credits(self.startingBid)
+				status = "no bids, opens at " .. self:credits(self:openingBid(lot))
 			else
 				status = "high bid " .. self:credits(lot.bid) .. " (" .. lot.bids .. " bids)"
 
@@ -386,7 +412,7 @@ function HydianAuction:openAuction(pNpc, pPlayer)
 	sui.setProperty("", "Size", width .. "," .. height)
 
 	sui.setTitle(self.auctioneerName .. "'s Black Market")
-	sui.setPrompt("Every lot opens at " .. self:credits(self.startingBid) .. " and runs 48 hours. Bids come out of your bank. "
+	sui.setPrompt("Each lot has its own opening bid, shown on the lot, and runs 48 hours. Bids come out of your bank. "
 		.. "If you're outbid I keep your credits safe until you collect them here.")
 
 	for i = 1, #lines, 1 do
@@ -510,7 +536,7 @@ function HydianAuction:examineLot(pPlayer, lot)
 	end
 
 	add("\\#ffd700" .. lot.name .. "\\#.", lot.name)
-	add((lot.bids == 0 and ("No bids, opens at " .. self:credits(self.startingBid)) or ("High bid " .. self:credits(lot.bid)
+	add((lot.bids == 0 and ("No bids, opens at " .. self:credits(self:openingBid(lot))) or ("High bid " .. self:credits(lot.bid)
 		.. " (" .. lot.bids .. " bids)")) .. " - " .. self:timeLeft(lot))
 
 	if (details ~= nil) then
