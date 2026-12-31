@@ -2237,7 +2237,8 @@ int CombatManager::getHitChance(TangibleObject* attacker, CreatureObject* creoDe
 			int attackType = weapon->getAttackType();
 
 			if ((!attacker->isTurret() && attackMask != WeaponType::GRENADEWEAPON) && (attackType == SharedWeaponObjectTemplate::RANGEDATTACK || attackMask == WeaponType::HEAVYWEAPON)) {
-				evadeTotal = evadeSkill = creoDefender->getSkillMod("saber_block");
+				// Saber block is a percent chance and is capped at 85% however much saber_block a Jedi stacks.
+				evadeTotal = evadeSkill = Math::min(creoDefender->getSkillMod("saber_block"), 85);
 
 				if (evadeTotal > 0 && System::random(100) <= evadeTotal) {
 					hitResult = HitStatus::RICOCHET;
