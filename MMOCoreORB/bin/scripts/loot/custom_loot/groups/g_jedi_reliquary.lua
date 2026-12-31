@@ -8,9 +8,9 @@ jedi_reliquary = {
 	lootItems = {
 		{itemTemplate = "eliteLightsabers", weight = 50000},
 		{itemTemplate = "exar_kun_ls_group", weight = 50000},
-		{itemTemplate = "color_crystals", weight = 1650000},
+		{itemTemplate = "color_crystals", weight = 1415000},
 		{itemTemplate = "g_named_crystals", weight = 825000},
-		{itemTemplate = "power_crystals", weight = 1650000},
+		{itemTemplate = "power_crystals", weight = 1415000},
 		{itemTemplate = "holocron_dark", weight = 1320000},
 		{itemTemplate = "holocron_light", weight = 1320000},
 		{itemTemplate = "g_jedi_robes", weight = 412500},
@@ -23,7 +23,7 @@ jedi_reliquary = {
 		{itemTemplate = "kimogila_pearl", weight = 274890},
 		{itemTemplate = "mythosaur_pearl", weight = 274890},
 		{itemTemplate = "jedi_armored_shirt", weight = 330000},
-		{itemTemplate = "kyber_crystal", weight = 330000}
+		{itemTemplate = "kyber_crystal", weight = 800000}
 	}
 }
 
